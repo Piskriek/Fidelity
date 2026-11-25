@@ -1,5 +1,7 @@
 # CLAUDE DIRECTOR BRIEFING: FIDELITY 4-NODE HOLON & SIV ENGINE
 
+> **Session-branch SIV correction:** The Checkpoint 9 claims below are historical. Current audits use uncalibrated descriptive flags, not verified-player or cheating verdicts; opt-out clears only the current in-memory account export and loaded character data until WoW saves. See [the addon documentation](packages/wow-syntropic/README.md). No live-game validation is claimed.
+
 Welcome, Claude. You are taking over direction while Argon resets. This document brings you up to speed immediately with zero ambiguity or loss of context.
 
 ## 0. Checkpoint 10 — Director takeover from Node 2 (03 Nov 2026, verified 12:06–12:10Z)

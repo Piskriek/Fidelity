@@ -1,343 +1,171 @@
 #!/usr/bin/env node
-// universal_anticheat.mjs - Universal Syntropic Invariant Verifier (SIV)
-// Multi-Game Kinematic & Behavioral Anti-Cheat Framework
-// Supported Game Profiles:
-// 1. "wow"    - World of Warcraft / MMORPG (Spline Divergence, GCD Shannon Entropy, Auto-Kick Reaction)
-// 2. "gta6"   - Grand Theft Auto VI / FiveM / Open-World (Vehicle Hamiltonian Power, Speed Limits, Aim Snapping)
-// 3. "fps"    - Tactical Shooters (CS2, Valorant, Apex) (Aim Angular Kinematics, Shortest-Angle Shortest-Path, Triggerbot Latency)
-//
-// Grounded in:
-// - Zero kernel-level spyware / rootkits
-// - Deterministic physics & information theory invariants
-// - Zero false certainty on missing data: empty sessions return INSUFFICIENT_EVIDENCE (confidence 0.0)
-// - Full 7-Density Transparency (D1..D7)
+// Experimental WoW/GTA/FPS telemetry summaries. The sample thresholds and
+// vehicle assumptions are not calibrated to a game or an enforcement policy.
+// A flag is not proof of cheating; an absence of flags is not verification.
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluateKinematicFTLE, evaluateReactionTime, evaluateShannonEntropy, auditWoWSession } from './wow_anticheat.mjs';
+import { evaluateReactionTime, auditWoWSession } from './wow_anticheat.mjs';
 
-/**
- * Universal Game Profile Definitions
- */
+// These values are illustrative defaults, not game-specific validated limits.
 export const GAME_PROFILES = {
-  wow: {
-    name: 'World of Warcraft / MMORPG',
-    maxSpeedUnitsPerSec: 16.0,   // Ground speed yards/sec
-    ftleLimit: 0.010,
-    minNeuromuscularReactionMs: 130.0,
-    shannonEntropyMinBits: 0.80,
-    kinematicDomain: 'player_movement_and_gcd'
-  },
-  gta6: {
-    name: 'Grand Theft Auto VI / FiveM Vehicle & Pedestrian',
-    maxVehicleSpeedMps: 120.0,   // ~270 mph top hypercar speed
-    maxPedestrianSpeedMps: 11.0, // Human sprint ~24 mph
-    ftleLimit: 0.015,
-    maxEnginePowerWatts: 600000, // 600 kW theoretical hypercar power budget
-    maxAngularJerkDegPerSec3: 50000.0, // Inhuman aim snap threshold
-    kinematicDomain: 'vehicle_power_budget_and_aim_splines'
-  },
-  fps: {
-    name: 'Tactical Shooter (CS2 / Valorant / Apex)',
-    maxMovementSpeedUnits: 250.0,
-    ftleLimit: 0.008,
-    minTriggerbotReactionMs: 120.0,
-    minAimSnapTicks: 3,         // Instantaneous 1-tick lock indicates memory write
-    kinematicDomain: 'camera_angular_kinematics_and_tremor'
-  }
+  wow: { name: 'World of Warcraft / MMORPG', kinematicDomain: 'player_movement_and_gcd' },
+  gta6: { name: 'Grand Theft Auto VI / FiveM Vehicle & Pedestrian', maxEnginePowerWatts: 600000, kinematicDomain: 'vehicle_energy_and_aim' },
+  fps: { name: 'Tactical Shooter (CS2 / Valorant / Apex)', kinematicDomain: 'camera_angles_and_trigger_intervals' }
 };
 
-/**
- * Normalizes an angle difference to the shortest arc [-180, 180] degrees.
- * Prevents false aimbot snap flags across the 180/-180 degree boundary.
- * @param {number} deltaDeg Raw angle difference in degrees
- * @returns {number} Normalized angle difference in [-180, 180] degrees
- */
+const finite = value => typeof value === 'number' && Number.isFinite(value);
+
+/** The shortest signed arc in degrees; non-finite input is unavailable. */
 export function normalizeShortestAngleDeg(deltaDeg) {
-  if (!Number.isFinite(deltaDeg)) return 0;
+  if (!finite(deltaDeg)) return null;
   return (((deltaDeg + 180) % 360 + 360) % 360) - 180;
 }
 
 /**
- * Evaluates GTA 6 Vehicle Physics Energy & Power Limits.
- * Analyzes mechanical work rate: P = d(0.5*m*v^2 + m*g*h) / dt
- * Bounded by theoretical engine power output without collisions or external forces.
- * @param {Array<{t: number, speedMps?: number, z?: number, collisionOccurred?: boolean}>} vehicleTelemetry
- * @param {number} vehicleMassKg
- * @param {number} maxEnginePowerWatts
- * @returns {{verdict: string, status: string, maxPowerObservedWatts: number|null, energyAnomalies: number, basis: string}}
+ * A mechanical-energy change proxy, using assumed mass and engine power. It
+ * is not a full vehicle physics model. Explicit collision steps are skipped;
+ * other forces and the game's real parameters may be unknown.
  */
 export function evaluateGtaVehicleHamiltonian(vehicleTelemetry, vehicleMassKg = 1500, maxEnginePowerWatts = 600000) {
+  const untested = (status, basis) => ({
+    verdict: 'untested', status, evaluated: false, maxPowerObservedWatts: null, energyAnomalies: null, sampleCount: 0, basis
+  });
+  if (!finite(vehicleMassKg) || vehicleMassKg <= 0 || !finite(maxEnginePowerWatts) || maxEnginePowerWatts <= 0 || !Number.isFinite(maxEnginePowerWatts * 1.5)) {
+    return untested('invalid_configuration', 'Vehicle mass and engine power assumptions must be finite and positive.');
+  }
   if (!Array.isArray(vehicleTelemetry) || vehicleTelemetry.length < 2) {
-    return {
-      verdict: 'untested',
-      status: 'insufficient_data',
-      maxPowerObservedWatts: null,
-      energyAnomalies: 0,
-      basis: `Insufficient vehicle telemetry samples (got ${vehicleTelemetry?.length ?? 0}, need >= 2).`
-    };
+    return untested('insufficient_data', 'At least two vehicle samples are required.');
+  }
+  const valid = s => s && finite(s.t) && finite(s.speedMps) && s.speedMps >= 0 && finite(s.z) &&
+    (s.throttle == null || (finite(s.throttle) && s.throttle >= 0 && s.throttle <= 1)) &&
+    (s.unpowered == null || typeof s.unpowered === 'boolean') &&
+    (s.collisionOccurred == null || typeof s.collisionOccurred === 'boolean');
+  if (!Array.from(vehicleTelemetry).every(valid) || vehicleTelemetry.some((s, i) => {
+    if (i === 0) return false;
+    const delta = s.t - vehicleTelemetry[i - 1].t;
+    return !Number.isFinite(delta) || delta <= 0 || delta / 1000 === 0;
+  })) {
+    return untested('insufficient_valid_steps', 'Every sample needs finite t, speedMps and z, valid optional fields, and finite positive timestamp differences.');
   }
 
-  let maxPowerObserved = 0;
+  let maxPowerObserved = -Infinity;
   let energyAnomalies = 0;
   let validSteps = 0;
-
+  let skippedCollisionSteps = 0;
   for (let i = 1; i < vehicleTelemetry.length; i++) {
-    const s0 = vehicleTelemetry[i - 1];
-    const s1 = vehicleTelemetry[i];
-
-    if (!s0 || !s1 || typeof s0.t !== 'number' || typeof s1.t !== 'number') continue;
-    const dt = (s1.t - s0.t) / 1000.0;
-    if (dt <= 0 || !Number.isFinite(dt)) continue;
-
-    const v0 = (typeof s0.speedMps === 'number' && Number.isFinite(s0.speedMps)) ? s0.speedMps : 0;
-    const v1 = (typeof s1.speedMps === 'number' && Number.isFinite(s1.speedMps)) ? s1.speedMps : 0;
-    const h0 = (typeof s0.z === 'number' && Number.isFinite(s0.z)) ? s0.z : 0;
-    const h1 = (typeof s1.z === 'number' && Number.isFinite(s1.z)) ? s1.z : 0;
-
-    const deltaKinetic = 0.5 * vehicleMassKg * (v1**2 - v0**2);
-    const deltaPotential = vehicleMassKg * 9.81 * (h1 - h0);
-    const deltaTotalJoules = deltaKinetic + deltaPotential;
-
-    const impliedPowerWatts = deltaTotalJoules / dt;
-    if (impliedPowerWatts > maxPowerObserved) maxPowerObserved = impliedPowerWatts;
-
-    // Power exceeds max theoretical engine output without collision/gravity boost,
-    // or unpowered kinetic energy gain violates conservation:
-    const isUnpowered = s0.throttle === 0 || s1.throttle === 0 || s0.unpowered === true || s1.unpowered === true;
-    const isUnpoweredGain = isUnpowered && deltaTotalJoules > 1000 && !s1.collisionOccurred;
-    const isOverPower = impliedPowerWatts > maxEnginePowerWatts * 1.5 && !s1.collisionOccurred;
-
-    if (isOverPower || isUnpoweredGain) {
-      energyAnomalies++;
-    }
+    const a = vehicleTelemetry[i - 1];
+    const b = vehicleTelemetry[i];
+    if (b.collisionOccurred === true) { skippedCollisionSteps++; continue; }
+    const dt = (b.t - a.t) / 1000;
+    const deltaEnergy = 0.5 * vehicleMassKg * (b.speedMps ** 2 - a.speedMps ** 2) + vehicleMassKg * 9.81 * (b.z - a.z);
+    const power = deltaEnergy / dt;
+    if (!Number.isFinite(deltaEnergy) || !Number.isFinite(power)) return untested('insufficient_valid_steps', 'Vehicle energy calculation overflowed.');
+    maxPowerObserved = Math.max(maxPowerObserved, power);
+    const unpoweredAtBothEnds = (a.unpowered === true && b.unpowered === true) || (a.throttle === 0 && b.throttle === 0);
+    if (power > maxEnginePowerWatts * 1.5 || (unpoweredAtBothEnds && deltaEnergy > 1000)) energyAnomalies++;
     validSteps++;
   }
-
-  if (validSteps === 0) {
-    return {
-      verdict: 'untested',
-      status: 'insufficient_valid_steps',
-      maxPowerObservedWatts: null,
-      energyAnomalies: 0,
-      basis: 'No consecutive positive-duration time steps found in vehicle telemetry.'
-    };
-  }
-
-  const isCheat = energyAnomalies > 0;
+  if (!validSteps) return untested('insufficient_valid_steps', 'No usable collision-free vehicle steps were supplied.');
+  const flagged = energyAnomalies > 0;
   return {
-    verdict: isCheat ? 'ANOMALY_DETECTED' : 'CONFORMING_PHYSICS',
-    maxPowerObservedWatts: Math.round(maxPowerObserved),
-    energyAnomalies,
-    status: isCheat ? 'vehicle_handling_or_speed_injection' : 'power_within_engine_limits',
-    sampleCount: validSteps,
-    basis: `Max implied vehicle mechanical power: ${Math.round(maxPowerObserved / 1000)} kW (Limit: ${Math.round(maxEnginePowerWatts / 1000)} kW). ${energyAnomalies} power spikes detected.`
+    verdict: flagged ? 'HEURISTIC_FLAGS' : 'NO_HEURISTIC_FLAGS',
+    status: skippedCollisionSteps ? 'partial_data' : flagged ? 'vehicle_energy_threshold_flag' : 'no_vehicle_energy_flag',
+    evaluated: skippedCollisionSteps === 0, maxPowerObservedWatts: Math.round(maxPowerObserved), energyAnomalies,
+    sampleCount: validSteps, skippedCollisionSteps, assumedMassKg: vehicleMassKg, assumedMaxEnginePowerWatts: maxEnginePowerWatts,
+    basis: `${energyAnomalies} energy-change threshold flags across ${validSteps} steps; ${skippedCollisionSteps} reported collision steps skipped. Results use assumed mass/power and may be affected by unreported collisions or other forces; they do not prove legal physics or cheating.`
   };
 }
 
-/**
- * Evaluates FPS / GTA 6 Aim Snapping Angular Kinematics.
- * Detects 1-tick instant aimlocks (aimbots) while properly normalizing yaw wrapping at circular boundaries.
- * @param {Array<{t: number, yaw: number, pitch: number}>} aimVectors
- * @returns {{verdict: string, status: string, maxAngularSpeedDegPerSec: number|null, instantLockCount: number, basis: string}}
- */
+/** Reports large angular steps, not aimbot detection or human attribution. */
 export function evaluateAimAngularKinematics(aimVectors) {
-  if (!Array.isArray(aimVectors) || aimVectors.length < 2) {
-    return {
-      verdict: 'untested',
-      status: 'insufficient_data',
-      maxAngularSpeedDegPerSec: null,
-      instantLockCount: 0,
-      basis: `Insufficient aim vector samples (got ${aimVectors?.length ?? 0}, need >= 2).`
-    };
+  const untested = (status, basis) => ({
+    verdict: 'untested', status, evaluated: false, maxAngularSpeedDegPerSec: null, largeAngularStepCount: null, sampleCount: 0, basis
+  });
+  if (!Array.isArray(aimVectors) || aimVectors.length < 2) return untested('insufficient_data', 'At least two aim vectors are required.');
+  const valid = a => a && finite(a.t) && finite(a.yaw) && finite(a.pitch);
+  if (!Array.from(aimVectors).every(valid) || aimVectors.some((a, i) => {
+    if (i === 0) return false;
+    const delta = a.t - aimVectors[i - 1].t;
+    return !Number.isFinite(delta) || delta <= 0 || delta / 1000 === 0;
+  })) {
+    return untested('insufficient_valid_steps', 'Every aim vector requires finite t, yaw and pitch and finite positive timestamp differences.');
   }
-
-  let maxAngularSpeedDegPerSec = 0;
-  let instantLockCount = 0;
-  let validSteps = 0;
-
+  let maxAngularSpeed = 0;
+  let largeAngularStepCount = 0;
   for (let i = 1; i < aimVectors.length; i++) {
-    const a0 = aimVectors[i - 1];
-    const a1 = aimVectors[i];
-
-    if (!a0 || !a1 || typeof a0.t !== 'number' || typeof a1.t !== 'number') continue;
-    if (typeof a0.yaw !== 'number' || typeof a1.yaw !== 'number' || typeof a0.pitch !== 'number' || typeof a1.pitch !== 'number') continue;
-
-    const dt = (a1.t - a0.t) / 1000.0;
-    if (dt <= 0 || !Number.isFinite(dt)) continue;
-
-    // Normalize shortest angle difference in [-180, 180] degrees
-    const deltaYaw = Math.abs(normalizeShortestAngleDeg(a1.yaw - a0.yaw));
-    const deltaPitch = Math.abs(a1.pitch - a0.pitch);
-    const angularDistDeg = Math.hypot(deltaYaw, deltaPitch);
-
-    const angularSpeed = angularDistDeg / dt;
-    if (angularSpeed > maxAngularSpeedDegPerSec) maxAngularSpeedDegPerSec = angularSpeed;
-
-    // Aimbot snap: massive angular change (> 35 degrees) in a single frame (<= 20ms)
-    if (angularDistDeg > 35.0 && dt <= 0.020) {
-      instantLockCount++;
-    }
-    validSteps++;
+    const a = aimVectors[i - 1];
+    const b = aimVectors[i];
+    const dt = (b.t - a.t) / 1000;
+    const deltaYaw = normalizeShortestAngleDeg(b.yaw - a.yaw);
+    const angularDistance = Math.hypot(deltaYaw, b.pitch - a.pitch);
+    const speed = angularDistance / dt;
+    if (deltaYaw === null || !Number.isFinite(speed)) return untested('insufficient_valid_steps', 'Aim calculation overflowed.');
+    maxAngularSpeed = Math.max(maxAngularSpeed, speed);
+    if (angularDistance > 35 && dt <= 0.020) largeAngularStepCount++;
   }
-
-  if (validSteps === 0) {
-    return {
-      verdict: 'untested',
-      status: 'insufficient_valid_steps',
-      maxAngularSpeedDegPerSec: null,
-      instantLockCount: 0,
-      basis: 'No consecutive positive-duration time steps found in aim vectors.'
-    };
-  }
-
-  const isAimbot = instantLockCount > 0;
+  const flagged = largeAngularStepCount > 0;
   return {
-    verdict: isAimbot ? 'AIMBOT_SNAP_DETECTED' : 'ORGANIC_HUMAN_AIM',
-    maxAngularSpeedDegPerSec: +maxAngularSpeedDegPerSec.toFixed(1),
-    instantLockCount,
-    status: isAimbot ? 'discontinuous_angular_teleport' : 'smooth_human_steering',
-    sampleCount: validSteps,
-    basis: `Max angular velocity: ${maxAngularSpeedDegPerSec.toFixed(1)} deg/s. Discontinuous 1-frame snaps: ${instantLockCount}.`
+    verdict: flagged ? 'HEURISTIC_FLAGS' : 'NO_HEURISTIC_FLAGS',
+    status: flagged ? 'large_angular_step_observed' : 'no_aim_threshold_flag', evaluated: true,
+    maxAngularSpeedDegPerSec: +maxAngularSpeed.toFixed(1), largeAngularStepCount, sampleCount: aimVectors.length - 1,
+    basis: `${largeAngularStepCount} steps exceeded the illustrative 35 degree / 20 ms threshold; yaw used the shortest arc. Input timing and game conditions are uncalibrated; this is not proof of an aimbot or human play.`
   };
 }
 
-/**
- * Unified Multi-Game Audit Entry Point.
- * Strictly gates verdicts on valid evidence: empty sessions return INSUFFICIENT_EVIDENCE with confidence 0.0.
- * @param {object} params
- * @param {string} params.profile 'wow' | 'gta6' | 'fps'
- * @param {object} params.sessionData
- * @returns {object}
- */
+function summary(evidenceCount, totalChecks, flags) {
+  const overall_verdict = flags.length ? 'HEURISTIC_FLAGS' : evidenceCount === totalChecks ? 'NO_HEURISTIC_FLAGS' : 'INSUFFICIENT_EVIDENCE';
+  return {
+    overall_verdict,
+    // Legacy zero is only an insufficient-evidence sentinel, not a probability.
+    confidence: overall_verdict === 'INSUFFICIENT_EVIDENCE' ? 0 : null,
+    evidence_score: `${evidenceCount}/${totalChecks}`, evidence_coverage: evidenceCount / totalChecks, flags
+  };
+}
+
+/** Run one explicitly selected profile. Unknown profiles are errors. */
 export function runUniversalAudit({ profile = 'wow', sessionData = {} } = {}) {
-  const cfg = GAME_PROFILES[profile] || GAME_PROFILES.wow;
+  if (typeof profile !== 'string' || !Object.hasOwn(GAME_PROFILES, profile)) throw new TypeError(`Unsupported game profile: ${String(profile)}`);
+  if (!sessionData || typeof sessionData !== 'object' || Array.isArray(sessionData)) throw new TypeError('sessionData must be an object.');
+  const cfg = GAME_PROFILES[profile];
+  const base = { schema: 'syntropic-universal-audit-v3', profile, gameName: cfg.name };
 
   if (profile === 'gta6') {
-    const vehicleRes = evaluateGtaVehicleHamiltonian(
-      sessionData.vehicleTelemetry,
-      sessionData.vehicleMassKg ?? 1500,
-      cfg.maxEnginePowerWatts
-    );
-    const aimRes = evaluateAimAngularKinematics(sessionData.aimVectors);
-
-    const vehicleEvaluated = vehicleRes.status === 'power_within_engine_limits' || vehicleRes.status === 'vehicle_handling_or_speed_injection';
-    const aimEvaluated = aimRes.status === 'smooth_human_steering' || aimRes.status === 'discontinuous_angular_teleport';
-    const evidenceCount = (vehicleEvaluated ? 1 : 0) + (aimEvaluated ? 1 : 0);
-    const hasEvidence = evidenceCount > 0;
-
-    let overallVerdict = 'INSUFFICIENT_EVIDENCE';
-    let confidence = 0.0;
-    if (hasEvidence) {
-      const isAnomaly = vehicleRes.verdict === 'ANOMALY_DETECTED' || aimRes.verdict === 'AIMBOT_SNAP_DETECTED';
-      overallVerdict = isAnomaly ? 'ANOMALY_DETECTED' : 'VERIFIED_LEGAL_PHYSICS';
-      confidence = +(evidenceCount / 2 * 0.95).toFixed(3);
-    }
-
-    return {
-      schema: 'syntropic-universal-audit-v2',
-      profile: 'gta6',
-      gameName: cfg.name,
-      overall_verdict: overallVerdict,
-      confidence,
-      evidence_score: `${evidenceCount}/2`,
-      vehicle_hamiltonian: vehicleRes,
-      aim_kinematics: aimRes,
-      audited_at: new Date().toISOString()
-    };
+    const vehicle = evaluateGtaVehicleHamiltonian(sessionData.vehicleTelemetry, sessionData.vehicleMassKg ?? 1500, cfg.maxEnginePowerWatts);
+    const aim = evaluateAimAngularKinematics(sessionData.aimVectors);
+    const flags = [];
+    if (vehicle.energyAnomalies > 0) flags.push('vehicle_energy_threshold');
+    if (aim.largeAngularStepCount > 0) flags.push('large_angular_step');
+    return { ...base, ...summary(Number(vehicle.evaluated) + Number(aim.evaluated), 2, flags), vehicle_hamiltonian: vehicle, aim_kinematics: aim, audited_at: new Date().toISOString() };
   }
-
   if (profile === 'fps') {
-    const aimRes = evaluateAimAngularKinematics(sessionData.aimVectors);
-    const triggerRes = evaluateReactionTime(sessionData.triggerEvents);
-
-    const aimEvaluated = aimRes.status === 'smooth_human_steering' || aimRes.status === 'discontinuous_angular_teleport';
-    const triggerEvaluated = triggerRes.status === 'neuromuscular_limits_verified' || triggerRes.status === 'robotic_injection_detected' || triggerRes.status === 'predictive_timing_observed';
-    const evidenceCount = (aimEvaluated ? 1 : 0) + (triggerEvaluated ? 1 : 0);
-    const hasEvidence = evidenceCount > 0;
-
-    let overallVerdict = 'INSUFFICIENT_EVIDENCE';
-    let confidence = 0.0;
-    if (hasEvidence) {
-      const isAnomaly = aimRes.verdict === 'AIMBOT_SNAP_DETECTED' || triggerRes.verdict === 'robotic_injection';
-      overallVerdict = isAnomaly ? 'ANOMALY_DETECTED' : 'VERIFIED_HUMAN_AIM';
-      confidence = +(evidenceCount / 2 * 0.95).toFixed(3);
-    }
-
-    return {
-      schema: 'syntropic-universal-audit-v2',
-      profile: 'fps',
-      gameName: cfg.name,
-      overall_verdict: overallVerdict,
-      confidence,
-      evidence_score: `${evidenceCount}/2`,
-      aim_kinematics: aimRes,
-      trigger_latency: triggerRes,
-      audited_at: new Date().toISOString()
-    };
+    const aim = evaluateAimAngularKinematics(sessionData.aimVectors);
+    const trigger = evaluateReactionTime(sessionData.triggerEvents, { eventType: 'trigger' });
+    const flags = [];
+    if (aim.largeAngularStepCount > 0) flags.push('large_angular_step');
+    if (trigger.subThresholdCount > 0) flags.push('short_elapsed_interval');
+    return { ...base, ...summary(Number(aim.evaluated) + Number(trigger.evaluated), 2, flags), aim_kinematics: aim, trigger_latency: trigger, audited_at: new Date().toISOString() };
   }
-
-  // Default: WoW Profile (Delegates to complete 7-Density audit)
-  const wowAudit = auditWoWSession({
-    trajectory: sessionData.trajectory,
-    interrupts: sessionData.interrupts,
-    castIntervals: sessionData.castIntervals,
-    hardwareScanCodes: sessionData.hardwareScanCodes,
-    terrainCollisionBounds: sessionData.terrainCollisionBounds,
-    raidCombatLogSync: sessionData.raidCombatLogSync,
-    character: sessionData.character ?? 'Player',
-    realm: sessionData.realm ?? 'Azeroth'
+  const wow = auditWoWSession({
+    trajectory: sessionData.trajectory, interrupts: sessionData.interrupts, castIntervals: sessionData.castIntervals,
+    hardwareScanCodes: sessionData.hardwareScanCodes, terrainCollisionBounds: sessionData.terrainCollisionBounds,
+    raidCombatLogSync: sessionData.raidCombatLogSync, character: sessionData.character ?? null, realm: sessionData.realm ?? null
   });
-
   return {
-    schema: 'syntropic-universal-audit-v2',
-    profile: 'wow',
-    gameName: cfg.name,
-    overall_verdict: wowAudit.overall_verdict,
-    confidence: wowAudit.confidence,
-    evidence_score: wowAudit.evidence_score,
-    metrics: wowAudit.metrics,
-    density_review: wowAudit.density_review,
-    audited_at: new Date().toISOString()
+    ...base, overall_verdict: wow.overall_verdict, confidence: wow.confidence, evidence_score: wow.evidence_score,
+    evidence_coverage: wow.evidence_coverage, flags: wow.flags, metrics: wow.metrics,
+    density_review: wow.density_review, audited_at: wow.audited_at
   };
 }
 
 async function main() {
-  console.log('================================================================');
-  console.log('UNIVERSAL SYNTROPIC INVARIANT VERIFIER (SIV) v2');
-  console.log('Multi-Game Kinematic & Behavioral Anti-Cheat Framework');
-  console.log('Profiles: World of Warcraft | GTA 6 / FiveM | Tactical Shooters');
-  console.log('================================================================\n');
-
-  console.log('[Scenario 1: Empty Sessions (Zero False Certainty)]');
-  for (const prof of ['wow', 'gta6', 'fps']) {
-    const res = runUniversalAudit({ profile: prof, sessionData: {} });
-    console.log(`  Profile [${prof}]: Verdict=${res.overall_verdict}, Confidence=${res.confidence}, Evidence=${res.evidence_score}`);
+  console.log('Experimental telemetry summaries (thresholds are not calibrated).');
+  for (const profile of ['wow', 'gta6', 'fps']) {
+    const res = runUniversalAudit({ profile });
+    console.log(`${profile}: ${res.overall_verdict}, evidence ${res.evidence_score}`);
   }
-  console.log();
-
-  console.log('[Scenario 2: GTA 6 Legal vs Injected Handling]');
-  const gtaAudit = runUniversalAudit({
-    profile: 'gta6',
-    sessionData: {
-      vehicleTelemetry: [
-        { t: 0, speedMps: 30, z: 10 },
-        { t: 100, speedMps: 45, z: 10 },
-        { t: 200, speedMps: 60, z: 10 }
-      ],
-      aimVectors: [
-        { t: 0, yaw: 10.0, pitch: 0.0 },
-        { t: 50, yaw: 12.0, pitch: 0.5 },
-        { t: 100, yaw: 14.5, pitch: 0.8 }
-      ]
-    }
-  });
-  console.log(`GTA 6 Verdict: ${gtaAudit.overall_verdict} (Confidence: ${gtaAudit.confidence})`);
-  console.log(`• Vehicle Power: ${gtaAudit.vehicle_hamiltonian.basis}`);
-  console.log(`• Aim Kinematics: ${gtaAudit.aim_kinematics.basis}\n`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  main().catch(console.error);
+  main().catch(error => { console.error(error); process.exitCode = 1; });
 }

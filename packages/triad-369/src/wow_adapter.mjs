@@ -1,397 +1,319 @@
 #!/usr/bin/env node
-// wow_adapter.mjs - World of Warcraft SavedVariables Bridge & Telemetry Normalizer
-// Parses WoW SavedVariables files (WTF/Account/<ACCOUNT>/SavedVariables/FidelityWoW.lua)
-// and connects live client exports to the Syntropic Invariant Verifier (SIV) audit engine.
-//
-// Key Capabilities:
-// 1. Robust Lua table tokenizer & parser for SavedVariables.
-// 2. Strict opt-in verification: rejects unconsented telemetry.
-// 3. Trajectory normalization: cleanly separates coordinate samples ({t, x, y, speed})
-//    from discrete movement-state events ({t, state, speed}).
-// 4. Feeds normalized session into auditWoWSession() with full 7-density verification.
+// Parse a restricted, non-executing subset of WoW Lua SavedVariables and
+// summarize explicitly opted-in data. Account and character files are separate.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditWoWSession } from './wow_anticheat.mjs';
 
-/**
- * Tokenizes WoW Lua SavedVariables syntax into stream of tokens.
- * @param {string} code Lua code string
- * @returns {Array<string|{type: string, value: any}>}
- */
+/** Tokenize data literals only; never execute Lua. Unsupported syntax is an error. */
 export function tokenizeLua(code) {
+  if (typeof code !== 'string') throw new TypeError('Lua source must be a string.');
   const tokens = [];
   let i = 0;
-  const n = code.length;
-
-  while (i < n) {
+  while (i < code.length) {
     const ch = code[i];
-
-    // Whitespace
-    if (/\s/.test(ch)) {
-      i++;
-      continue;
-    }
-
-    // Line comments: -- ...
+    if (/\s/.test(ch)) { i++; continue; }
     if (ch === '-' && code[i + 1] === '-') {
-      i += 2;
-      while (i < n && code[i] !== '\n' && code[i] !== '\r') i++;
+      const longComment = code.slice(i + 2).match(/^\[(=*)\[/);
+      if (longComment) {
+        const close = `]${longComment[1]}]`;
+        const end = code.indexOf(close, i + 2 + longComment[0].length);
+        if (end < 0) throw new Error('Unterminated Lua long comment.');
+        i = end + close.length;
+      } else {
+        i += 2;
+        while (i < code.length && code[i] !== '\n' && code[i] !== '\r') i++;
+      }
       continue;
     }
-
-    // Structural punctuation
-    if (ch === '{' || ch === '}' || ch === '[' || ch === ']' || ch === '=' || ch === ',' || ch === ';') {
-      tokens.push(ch);
-      i++;
-      continue;
+    if (ch === '[') {
+      const longString = code.slice(i).match(/^\[(=*)\[/);
+      if (longString) {
+        const close = `]${longString[1]}]`;
+        const start = i + longString[0].length;
+        const end = code.indexOf(close, start);
+        if (end < 0) throw new Error('Unterminated Lua long string.');
+        tokens.push({ type: 'string', value: code.slice(start, end).replace(/^(\r\n|\n\r|\r|\n)/, '') });
+        i = end + close.length;
+        continue;
+      }
     }
-
-    // String literals: "..." or '...'
+    if ('{}[]=,;'.includes(ch)) { tokens.push(ch); i++; continue; }
     if (ch === '"' || ch === "'") {
       const quote = ch;
-      let str = '';
+      let value = '';
+      let closed = false;
       i++;
-      while (i < n && code[i] !== quote) {
-        if (code[i] === '\\' && i + 1 < n) {
-          i++;
-          const next = code[i];
-          if (next === 'n') str += '\n';
-          else if (next === 't') str += '\t';
-          else if (next === 'r') str += '\r';
-          else str += next;
-        } else {
-          str += code[i];
-        }
-        i++;
+      while (i < code.length) {
+        const c = code[i++];
+        if (c === quote) { closed = true; break; }
+        if (c === '\n' || c === '\r') throw new Error('Unterminated Lua string.');
+        if (c !== '\\') { value += c; continue; }
+        if (i >= code.length) break;
+        const escaped = code[i++];
+        const escapes = { a: '\x07', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t', v: '\x0b', '\\': '\\', '"': '"', "'": "'" };
+        if (Object.hasOwn(escapes, escaped)) value += escapes[escaped];
+        else if (/[0-9]/.test(escaped)) {
+          let digits = escaped;
+          while (digits.length < 3 && /[0-9]/.test(code[i] ?? '')) digits += code[i++];
+          const byte = Number(digits);
+          if (byte > 255) throw new Error('Lua decimal escape exceeds 255.');
+          value += String.fromCharCode(byte);
+        } else if (escaped === '\n') value += '\n';
+        else if (escaped === '\r') { if (code[i] === '\n') i++; value += '\n'; }
+        else throw new Error(`Unsupported Lua string escape at offset ${i - 1}.`);
       }
-      i++; // skip closing quote
-      tokens.push({ type: 'string', value: str });
+      if (!closed) throw new Error('Unterminated Lua string.');
+      tokens.push({ type: 'string', value });
       continue;
     }
-
-    // Number literals: floats, integers, exponents, negative numbers
-    if (/[0-9]/.test(ch) || (ch === '-' && /[0-9]/.test(code[i + 1] || ''))) {
-      let numStr = '';
-      if (ch === '-') {
-        numStr += '-';
-        i++;
-      }
-      while (i < n && /[0-9.eE+-]/.test(code[i])) {
-        numStr += code[i];
-        i++;
-      }
-      tokens.push({ type: 'number', value: Number(numStr) });
+    const number = code.slice(i).match(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/);
+    if (number) {
+      const value = Number(number[0]);
+      if (!Number.isFinite(value)) throw new Error(`Non-finite Lua number at offset ${i}.`);
+      tokens.push({ type: 'number', value });
+      i += number[0].length;
       continue;
     }
-
-    // Identifiers and keywords (true, false, nil, variable names)
-    if (/[a-zA-Z_]/.test(ch)) {
-      let ident = '';
-      while (i < n && /[a-zA-Z0-9_]/.test(code[i])) {
-        ident += code[i];
-        i++;
-      }
-      if (ident === 'true') tokens.push({ type: 'boolean', value: true });
-      else if (ident === 'false') tokens.push({ type: 'boolean', value: false });
-      else if (ident === 'nil') tokens.push({ type: 'nil', value: null });
-      else tokens.push({ type: 'ident', value: ident });
+    const ident = code.slice(i).match(/^[a-zA-Z_][a-zA-Z0-9_]*/);
+    if (ident) {
+      const word = ident[0];
+      if (word === 'true' || word === 'false') tokens.push({ type: 'boolean', value: word === 'true' });
+      else if (word === 'nil') tokens.push({ type: 'nil', value: null });
+      else tokens.push({ type: 'ident', value: word });
+      i += word.length;
       continue;
     }
-
-    i++;
+    throw new Error(`Unsupported Lua character at offset ${i}.`);
   }
   return tokens;
 }
 
-/**
- * Parses token stream into JavaScript objects representing Lua global variables.
- * @param {Array<string|{type: string, value: any}>} tokens
- * @returns {Record<string, any>}
- */
+/** Parse assignments and tables of literals; reject malformed/incomplete input. */
 export function parseLuaTokens(tokens) {
+  if (!Array.isArray(tokens)) throw new TypeError('Lua tokens must be an array.');
   let pos = 0;
-
-  function parseTable() {
-    if (tokens[pos] !== '{') throw new Error(`Expected '{' at token index ${pos}`);
-    pos++;
-
-    const obj = {};
-    const arr = [];
-    let isArrayOnly = true;
-
-    while (pos < tokens.length && tokens[pos] !== '}') {
-      if (tokens[pos] === '[') {
-        pos++; // skip '['
-        const keyToken = tokens[pos];
-        const key = typeof keyToken === 'object' ? keyToken.value : keyToken;
-        pos++;
-        if (tokens[pos] !== ']') throw new Error(`Expected ']' at token index ${pos}`);
-        pos++;
-        if (tokens[pos] !== '=') throw new Error(`Expected '=' at token index ${pos}`);
-        pos++;
-        const val = parseValue();
-        obj[key] = val;
-        isArrayOnly = false;
-      } else if (typeof tokens[pos] === 'object' && tokens[pos].type === 'ident' && tokens[pos + 1] === '=') {
-        const key = tokens[pos].value;
-        pos += 2; // skip ident and '='
-        const val = parseValue();
-        obj[key] = val;
-        isArrayOnly = false;
-      } else {
-        const val = parseValue();
-        arr.push(val);
-      }
-
-      if (tokens[pos] === ',' || tokens[pos] === ';') {
-        pos++;
-      }
-    }
-
-    if (tokens[pos] === '}') pos++;
-
-    if (isArrayOnly && arr.length > 0) return arr;
-    if (arr.length > 0) {
-      arr.forEach((v, idx) => { obj[idx + 1] = v; });
-      return obj;
-    }
-    return obj;
-  }
-
   function parseValue() {
-    const tok = tokens[pos];
-    if (tok === '{') {
-      return parseTable();
+    const token = tokens[pos];
+    if (token === '{') return parseTable();
+    if (!token || typeof token !== 'object' || !['string', 'number', 'boolean', 'nil'].includes(token.type)) {
+      throw new Error(`Expected a Lua literal at token index ${pos}.`);
     }
     pos++;
-    if (typeof tok === 'object') {
-      return tok.value;
-    }
-    return tok;
+    return token.value;
   }
-
-  const result = {};
-  while (pos < tokens.length) {
-    if (typeof tokens[pos] === 'object' && tokens[pos].type === 'ident') {
-      const varName = tokens[pos].value;
-      pos++;
-      if (tokens[pos] === '=') {
+  function parseTable() {
+    pos++;
+    const fields = Object.create(null);
+    let nextIndex = 1;
+    let allNumeric = true;
+    while (pos < tokens.length && tokens[pos] !== '}') {
+      let key;
+      if (tokens[pos] === '[') {
         pos++;
-        result[varName] = parseValue();
+        const token = tokens[pos++];
+        if (!token || typeof token !== 'object' || !['string', 'number'].includes(token.type)) throw new Error(`Expected a string or number table key at token index ${pos - 1}.`);
+        key = token.value;
+        if (tokens[pos++] !== ']') throw new Error(`Expected ']' at token index ${pos - 1}.`);
+        if (tokens[pos++] !== '=') throw new Error(`Expected '=' at token index ${pos - 1}.`);
+      } else if (tokens[pos]?.type === 'ident' && tokens[pos + 1] === '=') {
+        key = tokens[pos].value;
+        pos += 2;
+      } else {
+        key = nextIndex++;
       }
-    } else {
-      pos++;
+      if (typeof key !== 'number' || !Number.isSafeInteger(key) || key < 1) allNumeric = false;
+      fields[String(key)] = parseValue();
+      if (tokens[pos] === ',' || tokens[pos] === ';') pos++;
+      else if (tokens[pos] !== '}') throw new Error(`Expected ',' or '}' at token index ${pos}.`);
     }
+    if (tokens[pos] !== '}') throw new Error(`Unterminated Lua table (expected '}' at token index ${pos}).`);
+    pos++;
+    const keys = Object.keys(fields);
+    if (allNumeric && keys.length && keys.every((_, index) => Object.hasOwn(fields, String(index + 1)))) {
+      return Array.from({ length: keys.length }, (_, index) => fields[String(index + 1)]);
+    }
+    return fields;
+  }
+  const result = Object.create(null);
+  while (pos < tokens.length) {
+    if (tokens[pos] === ';') { pos++; continue; }
+    if (!tokens[pos] || typeof tokens[pos] !== 'object' || tokens[pos].type !== 'ident') throw new Error(`Expected global assignment at token index ${pos}.`);
+    const name = tokens[pos++].value;
+    if (tokens[pos++] !== '=') throw new Error(`Expected '=' after ${name}.`);
+    result[name] = parseValue();
   }
   return result;
 }
 
-/**
- * Parses Lua source code directly into JS object.
- * @param {string} luaSource
- * @returns {Record<string, any>}
- */
 export function parseLuaSource(luaSource) {
-  const tokens = tokenizeLua(luaSource);
-  return parseLuaTokens(tokens);
+  return parseLuaTokens(tokenizeLua(luaSource));
 }
 
-/**
- * Normalizes parsed SavedVariables data into clean SIV engine input.
- * Resolves trajectories/trajectory alias and separates movement events from coordinate samples.
- * @param {object} parsed
- * @returns {object}
- */
+const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const finite = value => typeof value === 'number' && Number.isFinite(value);
+const validScale = value => (finite(value) && value > 0) ||
+  (isRecord(value) && finite(value.x) && value.x > 0 && finite(value.y) && value.y > 0);
+
+// Lua's empty table is ambiguous; numeric-keyed tables must be dense so a
+// missing sample does not silently become an adjacent transition.
+function asSequence(value, name) {
+  if (value == null) return [];
+  if (Array.isArray(value)) return value;
+  if (!isRecord(value)) throw new TypeError(`${name} must be a Lua array/table.`);
+  const keys = Object.keys(value);
+  if (!keys.length) return [];
+  if (!keys.every(k => /^[1-9]\d*$/.test(k) && Number.isSafeInteger(Number(k))) ||
+      !keys.every((_, i) => Object.hasOwn(value, String(i + 1)))) {
+    throw new TypeError(`${name} must be a dense, positive numeric-keyed Lua array.`);
+  }
+  return Array.from({ length: keys.length }, (_, i) => value[String(i + 1)]);
+}
+
+/** Normalize account export data, retaining malformed samples as gaps/errors. */
 export function normalizeSavedVariables(parsed, options = {}) {
-  const exportData = parsed.FidelityWoW_Export || {};
-  const config = parsed.FidelityWoW_Config || {};
-  const telemetry = parsed.FidelityWoW_Telemetry || {};
-
+  if (!isRecord(parsed)) throw new TypeError('Parsed SavedVariables must be an object.');
+  if (!isRecord(options)) throw new TypeError('Options must be an object.');
+  if (options.mapScaleYards !== undefined && !validScale(options.mapScaleYards)) {
+    throw new TypeError('mapScaleYards must be a finite positive number or {x, y} dimensions.');
+  }
+  const config = isRecord(parsed.FidelityWoW_Config) ? parsed.FidelityWoW_Config : {};
   const isOptedIn = config.optIn === true;
-
-  // Accept both 'trajectory' (singular) and 'trajectories' (plural)
-  const rawTrajectory = exportData.trajectory || exportData.trajectories || [];
-
+  if (!isOptedIn) {
+    return { character: null, realm: null, isOptedIn: false, config, telemetry: {}, movementEvents: [],
+      sessionData: { trajectory: [], interrupts: [], castIntervals: [], character: null, realm: null } };
+  }
+  const exportData = isRecord(parsed.FidelityWoW_Export) ? parsed.FidelityWoW_Export : {};
+  const telemetry = isRecord(parsed.FidelityWoW_Telemetry) ? parsed.FidelityWoW_Telemetry : {};
+  const character = typeof telemetry.character === 'string' && telemetry.character ? telemetry.character : null;
+  const realm = typeof telemetry.realm === 'string' && telemetry.realm ? telemetry.realm : null;
+  const rawTrajectory = asSequence(exportData.trajectory ?? exportData.trajectories, 'trajectory');
+  const movementEvents = asSequence(exportData.movementEvents, 'movementEvents').slice();
   const cleanTrajectory = [];
-  const movementEvents = [];
 
   for (const item of rawTrajectory) {
-    if (!item) continue;
-    // Check if this item is a coordinate sample
-    if (typeof item.x === 'number' && Number.isFinite(item.x) &&
-        typeof item.y === 'number' && Number.isFinite(item.y)) {
-      
-      let x = item.x;
-      let y = item.y;
-      let scaleStatus = 'yards';
-
-      // Check if coordinates are normalized map fractions [0..1]
-      const isFractional = item.x >= 0 && item.x <= 1.0 && item.y >= 0 && item.y <= 1.0 && !item.isYardScale;
-      if (isFractional) {
-        const scale = item.mapScaleYards ?? options.mapScaleYards;
-        if (typeof scale === 'number' && scale > 0) {
-          x = item.x * scale;
-          y = item.y * scale;
-          scaleStatus = 'converted_to_yards';
-        } else if (scale && typeof scale.x === 'number' && typeof scale.y === 'number') {
-          x = item.x * scale.x;
-          y = item.y * scale.y;
-          scaleStatus = 'converted_to_yards';
-        } else {
-          scaleStatus = 'insufficient_scale_metadata';
-        }
-      }
-
-      cleanTrajectory.push({
-        t: item.t,
-        x,
-        y,
-        z: item.z ?? 0,
-        speed: item.speed ?? 0,
-        mapID: item.mapID,
-        scaleStatus,
-        isYardScale: scaleStatus !== 'insufficient_scale_metadata'
-      });
-    } else if (item.state) {
-      // Movement state change event (e.g. START/STOP)
-      movementEvents.push({
-        t: item.t,
-        state: item.state,
-        speed: item.speed ?? 0
-      });
+    if (!isRecord(item)) { cleanTrajectory.push(null); continue; }
+    if (typeof item.state === 'string' && item.x == null && item.y == null) {
+      movementEvents.push({ t: item.t, state: item.state, speed: item.speed });
+      continue;
     }
+    let x = item.x;
+    let y = item.y;
+    let scaleStatus = item.isYardScale === true ? 'yards' : 'unclassified';
+    const fractional = finite(x) && finite(y) && x >= 0 && x <= 1 && y >= 0 && y <= 1 && item.isYardScale !== true;
+    if (fractional) {
+      const scale = item.mapScaleYards ?? options.mapScaleYards;
+      if (validScale(scale)) {
+        x *= typeof scale === 'number' ? scale : scale.x;
+        y *= typeof scale === 'number' ? scale : scale.y;
+        scaleStatus = 'converted_to_yards';
+      } else scaleStatus = 'insufficient_scale_metadata';
+    }
+    cleanTrajectory.push({ t: item.t, x, y, z: item.z, speed: item.speed, mapID: item.mapID, segment: item.segment,
+      scaleStatus, isYardScale: scaleStatus === 'yards' || scaleStatus === 'converted_to_yards' });
   }
-
-  const cleanInterrupts = (exportData.interrupts || []).map(ev => ({
-    reactionTimeMs: ev.reactionTimeMs,
-    confirmedInterrupt: ev.confirmedInterrupt !== false,
-    spellName: ev.spellName,
-    interruptedSpell: ev.interruptedSpell
-  }));
-
-  const cleanIntervals = (exportData.castIntervals || [])
-    .filter(n => typeof n === 'number' && Number.isFinite(n));
-
+  const interrupts = asSequence(exportData.interrupts, 'interrupts').map(ev => isRecord(ev) ? ({
+    reactionTimeMs: ev.reactionTimeMs, confirmedInterrupt: ev.confirmedInterrupt,
+    spellName: ev.spellName, interruptedSpell: ev.interruptedSpell
+  }) : null);
+  // Keep invalid/out-of-window entries in place so no transitions bridge gaps.
+  const castIntervals = asSequence(exportData.castIntervals, 'castIntervals').slice();
   return {
-    character: telemetry.character || 'Player',
-    realm: telemetry.realm || 'Azeroth',
-    isOptedIn,
-    config,
-    telemetry,
-    movementEvents,
-    sessionData: {
-      trajectory: cleanTrajectory,
-      interrupts: cleanInterrupts,
-      castIntervals: cleanIntervals,
-      character: telemetry.character || 'Player',
-      realm: telemetry.realm || 'Azeroth'
-    }
+    character, realm, isOptedIn, config, telemetry, movementEvents,
+    sessionData: { trajectory: cleanTrajectory, interrupts, castIntervals, character, realm }
   };
 }
 
 /**
- * Loads a WoW SavedVariables file from disk or parses Lua string content,
- * verifies opt-in consent, and conducts the full 7-Density audit.
- * @param {string} filePathOrContent File path or raw Lua string
- * @returns {object} Audit result
+ * Audit an account SavedVariables file or Lua string. mapScaleYards is a
+ * caller-supplied number or {x,y}; characterFile is an optional explicit
+ * per-character SavedVariables path (the caller must match it to the session).
  */
-export function auditSavedVariablesFile(filePathOrContent) {
-  let content = filePathOrContent;
-  if (typeof filePathOrContent === 'string' && fs.existsSync(filePathOrContent)) {
-    content = fs.readFileSync(filePathOrContent, 'utf-8');
-  }
-
+export function auditSavedVariablesFile(filePathOrContent, options = {}) {
+  if (typeof filePathOrContent !== 'string') throw new TypeError('A file path or Lua source string is required.');
+  if (!isRecord(options)) throw new TypeError('Options must be an object.');
+  const content = fs.existsSync(filePathOrContent) ? fs.readFileSync(filePathOrContent, 'utf8') : filePathOrContent;
   const parsed = parseLuaSource(content);
-  const normalized = normalizeSavedVariables(parsed);
-
-  if (!normalized.isOptedIn) {
+  const config = isRecord(parsed.FidelityWoW_Config) ? parsed.FidelityWoW_Config : {};
+  // Do not normalize, inspect identity, or read an optional character file
+  // before the account-wide opt-in gate has been established.
+  if (config.optIn !== true) {
     return {
-      schema: 'wow-syntropic-audit-v3',
-      character: normalized.character,
-      realm: normalized.realm,
-      overall_verdict: 'OPT_IN_REQUIRED',
-      confidence: 0.0,
-      evidence_score: '0/3',
-      basis: 'Telemetry export is disabled. User must explicitly opt in (/fidelity optin) before session telemetry can be audited.',
-      audited_at: new Date().toISOString()
+      schema: 'wow-syntropic-audit-v4', character: null, realm: null, overall_verdict: 'OPT_IN_REQUIRED',
+      confidence: 0, evidence_score: '0/3', evidence_coverage: 0, flags: [],
+      basis: 'Account telemetry must be explicitly opted in before it can be audited.', audited_at: new Date().toISOString()
     };
   }
-
-  return auditWoWSession(normalized.sessionData);
+  if (options.characterFile !== undefined) {
+    if (typeof options.characterFile !== 'string' || !options.characterFile) throw new TypeError('characterFile must be a path.');
+    const characterParsed = parseLuaSource(fs.readFileSync(options.characterFile, 'utf8'));
+    if (!isRecord(characterParsed.FidelityWoW_Telemetry)) throw new Error('Character file does not contain FidelityWoW_Telemetry.');
+    parsed.FidelityWoW_Telemetry = characterParsed.FidelityWoW_Telemetry;
+  }
+  return auditWoWSession(normalizeSavedVariables(parsed, options).sessionData);
 }
 
-/**
- * Automatically searches standard World of Warcraft installation directories
- * for the latest active FidelityWoW.lua SavedVariables file.
- * @returns {string|null} Path to the latest SavedVariables file, or null if none found.
- */
-export function findLatestSavedVariables() {
-  const candidateRoots = [
-    'D:/World of Warcraft/_forever_',
-    'D:/World of Warcraft/_retail_',
-    'D:/World of Warcraft/_classic_',
-    'D:/World of Warcraft/_classic_era_',
-    'C:/Program Files (x86)/World of Warcraft/_retail_',
-    'C:/Program Files (x86)/World of Warcraft/_classic_',
-    'C:/Program Files (x86)/World of Warcraft/_classic_era_',
-    'C:/Program Files/World of Warcraft/_retail_'
-  ];
-
+/** Auto-discover the most recently modified account-level SavedVariables file. */
+export function findLatestSavedVariables({ roots = [
+  'D:/World of Warcraft/_forever_', 'D:/World of Warcraft/_retail_', 'D:/World of Warcraft/_classic_',
+  'D:/World of Warcraft/_classic_era_', 'C:/Program Files (x86)/World of Warcraft/_retail_',
+  'C:/Program Files (x86)/World of Warcraft/_classic_', 'C:/Program Files (x86)/World of Warcraft/_classic_era_',
+  'C:/Program Files/World of Warcraft/_retail_'
+] } = {}) {
   let latestFile = null;
-  let latestMtime = 0;
-
-  for (const root of candidateRoots) {
+  let latestMtime = -Infinity;
+  for (const root of roots) {
     const wtfPath = path.join(root, 'WTF', 'Account');
-    if (!fs.existsSync(wtfPath)) continue;
-
     try {
-      const accounts = fs.readdirSync(wtfPath, { withFileTypes: true });
-      for (const acc of accounts) {
-        if (!acc.isDirectory()) continue;
-        const svFile = path.join(wtfPath, acc.name, 'SavedVariables', 'FidelityWoW.lua');
-        if (fs.existsSync(svFile)) {
-          const stat = fs.statSync(svFile);
-          if (stat.mtimeMs > latestMtime) {
-            latestMtime = stat.mtimeMs;
-            latestFile = svFile;
-          }
-        }
+      for (const account of fs.readdirSync(wtfPath, { withFileTypes: true })) {
+        if (!account.isDirectory()) continue;
+        const file = path.join(wtfPath, account.name, 'SavedVariables', 'FidelityWoW.lua');
+        try {
+          const stat = fs.statSync(file);
+          if (stat.isFile() && stat.mtimeMs > latestMtime) { latestMtime = stat.mtimeMs; latestFile = file; }
+        } catch (error) { if (error.code !== 'ENOENT') throw error; }
       }
-    } catch (_) {}
+    } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
-
   return latestFile;
+}
+
+function parseScale(value) {
+  const parts = value.split(',');
+  if (parts.length === 1 && parts[0].trim()) return Number(parts[0]);
+  if (parts.length === 2 && parts.every(p => p.trim())) return { x: Number(parts[0]), y: Number(parts[1]) };
+  throw new Error('--map-scale-yards expects a positive number or X,Y.');
 }
 
 async function main() {
   const args = process.argv.slice(2);
-  let targetFile = args[0];
-
-  if (!targetFile) {
-    targetFile = findLatestSavedVariables();
-    if (!targetFile) {
-      console.log('World of Warcraft Syntropic Warden Adapter');
-      console.log('No active FidelityWoW.lua SavedVariables found in standard WoW paths.');
-      console.log('\nUsage: node wow_adapter.mjs <path-to-FidelityWoW.lua>');
-      console.log('Or launch WoW, enable the addon with /fidelity optin, and logout or /reload to generate SavedVariables.');
-      process.exit(0);
+  const options = {};
+  let targetFile;
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--help') {
+      console.log('Usage: node wow_adapter.mjs [account-FidelityWoW.lua] [--character-file path] [--map-scale-yards N|X,Y]');
+      return;
     }
-    console.log(`[WoW Adapter] Auto-detected latest SavedVariables at:\n  ${targetFile}\n`);
+    if (arg === '--map-scale-yards' || arg === '--character-file') {
+      if (i + 1 >= args.length || args[i + 1].startsWith('--')) throw new Error(`${arg} requires a value.`);
+      const value = args[++i];
+      if (arg === '--map-scale-yards') options.mapScaleYards = parseScale(value);
+      else options.characterFile = value;
+    } else if (arg.startsWith('-') || targetFile) throw new Error(`Unexpected argument: ${arg}`);
+    else targetFile = arg;
   }
-
-  if (!fs.existsSync(targetFile)) {
-    console.error(`Error: File not found: ${targetFile}`);
-    process.exit(1);
+  if (options.mapScaleYards !== undefined && !validScale(options.mapScaleYards)) {
+    throw new Error('--map-scale-yards must contain finite positive dimensions.');
   }
-
-  console.log(`[WoW Adapter] Parsing SavedVariables from: ${targetFile}`);
-  const audit = auditSavedVariablesFile(targetFile);
-  console.log(JSON.stringify(audit, null, 2));
+  targetFile ??= findLatestSavedVariables();
+  if (!targetFile) throw new Error('No account-level FidelityWoW.lua found; supply a path (see --help).');
+  if (!fs.existsSync(targetFile)) throw new Error(`File not found: ${targetFile}`);
+  console.log(JSON.stringify(auditSavedVariablesFile(targetFile, options), null, 2));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  main().catch(console.error);
+  main().catch(error => { console.error(`Error: ${error.message}`); process.exitCode = 1; });
 }
-

@@ -109,8 +109,9 @@ FidelityWoW_Export = {
 }
 `;
   const optInAudit = auditSavedVariablesFile(optedInLua);
-  assert.equal(optInAudit.overall_verdict, 'VERIFIED_HUMAN_FLOW');
-  assert.ok(optInAudit.confidence > 0.8);
+  assert.equal(optInAudit.overall_verdict, 'NO_HEURISTIC_FLAGS');
+  assert.equal(optInAudit.confidence, null);
+  assert.equal(optInAudit.evidence_coverage, 1);
   assert.equal(optInAudit.character, 'Thrall');
 });
 
