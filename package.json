@@ -8,7 +8,8 @@
     "apps/*"
   ],
   "scripts": {
-    "test": "node --test packages/triad-369/test/*.test.mjs",
+    "test": "node --test packages/triad-369/test/*.test.mjs bridge/hands/*.test.mjs",
+    "hands:laptop": "node bridge/hands/hands_sync.mjs --role laptop",
     "triad": "node packages/triad-369/src/cli.mjs",
     "triad:legacy": "node packages/triad-369/src/triad_cli.mjs",
     "triad:status": "node packages/triad-369/src/cli.mjs status",
@@ -22,7 +23,9 @@
     "triad:bridge": "node packages/triad-369/src/density_bridge.mjs",
     "triad:query": "node packages/triad-369/src/query_triad_369.mjs",
     "fractal-engine": "npm run dev -w @hm/fractal-engine",
-    "build": "npm run build -w @hm/fractal-engine"
+    "build": "npm run build -w @hm/fractal-engine",
+    "wow:audit": "node packages/triad-369/src/wow_adapter.mjs",
+    "anticheat:audit": "node packages/triad-369/src/universal_anticheat.mjs"
   },
   "dependencies": {
     "three": "^0.186.1"
