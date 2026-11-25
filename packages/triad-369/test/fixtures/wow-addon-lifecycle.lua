@@ -4,6 +4,7 @@ assert(addonDir and scenario, "expected addon directory and scenario")
 
 local clock, identityReads, speedReads = 100, 0, 0
 local mapAvailable = false
+local mapX, mapY = 0.4, 0.5
 string.trim = function(s) return s:match("^%s*(.-)%s*$") end
 SlashCmdList = {}
 UIParent = {}
@@ -61,7 +62,7 @@ C_Map = {
     GetBestMapForUnit = function() return 42 end,
     GetPlayerMapPosition = function()
         if not mapAvailable then return nil end
-        return { GetXY = function() return 0.4, 0.5 end }
+        return { GetXY = function() return mapX, mapY end }
     end
 }
 
@@ -82,6 +83,89 @@ if scenario == "persisted" then
     assert(FidelityWoW_Telemetry.ticks == 0 and FidelityWoW_Telemetry.legacySecret == nil)
     assert(#FidelityWoW_Export.trajectory == 0 and FidelityWoW_Export.legacySecret == nil)
     print("persisted consent starts a fresh session")
+    return
+elseif scenario == "roundtrip" then
+    -- This serializer is a test double, not WoW's actual persistence code.
+    -- It emits numeric-keyed Lua tables and duplicates shared table aliases.
+    local function serialize(value, stack)
+        local kind = type(value)
+        if kind == "string" then return string.format("%q", value) end
+        if kind == "number" or kind == "boolean" then return tostring(value) end
+        assert(kind == "table", "unsupported value in test serializer: " .. kind)
+        assert(not stack[value], "cycle in SavedVariables")
+        stack[value] = true
+        local keys = {}
+        for key in pairs(value) do table.insert(keys, key) end
+        table.sort(keys, function(a, b)
+            if type(a) == type(b) then return a < b end
+            return type(a) == "number"
+        end)
+        local out = { "{" }
+        for _, key in ipairs(keys) do
+            table.insert(out, "[" .. serialize(key, stack) .. "]=" .. serialize(value[key], stack) .. ",")
+        end
+        table.insert(out, "}")
+        stack[value] = nil
+        return table.concat(out)
+    end
+    local function saveState(label)
+        print("SAVED|" .. label .. "|account|FidelityWoW_Config = " .. serialize(FidelityWoW_Config, {}) ..
+              "; FidelityWoW_Export = " .. serialize(FidelityWoW_Export, {}))
+        print("SAVED|" .. label .. "|character|FidelityWoW_Telemetry = " .. serialize(FidelityWoW_Telemetry, {}))
+    end
+
+    mapAvailable = true
+    for i = 0, 2 do
+        clock = 100 + i * 100
+        mapX = 0.4 + i * 0.0007
+        ns.FidelityWoW:OnUpdate(0.05)
+    end
+    -- Exactly 250 ms remains in the same segment.
+    clock = 550; mapX = 0.40315; ns.FidelityWoW:OnUpdate(0.05)
+    for _, t in ipairs({1000, 2100, 3450, 4650, 6100, 7400, 8900, 10150, 11850}) do
+        clock = t
+        ns.FidelityWoW:OnEvent("UNIT_SPELLCAST_SUCCEEDED", "player", "mock-cast", 123)
+    end
+    local combatMode = "start"
+    function CombatLogGetCurrentEventInfo()
+        if combatMode == "start" then
+            return 0, "SPELL_CAST_START", nil, "Enemy-1", "Enemy", 0, 0, nil, nil, 0, 0, 123, "Spell", 0
+        end
+        return 0, "SPELL_INTERRUPT", nil, "Player-1", "Player", 0, 0, "Enemy-1", "Enemy", 0, 0, 1766, "Kick", 0, 123, "Spell"
+    end
+    clock = 12000; ns.FidelityWoW:OnEvent("COMBAT_LOG_EVENT_UNFILTERED")
+    combatMode = "interrupt"
+    clock = 12200; ns.FidelityWoW:OnEvent("COMBAT_LOG_EVENT_UNFILTERED")
+    ns.FidelityWoW:OnEvent("PLAYER_STARTED_MOVING")
+    assert(#FidelityWoW_Export.trajectory == 4 and #FidelityWoW_Export.castIntervals == 8)
+    assert(#FidelityWoW_Export.interrupts == 1 and #FidelityWoW_Export.movementEvents == 1)
+    saveState("nominal")
+
+    -- Repeated failed reads produce one gap, followed by a separate gap for
+    -- invalid coordinates. Neither kind may be silently bridged.
+    clock = 12300; mapAvailable = false; ns.FidelityWoW:OnUpdate(0.05)
+    clock = 12360; ns.FidelityWoW:OnUpdate(0.05)
+    clock = 12420; mapAvailable = true; mapX = 0.4028; ns.FidelityWoW:OnUpdate(0.05)
+    saveState("gap")
+    clock = 12500; mapX = -0.1; ns.FidelityWoW:OnUpdate(0.05)
+    clock = 12600; mapX = 0.4035; ns.FidelityWoW:OnUpdate(0.05)
+    saveState("invalid")
+    -- Simulate missed OnUpdate ticks without a failed map read.
+    clock = 12900; mapX = 0.4056; ns.FidelityWoW:OnUpdate(0.05)
+    saveState("stutter")
+
+    SlashCmdList.FIDELITY("enable")
+    SlashCmdList.FIDELITY("enable")
+    clock = 13000; mapX = 0.4063; ns.FidelityWoW:OnUpdate(0.05)
+    saveState("paused")
+    -- Opt-out must also reset the module's pending-gap state.
+    clock = 13100; mapAvailable = false; ns.FidelityWoW:OnUpdate(0.05)
+    SlashCmdList.FIDELITY("optout")
+    saveState("optout")
+    SlashCmdList.FIDELITY("optin")
+    clock = 13200; mapAvailable = true; mapX = 0.405; ns.FidelityWoW:OnUpdate(0.05)
+    saveState("reoptin")
+    print("mocked addon exports serialized")
     return
 elseif scenario == "disabled" then
     assert(identityReads == 0 and next(FidelityWoW_Telemetry) == nil)
@@ -114,6 +198,7 @@ assert(FidelityWoW_Telemetry.ticks == 1 and #FidelityWoW_Export.trajectory == 0,
 mapAvailable = true
 clock = 160; ns.FidelityWoW:OnUpdate(0.05)
 assert(#FidelityWoW_Export.trajectory == 1 and FidelityWoW_Export.trajectory[1].x == 0.4)
+assert(FidelityWoW_Export.trajectory[1].segment == 1, "a missing first position must not create an empty segment")
 assert(FidelityWoW_Telemetry.lyapunovFTLE == nil and FidelityWoW_Telemetry.kinematicAnomaly == nil)
 
 for i = 1, 6 do ns.SomaticFlow:OnPlayerCast("UNIT_SPELLCAST_SUCCEEDED", 123, nil, i * 1000) end

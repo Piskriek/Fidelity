@@ -9,8 +9,21 @@ local function IsFinite(value)
     return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
 end
 
--- Kept as a lifecycle hook; no position/history is retained in this module.
-function Kinematics:Reset() end
+-- A prolonged gap or an unavailable map reading breaks the position stream.
+-- Sampling is nominally 20 Hz; the five-tick allowance is a conservative
+-- continuity guard, not a calibrated movement or cheating threshold.
+local MAX_POSITION_GAP_MS = 250
+local positionGap = false
+local lastPositionMs = nil
+
+function Kinematics:Reset()
+    positionGap = false
+    lastPositionMs = nil
+end
+
+local function MarkPositionGap()
+    if #FidelityWoW_Export.trajectory > 0 then positionGap = true end
+end
 
 function Kinematics:OnMovementStateChange(isMoving, timeMs)
     if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
@@ -27,15 +40,27 @@ end
 
 function Kinematics:SampleTick(timeMs)
     if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
+    if not IsFinite(timeMs) then MarkPositionGap(); return end
     local speed = GetUnitSpeed("player")
     if IsFinite(speed) and speed >= 0 then FidelityWoW_Telemetry.lastSpeedYardsPerSec = speed end
 
     -- Do not fabricate (0,0) if the map API cannot provide a position.
     local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
     local pos = mapID and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(mapID, "player")
-    if not pos or not pos.GetXY then return end
+    if not pos or not pos.GetXY then MarkPositionGap(); return end
     local x, y = pos:GetXY()
-    if not IsFinite(x) or not IsFinite(y) or x < 0 or x > 1 or y < 0 or y > 1 then return end
+    if not IsFinite(x) or not IsFinite(y) or x < 0 or x > 1 or y < 0 or y > 1 then
+        MarkPositionGap()
+        return
+    end
+    if lastPositionMs and (timeMs <= lastPositionMs or timeMs - lastPositionMs > MAX_POSITION_GAP_MS) then
+        positionGap = true
+    end
+    if positionGap then
+        FidelityWoW_Telemetry.segment = (FidelityWoW_Telemetry.segment or 1) + 1
+        positionGap = false
+    end
+    lastPositionMs = timeMs
     local point = {
         t = timeMs, x = x, y = y,
         speed = IsFinite(speed) and speed >= 0 and speed or nil,
