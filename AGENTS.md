@@ -1,8 +1,9 @@
 # Project agent instructions
 
-Read and apply the SQ Distortion Check skill at `.agents/skills/sq-distortion-check/SKILL.md` during planning, tool use, error recovery, evidence synthesis, and final review, as appropriate to the task.
-
-The installed skill is a Markdown conversion of the Google Drive document `SQ Distortion Check - Shorthand AI Skill`. Its core loop, shorthand presets, and phase checklist are self-contained.
+Read and apply the settled reasoning and council skills in `.agents/skills/` across all 5 task phases without debate or solo-shortcutting:
+- `.agents/skills/sq-distortion-check/SKILL.md` (v9.6 — Sovereign Engineering, Multi-Agent Council & 35-Point Verification Framework)
+- `.agents/skills/haiku-council/SKILL.md` (Parallel single-lens ASK/DECISION subagent fan-out & second-reader `file:line` refutation)
+- `.agents/skills/compassion-loop/SKILL.md` & `tools/council.mjs` (`ASK -> DECISION -> CHANGE -> NEWS BACK` council scaffolding & health gate)
 
 ## Triad message relay
 
