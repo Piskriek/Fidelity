@@ -3,9 +3,9 @@ The Fidelity Simulated Universe incl. Harness/Universe Translator
 
 ## Fidelity AI mode: reduce and regrow
 
-Fidelity is more than a static skill: its vision is to reduce a system toward its core purpose and invariants, then regrow useful detail in reverse while checking that those constraints still hold. The bounded Python-in-Python reference runs nested workers and produces review candidates; it does not independently prove semantic truth or provide a language model.
+Fidelity is more than a static skill: its vision is to reduce a system toward its core purpose and invariants, then regrow useful detail in reverse while checking that those constraints still hold. The bounded Python-in-Python reference runs nested workers and produces review candidates; it can also execute a narrowly specified bounded-store plan. It does not independently prove semantic truth or provide a language model.
 
-Start with [the AI-mode architecture and setup guide](docs/FIDELITY_AI_MODE.md) and [the reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). For a quick local cycle, run `python tools/fidelity_fractal.py cycle --input README.md --depth 2 --target-fidelity 3`. To grow from an authored seed instead, see [the example card](tools/examples/thermal-battery-card.json). Run `npm run fractal:test` for the Python suite, `npm run council:test` for council scaffolding, or `npm run test:all` for those plus the existing Node tests.
+Start with [the AI-mode architecture and setup guide](docs/FIDELITY_AI_MODE.md) and [the reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). For a quick local cycle, run `python tools/fidelity_fractal.py cycle --input README.md --depth 2 --target-fidelity 3`. To run the executable subset, follow the [bounded-store example](docs/FIDELITY_AI_MODE.md#reduce-regrow-and-run-a-bounded-system); for a non-executable authored seed, see [the thermal card](tools/examples/thermal-battery-card.json). Run `npm run fractal:test` for the Python suite, `npm run council:test` for council scaffolding, or `npm run test:all` for those plus the existing Node tests.
 
 ## Query the Triad seed
 

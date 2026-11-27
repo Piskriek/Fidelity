@@ -144,13 +144,14 @@ class FidelityFractalTests(unittest.TestCase):
         self.assertEqual(seed["r1"][-1]["grouped_sections"], 4)
         self.assertTrue(any("Rule 9" in x["statement"] for x in seed["r1"][-1]["r2_card"]["invariants"]))
 
-    def test_extraction_caps_report_omissions(self) -> None:
+    def test_extraction_retains_recognized_candidates_within_limits(self) -> None:
         source = "# One\n" + "\n".join(f"`state_{i}` must remain below {i} ms." for i in range(40))
         seed = ff.run_reduce(source, depth=1)
         counts = seed["coverage"]["extraction_counts"][0]
-        self.assertEqual(counts["state"], {"found": 40, "retained": 8})
-        self.assertGreater(counts["numbers"]["found"], counts["numbers"]["retained"])
-        self.assertEqual(counts["invariants"], {"found": 40, "retained": 16})
+        self.assertEqual(counts["state"], {"found": 40, "retained": 40})
+        self.assertEqual(counts["numbers"]["found"], counts["numbers"]["retained"])
+        self.assertEqual(counts["invariants"], {"found": 40, "retained": 40})
+        self.assertTrue(seed["coverage"]["recognized_candidates_retained"])
         self.assertIsNone(seed["r1"][0]["r2_card"]["state"][0]["unit"])
         self.assertIsNone(seed["r1"][0]["r2_card"]["state"][0]["range"])
 

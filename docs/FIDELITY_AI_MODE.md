@@ -8,7 +8,7 @@ Fidelity is the owner's broader project for working with complex systems, not ju
 2. **Regrow:** start from that description and build detail outward, one rung at a time, while keeping the purpose and constraints visible.
 3. **Check and return:** compare the result with evidence and the original task, resolve gaps, and report what was actually used or verified.
 
-The ambition is to increase useful fidelity without losing the core. This repository now includes a **bounded reference implementation** of that process, an agent skill, and the existing Triad/Node 4 handoff. It is not, by itself, a general-purpose AI model or a proof that every artifact has been reduced to truth. A human or a separately configured model supplies interpretation; runnable checks and independent review supply evidence.
+The ambition is to increase useful fidelity without losing the core. This repository includes a **bounded Python-in-Python implementation**, an agent skill, and the existing Triad/Node 4 handoff. Text reduction extracts candidates; an explicitly structured bounded-integer store can also be reduced, regrown into an executable plan, and tested. This is not a general-purpose AI model or proof that arbitrary prose has been reduced to truth. A human or a separately configured model supplies interpretation; runnable checks and independent review supply evidence.
 
 For agents taking over: read this guide, [the reduce/regrow skill](../.agents/skills/reduce-regrow/SKILL.md), and [the Node 4 bus guide](ARENA_NODE_BUS.md). Preserve the owner's intent, but distinguish a design idea, an extracted candidate, a model proposal and a measured result.
 
@@ -16,18 +16,19 @@ For agents taking over: read this guide, [the reduce/regrow skill](../.agents/sk
 
 | Rung | Intended question | What the reference actually carries |
 | --- | --- | --- |
-| **R0 — purpose** | What is this for, and what falsifiable test would demonstrate it? | A candidate purpose and, for an authored card, the author's proposed test. Neither is automatically proven. |
-| **R1 — elements** | What are the essential subsystems and interfaces? | Up to seven elements. A text reduction groups excess sections rather than silently dropping them. Authored cards can declare operator inputs and outputs. |
+| **R0 — purpose** | What is this for, and what falsifiable test would demonstrate it? | An explicit purpose candidate, or an operator/author-supplied purpose and test; none is automatically proven. Missing or ambiguous purpose is a gap. |
+| **R1 — elements** | What are the essential subsystems and interfaces? | Up to seven elements. A text reduction groups excess sections; authored or structured inputs can declare operator inputs and outputs. |
 | **R2 — invariant cards** | What state, units, ranges, numbers, operators and rules constrain each element? | Authored cards preserve those declarations. Text reduction extracts bounded identifier, number and rule **candidates** with source lines; it does not infer their meaning or all interfaces. |
-| **R3 and beyond** | What tests, details and further structure are needed? | Review obligations and explicit gaps. These are not executable implementations or completed tests. An optional model can propose further detail, marked unverified. |
+| **R3 and beyond** | What tests, details and further structure are needed? | Review obligations and gaps; R3 additionally contains an executable plan **only** for an explicitly declared bounded-integer store. Optional model proposals remain unverified. |
 
 R0–R3 here are reduction/regrowth levels. The Triad's D1–D7 are a separate symbolic scale vocabulary; a numbered regrowth rung is not automatically a physical density or measurement. Rungs 3–7 provide distinct review focuses (tests, seams, environment, failure modes, independent evidence), not automatically implemented solutions.
 
 ```text
-existing text ── reduce ──┐
-                          ├── sealed seed ── regrow through nested workers ── review layers
- authored card ── seed ───┘                   │
-                                              └─ cycle: compare retained fields/lines with source
+existing text ── reduce ──────┐
+structured store ── reduce ────┼── sealed seed ── nested regrow ── review layers
+    authored card ── seed ────┘                        │
+                                                       ├─ structured store: execute and verify its plan
+                                                       └─ cycle: compare retained fields/lines with source
 Node 4 inquiry ── Python adapter ── explicitly configured model ── validated reflection
 ```
 
@@ -47,7 +48,15 @@ python tools/fidelity_fractal.py cycle --input README.md --depth 2 --target-fide
 
 `reduce` returns a `fidelity-fractal-seed-v1` JSON object. `regrow` returns `fidelity-fractal-regrow-v1`. `cycle` performs both and emits a `fidelity-fractal-cycle-v1` report with candidate findings and a list of partial or unexecuted checks. `--input -` or `--seed -` reads UTF-8 from stdin; `--output` writes JSON to the named file. An output cannot overwrite its input file.
 
-Text extraction is deliberately conservative: an R0 sentence is a **candidate**, state names found in backticks have unknown units/ranges, and invariant lines are not proved. Counts in `coverage.extraction_counts` disclose per-card caps and rejected non-finite or underflowing numeric tokens. For more than seven sections, the final element groups the remainder; bounded extraction within that group can still omit candidates, and the counts show this.
+Text extraction is deliberately conservative. R0 looks for explicitly labeled `Purpose:`, `Goal:`, `Objective:` or `Mission:` prose or a corresponding Markdown heading, ignoring fenced code. If none or multiple different declarations are found, it reports a missing or ambiguous purpose instead of guessing from the first line. A selected purpose is still an **unverified candidate**. Supply context explicitly when needed:
+
+```sh
+python tools/fidelity_fractal.py cycle --input README.md --depth 2 --target-fidelity 3 \
+  --purpose 'Describe the intended system in one sentence.' \
+  --falsifiable-test 'State a check that could show it does not work.'
+```
+
+These operator-supplied strings are recorded, **not** established as true or executed. State names found in backticks have unknown units/ranges, and rule-like lines are candidates, not proved invariants. New text reductions retain all candidates their limited scanners recognize—including the full stripped rule line—within the published limits. Identifiers are deduplicated within each element; purpose and finding excerpts are still capped at 220 and 300 characters respectively, with truncation flagged. If an element or the seed exceeds its budget, reduction fails with a request to split the input rather than silently dropping recognized candidates. Non-finite or underflowing numeric tokens are rejected and counted separately. More than seven sections are grouped; `sections_represented` does **not** mean the document's meaning or unrecognized rules were captured. Old v1 seeds can have clipped candidates; inspect their `coverage.extraction_counts`.
 
 ### Start from a deliberate seed
 
@@ -58,7 +67,26 @@ python tools/fidelity_fractal.py seed --input tools/examples/thermal-battery-car
 python tools/fidelity_fractal.py regrow --seed seed.json --target-fidelity 3
 ```
 
-`seed` validates the card's shape and seals it; it does **not** execute the stated test or verify its physical claims. Rung 1 carries declared interfaces, rung 2 carries the declared cards, and rung 3 turns invariants into review obligations. Missing interfaces, ranges or invariants remain gaps rather than invented facts. The JSON example is a template, not a working battery implementation.
+`seed` validates the card's shape and seals it; it does **not** execute the stated test or verify its physical claims. Rung 1 carries declared interfaces, rung 2 carries the declared cards, and rung 3 turns invariants into review obligations. Missing interfaces, ranges or invariants remain gaps rather than invented facts. The thermal-battery card alone is a template, not a working battery implementation.
+
+### Reduce, regrow and run a bounded system
+
+The checked-in [bounded-store source](../tools/examples/bounded-store-spec.json) supplies a precise, executable subset: one integer state with inclusive bounds, named add/subtract operations, nonnegative integer amounts, and rejection of out-of-range transitions. This is a simulated store, not a physical battery. From the repository root, the empty model option keeps this example offline even if a model command is configured in the environment:
+
+```sh
+workdir="$(mktemp -d)"
+python tools/fidelity_fractal.py reduce --format bounded-store \
+  --input tools/examples/bounded-store-spec.json --depth 4 --llm-cmd '' --output "$workdir/seed.json"
+python tools/fidelity_fractal.py regrow --seed "$workdir/seed.json" \
+  --target-fidelity 7 --llm-cmd '' --output "$workdir/regrown.json"
+python tools/fidelity_fractal.py verify-runtime --regrown "$workdir/regrown.json" --element E1
+python tools/fidelity_fractal.py run-runtime --regrown "$workdir/regrown.json" --element E1 \
+  --operation charge --value 4990 --amount 10
+```
+
+The final command returns `after: 5000` J. Changing `--value` to `5000` and `--amount` to `1` exits nonzero: the transition would exceed capacity. Before execution, the runner checks that the R1 interfaces, R2 runtime/card and R3 plan agree, in addition to checking layer checksums. `verify-runtime` actually executes boundary and invalid-input cases in a child Python process; its output reports each case and the passed/failed counts. The parent compares the child result to the same fixed interpreter. This checks the declared bounded-store behavior, **not** the correctness of all prose invariants or an external physical system, and is not an independent implementation review.
+
+This source format is opt-in, requires the exact schema shown in the example, and rejects unknown fields rather than silently discarding them. Bounds are integers in `[-1000000000000, 1000000000000]`; values and amounts must be integers (not booleans), and amounts must be nonnegative. The regrown R3 plan is **data interpreted by fixed Python code**, not arbitrary generated Python; source text is not passed to Python's `eval` or `exec`. The runtime is stateless: pass the previous `after` as the next `--value`. It implements only this one-state/add-or-subtract contract, not arbitrary systems. For a pre-authored card, the alternate [bounded-store card](../tools/examples/bounded-store-card.json) can be passed to `seed`; its explicit runtime declaration must match the declared state range and interfaces. Extra declared state or operators outside that plan are reported as gaps.
 
 ### Test the implementation
 
@@ -70,30 +98,38 @@ npm test
 npm run test:all
 ```
 
-`fractal:test` runs both Python test modules (on a system without a `python` alias, run `python3 -Werror::ResourceWarning -m unittest discover -s tools -p 'test_fidelity*.py' -v`). The tests cover nested subprocesses, depth and size limits, seals, seed-only regrowth, malformed inputs and an actual Node 4 → Python → HTTP-adapter round trip using a **local mock** provider. They do not demonstrate a live model, an independent multi-agent council, a real-world physical measurement, or live-game behavior.
+`fractal:test` discovers all four Python test modules (on a system without a `python` alias, run `python3 -Werror::ResourceWarning -m unittest discover -s tools -p 'test_fidelity*.py' -v`). Tests cover nested subprocesses, full recognized-candidate retention, size limits, seals, seed-only regrowth, structured-store execution and boundary cases, malformed inputs, and a Node 4 → Python → HTTP-adapter round trip using a **local mock** provider. They do not demonstrate a live model, an independent multi-agent council, a real-world physical measurement, or live-game behavior.
 
 The callable Python API is also available from the repository root:
 
 ```python
-from tools.fidelity_fractal import create_authored_seed, run_reduce, run_regrow, run_cycle
+from pathlib import Path
+from tools.fidelity_fractal import (create_authored_seed, run_reduce, run_regrow, run_cycle,
+                                    execute_regrown, verify_regrown)
 
-seed = run_reduce('Purpose: maintain a safe counter.\n`counter` must stay nonnegative.', depth=2)
-regrown = run_regrow(seed, target_fidelity=3)
-report = run_cycle('Purpose: maintain a safe counter.\n`counter` must stay nonnegative.')
+seed = run_reduce('Purpose: maintain a safe counter.\n`counter` must stay nonnegative.', depth=2, llm_cmd='')
+regrown = run_regrow(seed, target_fidelity=3, llm_cmd='')
+report = run_cycle('Purpose: maintain a safe counter.\n`counter` must stay nonnegative.', llm_cmd='')
 # create_authored_seed(card_json_text) accepts the example card's JSON schema.
+source = Path('tools/examples/bounded-store-spec.json').read_text(encoding='utf-8')
+store_seed = run_reduce(source, depth=4, source_format='bounded-store', llm_cmd='')
+store = run_regrow(store_seed, target_fidelity=3, llm_cmd='')
+verification = verify_regrown(store, 'E1')
+result = execute_regrown(store, 'E1', 'charge', 4990, 10)  # result['after'] == 5000
 ```
 
-`run_arena_reasoner(request, llm_cmd=...)` is the opt-in Node 4 contract; `extract_numbers_and_units()` extracts tokens without dimensional inference. These functions return ordinary Python dictionaries, not executable applications or verified proofs.
+`run_arena_reasoner(request, llm_cmd=...)` is the opt-in Node 4 contract; `extract_numbers_and_units()` extracts tokens without dimensional inference. These functions return ordinary Python dictionaries. Only the explicitly supported bounded-store plan is executable by the included interpreter; those dictionaries are not general synthesized applications or verified proofs.
 
 ## Process isolation, seals and limits
 
-- `reduce` launches a child Python interpreter. At depth 2–4 it gives each of at most seven grouped sections to a chain of child interpreters; the maximum is **22 reduction workers** at depth 4. `regrow` launches one nested worker per requested rung, up to seven. Inputs and outputs cross the boundary as bounded UTF-8 JSON. Invalid depths and targets are rejected, not silently clamped.
-- Reduction workers hash their cards with SHA-256 and CRC-32; parents check received child-card hashes. A seed seals its `schema`, `r0`, `r1`, `source`, `coverage` and optional model reduction proposal; diagnostics and process trace are outside that seed seal. Each regrowth layer has its own SHA-256 and CRC-32, and the parent verifies its sequence and checksums.
+- `reduce` launches a child Python interpreter. For text, at depth 2–4 it gives each of at most seven grouped sections to a chain of children; the maximum is **22 reduction workers** at depth 4. The structured one-element store uses a chain of up to four reduction workers. `regrow` launches one nested worker per requested rung, up to seven. Runtime execution and its boundary suite each use an additional child; the parent checks the returned result against the fixed interpreter. Inputs and outputs cross process boundaries as bounded UTF-8 JSON. Invalid depths and targets are rejected, not silently clamped.
+- Reduction workers hash their cards with SHA-256 and CRC-32; parents check received child-card hashes and the reported direct parent PID. Before returning a seed or calling a model, the parent validates its structure, requested depth and source hash/size. A seed seals its `schema`, `r0`, `r1`, `source`, `coverage` and optional model reduction proposal; diagnostics and process trace are outside that seed seal. Each regrowth layer has its own SHA-256 and CRC-32; the parent checks its sequence, reported process chain and deterministic fields against the sealed core. These checks use the same local implementation, not an independent semantic oracle.
 - These hashes detect accidental changes when checked. They are **not signatures or authentication**: someone able to edit a seed can also recompute its hashes. A valid seal does not establish that an invariant is true.
 - A regrowth worker is passed only the sealed **seed core and prior layers**, not a separate copy of the source file. The seed can nevertheless contain verbatim excerpts—even the entire input when it is short. Processes run as the same user with access to the same filesystem and environment; this is **not an OS security sandbox**. A child interpreter alone is not an independent language-model reader, and an external model may retain context across calls.
-- Input is limited to 512 KiB, 10,000 lines and 8,192 characters per line. Model output is limited to 64 KiB per call and each call has a 20-second timeout. `reduce` makes one model call when configured; `regrow` makes one per requested rung; `cycle` can therefore make up to eight. These limits supervise direct subprocesses, not an untrusted command's entire descendant process tree or provider-side billing. Use a trusted adapter and an OS-level sandbox/supervisor when appropriate.
+- Input is limited to 512 KiB, 10,000 lines and 8,192 characters per line. Per text element the scanner accepts at most 512 state names, 2,048 numeric tokens, 512 rule-like lines and 512 findings; the sealed core is limited to 256 KiB and the complete seed file to 1 MiB. Exceeding a budget fails rather than clipping recognized candidates. Split a larger source and review how the parts relate. Worker input/output are each limited to 4 MiB, and runtime commands accept a regrowth file of up to 8 MiB.
+- Model output is limited to 64 KiB per call, including its JSON-encoded representation, and each call has a 20-second timeout. `reduce` makes one model call when configured; `regrow` makes one per requested rung; `cycle` can therefore make up to eight. These limits supervise direct subprocesses, not an untrusted command's entire descendant process tree or provider-side billing. Use a trusted adapter and an OS-level sandbox/supervisor when appropriate.
 
-After regrowth, `cycle` compares retained candidate excerpts to their source lines and retained seed fields to the corresponding regrown fields; its `retained_projection_comparison` reports checked, skipped and mismatched counts. This is a partial data-integrity comparison, **not** a semantic comparison of omitted text or model proposals. The report also flags narrow patterns such as an inverted `max`/upper-cap expression, a potential division, or a strong claim requiring evidence. `GAP`, `ORNAMENT`, `CONFLICT`, `MATH_BREAKER` and `UNSUPPORTED` entries are candidates or review prompts, not confirmed defects. The 13-check list explicitly marks what is partial or not run; a clean-looking report is not a semantic audit or a convergence proof.
+After regrowth, `cycle` compares retained candidate lines to their sources and checks retained R0, R1/R2 and later review fields against the regrown layers; its `retained_projection_comparison` reports checked, skipped and mismatched counts. Structured/author-supplied fields have no source-line citation and are counted as skipped for that part of the comparison. This is a partial data-integrity comparison, **not** a semantic comparison of unrecognized text or model proposals. The report also probes narrow same-line cap/floor assignments: a direct two-argument `max`/`min` containing the stated numeric bound, including either argument order and limited single-variable arithmetic. It uses a bounded AST interpreter, never executes source, and cannot inspect arbitrary programs or prove an input is valid in context. Potential divisions and a few strong-claim patterns are also flagged for review. `GAP`, `ORNAMENT`, `CONFLICT`, `MATH_BREAKER` and `UNSUPPORTED` entries are candidates or review prompts, not automatically confirmed defects. The 13-check list explicitly marks what is partial or not run; a clean-looking report is not a semantic audit or convergence proof.
 
 ## Optional model: what actually makes it AI-assisted
 

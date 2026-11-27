@@ -1,0 +1,12 @@
+{
+  "schema": "fidelity-bounded-store-source-v1",
+  "title": "Bounded energy store",
+  "noun_verb": "store bounds energy",
+  "purpose": "Keep an integer energy store within its declared bounds.",
+  "falsifiable_test": "At zero and capacity, reject invalid charge and discharge requests.",
+  "state": {"name": "energy_j", "unit": "J", "minimum": 0, "maximum": 5000},
+  "operations": [
+    {"name": "charge", "amount_input": "amount_j", "effect": "add"},
+    {"name": "discharge", "amount_input": "amount_j", "effect": "subtract"}
+  ]
+}
