@@ -1,5 +1,5 @@
--- SomaticFlow.lua - APM Shannon Entropy, Reaction Latency, and Somatic Strain Monitor
--- Distinguishes human organic flow from synthetic rotation botting and auto-kick injection
+-- SomaticFlow.lua - descriptive cast cadence and combat-log elapsed times.
+-- The thresholds are illustrative, not proof of player identity or automation.
 
 local ADDON_NAME, ns = ...
 local SomaticFlow = {}
@@ -7,143 +7,115 @@ ns.SomaticFlow = SomaticFlow
 
 local castIntervals = {}
 local MAX_INTERVALS = 30
-local lastCastTimeMs = 0
+local lastCastTimeMs = nil
 local enemyCastStartTimes = {}
+local SHORT_INTERVAL_MS = 60
 
--- Unified thresholds (classify observed combat-log elapsed intervals)
-local ROBOTIC_INJECTION_THRESHOLD_MS = 60.0
-local PREDICTIVE_THRESHOLD_MS = 130.0
+local function IsFinite(value)
+    return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
 
--- Verified Player interrupt spells
-local INTERRUPT_SPELLS = {
-    [1766] = "Kick",
-    [6552] = "Pummel",
-    [2139] = "Counterspell",
-    [57994] = "Wind Shear",
-    [47528] = "Mind Freeze",
-    [96231] = "Rebuke",
-    [183752] = "Disrupt",
-    [31935] = "Avenger's Shield",
-    [78675] = "Solar Beam"
-}
+function SomaticFlow:Reset()
+    castIntervals = {}
+    lastCastTimeMs = nil
+    enemyCastStartTimes = {}
+    if type(FidelityWoW_Telemetry) == "table" then
+        FidelityWoW_Telemetry.shannonEntropyBits = nil
+        FidelityWoW_Telemetry.lowCadenceVariability = nil
+        FidelityWoW_Telemetry.apm = nil
+        FidelityWoW_Telemetry.lastInterruptElapsedMs = nil
+        FidelityWoW_Telemetry.shortInterruptInterval = nil
+    end
+end
 
 function SomaticFlow:OnCombatLogEvent(...)
-    if not FidelityWoW_Config.enabled or not FidelityWoW_Config.optIn then return end
-
+    if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
     local timestamp, subevent, _, sourceGUID, sourceName, sourceFlags, _, destGUID, destName, destFlags, _, spellID, spellName, _, extraSpellID, extraSpellName = ...
-
-    -- 1. Track enemy spellcast starts
     if subevent == "SPELL_CAST_START" then
         if sourceGUID and sourceGUID ~= UnitGUID("player") then
             enemyCastStartTimes[sourceGUID] = {
                 t = debugprofilestop and debugprofilestop() or (GetTime() * 1000),
-                spellName = spellName,
-                spellID = spellID
+                spellName = spellName
             }
         end
-
-    -- 2. Track CONFIRMED interrupts: subevent == "SPELL_INTERRUPT"
     elseif subevent == "SPELL_INTERRUPT" and sourceGUID == UnitGUID("player") then
         local enemyCast = destGUID and enemyCastStartTimes[destGUID]
         if enemyCast then
             local nowMs = debugprofilestop and debugprofilestop() or (GetTime() * 1000)
-            local reactionTimeMs = nowMs - enemyCast.t
+            local elapsedMs = nowMs - enemyCast.t
             enemyCastStartTimes[destGUID] = nil
-
-            local verdict = "human_reflex"
-            if reactionTimeMs < ROBOTIC_INJECTION_THRESHOLD_MS then
-                verdict = "robotic_injection"
-                FidelityWoW_Telemetry.inhumanKickDetected = true
-                print(string.format("|cffff0000[Fidelity Warden ALERT]|r Inhuman reaction time: %.1f ms (< %.0fms robotic threshold).", reactionTimeMs, ROBOTIC_INJECTION_THRESHOLD_MS))
-            elseif reactionTimeMs < PREDICTIVE_THRESHOLD_MS then
-                verdict = "predictive_timing"
-                FidelityWoW_Telemetry.inhumanKickDetected = false
-                print(string.format("|cffffcc00[Fidelity Warden]|r Fast predictive interrupt: %.1f ms.", reactionTimeMs))
-            else
-                verdict = "human_reflex"
-                FidelityWoW_Telemetry.inhumanKickDetected = false
-                print(string.format("|cff00ff00[Fidelity Flow]|r Observed reflex window: %.1f ms.", reactionTimeMs))
-            end
-
-            FidelityWoW_Telemetry.lastReactionMs = reactionTimeMs
-            FidelityWoW_Telemetry.lastReactionVerdict = verdict
-
-            if FidelityWoW_Export then
-                table.insert(FidelityWoW_Export.interrupts, {
-                    reactionTimeMs = reactionTimeMs,
-                    confirmedInterrupt = true,
-                    verdict = verdict,
-                    spellName = spellName,
-                    interruptedSpell = extraSpellName or enemyCast.spellName
-                })
-                if #FidelityWoW_Export.interrupts > 50 then table.remove(FidelityWoW_Export.interrupts, 1) end
-            end
+            if not IsFinite(elapsedMs) or elapsedMs < 0 then return end
+            FidelityWoW_Telemetry.lastInterruptElapsedMs = elapsedMs
+            FidelityWoW_Telemetry.shortInterruptInterval = elapsedMs < SHORT_INTERVAL_MS
+            table.insert(FidelityWoW_Export.interrupts, {
+                -- Historical field name: elapsed between observed events, not
+                -- a measurement of when a human perceived or reacted to them.
+                reactionTimeMs = elapsedMs,
+                confirmedInterrupt = true,
+                spellName = spellName,
+                interruptedSpell = extraSpellName or enemyCast.spellName
+            })
+            if #FidelityWoW_Export.interrupts > 50 then table.remove(FidelityWoW_Export.interrupts, 1) end
         end
     end
 end
 
 function SomaticFlow:OnPlayerCast(event, spellID, target, timeMs)
-    if not FidelityWoW_Config.enabled or not FidelityWoW_Config.optIn then return end
-
-    if event == "UNIT_SPELLCAST_SUCCEEDED" then
-        if lastCastTimeMs > 0 then
-            local dt = (timeMs - lastCastTimeMs) -- in ms
+    if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
+    if event ~= "UNIT_SPELLCAST_SUCCEEDED" or not IsFinite(timeMs) then return end
+    if lastCastTimeMs then
+        local dt = timeMs - lastCastTimeMs
+        if IsFinite(dt) and dt > 0 then
+            -- Keep pauses in the exported sequence so conditional entropy does
+            -- not invent a transition across a discarded out-of-combat gap.
+            table.insert(FidelityWoW_Export.castIntervals, dt)
+            if #FidelityWoW_Export.castIntervals > 100 then table.remove(FidelityWoW_Export.castIntervals, 1) end
             if dt >= 200 and dt <= 3500 then
                 table.insert(castIntervals, dt)
                 if #castIntervals > MAX_INTERVALS then table.remove(castIntervals, 1) end
-
-                if FidelityWoW_Export then
-                    table.insert(FidelityWoW_Export.castIntervals, dt)
-                    if #FidelityWoW_Export.castIntervals > 100 then table.remove(FidelityWoW_Export.castIntervals, 1) end
-                end
+            else
+                castIntervals = {}
+                FidelityWoW_Telemetry.shannonEntropyBits = nil
+                FidelityWoW_Telemetry.lowCadenceVariability = nil
+                FidelityWoW_Telemetry.apm = nil
             end
+        else
+            -- Clock resets or duplicate times are a gap, not an interval.
+            table.insert(FidelityWoW_Export.castIntervals, false)
+            if #FidelityWoW_Export.castIntervals > 100 then table.remove(FidelityWoW_Export.castIntervals, 1) end
+            castIntervals = {}
+            FidelityWoW_Telemetry.shannonEntropyBits = nil
+            FidelityWoW_Telemetry.lowCadenceVariability = nil
+            FidelityWoW_Telemetry.apm = nil
         end
-        lastCastTimeMs = timeMs
     end
+    lastCastTimeMs = timeMs
 end
 
 function SomaticFlow:ComputeFlowState(timeMs)
+    if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
     if #castIntervals < 5 then return end
-
-    -- Shannon Entropy calculation across 50ms bins in [200ms, 3500ms]
-    local MIN_MS = 200
-    local MAX_MS = 3500
-    local BIN_WIDTH = 50
-    local numBins = math.ceil((MAX_MS - MIN_MS) / BIN_WIDTH)
     local bins = {}
-    for i = 1, numBins do bins[i] = 0 end
-
     for _, dt in ipairs(castIntervals) do
-        local binIdx = math.min(numBins, math.max(1, math.floor((dt - MIN_MS) / BIN_WIDTH) + 1))
-        bins[binIdx] = bins[binIdx] + 1
+        local bin = math.min(66, math.max(1, math.floor((dt - 200) / 50) + 1))
+        bins[bin] = (bins[bin] or 0) + 1
     end
-
-    local H = 0
-    local N = #castIntervals
-    for i = 1, numBins do
-        if bins[i] > 0 then
-            local p = bins[i] / N
-            H = H - (p * (math.log(p) / math.log(2)))
-        end
+    local entropy = 0
+    for _, count in pairs(bins) do
+        local p = count / #castIntervals
+        entropy = entropy - p * (math.log(p) / math.log(2))
     end
-
-    FidelityWoW_Telemetry.shannonEntropyBits = tonumber(string.format("%.3f", H))
-    FidelityWoW_Telemetry.rotationBotting = H < 0.80
-
-    -- APM calculation
-    local apm = math.min(300, math.max(0, math.floor((60000 / math.max(200, (castIntervals[#castIntervals] or 1000))))))
-    FidelityWoW_Telemetry.apm = apm
+    FidelityWoW_Telemetry.shannonEntropyBits = tonumber(string.format("%.3f", entropy))
+    FidelityWoW_Telemetry.lowCadenceVariability = entropy < 0.80
+    FidelityWoW_Telemetry.apm = math.floor(60000 / castIntervals[#castIntervals])
 end
 
 function SomaticFlow:PrintAudit()
-    local H = FidelityWoW_Telemetry.shannonEntropyBits or 2.5
-    local lastReact = FidelityWoW_Telemetry.lastReactionMs or 0
-    print("|cff00ffcc[Fidelity Somatic Flow Audit]|r")
-    print(string.format("  Shannon Entropy (H): %.3f bits (Limit >= 0.80 bits)", H))
-    print(string.format("  Last Reaction Time: %.1f ms", lastReact))
-    if H >= 0.80 and not FidelityWoW_Telemetry.inhumanKickDetected then
-        print("  |cff00ff00[PASS]|r Cognitive flow & somatic cadence verified organic.")
-    else
-        print("  |cffff0000[WARN]|r Low entropy or inhuman reaction observed.")
-    end
+    if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
+    local entropy = FidelityWoW_Telemetry.shannonEntropyBits
+    local elapsed = FidelityWoW_Telemetry.lastInterruptElapsedMs
+    print("|cff00ffcc[Fidelity Cadence Summary]|r")
+    if entropy then print(string.format("  Binned cadence entropy: %.3f bits", entropy)) else print("  Cadence entropy: unavailable (need 5 active intervals)") end
+    if elapsed then print(string.format("  Last observed interrupt elapsed interval: %.1f ms", elapsed)) else print("  Interrupt elapsed interval: unavailable") end
+    print("  These uncalibrated observations do not establish automation or human reaction time.")
 end

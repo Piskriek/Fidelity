@@ -1,106 +1,81 @@
--- Kinematics.lua - Kinematic Invariant & Trajectory Verifier
--- Analyzes movement splines, position curvature, and physical acceleration limits
+-- Kinematics.lua - records opt-in position and movement observations.
+-- Map positions are fractions, not yards. No FTLE is measured here.
 
 local ADDON_NAME, ns = ...
 local Kinematics = {}
 ns.Kinematics = Kinematics
 
-local samples = {}
-local MAX_SAMPLES = 60
-local lastSampleTime = 0
-local lastX, lastY = 0, 0
-local accumulatedFtle = 0.005
-local FTLE_LIMIT = 0.010
-local MAX_GROUND_SPEED = 16.0 -- yards/sec
+local function IsFinite(value)
+    return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+-- A prolonged gap or an unavailable map reading breaks the position stream.
+-- Sampling is nominally 20 Hz; the five-tick allowance is a conservative
+-- continuity guard, not a calibrated movement or cheating threshold.
+local MAX_POSITION_GAP_MS = 250
+local positionGap = false
+local lastPositionMs = nil
+
+function Kinematics:Reset()
+    positionGap = false
+    lastPositionMs = nil
+end
+
+local function MarkPositionGap()
+    if #FidelityWoW_Export.trajectory > 0 then positionGap = true end
+end
 
 function Kinematics:OnMovementStateChange(isMoving, timeMs)
-    if not FidelityWoW_Config.enabled or not FidelityWoW_Config.optIn then return end
-
+    if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
+    local speed = GetUnitSpeed("player")
     local event = {
         t = timeMs,
         state = isMoving and "START" or "STOP",
-        speed = GetUnitSpeed("player")
+        speed = IsFinite(speed) and speed or nil,
+        segment = FidelityWoW_Telemetry.segment
     }
-    table.insert(samples, event)
-    if #samples > MAX_SAMPLES then table.remove(samples, 1) end
-
-    -- Export discrete movement state change events
-    if FidelityWoW_Export then
-        FidelityWoW_Export.movementEvents = FidelityWoW_Export.movementEvents or {}
-        table.insert(FidelityWoW_Export.movementEvents, event)
-        if #FidelityWoW_Export.movementEvents > 100 then table.remove(FidelityWoW_Export.movementEvents, 1) end
-    end
+    table.insert(FidelityWoW_Export.movementEvents, event)
+    if #FidelityWoW_Export.movementEvents > 100 then table.remove(FidelityWoW_Export.movementEvents, 1) end
 end
 
 function Kinematics:SampleTick(timeMs)
-    if not FidelityWoW_Config.enabled or not FidelityWoW_Config.optIn then return end
+    if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
+    if not IsFinite(timeMs) then MarkPositionGap(); return end
+    local speed = GetUnitSpeed("player")
+    if IsFinite(speed) and speed >= 0 then FidelityWoW_Telemetry.lastSpeedYardsPerSec = speed end
 
-    local speed = GetUnitSpeed("player") or 0
-    local isMounted = IsMounted and IsMounted() or false
-    local maxAllowedSpeed = isMounted and 16.0 or 8.5
-
-    -- Map position
+    -- Do not fabricate (0,0) if the map API cannot provide a position.
     local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
-    local pos = mapID and C_Map.GetPlayerMapPosition(mapID, "player")
-    local curX, curY = 0, 0
-    if pos and pos.GetXY then
-        curX, curY = pos:GetXY()
+    local pos = mapID and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(mapID, "player")
+    if not pos or not pos.GetXY then MarkPositionGap(); return end
+    local x, y = pos:GetXY()
+    if not IsFinite(x) or not IsFinite(y) or x < 0 or x > 1 or y < 0 or y > 1 then
+        MarkPositionGap()
+        return
     end
-
-    local dt = (timeMs - lastSampleTime) / 1000.0
-    if dt <= 0 then dt = 0.05 end
-
-    -- Compute displacement if map coordinates available
-    local dx = curX - lastX
-    local dy = curY - lastY
-    local dist = math.sqrt(dx * dx + dy * dy)
-
-    -- Kinematic Divergence Evaluation (empirical spline prediction heuristic)
-    local instantaneousFtle = 0.002
-    local isSpeedViolation = speed > maxAllowedSpeed * 1.5
-
-    if isSpeedViolation then
-        instantaneousFtle = 0.050
-        FidelityWoW_Telemetry.kinematicAnomaly = true
-    elseif dist > 0.05 and dt < 0.1 then
-        -- Coordinate teleport jump
-        instantaneousFtle = 0.080
-        FidelityWoW_Telemetry.kinematicAnomaly = true
-    else
-        FidelityWoW_Telemetry.kinematicAnomaly = false
+    if lastPositionMs and (timeMs <= lastPositionMs or timeMs - lastPositionMs > MAX_POSITION_GAP_MS) then
+        positionGap = true
     end
-
-    accumulatedFtle = (accumulatedFtle * 0.90) + (instantaneousFtle * 0.10)
-    FidelityWoW_Telemetry.lyapunovFTLE = tonumber(string.format("%.4f", accumulatedFtle))
-
+    if positionGap then
+        FidelityWoW_Telemetry.segment = (FidelityWoW_Telemetry.segment or 1) + 1
+        positionGap = false
+    end
+    lastPositionMs = timeMs
     local point = {
-        t = timeMs,
-        x = curX,
-        y = curY,
-        speed = speed,
-        mapID = mapID
+        t = timeMs, x = x, y = y,
+        speed = IsFinite(speed) and speed >= 0 and speed or nil,
+        mapID = mapID, segment = FidelityWoW_Telemetry.segment
     }
-
-    if FidelityWoW_Export then
-        FidelityWoW_Export.trajectory = FidelityWoW_Export.trajectory or {}
-        table.insert(FidelityWoW_Export.trajectory, point)
-        if #FidelityWoW_Export.trajectory > 100 then table.remove(FidelityWoW_Export.trajectory, 1) end
-        -- Backwards compatibility alias
-        FidelityWoW_Export.trajectories = FidelityWoW_Export.trajectory
-    end
-
-    lastSampleTime = timeMs
-    lastX, lastY = curX, curY
+    table.insert(FidelityWoW_Export.trajectory, point)
+    if #FidelityWoW_Export.trajectory > 100 then table.remove(FidelityWoW_Export.trajectory, 1) end
+    FidelityWoW_Export.trajectories = FidelityWoW_Export.trajectory
 end
 
 function Kinematics:PrintAudit()
-    local ftle = FidelityWoW_Telemetry.lyapunovFTLE or 0.005
-    print("|cff00ffcc[Fidelity Kinematics Audit]|r")
-    print(string.format("  Current Speed: %.2f y/s (Max: %.1f y/s)", GetUnitSpeed("player") or 0, IsMounted and IsMounted() and 16.0 or 8.5))
-    print(string.format("  Spline Divergence Heuristic (λ): %.4f (Limit <= %.3f)", ftle, FTLE_LIMIT))
-    if ftle <= FTLE_LIMIT and not FidelityWoW_Telemetry.kinematicAnomaly then
-        print("  |cff00ff00[PASS]|r Movement trajectory conforms to smooth physical splines.")
-    else
-        print("  |cffff0000[WARN]|r Kinematic divergence exceeds smooth human threshold.")
-    end
+    if not FidelityWoW_Config or FidelityWoW_Config.enabled ~= true or FidelityWoW_Config.optIn ~= true then return end
+    local speed = FidelityWoW_Telemetry.lastSpeedYardsPerSec
+    print("|cff00ffcc[Fidelity Movement Summary]|r")
+    if speed then print(string.format("  Last reported speed: %.2f yards/sec", speed)) else print("  Speed: unavailable") end
+    print(string.format("  Map position samples: %d (map fractions; scale is not supplied by the addon)", #FidelityWoW_Export.trajectory))
+    print("  FTLE is not measured. No movement result establishes cheating or human play.")
 end

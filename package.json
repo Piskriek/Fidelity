@@ -9,12 +9,16 @@
   ],
   "scripts": {
     "test": "node --test packages/triad-369/test/*.test.mjs bridge/hands/*.test.mjs",
+    "fractal:test": "python -Werror::ResourceWarning -m unittest discover -s tools -p \"test_fidelity*.py\" -v",
+    "council:test": "node --test tools/council.test.mjs",
+    "test:all": "npm test && npm run council:test && npm run fractal:test",
     "hands:laptop": "node bridge/hands/hands_sync.mjs --role laptop",
     "triad": "node packages/triad-369/src/cli.mjs",
     "triad:legacy": "node packages/triad-369/src/triad_cli.mjs",
     "triad:status": "node packages/triad-369/src/cli.mjs status",
     "triad:test": "node --test packages/triad-369/test/*.test.mjs",
     "triad:arena": "node packages/triad-369/src/arena_node.mjs",
+    "arena:grow": "node packages/triad-369/src/arena_growth.mjs --daemon",
     "triad:api": "node packages/triad-369/src/api.mjs",
     "triad:serve": "node packages/triad-369/src/serve.mjs",
     "triad:bootstrap": "node packages/triad-369/src/bootstrap.mjs",
@@ -32,6 +36,7 @@
   "devDependencies": {
     "@types/node": "22.19.17",
     "@types/three": "^0.186.0",
+    "fengari-node-cli": "0.1.0",
     "typescript": "5.9.3",
     "vite": "^7.3.2"
   }

@@ -1,0 +1,24 @@
+{
+  "schema": "fidelity-invariant-card-v1",
+  "purpose": "Store and release energy within declared bounds.",
+  "falsifiable_test": "Charge and discharge at the limits; stored energy remains between zero and capacity.",
+  "elements": [
+    {
+      "title": "Energy store",
+      "noun_verb": "store bounds energy",
+      "state": [
+        {"name": "energy_j", "unit": "J", "range": "0 to 5000"}
+      ],
+      "numbers": [
+        {"value": 5000, "unit": "J"}
+      ],
+      "operators": [
+        {"name": "charge", "inputs": ["energy_j", "input_j"], "outputs": ["energy_j"]},
+        {"name": "discharge", "inputs": ["energy_j", "output_j"], "outputs": ["energy_j"]}
+      ],
+      "invariants": [
+        {"statement": "0 <= energy_j <= 5000 J", "why": "bound stored energy"}
+      ]
+    }
+  ]
+}

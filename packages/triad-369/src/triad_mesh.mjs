@@ -59,7 +59,7 @@ function writeJsonAtomic(file, data) {
 // -----------------------------------------------------------------------------
 export async function probePhysicalTelemetry() {
   const startTime = Date.now();
-  
+
   // 1. Probe Local Laptop Ground (Node 1)
   const laptopFreeRamMb = Math.round(os.freemem() / (1024 * 1024));
   const laptopTotalRamMb = Math.round(os.totalmem() / (1024 * 1024));
@@ -347,7 +347,7 @@ export async function runMeshCycle() {
   console.log('[3/3] Updating Fractal Triad Mesh state...');
   const meshState = buildTriadMeshState(probe);
   writeJsonAtomic(MESH_STATE_FILE, meshState);
-  
+
   // Mirror mesh state
   const mirrors = [
     'D:/fidelity-llm/bridge/sync/triad_mesh.json',
@@ -385,4 +385,3 @@ async function main() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   main().catch(console.error);
 }
-

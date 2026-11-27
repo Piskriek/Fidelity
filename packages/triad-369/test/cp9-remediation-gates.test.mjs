@@ -65,7 +65,7 @@ test('FIX-P1-03: D1, D5, D6 honesty pipelines default to unverified and D7 to un
 });
 
 // GATE 4: FIX-P1-04
-test('FIX-P1-04: Opt-in gate stops all telemetry collection & SavedVariables updates when optIn = false', () => {
+test('FIX-P1-04: Adapter refuses auditing when account opt-in is false', () => {
   const optedOutLua = `
 FidelityWoW_Config = { ["enabled"] = true, ["optIn"] = false }
 FidelityWoW_Export = { ["castIntervals"] = { 1200, 1300 } }
@@ -86,24 +86,25 @@ test('FIX-P1-05: FPS aim kinematics shortest-arc angle wrapping eliminates false
     { t: 10, yaw: -179.0, pitch: 0.5 }
   ];
   const aimRes = evaluateAimAngularKinematics(wrapAim);
-  assert.equal(aimRes.verdict, 'ORGANIC_HUMAN_AIM');
-  assert.equal(aimRes.status, 'smooth_human_steering');
-  assert.equal(aimRes.instantLockCount, 0);
+  assert.equal(aimRes.verdict, 'NO_HEURISTIC_FLAGS');
+  assert.equal(aimRes.status, 'no_aim_threshold_flag');
+  assert.equal(aimRes.largeAngularStepCount, 0);
 });
 
 // GATE 6: FIX-P1-06
 test('FIX-P1-06: Rotation entropy window clamps out-of-combat pauses and conditional entropy catches deterministic loops', () => {
-  // Long pauses outside [200ms, 3500ms] do not collapse into false bot accusations
+  // Long pauses outside [200ms, 3500ms] do not collapse into active samples
   const longPauses = [3000, 4000, 5000, 6000, 7000];
   const pauseRes = evaluateShannonEntropy(longPauses);
   assert.equal(pauseRes.status, 'insufficient_valid_data');
   assert.equal(pauseRes.isBottingPattern, null);
 
-  // Alternating deterministic macro [1000, 1500, 1000, 1500...] caught by conditional transition entropy
+  // Alternating intervals have low conditional entropy, without bot attribution
   const macroPattern = [1000, 1500, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1500];
   const macroRes = evaluateShannonEntropy(macroPattern);
-  assert.equal(macroRes.isBottingPattern, true);
-  assert.equal(macroRes.status, 'deterministic_botting_pattern');
+  assert.equal(macroRes.isBottingPattern, null);
+  assert.equal(macroRes.lowTransitionEntropy, true);
+  assert.equal(macroRes.status, 'low_cadence_variability');
   assert.ok(macroRes.conditionalEntropyBits < 0.10);
 });
 
@@ -159,30 +160,30 @@ FidelityWoW_Export = {
   assert.equal(scaledNorm.sessionData.trajectory[0].scaleStatus, 'converted_to_yards');
   assert.equal(scaledNorm.sessionData.trajectory[0].x, 451);
   const ftleScaled = evaluateKinematicFTLE(scaledNorm.sessionData.trajectory);
-  assert.equal(ftleScaled.status, 'conforming_physical_spline');
+  assert.equal(ftleScaled.status, 'no_kinematic_flag');
 });
 
 // GATE 8: FIX-P2-08
-test('FIX-P2-08: Reaction evaluation excludes confirmedInterrupt: false and distinguishes reflex from predictive cadence', () => {
+test('FIX-P2-08: Reaction evaluation excludes unconfirmed interrupts and groups elapsed intervals', () => {
   // unconfirmed interrupt is ignored
   const unconfirmed = evaluateReactionTime([{ reactionTimeMs: 40.0, confirmedInterrupt: false }]);
   assert.equal(unconfirmed.verdict, 'untested');
   assert.equal(unconfirmed.status, 'invalid_data');
 
-  // Mix of 80ms and 200ms returns predictive_cadence without contradiction
+  // 80ms and 200ms observations retain both groups
   const mixed = evaluateReactionTime([
     { reactionTimeMs: 80.0, confirmedInterrupt: true },
     { reactionTimeMs: 200.0, confirmedInterrupt: true }
   ]);
-  assert.equal(mixed.verdict, 'predictive_cadence');
-  assert.equal(mixed.status, 'predictive_timing_observed');
-  assert.equal(mixed.predictiveCount, 1);
-  assert.equal(mixed.reflexCount, 1);
-  assert.equal(mixed.inhumanKicksCount, 0);
+  assert.equal(mixed.verdict, 'short_elapsed_interval');
+  assert.equal(mixed.status, 'short_interval_observed');
+  assert.equal(mixed.shortIntervalCount, 1);
+  assert.equal(mixed.longerIntervalCount, 1);
+  assert.equal(mixed.subThresholdCount, 0);
 });
 
 // GATE 9: FIX-P2-09
-test('FIX-P2-09: Empirical invariant labels report kinematic spline conformance & engine power limits', () => {
+test('FIX-P2-09: Kinematic and energy proxies use descriptive, uncalibrated labels', () => {
   // WoW spline prediction error heuristic proxy
   const smooth = [
     { t: 0, x: 100, y: 100, speed: 7 },
@@ -190,8 +191,8 @@ test('FIX-P2-09: Empirical invariant labels report kinematic spline conformance 
     { t: 200, x: 101.4, y: 100, speed: 7 }
   ];
   const ftleRes = evaluateKinematicFTLE(smooth);
-  assert.equal(ftleRes.status, 'conforming_physical_spline');
-  assert.ok(ftleRes.basis.includes('spline prediction-error'));
+  assert.equal(ftleRes.status, 'no_kinematic_flag');
+  assert.ok(ftleRes.basis.includes('prediction-error'));
 
   // GTA vehicle power limits: accelerating from 30 to 32 m/s within engine capacity
   const vehicle = [
@@ -199,17 +200,17 @@ test('FIX-P2-09: Empirical invariant labels report kinematic spline conformance 
     { t: 500, speedMps: 32.0, z: 10.0 }
   ];
   const gtaRes = evaluateGtaVehicleHamiltonian(vehicle);
-  assert.equal(gtaRes.status, 'power_within_engine_limits');
-  assert.equal(gtaRes.verdict, 'CONFORMING_PHYSICS');
+  assert.equal(gtaRes.status, 'no_vehicle_energy_flag');
+  assert.equal(gtaRes.verdict, 'NO_HEURISTIC_FLAGS');
 
-  // GTA unpowered energy gain: +93,000 J gain with throttle = 0 fails conservation of energy
+  // GTA unpowered energy gain: threshold flag with both endpoints at throttle 0
   const unpoweredSpike = [
     { t: 0, speedMps: 0.0, z: 0.0, throttle: 0 },
     { t: 1000, speedMps: 11.135, z: 0.0, throttle: 0 } // 0.5 * 1500 * (11.135^2) ≈ 93,000 J
   ];
   const unpoweredRes = evaluateGtaVehicleHamiltonian(unpoweredSpike, 1500, 600000);
-  assert.equal(unpoweredRes.verdict, 'ANOMALY_DETECTED');
-  assert.equal(unpoweredRes.status, 'vehicle_handling_or_speed_injection');
+  assert.equal(unpoweredRes.verdict, 'HEURISTIC_FLAGS');
+  assert.equal(unpoweredRes.status, 'vehicle_energy_threshold_flag');
   assert.ok(unpoweredRes.energyAnomalies > 0);
 });
 

@@ -1,502 +1,320 @@
 #!/usr/bin/env node
-// wow_anticheat.mjs - Syntropic Kinematic & Behavioral Anti-Cheat Engine v3
-// Bridges World of Warcraft Client Telemetry with the 4-Node Triad Holon
-// Implements rigorous mathematical verifiers:
-// 1. Kinematic Spline Divergence (Speedhack & Teleport Detection with Full Speed & Pair Checking)
-// 2. Neuromuscular Latency Verification (Human Reaction Bounds vs Robotic Injection)
-// 3. True Shannon Entropy & Sequential Transition Analysis of Cast Intervals
-// 4. Grounded Density Verification (D1..D7) with Zero False Certainty on Missing Data
-//
-// Epistemic Invariants:
-// - Empty sessions or missing metrics strictly return INSUFFICIENT_EVIDENCE (confidence 0.0)
-// - D1, D5, D6 require genuine non-empty validation pipelines, otherwise unverified
-// - Reaction times classify observed event elapsed intervals, not courtroom guilt
-// - True Shannon Entropy H = -sum(p_i * log2(p_i)) over active rotation window [200ms, 3500ms]
-// - Clear distinction: divergence metric is an empirical spline prediction-error proxy, not atomic FTLE
+// Experimental, local telemetry summaries. Thresholds are illustrative and
+// uncalibrated; none of these checks establish identity, intent, cheating,
+// physical provenance, or an actual finite-time Lyapunov exponent (FTLE).
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Unified thresholds
-export const ROBOTIC_INJECTION_THRESHOLD_MS = 60.0;  // Physiologically impossible for human visual reaction
-export const PREDICTIVE_THRESHOLD_MS = 130.0;        // Anticipation/prediction threshold
-export const HUMAN_MIN_REACTION_MS = 130.0;          // Verified neuromuscular reflex threshold
-export const MAX_ALLOWED_GROUND_SPEED = 16.0;        // Max valid yards/sec (mounted + buffs)
-export const MAX_ALLOWED_FLIGHT_SPEED = 35.0;        // Max valid yards/sec flight
-export const FTLE_NOMINAL_LIMIT = 0.010;             // Smooth kinematic spline bound
+// Legacy export names are retained for callers, but do not establish human or
+// robotic attribution. They are example thresholds for elapsed intervals.
+export const ROBOTIC_INJECTION_THRESHOLD_MS = 60;
+export const PREDICTIVE_THRESHOLD_MS = 130;
+export const HUMAN_MIN_REACTION_MS = 130;
+export const MAX_ALLOWED_GROUND_SPEED = 16;
+export const MAX_ALLOWED_FLIGHT_SPEED = 35;
+export const FTLE_NOMINAL_LIMIT = 0.010; // historical name: threshold for the proxy only
+export const KINEMATIC_PROXY_THRESHOLD = FTLE_NOMINAL_LIMIT;
+
+const finite = value => typeof value === 'number' && Number.isFinite(value);
+
+function untestedKinematics(status, basis) {
+  return { ftle: null, divergenceProxy: null, anomaly: null, evaluated: false, status, basis };
+}
 
 /**
- * Computes Kinematic Trajectory Divergence across position trajectory samples.
- * Validates speed on ALL samples and checks displacement velocity across all adjacent pairs.
- * @param {Array<{t: number, x: number, y: number, z?: number, speed?: number}>} samples
- * @param {object} options
- * @returns {{ftle: number|null, anomaly: boolean, status: string, basis: string}}
+ * Historical function name retained for compatibility. Computes a simple
+ * constant-velocity prediction-error proxy, NOT a Lyapunov exponent. Samples
+ * are expected in one coordinate frame, yards and milliseconds. Missing scale,
+ * malformed samples, non-increasing times and map changes are not bridged.
  */
 export function evaluateKinematicFTLE(samples, { maxSpeed = MAX_ALLOWED_GROUND_SPEED } = {}) {
+  if (!finite(maxSpeed) || maxSpeed <= 0) {
+    return untestedKinematics('invalid_configuration', 'maxSpeed must be a finite positive number.');
+  }
   if (!Array.isArray(samples) || samples.length < 3) {
-    return {
-      ftle: null,
-      anomaly: false,
-      status: 'insufficient_data',
-      basis: `Insufficient trajectory samples for kinematic evaluation (got ${samples?.length ?? 0}, need >= 3).`
-    };
+    return untestedKinematics('insufficient_data', `Need at least 3 trajectory samples; received ${Array.isArray(samples) ? samples.length : 0}.`);
   }
 
-  // Validate that all required numeric coordinates exist and are finite
-  const validSamples = samples.filter(p =>
-    p && typeof p.t === 'number' && Number.isFinite(p.t) &&
-    typeof p.x === 'number' && Number.isFinite(p.x) &&
-    typeof p.y === 'number' && Number.isFinite(p.y)
-  );
-
-  if (validSamples.length < 3) {
-    return {
-      ftle: null,
-      anomaly: false,
-      status: 'insufficient_valid_samples',
-      basis: `Only ${validSamples.length} of ${samples.length} samples contained valid finite coordinates (need >= 3).`
-    };
+  const valid = p => p && finite(p.t) && finite(p.x) && finite(p.y) &&
+    (p.z == null || finite(p.z)) && (p.speed == null || (finite(p.speed) && p.speed >= 0));
+  if (!Array.from(samples).every(valid)) {
+    return untestedKinematics('insufficient_valid_samples', 'Trajectory contains missing or non-finite required values or invalid optional values; no samples were bridged.');
   }
-
-  // Detect unscaled normalized map coordinates [0..1] lacking scale metadata
-  const hasUnscaledCoords = validSamples.some(p => p.scaleStatus === 'insufficient_scale_metadata') ||
-    (validSamples.every(p => p.x >= 0 && p.x <= 1.0 && p.y >= 0 && p.y <= 1.0) && !validSamples.some(p => p.isYardScale));
-
-  if (hasUnscaledCoords) {
-    return {
-      ftle: null,
-      anomaly: false,
-      status: 'insufficient_scale_metadata',
-      basis: 'Normalized map coordinates [0..1] supplied without map zone yard dimensions or scale metadata.'
-    };
+  if (samples.some((p, i) => {
+    if (i === 0) return false;
+    const delta = p.t - samples[i - 1].t;
+    return !Number.isFinite(delta) || delta <= 0 || delta / 1000 === 0;
+  })) {
+    return untestedKinematics('insufficient_valid_samples', 'Trajectory timestamp differences must be finite and strictly positive.');
+  }
+  const hasMapIds = samples.some(p => p.mapID != null);
+  if (hasMapIds && (samples.some(p => p.mapID == null) || samples.some(p => p.mapID !== samples[0].mapID))) {
+    return untestedKinematics('inconsistent_coordinate_frame', 'Map IDs are missing or changed; positions from different maps cannot be compared.');
+  }
+  const hasSegments = samples.some(p => p.segment != null);
+  if (hasSegments && (samples.some(p => p.segment == null) || samples.some(p => p.segment !== samples[0].segment))) {
+    return untestedKinematics('multiple_sampling_segments', 'Trajectory contains sampling gaps; separate the segments before comparison.');
+  }
+  const unscaled = samples.some(p => p.scaleStatus === 'insufficient_scale_metadata') ||
+    (samples.every(p => p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1) && !samples.every(p => p.isYardScale === true));
+  if (unscaled) {
+    return untestedKinematics('insufficient_scale_metadata', 'Normalized map coordinates require explicit map dimensions in yards.');
   }
 
   let totalDivergence = 0;
-  let count = 0;
-  let speedViolationCount = 0;
-
-  // 1. Check reported speed across ALL samples (including first and last)
-  for (const p of validSamples) {
-    if (typeof p.speed === 'number' && Number.isFinite(p.speed) && p.speed > maxSpeed) {
-      speedViolationCount++;
+  let speedViolations = 0;
+  let reportedSpeedsChecked = 0;
+  for (const p of samples) {
+    if (p.speed != null) {
+      reportedSpeedsChecked++;
+      if (p.speed > maxSpeed) speedViolations++;
     }
   }
-
-  // 2. Check implied displacement velocity across ALL adjacent sample pairs
-  for (let i = 1; i < validSamples.length; i++) {
-    const p0 = validSamples[i - 1];
-    const p1 = validSamples[i];
-    const dt = (p1.t - p0.t) / 1000.0;
-    if (dt > 0) {
-      const stepDist = Math.hypot(p1.x - p0.x, p1.y - p0.y, (p1.z ?? 0) - (p0.z ?? 0));
-      if (stepDist / dt > maxSpeed) {
-        speedViolationCount++;
-      }
-    }
+  for (let i = 1; i < samples.length; i++) {
+    const a = samples[i - 1];
+    const b = samples[i];
+    const dt = (b.t - a.t) / 1000;
+    const dz = a.z != null && b.z != null ? b.z - a.z : 0;
+    const speed = Math.hypot(b.x - a.x, b.y - a.y, dz) / dt;
+    if (!Number.isFinite(speed)) return untestedKinematics('insufficient_valid_samples', 'Trajectory calculation overflowed.');
+    if (speed > maxSpeed) speedViolations++;
   }
-
-  // 3. Compute spline prediction-error divergence proxy across consecutive triplets
-  for (let i = 1; i < validSamples.length - 1; i++) {
-    const p0 = validSamples[i - 1];
-    const p1 = validSamples[i];
-    const p2 = validSamples[i + 1];
-
-    const dt1 = (p1.t - p0.t) / 1000.0;
-    const dt2 = (p2.t - p1.t) / 1000.0;
-    if (dt1 <= 0 || dt2 <= 0) continue;
-
-    // Expected displacement based on p0 -> p1 velocity
-    const vx = (p1.x - p0.x) / dt1;
-    const vy = (p1.y - p0.y) / dt1;
-    const vz = ((p1.z ?? 0) - (p0.z ?? 0)) / dt1;
-
-    const expectedX = p1.x + vx * dt2;
-    const expectedY = p1.y + vy * dt2;
-    const expectedZ = (p1.z ?? 0) + vz * dt2;
-
-    const dev = Math.hypot(p2.x - expectedX, p2.y - expectedY, (p2.z ?? 0) - expectedZ);
-    const epsilon0 = 0.10; // Resolution scale in yards
-
-    const localFtle = (1.0 / dt2) * Math.log(1.0 + (dev / epsilon0)) * 0.01;
-    if (Number.isFinite(localFtle)) {
-      totalDivergence += localFtle;
-      count++;
-    }
+  for (let i = 1; i < samples.length - 1; i++) {
+    const a = samples[i - 1];
+    const b = samples[i];
+    const c = samples[i + 1];
+    const dt1 = (b.t - a.t) / 1000;
+    const dt2 = (c.t - b.t) / 1000;
+    const dx = c.x - (b.x + (b.x - a.x) / dt1 * dt2);
+    const dy = c.y - (b.y + (b.y - a.y) / dt1 * dt2);
+    const dz = a.z != null && b.z != null && c.z != null
+      ? c.z - (b.z + (b.z - a.z) / dt1 * dt2) : 0;
+    const proxy = Math.log1p(Math.hypot(dx, dy, dz) / 0.1) / dt2 * 0.01;
+    if (!Number.isFinite(proxy)) return untestedKinematics('insufficient_valid_samples', 'Trajectory calculation overflowed.');
+    totalDivergence += proxy;
   }
-
-  if (count === 0) {
-    return {
-      ftle: null,
-      anomaly: false,
-      status: 'insufficient_valid_samples',
-      basis: 'No consecutive positive-duration time steps found in trajectory.'
-    };
-  }
-
-  const averageFtle = +(totalDivergence / count).toFixed(4);
-  const isAnomaly = averageFtle > FTLE_NOMINAL_LIMIT || speedViolationCount > 0;
-
+  const divergenceProxy = +(totalDivergence / (samples.length - 2)).toFixed(4);
+  if (!Number.isFinite(divergenceProxy)) return untestedKinematics('insufficient_valid_samples', 'Trajectory calculation overflowed.');
+  const anomaly = divergenceProxy > KINEMATIC_PROXY_THRESHOLD || speedViolations > 0;
   return {
-    ftle: averageFtle,
-    anomaly: isAnomaly,
-    speedViolations: speedViolationCount,
-    status: isAnomaly ? 'kinematic_anomaly_detected' : 'conforming_physical_spline',
-    sampleCount: count,
-    basis: `Evaluated ${count} position steps: trajectory divergence heuristic proxy is ${averageFtle} (Limit: ${FTLE_NOMINAL_LIMIT}). Speed violations: ${speedViolationCount}. Trajectory is ${isAnomaly ? 'kinematically deviant (speedhack/teleport signature)' : 'smooth continuous physical spline'}. Note: divergence metric is an empirical spline prediction-error proxy.`
+    ftle: null,
+    divergenceProxy,
+    anomaly,
+    speedViolations,
+    reportedSpeedsChecked,
+    sampleCount: samples.length,
+    evaluated: true,
+    status: anomaly ? 'kinematic_threshold_flag' : 'no_kinematic_flag',
+    basis: `Constant-velocity prediction-error proxy ${divergenceProxy} (example threshold ${KINEMATIC_PROXY_THRESHOLD}); ${speedViolations} speed threshold exceedances. This is not FTLE or proof of cheating; thresholds and game context are uncalibrated.`
   };
 }
 
 /**
- * Evaluates interrupt reaction times against human cognitive thresholds.
- * Strictly respects confirmedInterrupt flag when present.
- * @param {Array<{castId?: string, spellName?: string, reactionTimeMs: number, confirmedInterrupt?: boolean}>} events
- * @returns {{verdict: string, minReactionMs: number|null, inhumanKicksCount: number, predictiveCount: number, reflexCount: number, status: string, basis: string}}
+ * Summarize event-to-event elapsed intervals. WoW records require an explicit
+ * confirmedInterrupt; FPS records require confirmedTrigger. Neither confirms
+ * a person's perception or proves the cause of a short interval.
  */
-export function evaluateReactionTime(events) {
-  if (!Array.isArray(events) || events.length === 0) {
-    return {
-      verdict: 'untested',
-      status: 'no_data',
-      minReactionMs: null,
-      inhumanKicksCount: 0,
-      predictiveCount: 0,
-      reflexCount: 0,
-      basis: 'No interrupt events recorded in session.'
-    };
-  }
+export function evaluateReactionTime(events, { eventType = 'interrupt' } = {}) {
+  if (!['interrupt', 'trigger'].includes(eventType)) throw new TypeError('eventType must be interrupt or trigger.');
+  const untested = (status, basis) => ({
+    verdict: 'untested', status, eventType, evaluated: false, minReactionMs: null, minElapsedMs: null,
+    subThresholdCount: null, shortIntervalCount: null, longerIntervalCount: null, sampleCount: 0, basis
+  });
+  if (!Array.isArray(events) || events.length === 0) return untested('no_data', `No ${eventType} events supplied.`);
+  const confirmation = eventType === 'interrupt' ? 'confirmedInterrupt' : 'confirmedTrigger';
+  const valid = events.filter(e => e && e[confirmation] === true && finite(e.reactionTimeMs) && e.reactionTimeMs >= 0);
+  if (valid.length === 0) return untested('invalid_data', `No events have ${confirmation}=true and a finite nonnegative reactionTimeMs.`);
 
-  // Filter valid events: strictly reject confirmedInterrupt === false, require valid finite numeric reactionTimeMs >= 0
-  const valid = events.filter(ev =>
-    ev &&
-    ev.confirmedInterrupt !== false &&
-    typeof ev.reactionTimeMs === 'number' &&
-    Number.isFinite(ev.reactionTimeMs) &&
-    ev.reactionTimeMs >= 0
-  );
-
-  if (valid.length === 0) {
-    return {
-      verdict: 'untested',
-      status: 'invalid_data',
-      minReactionMs: null,
-      inhumanKicksCount: 0,
-      predictiveCount: 0,
-      reflexCount: 0,
-      basis: 'Events present but none were confirmed interrupts with valid numeric reactionTimeMs.'
-    };
-  }
-
-  let minReaction = Infinity;
-  let inhumanCount = 0;
-  let predictiveCount = 0;
-  let reflexCount = 0;
-
-  for (const ev of valid) {
-    if (ev.reactionTimeMs < minReaction) minReaction = ev.reactionTimeMs;
-    if (ev.reactionTimeMs < ROBOTIC_INJECTION_THRESHOLD_MS) {
-      inhumanCount++;
-    } else if (ev.reactionTimeMs < PREDICTIVE_THRESHOLD_MS) {
-      predictiveCount++;
-    } else {
-      reflexCount++;
-    }
-  }
-
-  let verdict = 'human_reflex';
-  let status = 'neuromuscular_limits_verified';
-
-  if (inhumanCount > 0) {
-    verdict = 'robotic_injection';
-    status = 'robotic_injection_detected';
-  } else if (predictiveCount > 0) {
-    verdict = 'predictive_cadence';
-    status = 'predictive_timing_observed';
-  }
-
+  const minElapsedMs = valid.reduce((minimum, e) => Math.min(minimum, e.reactionTimeMs), Infinity);
+  const subThresholdCount = valid.filter(e => e.reactionTimeMs < ROBOTIC_INJECTION_THRESHOLD_MS).length;
+  const shortIntervalCount = valid.filter(e => e.reactionTimeMs >= ROBOTIC_INJECTION_THRESHOLD_MS && e.reactionTimeMs < PREDICTIVE_THRESHOLD_MS).length;
+  const longerIntervalCount = valid.length - subThresholdCount - shortIntervalCount;
+  const rejectedCount = events.length - valid.length;
+  const status = rejectedCount > 0 ? 'partial_data' : subThresholdCount ? 'very_short_interval_observed' : shortIntervalCount ? 'short_interval_observed' : 'interval_observed';
   return {
-    verdict,
-    status,
-    minReactionMs: +minReaction.toFixed(1),
-    inhumanKicksCount: inhumanCount,
-    predictiveCount,
-    reflexCount,
-    totalValidEvents: valid.length,
-    basis: `Observed ${valid.length} confirmed interrupts (min ${minReaction.toFixed(1)}ms): ${reflexCount} in typical reflex window (>=${PREDICTIVE_THRESHOLD_MS}ms), ${predictiveCount} in predictive/pre-cast window (${ROBOTIC_INJECTION_THRESHOLD_MS}-${PREDICTIVE_THRESHOLD_MS}ms), ${inhumanCount} below robotic threshold (<${ROBOTIC_INJECTION_THRESHOLD_MS}ms). Note: classifies observed combat-log elapsed intervals, not courtroom proof.`
+    verdict: subThresholdCount ? 'very_short_elapsed_interval' : shortIntervalCount ? 'short_elapsed_interval' : 'elapsed_interval_observed',
+    status, eventType, evaluated: rejectedCount === 0,
+    minReactionMs: +minElapsedMs.toFixed(1), minElapsedMs: +minElapsedMs.toFixed(1),
+    subThresholdCount, shortIntervalCount, longerIntervalCount, sampleCount: valid.length, rejectedCount,
+    basis: `${valid.length} confirmed ${eventType} events; ${subThresholdCount} elapsed intervals below ${ROBOTIC_INJECTION_THRESHOLD_MS} ms and ${shortIntervalCount} from ${ROBOTIC_INJECTION_THRESHOLD_MS} to ${PREDICTIVE_THRESHOLD_MS} ms; ${rejectedCount} rejected. Elapsed event time is not a measured human reaction, and these illustrative thresholds are not proof of automation.`
   };
 }
 
-/**
- * Computes true Shannon Entropy H = -sum(p_i * log2(p_i)) over active rotation intervals [200ms, 3500ms].
- * Intervals outside this window (e.g. pauses between pulls) are filtered out, avoiding overflow bin collapse.
- * Also computes lag-1 sequential transition entropy to catch repeating deterministic sequences (e.g. [1s, 1.5s, 1s, 1.5s]).
- * @param {Array<number>} intervalsMs Array of inter-cast intervals in milliseconds
- * @param {number} binWidthMs Bin width for interval discretization (default 50ms)
- * @returns {{entropyBits: number|null, sequentialEntropyBits: number|null, isBottingPattern: boolean|null, status: string, basis: string}}
+/** Shannon entropy of active intervals and lag-1 conditional entropy.
+ * Out-of-window intervals remain gaps: transitions are never created across a
+ * discarded interval. Low variability is not evidence of bot identity.
  */
 export function evaluateShannonEntropy(intervalsMs, binWidthMs = 50) {
+  const untested = (status, basis) => ({
+    entropyBits: null, conditionalEntropyBits: null, sequentialEntropyBits: null,
+    lowVariability: null, lowTransitionEntropy: null, isBottingPattern: null, evaluated: false, status, basis
+  });
+  if (!finite(binWidthMs) || binWidthMs < 1 || binWidthMs > 3300) {
+    return untested('invalid_configuration', 'binWidthMs must be finite and between 1 and 3300 milliseconds.');
+  }
   if (!Array.isArray(intervalsMs) || intervalsMs.length < 5) {
-    return {
-      entropyBits: null,
-      sequentialEntropyBits: null,
-      isBottingPattern: null,
-      status: 'insufficient_data',
-      basis: `Insufficient interval data for Shannon entropy (got ${intervalsMs?.length ?? 0}, need >= 5).`
-    };
+    return untested('insufficient_data', `Need at least 5 intervals; received ${Array.isArray(intervalsMs) ? intervalsMs.length : 0}.`);
   }
+  const isActive = dt => finite(dt) && dt >= 200 && dt <= 3500;
+  const valid = intervalsMs.filter(isActive);
+  if (valid.length < 5) return untested('insufficient_valid_data', `Only ${valid.length} intervals are in the active window [200, 3500] ms; need at least 5.`);
 
-  // Active rotation window: 200ms to 3500ms (excludes out-of-combat long pauses and sub-frame zero bugs)
-  const MIN_INTERVAL_MS = 200;
-  const MAX_INTERVAL_MS = 3500;
-  const valid = intervalsMs.filter(dt => typeof dt === 'number' && Number.isFinite(dt) && dt >= MIN_INTERVAL_MS && dt <= MAX_INTERVAL_MS);
-
-  if (valid.length < 5) {
-    return {
-      entropyBits: null,
-      sequentialEntropyBits: null,
-      isBottingPattern: null,
-      status: 'insufficient_valid_data',
-      basis: `Only ${valid.length} of ${intervalsMs.length} intervals fell within active rotation window [${MIN_INTERVAL_MS}ms, ${MAX_INTERVAL_MS}ms].`
-    };
-  }
-
-  // 1. Histogram Shannon Entropy
-  const numBins = Math.ceil((MAX_INTERVAL_MS - MIN_INTERVAL_MS) / binWidthMs);
-  const bins = new Array(numBins).fill(0);
-
-  for (const dt of valid) {
-    const binIdx = Math.min(numBins - 1, Math.floor((dt - MIN_INTERVAL_MS) / binWidthMs));
-    bins[binIdx]++;
-  }
-
+  const numBins = Math.ceil(3300 / binWidthMs);
+  const bin = dt => Math.min(numBins - 1, Math.floor((dt - 200) / binWidthMs));
+  const counts = new Map();
+  for (const dt of valid) counts.set(bin(dt), (counts.get(bin(dt)) ?? 0) + 1);
   let H = 0;
-  const N = valid.length;
-  for (const count of bins) {
-    if (count > 0) {
-      const p = count / N;
-      H -= p * Math.log2(p);
-    }
+  for (const count of counts.values()) {
+    const p = count / valid.length;
+    H -= p * Math.log2(p);
   }
   H = +H.toFixed(3);
 
-  // 2. Lag-1 Conditional Transition Entropy: H(X_t | X_t-1)
-  // Evaluates predictability given the previous interval state to catch repeating macros
   const transitions = new Map();
-  const fromCounts = new Map();
-  for (let i = 1; i < valid.length; i++) {
-    const b0 = Math.min(numBins - 1, Math.floor((valid[i - 1] - MIN_INTERVAL_MS) / binWidthMs));
-    const b1 = Math.min(numBins - 1, Math.floor((valid[i] - MIN_INTERVAL_MS) / binWidthMs));
-    fromCounts.set(b0, (fromCounts.get(b0) || 0) + 1);
-    const map = transitions.get(b0) || new Map();
-    map.set(b1, (map.get(b1) || 0) + 1);
-    transitions.set(b0, map);
+  for (let i = 1; i < intervalsMs.length; i++) {
+    if (!isActive(intervalsMs[i - 1]) || !isActive(intervalsMs[i])) continue;
+    const from = bin(intervalsMs[i - 1]);
+    const to = bin(intervalsMs[i]);
+    const next = transitions.get(from) ?? new Map();
+    next.set(to, (next.get(to) ?? 0) + 1);
+    transitions.set(from, next);
   }
-
   let revisitedCount = 0;
-  let condH = 0;
-  for (const [from, map] of transitions.entries()) {
-    const count = fromCounts.get(from);
-    if (count >= 2) {
-      let stateH = 0;
-      for (const c of map.values()) {
-        const p = c / count;
-        stateH -= p * Math.log2(p);
-      }
-      condH += count * stateH;
-      revisitedCount += count;
+  let weightedH = 0;
+  for (const next of transitions.values()) {
+    const count = [...next.values()].reduce((a, b) => a + b, 0);
+    if (count < 2) continue;
+    let stateH = 0;
+    for (const n of next.values()) {
+      const p = n / count;
+      stateH -= p * Math.log2(p);
     }
+    weightedH += count * stateH;
+    revisitedCount += count;
   }
-
-  const conditionalEntropy = revisitedCount >= 4 ? +(condH / revisitedCount).toFixed(3) : null;
-
-  // Botting pattern criteria:
-  // 1. Static interval spam: H < 0.80 bits
-  // 2. Deterministic cyclic loop: revisitedCount >= 4 and conditionalEntropy < 0.10 bits
-  const isDeterministicLoop = conditionalEntropy !== null && conditionalEntropy < 0.10 && revisitedCount >= 4;
-  const isBot = H < 0.80 || isDeterministicLoop;
-
+  const conditionalEntropyBits = revisitedCount >= 4 ? +(weightedH / revisitedCount).toFixed(3) : null;
+  const lowVariability = H < 0.8;
+  const lowTransitionEntropy = conditionalEntropyBits === null ? null : conditionalEntropyBits < 0.1;
+  // false is an explicit sampling-pause marker, not an interval.
+  const invalidCount = Array.from(intervalsMs).filter(dt => dt !== false && (!finite(dt) || dt <= 0)).length;
+  const flag = lowVariability || lowTransitionEntropy === true;
   return {
-    entropyBits: H,
-    conditionalEntropyBits: conditionalEntropy,
-    binWidthMs,
-    sampleCount: N,
-    isBottingPattern: isBot,
-    status: isBot ? 'deterministic_botting_pattern' : 'organic_human_cadence',
-    basis: `Shannon entropy H = ${H} bits (conditional transition H_cond = ${conditionalEntropy ?? 'n/a'} bits) across ${valid.length} rotation intervals. Cadence is ${isBot ? 'synthetic deterministic automation' : 'organic human cognitive flow'}. Note: characterizes interval variability, not absolute human attribution.`
+    entropyBits: H, conditionalEntropyBits, sequentialEntropyBits: conditionalEntropyBits,
+    binWidthMs, sampleCount: valid.length, excludedCount: intervalsMs.length - valid.length, invalidCount,
+    lowVariability, lowTransitionEntropy, isBottingPattern: null, evaluated: invalidCount === 0,
+    status: invalidCount ? 'partial_data' : flag ? 'low_cadence_variability' : 'cadence_variability_observed',
+    basis: `Binned entropy ${H} bits; conditional entropy ${conditionalEntropyBits ?? 'unavailable'} bits from ${valid.length} active intervals. ${intervalsMs.length - valid.length} intervals excluded without joining across gaps. Low variability is an uncalibrated descriptive flag, not proof of botting or human play.`
   };
 }
 
-/**
- * Validates hardware scan-code telemetry (D1)
- */
+/** Input records are self-reported and cannot attest physical device origin. */
 export function validateHardwareScanCodes(hardwareEvents) {
   if (!Array.isArray(hardwareEvents) || hardwareEvents.length === 0) {
-    return { status: 'unverified', basis: 'No raw hardware scan-code telemetry provided in session data.' };
+    return { status: 'unverified', source_verified: false, basis: 'No raw hardware scan-code telemetry supplied.' };
   }
-  const valid = hardwareEvents.filter(e => e && typeof e.scanCode !== 'undefined');
-  if (valid.length === 0) {
-    return { status: 'unverified', basis: 'Hardware events provided but none contain valid scanCode fields.' };
-  }
+  const valid = hardwareEvents.filter(e => e && Number.isSafeInteger(e.scanCode) && e.scanCode >= 0 &&
+    (e.isVirtual === undefined || typeof e.isVirtual === 'boolean') &&
+    (e.isInjected === undefined || typeof e.isInjected === 'boolean'));
+  if (!valid.length) return { status: 'unverified', source_verified: false, basis: 'No events have a valid nonnegative integer scanCode.' };
   const syntheticCount = valid.filter(e => e.isVirtual === true || e.isInjected === true).length;
   return {
-    status: syntheticCount > 0 ? 'synthetic_injection_detected' : 'verified_physical_driver',
-    syntheticCount,
-    sampleCount: valid.length,
-    basis: `Inspected ${valid.length} hardware input events: ${syntheticCount} flagged as synthetic/virtual driver injection.`
+    status: syntheticCount ? 'reported_injection_flag' : 'observed_unverified',
+    source_verified: false, syntheticCount, sampleCount: valid.length, rejectedCount: hardwareEvents.length - valid.length,
+    basis: `${valid.length} scan-code records inspected; ${syntheticCount} carry a caller-supplied injection/virtual flag. Device origin and the reported flags are not independently verified.`
   };
 }
 
-/**
- * Validates terrain collision envelope (D5)
- */
+/** Checks a caller-provided 2D rectangle, not a terrain collision mesh. */
 export function validateTerrainCollision(trajectory, terrainMesh) {
-  if (!terrainMesh || !Array.isArray(terrainMesh.bounds) || terrainMesh.bounds.length === 0) {
-    return { status: 'unverified', basis: 'No map terrain collision bounds provided in session data.' };
+  const b = terrainMesh?.bounds;
+  if (!Array.isArray(b) || b.length !== 4 || !Array.from(b).every(finite) || b[0] > b[1] || b[2] > b[3]) {
+    return { status: 'unverified', basis: 'Provide four finite, ordered bounds [minX, maxX, minY, maxY].' };
   }
-  if (!Array.isArray(trajectory) || trajectory.length === 0) {
-    return { status: 'unverified', basis: 'No trajectory points provided to test against terrain bounds.' };
+  if (!Array.isArray(trajectory) || trajectory.length === 0 || !Array.from(trajectory).every(p => p && finite(p.x) && finite(p.y))) {
+    return { status: 'unverified', basis: 'Trajectory must contain finite x and y for every point.' };
   }
-  let outOfBoundsCount = 0;
-  for (const p of trajectory) {
-    if (typeof p.x === 'number' && typeof p.y === 'number') {
-      const b = terrainMesh.bounds; // [minX, maxX, minY, maxY]
-      if (p.x < b[0] || p.x > b[1] || p.y < b[2] || p.y > b[3]) {
-        outOfBoundsCount++;
-      }
-    }
+  if (trajectory.some(p => p.mapID != null) && (trajectory.some(p => p.mapID == null) || trajectory.some(p => p.mapID !== trajectory[0].mapID))) {
+    return { status: 'unverified', basis: 'Bounds cannot be applied across missing or different map IDs.' };
   }
+  const outOfBoundsCount = trajectory.filter(p => p.x < b[0] || p.x > b[1] || p.y < b[2] || p.y > b[3]).length;
   return {
-    status: outOfBoundsCount > 0 ? 'terrain_bounds_violated' : 'within_terrain_envelope',
-    outOfBoundsCount,
-    basis: `Checked ${trajectory.length} points against terrain bounds: ${outOfBoundsCount} out-of-bounds positions.`
+    status: outOfBoundsCount ? 'outside_provided_bounds' : 'within_provided_bounds', outOfBoundsCount, sampleCount: trajectory.length,
+    basis: `${outOfBoundsCount} of ${trajectory.length} points outside the supplied 2D rectangle. Coordinate frame and terrain collisions are not independently verified.`
+  };
+}
+
+/** Checks supplied order only; this is not multi-client clock synchronization. */
+export function validateRaidCombatLogSync(events) {
+  if (!Array.isArray(events) || events.length < 2 || !Array.from(events).every(e => e && finite(e.timestamp))) {
+    return { status: 'unverified', basis: 'At least two events with finite numeric timestamps are required.' };
+  }
+  let inversions = 0;
+  for (let i = 1; i < events.length; i++) if (events[i].timestamp < events[i - 1].timestamp) inversions++;
+  return {
+    status: inversions ? 'timestamp_order_inversion_observed' : 'chronology_observed',
+    inversions, sampleCount: events.length,
+    basis: `${inversions} timestamp inversions in supplied order. This does not verify multi-source clock synchronization or data provenance.`
   };
 }
 
 /**
- * Validates multi-unit raid combat log synchronization (D6)
- */
-export function validateRaidCombatLogSync(raidCombatLogEvents) {
-  if (!Array.isArray(raidCombatLogEvents) || raidCombatLogEvents.length < 2) {
-    return { status: 'unverified', basis: 'No multi-unit party/raid cross-synchronization log provided.' };
-  }
-  let clockDesyncCount = 0;
-  for (let i = 1; i < raidCombatLogEvents.length; i++) {
-    if (raidCombatLogEvents[i].timestamp < raidCombatLogEvents[i - 1].timestamp) {
-      clockDesyncCount++;
-    }
-  }
-  return {
-    status: clockDesyncCount > 0 ? 'clock_desync_detected' : 'log_chronology_verified',
-    clockDesyncCount,
-    basis: `Checked ${raidCombatLogEvents.length} cross-unit log events: ${clockDesyncCount} chronologically inverted sequences.`
-  };
-}
-
-/**
- * Conducts a full 7-Density Syntropic Session Audit with strict evidentiary standards.
- * Never reports verified on missing or unperformed checks.
+ * Report coverage and illustrative flags, not calibrated confidence. A clean
+ * result requires all three core checks; a partial flag remains visible.
  */
 export function auditWoWSession({
-  trajectory = [],
-  interrupts = [],
-  castIntervals = [],
-  hardwareScanCodes = null,
-  terrainCollisionBounds = null,
-  raidCombatLogSync = null,
-  character = 'Player',
-  realm = 'Azeroth'
+  trajectory = [], interrupts = [], castIntervals = [], hardwareScanCodes = null,
+  terrainCollisionBounds = null, raidCombatLogSync = null, character = null, realm = null
 } = {}) {
-  const ftleResult = evaluateKinematicFTLE(trajectory);
-  const reactionResult = evaluateReactionTime(interrupts);
-  const entropyResult = evaluateShannonEntropy(castIntervals);
-  const d1Result = validateHardwareScanCodes(hardwareScanCodes);
-  const d5Result = validateTerrainCollision(trajectory, terrainCollisionBounds);
-  const d6Result = validateRaidCombatLogSync(raidCombatLogSync);
-
-  // Strict evidence scoring: only count checks that actually completed and produced valid measurements
-  let evidenceScore = 0;
-  const totalChecks = 3; // Core 3: Kinematics, Reaction Latency, Entropy
-
-  const ftleEvaluated = ftleResult.status === 'conforming_physical_spline' || ftleResult.status === 'kinematic_anomaly_detected';
-  const reactionEvaluated = reactionResult.status === 'neuromuscular_limits_verified' || reactionResult.status === 'robotic_injection_detected' || reactionResult.status === 'predictive_timing_observed';
-  const entropyEvaluated = entropyResult.status === 'organic_human_cadence' || entropyResult.status === 'deterministic_botting_pattern';
-
-  if (ftleEvaluated) evidenceScore++;
-  if (reactionEvaluated) evidenceScore++;
-  if (entropyEvaluated) evidenceScore++;
-
-  const hasSufficientEvidence = evidenceScore > 0;
-  const confidence = hasSufficientEvidence ? +(evidenceScore / totalChecks * 0.95).toFixed(3) : 0.0;
-
-  let overallVerdict = 'INSUFFICIENT_EVIDENCE';
-  if (hasSufficientEvidence) {
-    const anomaly = ftleResult.anomaly ||
-      reactionResult.verdict === 'robotic_injection' ||
-      entropyResult.isBottingPattern === true ||
-      d1Result.status === 'synthetic_injection_detected' ||
-      d5Result.status === 'terrain_bounds_violated';
-
-    overallVerdict = anomaly ? 'ANOMALY_DETECTED' : 'VERIFIED_HUMAN_FLOW';
-  }
-
+  const kinematics = evaluateKinematicFTLE(trajectory);
+  const reaction = evaluateReactionTime(interrupts);
+  const entropy = evaluateShannonEntropy(castIntervals);
+  const d1 = validateHardwareScanCodes(hardwareScanCodes);
+  const d5 = validateTerrainCollision(trajectory, terrainCollisionBounds);
+  const d6 = validateRaidCombatLogSync(raidCombatLogSync);
+  const evidenceScore = [kinematics, reaction, entropy].filter(result => result.evaluated).length;
+  const flags = [];
+  if (kinematics.anomaly === true) flags.push('kinematic_threshold');
+  if (reaction.subThresholdCount > 0) flags.push('short_elapsed_interval');
+  if (entropy.lowVariability === true || entropy.lowTransitionEntropy === true) flags.push('low_cadence_variability');
+  if (d1.status === 'reported_injection_flag') flags.push('reported_input_flag');
+  if (d5.status === 'outside_provided_bounds') flags.push('outside_provided_bounds');
+  const overallVerdict = flags.length ? 'HEURISTIC_FLAGS' : evidenceScore === 3 ? 'NO_HEURISTIC_FLAGS' : 'INSUFFICIENT_EVIDENCE';
   const densityReview = [
-    { rung: 'D1', name: 'Atoms & Hardware Substrate', status: d1Result.status, assessment: d1Result.basis },
-    { rung: 'D2', name: 'Kinematic Parts & Trajectories', status: ftleResult.status, assessment: ftleResult.basis },
-    { rung: 'D3', name: 'Vessel & Somatics', status: reactionResult.status, assessment: reactionResult.basis },
-    { rung: 'D4', name: 'Assembly & Rotation Cadence', status: entropyResult.status, assessment: entropyResult.basis },
-    { rung: 'D5', name: 'Biome & World Terrain Mesh', status: d5Result.status, assessment: d5Result.basis },
-    { rung: 'D6', name: 'Space & Global Raid Stream', status: d6Result.status, assessment: d6Result.basis },
+    { rung: 'D1', name: 'Atoms & Hardware Substrate', status: d1.status, assessment: d1.basis },
+    { rung: 'D2', name: 'Kinematic Parts & Trajectories', status: kinematics.status, assessment: kinematics.basis },
+    { rung: 'D3', name: 'Vessel & Somatics', status: reaction.status, assessment: reaction.basis },
+    { rung: 'D4', name: 'Assembly & Rotation Cadence', status: entropy.status, assessment: entropy.basis },
+    { rung: 'D5', name: 'Biome & World Terrain Mesh', status: d5.status, assessment: d5.basis },
+    { rung: 'D6', name: 'Space & Global Raid Stream', status: d6.status, assessment: d6.basis },
     {
-      rung: 'D7',
-      name: 'Gateway of Intelligent Infinity',
-      status: hasSufficientEvidence ? (overallVerdict === 'ANOMALY_DETECTED' ? 'invariant_breached' : 'syntropic_balance_preserved') : 'untested',
-      assessment: hasSufficientEvidence
-        ? (overallVerdict === 'ANOMALY_DETECTED' ? 'Syntropic invariant breached: synthetic automation detected. Transparently report findings.' : 'Syntropic balance preserved: zero architectural distortion. Player operates in verified flow.')
-        : 'Insufficient evidence to establish syntropic status.'
+      rung: 'D7', name: 'Summary',
+      status: overallVerdict === 'INSUFFICIENT_EVIDENCE' ? 'untested' : overallVerdict === 'HEURISTIC_FLAGS' ? 'heuristic_flags' : 'no_heuristic_flags',
+      assessment: 'This is an uncalibrated telemetry summary, not proof of human play, cheating, legality, or data provenance.'
     }
   ];
-
   return {
-    schema: 'wow-syntropic-audit-v3',
-    character,
-    realm,
-    audited_at: new Date().toISOString(),
+    schema: 'wow-syntropic-audit-v4', character, realm, audited_at: new Date().toISOString(),
     overall_verdict: overallVerdict,
-    confidence,
-    evidence_score: `${evidenceScore}/${totalChecks}`,
+    confidence: overallVerdict === 'INSUFFICIENT_EVIDENCE' ? 0 : null,
+    evidence_score: `${evidenceScore}/3`, evidence_coverage: evidenceScore / 3, flags,
     metrics: {
-      lyapunovFTLE: ftleResult.ftle,
-      kinematicAnomaly: ftleResult.anomaly,
-      minReactionMs: reactionResult.minReactionMs,
-      inhumanKicks: reactionResult.inhumanKicksCount,
-      predictiveCount: reactionResult.predictiveCount,
-      reflexCount: reactionResult.reflexCount,
-      shannonEntropyBits: entropyResult.entropyBits,
-      conditionalEntropyBits: entropyResult.conditionalEntropyBits,
-      sequentialEntropyBits: entropyResult.conditionalEntropyBits,
-      rotationBotting: entropyResult.isBottingPattern
+      lyapunovFTLE: null, kinematicDivergenceProxy: kinematics.divergenceProxy, kinematicAnomaly: kinematics.anomaly,
+      minReactionMs: reaction.minReactionMs, shortElapsedIntervals: reaction.subThresholdCount,
+      shannonEntropyBits: entropy.entropyBits, conditionalEntropyBits: entropy.conditionalEntropyBits,
+      sequentialEntropyBits: entropy.conditionalEntropyBits, lowCadenceVariability: entropy.lowVariability,
+      lowTransitionEntropy: entropy.lowTransitionEntropy, rotationBotting: null
     },
     density_review: densityReview
   };
 }
 
 async function main() {
-  console.log('====================================================');
-  console.log('WORLD OF WARCRAFT SYNTROPIC WARDEN & AUDIT ENGINE v3');
-  console.log('====================================================\n');
-
-  console.log('[Scenario 1: Empty Session]');
-  const empty = auditWoWSession();
-  console.log(`  Verdict: ${empty.overall_verdict} (Confidence: ${empty.confidence}, Evidence: ${empty.evidence_score})\n`);
-
-  console.log('[Scenario 2: Malformed / Invalid Session (Identical timestamps + zero intervals)]');
-  const malformed = auditWoWSession({
-    trajectory: [{ t: 100, x: 1, y: 1 }, { t: 100, x: 1, y: 1 }, { t: 100, x: 1, y: 1 }],
-    castIntervals: [0, 0, 0, 0, 0]
-  });
-  console.log(`  Verdict: ${malformed.overall_verdict} (Confidence: ${malformed.confidence}, Evidence: ${malformed.evidence_score})\n`);
+  console.log('Experimental WoW telemetry summaries (thresholds are not calibrated).');
+  const result = auditWoWSession();
+  console.log(JSON.stringify(result, null, 2));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  main().catch(console.error);
+  main().catch(error => { console.error(error); process.exitCode = 1; });
 }

@@ -7,46 +7,46 @@ import {
   runUniversalAudit
 } from '../src/universal_anticheat.mjs';
 
-test('GTA 6 Vehicle Hamiltonian detects impossible acceleration power spikes', () => {
+test('GTA energy proxy flags a large synthetic power spike without asserting its cause', () => {
   // Realistic acceleration (30m/s to 32m/s in 500ms)
   const legalVehicle = [
     { t: 0, speedMps: 30.0, z: 10.0 },
     { t: 500, speedMps: 32.0, z: 10.0 }
   ];
   const legalRes = evaluateGtaVehicleHamiltonian(legalVehicle);
-  assert.equal(legalRes.verdict, 'CONFORMING_PHYSICS');
-  assert.equal(legalRes.status, 'power_within_engine_limits');
+  assert.equal(legalRes.verdict, 'NO_HEURISTIC_FLAGS');
+  assert.equal(legalRes.status, 'no_vehicle_energy_flag');
   assert.equal(legalRes.energyAnomalies, 0);
 
-  // Speedhack (30m/s to 70m/s in 100ms)
+  // Example large energy change (30m/s to 70m/s in 100ms)
   const hackVehicle = [
     { t: 0, speedMps: 30.0, z: 10.0 },
     { t: 100, speedMps: 70.0, z: 10.0 }
   ];
   const hackRes = evaluateGtaVehicleHamiltonian(hackVehicle);
-  assert.equal(hackRes.verdict, 'ANOMALY_DETECTED');
-  assert.equal(hackRes.status, 'vehicle_handling_or_speed_injection');
+  assert.equal(hackRes.verdict, 'HEURISTIC_FLAGS');
+  assert.equal(hackRes.status, 'vehicle_energy_threshold_flag');
   assert.ok(hackRes.energyAnomalies > 0);
 });
 
-test('Aim kinematics detects 1-tick aimbot snap while passing smooth steering', () => {
+test('Aim kinematics reports large angular steps without attributing aimbot use', () => {
   const smoothAim = [
     { t: 0, yaw: 10.0, pitch: 0.0 },
     { t: 50, yaw: 12.0, pitch: 0.5 },
     { t: 100, yaw: 14.0, pitch: 1.0 }
   ];
   const smoothRes = evaluateAimAngularKinematics(smoothAim);
-  assert.equal(smoothRes.verdict, 'ORGANIC_HUMAN_AIM');
-  assert.equal(smoothRes.instantLockCount, 0);
+  assert.equal(smoothRes.verdict, 'NO_HEURISTIC_FLAGS');
+  assert.equal(smoothRes.largeAngularStepCount, 0);
 
-  // Instant snap: 45 degree yaw jump in 10ms
+  // Large observed change: 45 degree yaw jump in 10ms
   const snapAim = [
     { t: 0, yaw: 10.0, pitch: 0.0 },
     { t: 10, yaw: 55.0, pitch: 20.0 }
   ];
   const snapRes = evaluateAimAngularKinematics(snapAim);
-  assert.equal(snapRes.verdict, 'AIMBOT_SNAP_DETECTED');
-  assert.ok(snapRes.instantLockCount > 0);
+  assert.equal(snapRes.verdict, 'HEURISTIC_FLAGS');
+  assert.ok(snapRes.largeAngularStepCount > 0);
 });
 
 test('FPS yaw wrap normalizes shortest arc without false aimbot snap', () => {
@@ -59,8 +59,8 @@ test('FPS yaw wrap normalizes shortest arc without false aimbot snap', () => {
     { t: 10, yaw: -179.0, pitch: 0.5 }
   ];
   const res = evaluateAimAngularKinematics(wrapAim);
-  assert.equal(res.verdict, 'ORGANIC_HUMAN_AIM');
-  assert.equal(res.instantLockCount, 0);
+  assert.equal(res.verdict, 'NO_HEURISTIC_FLAGS');
+  assert.equal(res.largeAngularStepCount, 0);
   assert.ok(res.maxAngularSpeedDegPerSec < 1000.0);
 });
 
@@ -87,8 +87,9 @@ test('Universal audit runs across GTA 6 and FPS profiles with valid data', () =>
     }
   });
   assert.equal(gtaAudit.profile, 'gta6');
-  assert.equal(gtaAudit.overall_verdict, 'VERIFIED_LEGAL_PHYSICS');
-  assert.ok(gtaAudit.confidence > 0.5);
+  assert.equal(gtaAudit.overall_verdict, 'NO_HEURISTIC_FLAGS');
+  assert.equal(gtaAudit.confidence, null);
+  assert.equal(gtaAudit.evidence_coverage, 1);
 
   const fpsAudit = runUniversalAudit({
     profile: 'fps',
@@ -97,10 +98,11 @@ test('Universal audit runs across GTA 6 and FPS profiles with valid data', () =>
         { t: 0, yaw: 0, pitch: 0 },
         { t: 50, yaw: 2, pitch: 0.5 }
       ],
-      triggerEvents: [{ reactionTimeMs: 190 }]
+      triggerEvents: [{ reactionTimeMs: 190, confirmedTrigger: true }]
     }
   });
   assert.equal(fpsAudit.profile, 'fps');
-  assert.equal(fpsAudit.overall_verdict, 'VERIFIED_HUMAN_AIM');
-  assert.ok(fpsAudit.confidence > 0.5);
+  assert.equal(fpsAudit.overall_verdict, 'NO_HEURISTIC_FLAGS');
+  assert.equal(fpsAudit.confidence, null);
+  assert.equal(fpsAudit.evidence_coverage, 1);
 });

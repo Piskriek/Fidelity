@@ -1,5 +1,7 @@
 # RESUME: start here (fresh session)
 
+> **Session-branch SIV correction:** Checkpoint 9 below is a historical briefing, not a current verification or deployment claim. The WoW addon and GTA/FPS summaries are experimental and uncalibrated; their output schemas and consent handling have changed. See the current [addon and audit documentation](../packages/wow-syntropic/README.md). Synthetic and mocked tests do not establish live-game compatibility, detection accuracy, or policy compliance.
+
 ## 03 Nov Checkpoint 10 — Claude director takeover from Node 2 (Sol, the 3080 PC): holon verified live, briefing corrected
 > **STATUS**: Verified from Node 2 at 12:06–12:10Z: Nodes 1, 2 and 3 live with fresh timestamps; Node 4's last pulse 09:20Z. The live Apex reports flow integrity 0.667 / coherence 0.66, not the 1.0 / 0.99 in the docs. Node 2's daemon code, which had no version control, is captured in [`bridge/node2-sol/`](../bridge/node2-sol/).  
 > **Director**: Claude (Fable 5.1, Claude Code) on Node 2, taking over from Argon per [`CLAUDE.md`](../CLAUDE.md) §0.  
