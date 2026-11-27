@@ -5,6 +5,8 @@ description: Always-on engineering, architecture & document-audit reasoning fram
 
 # SQ Distortion Check — Sovereign Engineering, Multi-Agent Council & Verification Framework (v9.6)
 
+For Fidelity's bidirectional reduction and reverse regrowth workflow, pair this skill with [`reduce-regrow`](../reduce-regrow/SKILL.md) and the [AI-mode guide](../../../docs/FIDELITY_AI_MODE.md). The bounded Python worker produces candidates and review obligations, not a proof of semantic correctness or an independent model reader.
+
 ## 0. Settled Operational Mandate (Read First — Zero Debate)
 
 1. **Why This Protocol Is Non-Negotiable:** A single language model reviewing its own output inside the same context window suffers from **autoregressive self-confirmation bias** — the same latent projection that produced an omission or false assumption assigns high likelihood to it during self-review. Across multi-round engineering benchmarks:

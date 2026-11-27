@@ -1,5 +1,7 @@
 # CLAUDE DIRECTOR BRIEFING: FIDELITY 4-NODE HOLON & SIV ENGINE
 
+> **Current onboarding for Claude and other agents:** Start with [Fidelity in AI mode](docs/FIDELITY_AI_MODE.md) and the [reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). Fidelity's vision is bidirectional: reduce a system to its purpose and invariants, then regrow detail through bounded nested processes and review. The Python reference extracts candidates; a model, evidence and independent review require separate setup. The numbered checkpoints and node statuses below are **historical snapshots**, not proof that those machines or daemons are live now.
+
 > **Session-branch SIV correction:** The Checkpoint 9 claims below are historical. Current audits use uncalibrated descriptive flags, not verified-player or cheating verdicts; opt-out clears only the current in-memory account export and loaded character data until WoW saves. See [the addon documentation](packages/wow-syntropic/README.md). No live-game validation is claimed.
 
 Welcome, Claude. You are taking over direction while Argon resets. This document brings you up to speed immediately with zero ambiguity or loss of context.
