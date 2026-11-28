@@ -1,0 +1,31 @@
+test_accuracy_matches_exact_log (__main__.Bayes.test_accuracy_matches_exact_log) ... ok
+test_end_cells (__main__.Bayes.test_end_cells) ... ok
+test_posterior_at_high_k_matches_mpmath (__main__.Bayes.test_posterior_at_high_k_matches_mpmath) ... ok
+test_posterior_matches_fine_grid (__main__.Bayes.test_posterior_matches_fine_grid) ... ok
+test_k_out_of_range_raises (__main__.Labels.test_k_out_of_range_raises) ... ok
+test_n_range_gives_phi_below_half (__main__.Labels.test_n_range_gives_phi_below_half) ... ok
+test_rule_matches_direct_iteration (__main__.Labels.test_rule_matches_direct_iteration) ... ok
+test_top_label_k62 (__main__.Labels.test_top_label_k62) ... ok
+test_vectorised_matches_integer_rule (__main__.Labels.test_vectorised_matches_integer_rule) ... ok
+test_c1_apply_clips (__main__.Models.test_c1_apply_clips) ... ok
+test_coin_is_fair_and_deterministic (__main__.Models.test_coin_is_fair_and_deterministic) ... ok
+test_lookup_guards_and_seeded_init (__main__.Models.test_lookup_guards_and_seeded_init) ... ok
+test_lookup_learns_threshold_and_coins_empty_bins (__main__.Models.test_lookup_learns_threshold_and_coins_empty_bins) ... ok
+test_memoriser_seen_and_unseen (__main__.Models.test_memoriser_seen_and_unseen) ... ok
+test_sparse_lookup_matches_dense_counts (__main__.Models.test_sparse_lookup_matches_dense_counts) ... ok
+test_cells_in_range (__main__.Rounding.test_cells_in_range) ... ok
+test_fast_path_matches_mpmath (__main__.Rounding.test_fast_path_matches_mpmath) ... ok
+test_small_dataset_is_disjoint_and_meets_quotas (__main__.Splits.test_small_dataset_is_disjoint_and_meets_quotas) ... ok
+test_split_deterministic_and_ratio (__main__.Splits.test_split_deterministic_and_ratio) ... ok
+test_auc_and_bacc (__main__.Stats.test_auc_and_bacc) ... ok
+test_cluster_equals_normal_for_singletons (__main__.Stats.test_cluster_equals_normal_for_singletons) ... ok
+test_cluster_widens_for_shared_cells (__main__.Stats.test_cluster_widens_for_shared_cells) ... ok
+test_exact_small_cases (__main__.Stats.test_exact_small_cases) ... ok
+test_guards (__main__.Stats.test_guards) ... ok
+test_line_at_65536_matches_council_value (__main__.Stats.test_line_at_65536_matches_council_value) ... ok
+test_se_half (__main__.Stats.test_se_half) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 11.535s
+
+OK

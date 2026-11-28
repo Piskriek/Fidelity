@@ -1,0 +1,11 @@
+control shuffle   A1_lookup      k=16  acc=0.4998 z=-0.05 ok
+control shuffle   A2_logistic    k=16  acc=0.5012 z=+0.43 ok
+control shuffle   B_mlp          k=16  acc=0.4950 z=-1.77 ok
+control shuffle   C2_curriculum  k=16  acc=0.4988 z=-0.43 ok
+control shuffle   C1_regrow      k=16  acc=0.5012 z=+0.43 ok
+control beyond    A1_lookup      k=44  acc=0.4998 z=-0.09 ok
+control beyond    A2_logistic    k=44  acc=0.5009 z=+0.32 ok
+control beyond    B_mlp          k=44  acc=0.4979 z=-0.73 ok
+control beyond    C2_curriculum  k=44  acc=0.5013 z=+0.45 ok
+control beyond    C1_regrow      k=44  acc=0.4985 z=-0.52 ok
+control memoriser memoriser      k=10  acc=0.5025 z=+0.89 ok

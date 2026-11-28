@@ -1,0 +1,20 @@
+Refutation of council pass 12, finding CL2 #1 (Medium): "59 of 59 unit tests pass" not backed by a run on the current test file.
+
+Verdict: REFUTED. The timing claim mixes time zones.
+
+Timestamps (all UTC, from file mtimes and the log header):
+- harness\run.py: 2026-11-28 12:32:43Z
+- harness\chaos_stats.py: 12:32:49Z
+- harness\test_harness.py: 12:35:44Z (the finding's "14:35:44" is SAST, UTC+2)
+- harness\unit_tests.log header: "run at 2026-11-28T12:37:38Z on code hash 95257243e36843bd..."
+- harness\unit_tests.log file mtime: 12:38:32Z
+
+The log run (12:37:38Z) started after the last edit to test_harness.py (12:35:44Z) and after run.py and chaos_stats.py. So the log was produced from the current test file. The log header hash 95257243e36843bd... matches the code hash the brief names.
+
+Reproduction: copied harness\*.py to council\scratch-CL2-v1\ and ran `C:\MarbleGp\tools\python312\python.exe -I -B test_harness.py` in the foreground. Result: Ran 59 tests, OK, exit code 0. The process exited; no background process left. Output in council\scratch-CL2-v1\rerun.err.
+
+What holds: the 59-test count and the 31 run-control count match. The rerun gives 59 of 59.
+
+Residual, not a defect in the claim: the proposed fix asks for a new log inside harness\. The existing log already matches the current file. A fresh log is harmless if the operator wants one dated after the last edit, but the claim itself is supported.
+
+Not checked: the content of unit tests against the brief's gates; the code-hash recomputation (I did not recompute the SHA-256 over the code files); Check 12 "UNSUPPORTED" status; the results\ folder (not opened); the controls.

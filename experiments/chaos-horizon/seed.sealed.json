@@ -1,0 +1,361 @@
+{
+  "coverage": {
+    "elements": 4,
+    "extraction_counts": [
+      {
+        "findings": {
+          "found": 0,
+          "retained": 0
+        },
+        "invariants": {
+          "found": 2,
+          "retained": 2
+        },
+        "numbers": {
+          "found": 2,
+          "retained": 2
+        },
+        "state": {
+          "found": 2,
+          "retained": 2
+        }
+      },
+      {
+        "findings": {
+          "found": 0,
+          "retained": 0
+        },
+        "invariants": {
+          "found": 2,
+          "retained": 2
+        },
+        "numbers": {
+          "found": 0,
+          "retained": 0
+        },
+        "state": {
+          "found": 1,
+          "retained": 1
+        }
+      },
+      {
+        "findings": {
+          "found": 0,
+          "retained": 0
+        },
+        "invariants": {
+          "found": 2,
+          "retained": 2
+        },
+        "numbers": {
+          "found": 0,
+          "retained": 0
+        },
+        "state": {
+          "found": 0,
+          "retained": 0
+        }
+      },
+      {
+        "findings": {
+          "found": 0,
+          "retained": 0
+        },
+        "invariants": {
+          "found": 1,
+          "retained": 1
+        },
+        "numbers": {
+          "found": 0,
+          "retained": 0
+        },
+        "state": {
+          "found": 0,
+          "retained": 0
+        }
+      }
+    ],
+    "lines_scanned": 53,
+    "sections_found": 4,
+    "sections_represented": 4
+  },
+  "direction": "author_declared_seed",
+  "effective_depth": 1,
+  "mechanical_checks": {
+    "candidate_findings": [],
+    "checks": [
+      {
+        "detail": "The author supplied 1–7 elements; no semantic completeness is asserted.",
+        "id": "recount",
+        "status": "passed"
+      },
+      {
+        "detail": "No general arithmetic identity parser is implemented.",
+        "id": "sums_identities",
+        "status": "not_run"
+      },
+      {
+        "detail": "Unit fields are carried as declared; dimensional consistency is not checked.",
+        "id": "units",
+        "status": "partial"
+      },
+      {
+        "detail": "Assertions in authored cards are not evaluated by this command.",
+        "id": "positivity_monotonicity",
+        "status": "not_run"
+      },
+      {
+        "detail": "Assertions in authored cards are not evaluated by this command.",
+        "id": "breakers",
+        "status": "not_run"
+      },
+      {
+        "detail": "Examples are not evaluated against arbitrary schemas.",
+        "id": "examples_vs_caps",
+        "status": "not_run"
+      },
+      {
+        "detail": "Domain extrema and clamp reachability are not inferred.",
+        "id": "reachability",
+        "status": "not_run"
+      },
+      {
+        "detail": "This tool's process, input and output bounds are enforced; artifact budgets are not checked.",
+        "id": "budgets",
+        "status": "partial"
+      },
+      {
+        "detail": "General branch boundaries are not executed.",
+        "id": "boundaries",
+        "status": "not_run"
+      },
+      {
+        "detail": "Producer and consumer contracts are not compared automatically.",
+        "id": "seams",
+        "status": "not_run"
+      },
+      {
+        "detail": "File wiring and dependency order are not verified.",
+        "id": "homes_build_order",
+        "status": "not_run"
+      },
+      {
+        "detail": "Declared numbers are finite; arbitrary code and precision are not checked.",
+        "id": "numeric_width",
+        "status": "partial"
+      },
+      {
+        "detail": "Assertions in authored cards are not evaluated by this command.",
+        "id": "evidence",
+        "status": "not_run"
+      }
+    ],
+    "unexecuted_or_partial": [
+      "sums_identities",
+      "units",
+      "positivity_monotonicity",
+      "breakers",
+      "examples_vs_caps",
+      "reachability",
+      "budgets",
+      "boundaries",
+      "seams",
+      "homes_build_order",
+      "numeric_width",
+      "evidence"
+    ]
+  },
+  "process_tree": {
+    "children": [],
+    "content_crc32": "0xD0C33ED5",
+    "content_sha256": "285de5cae33ba9389d188c5b238d24a124b277f3e551e8bf0d035211f8118546",
+    "parent_pid": 30856,
+    "pid": 16132
+  },
+  "r0": {
+    "element_count": 4,
+    "falsifiable_test": "The harness is wrong if any learner beats the exact Bayes ceiling by more than 4 SE on held-out data, if a negative control leaves 50 % +- 3 SE, or if a harness label disagrees with direct 400-bit iteration.",
+    "purpose_candidate": {
+      "line": null,
+      "status": "author_declared_unverified",
+      "text": "Measure how many steps ahead each learner predicts the logistic map 4x(1-x), against the exact information ceiling for the input precision.",
+      "truncated": false
+    }
+  },
+  "r1": [
+    {
+      "grouped_sections": 1,
+      "id": "E1",
+      "noun_verb": "map shifts bits",
+      "r2_card": {
+        "invariants": [
+          {
+            "anchor_check": "not_evaluated",
+            "line": null,
+            "statement": "label(k) = 1 iff bit k+1 of phi differs from bit k+2 of phi",
+            "truncated": false,
+            "why": "labels follow real dynamics"
+          },
+          {
+            "anchor_check": "not_evaluated",
+            "line": null,
+            "statement": "no x_hat cell appears in two splits",
+            "truncated": false,
+            "why": "no shared inputs"
+          }
+        ],
+        "numbers": [
+          {
+            "line": null,
+            "raw": "24",
+            "unit": "bits",
+            "value": 24
+          },
+          {
+            "line": null,
+            "raw": "300",
+            "unit": "bits",
+            "value": 300
+          }
+        ],
+        "operators": [
+          {
+            "inputs": [
+              "x"
+            ],
+            "name": "step",
+            "outputs": [
+              "x"
+            ],
+            "status": "author_declared_unverified"
+          },
+          {
+            "inputs": [
+              "x"
+            ],
+            "name": "round",
+            "outputs": [
+              "x_hat"
+            ],
+            "status": "author_declared_unverified"
+          }
+        ],
+        "state": [
+          {
+            "line": null,
+            "name": "phi",
+            "range": "0 to 0.5",
+            "status": "author_declared_unverified",
+            "unit": null
+          },
+          {
+            "line": null,
+            "name": "x_hat",
+            "range": "0 to 1",
+            "status": "author_declared_unverified",
+            "unit": null
+          }
+        ]
+      },
+      "source_range": null,
+      "title": "Orbit generator"
+    },
+    {
+      "grouped_sections": 1,
+      "id": "E2",
+      "noun_verb": "interval bounds accuracy",
+      "r2_card": {
+        "invariants": [
+          {
+            "anchor_check": "not_evaluated",
+            "line": null,
+            "statement": "Bayes accuracy depends only on k - b",
+            "truncated": false,
+            "why": "ceiling scales with precision"
+          },
+          {
+            "anchor_check": "not_evaluated",
+            "line": null,
+            "statement": "Bayes accuracy is 50.00 % at k = b + 20",
+            "truncated": false,
+            "why": "information runs out"
+          }
+        ],
+        "numbers": [],
+        "operators": [],
+        "state": [
+          {
+            "line": null,
+            "name": "bayes_acc",
+            "range": "50 to 100",
+            "status": "author_declared_unverified",
+            "unit": "%"
+          }
+        ]
+      },
+      "source_range": null,
+      "title": "Bayes ceiling"
+    },
+    {
+      "grouped_sections": 1,
+      "id": "E3",
+      "noun_verb": "models predict labels",
+      "r2_card": {
+        "invariants": [
+          {
+            "anchor_check": "not_evaluated",
+            "line": null,
+            "statement": "no learner exceeds the Bayes ceiling by more than 4 SE on held-out data",
+            "truncated": false,
+            "why": "ceiling bounds every learner"
+          },
+          {
+            "anchor_check": "not_evaluated",
+            "line": null,
+            "statement": "learners see only x_hat and training labels",
+            "truncated": false,
+            "why": "no hidden information"
+          }
+        ],
+        "numbers": [],
+        "operators": [],
+        "state": []
+      },
+      "source_range": null,
+      "title": "Learners"
+    },
+    {
+      "grouped_sections": 1,
+      "id": "E4",
+      "noun_verb": "rule finds cliff",
+      "r2_card": {
+        "invariants": [
+          {
+            "anchor_check": "not_evaluated",
+            "line": null,
+            "statement": "cliff = first of two consecutive rungs not significant at two-sided p < 1e-4",
+            "truncated": false,
+            "why": "detect loss of signal"
+          }
+        ],
+        "numbers": [],
+        "operators": [],
+        "state": []
+      },
+      "source_range": null,
+      "title": "Stop rule"
+    }
+  ],
+  "schema": "fidelity-fractal-seed-v1",
+  "source": {
+    "bytes": 2196,
+    "kind": "authored_card",
+    "sha256": "93b5c98dc7b3539c32045ef4eb8218eb6781e8ae1b72da1743d3092bb15fd6f9"
+  },
+  "seal": {
+    "seed_sha256": "22b43e84ab23ca19686157ac999c9cc25474ff41f90fdebb2f4a8b3af284a476",
+    "seed_crc32": "0x37E0C1E9",
+    "scope": "schema, r0, r1, source, coverage and model_proposal when present; not authentication"
+  },
+  "root_pid": 30856
+}

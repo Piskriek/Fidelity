@@ -1,0 +1,52 @@
+{
+  "b": 24,
+  "seed": 20261128,
+  "learners": [
+    "A1_lookup",
+    "A2_logistic",
+    "B_mlp",
+    "C1_regrow",
+    "C2_curriculum"
+  ],
+  "k_range": [
+    0,
+    34
+  ],
+  "n_tests": 221,
+  "alpha": 9.049773755656108e-05,
+  "control_checks": 11,
+  "shuffle_ks": [
+    16
+  ],
+  "code_sha256": "cab78e9ff832b98bfe272769ec51eddd6f376494b2c602910636615bb7c08ba8",
+  "data_sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b",
+  "widths": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "rates": [
+    0.001,
+    0.003,
+    0.01
+  ],
+  "adam_steps_per_fit": 4000,
+  "batch": 256,
+  "mlp": "1 hidden layer, tanh, Adam, BCE (B, C2) / MSE (C1), input 2x-1, seeded init",
+  "a1_bits_range": [
+    4,
+    24
+  ],
+  "a2": "logistic on 2x-1, L-BFGS max 200 iterations, strong Wolfe",
+  "c1": "regression of 4x(1-x) on x_hat, float64, chosen once on validation MSE, applied k times with clip",
+  "c2": "B's MLP, width chosen at k = 0, warm start from k - 1, rate chosen per k",
+  "verdict_rule": "Candidate vs plain baseline B on held-out cliffs [proposal; single seed]: KEEP if the candidate's cliff is at\n    least 2 rungs later than B's, PRUNE if it is not later at all, INCONCLUSIVE if 1 rung later (inside the +-1 spread\n    a perfect model's cliff shows) or if either is censored.",
+  "threads": 1,
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "torch": "2.5.1+cpu",
+  "mpmath": "1.3.0",
+  "data_file": "data_b24_s20261128.npz",
+  "written_utc": "2026-11-28T09:16:42Z"
+}

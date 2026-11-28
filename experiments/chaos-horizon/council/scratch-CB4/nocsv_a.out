@@ -1,0 +1,33 @@
+C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.316, "fit_s": 6.8, "candidates": 12, "compute_steps": 48000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   A2_logistic    acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   B_mlp          acc=0.4990 bayes=1.0000 p=6.05e-01 quiet wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.4990 bayes=1.0000 p=6.05e-01 quiet wall=0s
+paused after rung 0 (budget 0.0001 min); rerun the ladder phase to continue
+PAUSE_A {
+ "run_status": "paused",
+ "run_phase": "ladder",
+ "run_reason": "--max-minutes 0.0001 reached; resumable",
+ "run_pid": 4016,
+ "csv_rows": 6,
+ "dup_keys": 0,
+ "bayes_rows": 1,
+ "max_k_per_model": {
+  "A1_lookup": 0,
+  "A2_logistic": 0,
+  "B_mlp": 0,
+  "Bayes": 0,
+  "C1_regrow": 0,
+  "C2_curriculum": 0
+ },
+ "lock_present": false,
+ "c2_files": 1,
+ "calls": {
+  "sc": 2,
+  "c1": 1
+ }
+}
+PAUSE_A
+   commands.log tail:
+   (no commands.log)

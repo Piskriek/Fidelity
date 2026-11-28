@@ -1,0 +1,32 @@
+{
+  "k": 1,
+  "shuffles": 200,
+  "val_base_rate": 0.50146484375,
+  "train_excess_ones": 274,
+  "variants": {
+    "base_above_half": {
+      "train_base_rate": 0.5010452270507812,
+      "mean": 0.5767721557617187,
+      "min": 0.50146484375,
+      "max": 0.7474365234375,
+      "share_above_half": 1.0,
+      "constant_majority_acc": 0.50146484375
+    },
+    "base_below_half": {
+      "train_base_rate": 0.4969482421875,
+      "mean": 0.47409255981445314,
+      "min": 0.258331298828125,
+      "max": 0.49853515625,
+      "share_above_half": 0.0,
+      "constant_majority_acc": 0.49853515625
+    },
+    "base_above_half_more": {
+      "train_base_rate": 0.5040969848632812,
+      "mean": 0.5082225036621094,
+      "min": 0.50146484375,
+      "max": 0.738037109375,
+      "share_above_half": 1.0,
+      "constant_majority_acc": 0.50146484375
+    }
+  }
+}

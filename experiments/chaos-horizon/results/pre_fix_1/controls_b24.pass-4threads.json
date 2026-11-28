@@ -1,0 +1,106 @@
+{
+  "b": 24,
+  "seed": 20261128,
+  "split": "val",
+  "se": 0.002833783495544775,
+  "band": "0.5 +- 3 SE = +-0.00850",
+  "settings": {
+    "A1_bits": 22,
+    "mlp_width": 64,
+    "mlp_rate": 0.003,
+    "steps": 4000,
+    "note": "fixed settings; no selection on validation for controls"
+  },
+  "rows": [
+    {
+      "control": "shuffle",
+      "learner": "A1_lookup",
+      "k": 16,
+      "acc": 0.49985,
+      "z": -0.05,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "A2_logistic",
+      "k": 16,
+      "acc": 0.50122,
+      "z": 0.43,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "B_mlp",
+      "k": 16,
+      "acc": 0.495,
+      "z": -1.77,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "C2_curriculum",
+      "k": 16,
+      "acc": 0.49878,
+      "z": -0.43,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "C1_regrow",
+      "k": 16,
+      "acc": 0.50122,
+      "z": 0.43,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "A1_lookup",
+      "k": 44,
+      "acc": 0.49976,
+      "z": -0.09,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "A2_logistic",
+      "k": 44,
+      "acc": 0.50092,
+      "z": 0.32,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "B_mlp",
+      "k": 44,
+      "acc": 0.49792,
+      "z": -0.73,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "C2_curriculum",
+      "k": 44,
+      "acc": 0.5004,
+      "z": 0.14,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "C1_regrow",
+      "k": 44,
+      "acc": 0.49854,
+      "z": -0.52,
+      "ok": true
+    },
+    {
+      "control": "memoriser",
+      "learner": "memoriser",
+      "k": 10,
+      "acc": 0.50253,
+      "z": 0.89,
+      "ok": true
+    }
+  ],
+  "all_pass": true,
+  "finished_utc": "2026-11-28T07:50:41Z"
+}

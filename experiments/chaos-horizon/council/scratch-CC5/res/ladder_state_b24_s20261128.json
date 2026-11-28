@@ -1,0 +1,52 @@
+{
+  "next_k": 31,
+  "consecutive": {
+    "A1_lookup": 2,
+    "A2_logistic": 2,
+    "B_mlp": 2,
+    "C1_regrow": 2,
+    "C2_curriculum": 2
+  },
+  "first_quiet": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 5,
+    "C1_regrow": 1,
+    "C2_curriculum": 5
+  },
+  "cliff": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 5,
+    "C1_regrow": 1,
+    "C2_curriculum": 5
+  },
+  "anti": {
+    "A1_lookup": [],
+    "A2_logistic": [
+      2
+    ],
+    "B_mlp": [
+      2
+    ],
+    "C1_regrow": [],
+    "C2_curriculum": [
+      4
+    ]
+  },
+  "c2_width": 16,
+  "c2_compute_steps": 28000,
+  "c1": {
+    "width": 16,
+    "lr": 0.01,
+    "val_rmse": 0.1,
+    "fit_s": 5.0,
+    "candidates": 1,
+    "compute_steps": 4000
+  },
+  "n_tests": 221,
+  "alpha": 9.049773755656108e-05,
+  "bayes_cliff": 29,
+  "bayes_consecutive": 2,
+  "bayes_first_quiet": 29
+}

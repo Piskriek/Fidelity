@@ -1,0 +1,7 @@
+rows A: 72 rows B: 72 duplicate (model,k) in A: {} in B: {}
+metrics identical (minus wall_s, peak_mb): True
+cliffs identical: True
+cliffs A: {"A1_lookup": 21, "A2_logistic": 3, "B_mlp": 1, "C1_regrow": 1, "C2_curriculum": 5}
+cliffs B: {"A1_lookup": 21, "A2_logistic": 3, "B_mlp": 1, "C1_regrow": 1, "C2_curriculum": 5}
+ledger events A: Counter({'gates': 1, 'controls': 1, 'ladder': 1})
+ledger events B: Counter({'gates': 1, 'controls': 1, 'archive': 1, 'ladder': 1})

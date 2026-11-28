@@ -1,0 +1,5 @@
+DRIVER argv: ['--phase', 'ladder'] code: 737b7fc7982c7fbf
+HALTED in ladder: the harness code changed since the controls ran
+next step: rerun --phase all --fresh --shuffle-k <same k set> (the old ladder, if any, is archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+DRIVER EXIT 2

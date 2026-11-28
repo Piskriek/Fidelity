@@ -1,0 +1,3 @@
+MODE normal ARGV ['run.py', '--phase', 'ladder', '--fresh'] RESULTS C:\Fidelity\experiments\chaos-horizon\council\scratch-CF4\results
+--fresh has no effect with --phase ladder; use --phase all --fresh to start over (old files are archived); nothing was changed
+EXIT 2

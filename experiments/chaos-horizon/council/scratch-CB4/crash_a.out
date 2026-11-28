@@ -1,0 +1,39 @@
+C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.316, "fit_s": 6.7, "candidates": 12, "compute_steps": 48000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   A2_logistic    acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   B_mlp          acc=0.4990 bayes=1.0000 p=6.05e-01 quiet wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.4990 bayes=1.0000 p=6.05e-01 quiet wall=0s
+k=1   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=1   A2_logistic    acc=0.4970 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   B_mlp          acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   C1_regrow      acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=2   A1_lookup      acc=0.9998 bayes=1.0000 p=0.00e+00 signal wall=1s
+CRASH_A: raised: injected crash in A2_logistic at k=2
+CRASH_A {
+ "run_status": "crashed",
+ "run_phase": "ladder",
+ "run_reason": "RuntimeError: injected crash in A2_logistic at k=2",
+ "run_pid": 30896,
+ "csv_rows": 14,
+ "dup_keys": 0,
+ "bayes_rows": 3,
+ "max_k_per_model": {
+  "A1_lookup": 2,
+  "A2_logistic": 1,
+  "B_mlp": 1,
+  "Bayes": 2,
+  "C1_regrow": 1,
+  "C2_curriculum": 1
+ },
+ "lock_present": false,
+ "c2_files": 2,
+ "calls": {
+  "sc": 4,
+  "c1": 1
+ }
+}
+CRASH_A
+   commands.log tail:
+   2026-11-28T08:24:44Z  C:\MarbleGp\tools\python312\python.exe run.py --phase ladder --b 24 --seed 20261128  (flags: -I=1 -B=1)

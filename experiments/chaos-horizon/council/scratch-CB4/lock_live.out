@@ -1,0 +1,2 @@
+another run (pid 11644) holds C:/Fidelity/experiments/chaos-horizon/council/scratch-CB4\r_lock\lock_b24_s20261128.json; refusing to start
+LOCK_LIVE: SystemExit code 3 | lock still present: True

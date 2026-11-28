@@ -1,0 +1,5 @@
+driver argv: ['run.py', '--phase', 'all', '--b', '24', '--seed', '20261128', '--shuffle-k', '8,12,16,20'] sleep: 0.0 pid: 22920
+HALTED in ladder: the controls changed since this ladder started (control count or shuffle k)
+next step: to start over with the new controls: --phase all --fresh --shuffle-k <k set> (the old ladder is archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+EXIT_CODE 2

@@ -1,0 +1,86 @@
+{
+  "b": 24,
+  "seed": 20261128,
+  "learner": "A2_logistic",
+  "shuffles_per_k": 200,
+  "band": 0.008501350486634324,
+  "rows": [
+    {
+      "k": 1,
+      "train_base_rate": 0.5010452270507812,
+      "val_base_rate": 0.50146484375,
+      "mean": 0.5767721557617187,
+      "sd": 0.0806244235430095,
+      "share_above_half": 1.0,
+      "share_outside_band": 0.525,
+      "max_abs_z": 87.31666474397758,
+      "seconds": 21.8
+    },
+    {
+      "k": 2,
+      "train_base_rate": 0.5000381469726562,
+      "val_base_rate": 0.499969482421875,
+      "mean": 0.4826838684082031,
+      "sd": 0.022103407670532163,
+      "share_above_half": 0.03,
+      "share_outside_band": 0.55,
+      "max_abs_z": 39.69526717393949,
+      "seconds": 16.0
+    },
+    {
+      "k": 4,
+      "train_base_rate": 0.501312255859375,
+      "val_base_rate": 0.50811767578125,
+      "mean": 0.5073297119140625,
+      "sd": 0.012519513467066668,
+      "share_above_half": 0.8,
+      "share_outside_band": 0.375,
+      "max_abs_z": 12.987653882737662,
+      "seconds": 17.5
+    },
+    {
+      "k": 8,
+      "train_base_rate": 0.4994964599609375,
+      "val_base_rate": 0.501678466796875,
+      "mean": 0.4982318115234375,
+      "sd": 0.002731759736928893,
+      "share_above_half": 0.255,
+      "share_outside_band": 0.0,
+      "max_abs_z": 2.4769157487808147,
+      "seconds": 17.3
+    },
+    {
+      "k": 12,
+      "train_base_rate": 0.5009002685546875,
+      "val_base_rate": 0.49786376953125,
+      "mean": 0.4982002258300781,
+      "sd": 0.003005163280250684,
+      "share_above_half": 0.295,
+      "share_outside_band": 0.0,
+      "max_abs_z": 2.756914920382124,
+      "seconds": 15.6
+    },
+    {
+      "k": 16,
+      "train_base_rate": 0.5011444091796875,
+      "val_base_rate": 0.501220703125,
+      "mean": 0.5021476745605469,
+      "sd": 0.0031251726951936434,
+      "share_above_half": 0.79,
+      "share_outside_band": 0.02,
+      "max_abs_z": 3.079990887614404,
+      "seconds": 16.1
+    },
+    {
+      "k": 20,
+      "train_base_rate": 0.49962615966796875,
+      "val_base_rate": 0.50201416015625,
+      "mean": 0.49990020751953124,
+      "sd": 0.0016344175079800844,
+      "share_above_half": 0.405,
+      "share_outside_band": 0.0,
+      "max_abs_z": 1.1415350842207233,
+      "seconds": 15.3
+    }
+  ]
+}

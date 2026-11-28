@@ -1,0 +1,865 @@
+{
+  "workflow_run": "wf_db0b6f4e-2cc",
+  "task": "wzjesuv2x",
+  "note": "copied by the lead session from the workflow's own result",
+  "summary": [
+    {
+      "reader": "CI1",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI1-claims.md",
+      "raw": 5,
+      "hm": [
+        1
+      ],
+      "surviving_both_refuters": []
+    },
+    {
+      "reader": "CI2",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI2-dataflow.md",
+      "raw": 10,
+      "hm": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "surviving_both_refuters": [
+        1,
+        2
+      ]
+    },
+    {
+      "reader": "CI3",
+      "failed": false,
+      "report_path": "C:/Fidelity/experiments/chaos-horizon/council/CI3-consistency.md",
+      "raw": 4,
+      "hm": [],
+      "surviving_both_refuters": []
+    },
+    {
+      "reader": "CI4",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI4-process.md",
+      "raw": 11,
+      "hm": [
+        1,
+        2,
+        3
+      ],
+      "surviving_both_refuters": [
+        1,
+        2
+      ]
+    },
+    {
+      "reader": "CI5",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI5-live.md",
+      "raw": 5,
+      "hm": [
+        1,
+        2,
+        3
+      ],
+      "surviving_both_refuters": [
+        2,
+        3
+      ]
+    },
+    {
+      "reader": "CI6",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI6-diff.md",
+      "raw": 7,
+      "hm": [
+        1
+      ],
+      "surviving_both_refuters": []
+    }
+  ],
+  "detail": [
+    {
+      "reader": "CI1",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI1-claims.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "185-188",
+          "finding": "The shuffle sweep is described as run 'at the final settings', but nothing records that. The sweep file has no code hash and its ledger row is 08:25:19Z, before seeded init (09:19Z) and before code hash 1bd6 (10:22Z). The k=16 '2%' figure feeds the owner's k choice (§10).",
+          "evidence": "results\\shuffle_sweep_b24.json has no code hash; results\\results_ledger.jsonl diagnostic row at 08:25:19Z; results\\determinism_probe2.log started 09:19:49Z. Logistic is probably unaffected because L-BFGS was deterministic in determinism_probe3 [inference].",
+          "fix": "Relabel as 'earlier code, no hash recorded', or rerun the logistic sweep at code 1bd6 (about 2 minutes) and cite that file."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "176-177",
+          "finding": "'k = 8 and k = 12 had no shuffle outside the band' is stated generally, but only the logistic learner was swept at those k. §10 corrects this; the §4 sentence does not.",
+          "evidence": "results\\shuffle_sweep_b24.json rows k=8 and k=12 (200 logistic shuffles each, share_outside_band 0.0); BRIEF §10.",
+          "fix": "Say 'logistic: 0 of 200 at k = 8 and 12; other learners not run'."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "368-369",
+          "finding": "'Every reader's report is on disk in council\\reports\\<ID>.md' is not true for CH4. Its report is council\\CH4-live.md and reports\\ has no CH4.md.",
+          "evidence": "council\\reports listing shows CH1-CH3 only; council\\disposition.md:218 names CH4-live.md.",
+          "fix": "Copy CH4-live.md to reports\\CH4.md, or amend the sentence."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "302-308 and 418",
+          "finding": "'Nothing is deleted' and 'no result can be erased' hold for result records (prepare and controls archive before rewriting), but state files are overwritten in place by write_json (os.replace) and the run record is rewritten by run_state. Only a copy of the run record is archived, and only in archive().",
+          "evidence": "harness\\run.py:147-153 (write_json, os.replace), :240-250 (run_state), :454 and :559 (archive before rewrite), :297-312 (archive).",
+          "fix": "Say 'result records' and name the state files that are overwritten (ladder_state each rung, run record)."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "§5a determinism row",
+          "finding": "'I first blamed threads, wrongly' rests on probe 2, which is seeded. The unseeded probe 1 gave 0.000e+00 at 1 thread, and the brief does not explain why. The claim is labelled inference, so this is hardening only.",
+          "evidence": "results\\determinism_probe.log; harness\\probe_determinism.py (unseeded make_mlp); harness\\chaos_models.py:123-128.",
+          "fix": "Add one sentence explaining the 1-thread probe-1 result."
+        }
+      ],
+      "holds": [
+        "Code hash 1bd6693cb21147da... recomputed from the five CODE_FILES equals the run record, gates JSON and ledger row at 10:29:24Z; no harness file is newer than 10:23Z.",
+        "No controls or ladder has run: no controls_b24 file in results and no controls PASS row with code 1bd6.",
+        "43 unit tests OK; 16 RunControl tests (test_harness.py:256-571); the pass-8 tests named in §11 (edited k set, edited alpha, killed/late finish, torn state) show ok in unit_tests.log.",
+        "Sealed controls (run.py:192-198, refusals :673 and :1030, seal :633-634) and frozen block (:704-745) match §6-§7; N = 236 and alpha 8.47e-5; one-k N = 221, alpha 9.05e-5.",
+        "Killed row (run.py:1062-1072) and late-finish DONE row (:961-975) match §7; torn-record halt is exit 2 (:257-264).",
+        "Binomial line recomputed: deviation 504 at 8.47e-5 and 502 at 9.05e-5, as stated.",
+        "Gate values match gates JSON (1,000 samples / 45,000 checks / 0 mismatches; 1,403 near cases, 10 recomputed; max |z| 2.059/2.865/2.843; gate 4b z 0.36).",
+        "BRIEF §3 Bayes table matches gate0\\bayes_exact.log at b = 24 to 0.01 pt; b = 16 within 0.12 pt.",
+        "Shuffle figures match shuffle_sweep_b24.json, shuffle_null_b24.json (B 59.0%, C1 52.1%, C2 52.9%) and shuffle_mechanism2_b24.json; halted-run values match the ledger.",
+        "Determinism and cross-process ranges match the probe logs; CA5 planted-leak figures match council\\reports\\CA5.md; G11 (1 fail of 28) and G12 (depth 2,000 parses, 3,000 raises) match gate0 logs; ledger has 21 logged_afterwards rows, none with code hash; the 7% clean-halt figure (6.8%) is arithmetically right."
+      ],
+      "not_checked": [
+        "B4 and A4 simulations compared with their reports only, not re-run.",
+        "Laptop and GitHub facts (G1-G10), fidelity_fractal.py line references, and the Codex diff claims.",
+        "disposition.md pass counts, the pass-8 'two Highs' wording, and owner quotes (other lenses).",
+        "pass9_diff.txt content; shuffle_null2 thread and lookup settings (not recorded in its JSON).",
+        "Wall-time and peak_mb claims; the 'two passing runs lost files' claim was checked only against commands.log and the ledger.",
+        "Whether a failed gate writes a halt row (no failed gate in the ledger); D: locks; no live test run."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is TRUE of the current files. (1) results/shuffle_sweep_b24.json has only the keys b, seed, learner, shuffles_per_k, band and rows. It has no code hash, no data hash and no settings record. (2) The sweep's ledger row is results_ledger.jsonl line 10, utc 2026-11-28T08:25:19Z, event \"diagnostic\", with no code_sha256 field. The file's local mtime 10:25 at UTC+2 agrees with 08:25Z. (3) Ledger rows carry code hashes only from 09:10Z on (181f4e at 09:27Z, then 6c10, de06, 2c8d, 8520, and 1bd6 at 10:29:10Z on line 33). So the sweep predates every hashed code state. (4) results/determinism_probe2.log line 1 says \"started 2026-11-28T09:19:49Z\", as the finding says. (5) BRIEF.md:187 says \"at the final settings\". The sweep script harness/probe_shuffle_sweep.py docstring says \"final control settings\", but it runs at 08:25Z, before the harness was changed again. harness/chaos_models.py has mtime 10:50 at UTC+2, i.e. 08:50Z, after the sweep, so the code the sweep ran against is not the frozen code. (6) The sweep does not replay the control's shuffle. probe_shuffle_sweep.py uses default_rng(s) for s=1..200, while run.py:586-588 uses default_rng([seed,3,k]) and a separate target shuffle with [seed,4,k]. So the 2% at k=16 (results/shuffle_sweep_b24.json, row k=16, share_outside_band 0.02) is a different set of 200 draws from the control's. The reader did not note this, and it strengthens the provenance concern. The owner's k set (ledger line 22, 09:29:06Z, code 181f4e) was chosen after this evidence. The claim that logistic is unaffected by later edits is not verified; the pass-9 diff has no Logistic hunk, but earlier diffs are not on disk. Minor timing nit: the reader's \"1bd6 (10:22Z)\" is not the first ledger row for 1bd6, which is 10:29:10Z; the 10:22Z matches the run.py and chaos_stats.py mtimes. Medium holds: it is an evidence-provenance gap behind an owner decision, and the sweep numbers themselves match the file exactly (52.5, 55, 37.5, 0, 0, 2, 0 percent).",
+            "checked": "Opened BRIEF.md lines 175-198 (claim at 185-188). Read results/shuffle_sweep_b24.json (all keys, all rows) and results/shuffle_sweep_b24.log. Read results/results_ledger.jsonl via grep for utc/event/code_sha256 (lines 2-34; line 10 = sweep diagnostic row 08:25:19Z; line 22 = owner_decision 09:29:06Z; line 33 = first 1bd6 row 10:29:10Z). Read results/determinism_probe2.log line 1 (started 09:19:49Z). Read harness/probe_shuffle_sweep.py (full script: docstring, K_LIST, shuffle RNG default_rng(s), output path). Read harness/chaos_models.py lines 90-115 (Logistic.fit). Read harness/run.py lines 578-600 (control shuffle RNG [seed,3,k] and [seed,4,k]) and grep of run.py for code_sha256 use. Grepped council/pass9_diff.txt for Logistic/LBFGS/seed hunks (none in Logistic). Grepped council/disposition.md line 63 (sweep at 10:25 SAST) and line 96 (CB1). File mtimes from ls of harness/ and results/. Did not open any .jsonl session transcript. No scratch reproduction, no process started, no write to harness\\ or results\\, no report file written (the system rule against report files overrides the task's request for one)."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Refuted as Medium; by the rule the finding is a provenance and wording defect (Low). The facts are right, but the harm is bounded.\n\nConfirmed facts:\n- The brief claims the sweep ran \"at the final settings\" (BRIEF.md:186-188). The sweep's own docstring says \"final control settings\" (harness\\probe_shuffle_sweep.py:4).\n- results\\shuffle_sweep_b24.json has no code hash. Its mtime is 10:25:19 SAST, which is 08:25:19Z and matches the ledger row (results\\results_ledger.jsonl:10).\n- The sweep script was last edited at 08:23Z. Code hash 1bd6 was recorded at 10:29:26Z (results\\commands.log:39), and the code hash in the gates file is 1bd6 (results\\gates_b24_s20261128.json:4).\n- The reader missed one thing: harness\\chaos_models.py (class Logistic, lines 94-120, the learner the sweep uses) was modified at 08:50Z, after the sweep. Its content before that edit is not on disk. council\\pass9_diff.txt covers only pass-8 to current and lists run.py, chaos_stats.py and test_harness.py, not chaos_models.py. Logistic's data path (chaos_data.labels, chaos_data.py:59) is also absent from the pass-9 diff. The pass-7 and pass-8 hashes (8520..., 10:00Z; 1bd6..., 10:29Z) show code changed between the sweep and now.\n- The disposition log (council\\disposition.md:63) gives the sweep time as \"10:25\" with no zone, which is SAST, not UTC. Minor, but it is the same ambiguity.\n\nWhy Low, not Medium:\n- The sweep is a diagnostic. No row in the final gates, controls or ladder records depends on its numbers. The controls and ladder have not run on 1bd6 yet.\n- The k set is validated at 1bd6 by the real controls run, which checks each k against the band. A bad k causes a visible halt (archived, not silent). It does not produce a wrong pass.\n- The owner's k choice (BRIEF §10) was made partly on sweep numbers whose code is unverifiable. That is a wording and provenance problem. The claim \"at the final settings\" is unsupported and should be relabelled.\n- The suggested fix (relabel, or rerun logistic at 1bd6 for about 2 minutes) is cheap and correct.\n\nChecked: BRIEF.md:170-201 read. BRIEF.md:203-209 read. results\\shuffle_sweep_b24.json (head). harness\\probe_shuffle_sweep.py:1-28. council\\pass9_diff.txt hunk headers and the chaos_stats.py hunk (lines 395-407). harness\\chaos_models.py:94-120. harness\\chaos_data.py:59-66. harness\\run.py:374-376. results\\results_ledger.jsonl lines 2-34 (grep). results\\commands.log:5, 18, 30-39. council\\disposition.md lines 55-112 (grep). File mtimes for sweep, script, chaos_models, shuffle_mechanism2. No files written, no processes started, no git, no network, no D: access.\n\nNot checked: the actual diff of chaos_models.py from 08:50Z (no prior copy located); whether Logistic output changed; whether the sweep reproduces at 1bd6 (not rerun); earlier council reports (council\\reports\\) beyond the disposition grep; the full unit-test log; the §10 wording in BRIEF.md beyond line 209.",
+            "checked": "Opened/read: C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:170-209; results\\shuffle_sweep_b24.json (lines 1-60); harness\\probe_shuffle_sweep.py:1-30 and 25-45; council\\pass9_diff.txt (hunk index via grep lines 1-410; hunks at 44-60, 95-120, 395-407); harness\\chaos_models.py:94-120; harness\\chaos_data.py:59-66; harness\\run.py:374-376 and 561-562; results\\results_ledger.jsonl (grep for shuffle, code_sha256, 1bd6; lines 2-34); results\\commands.log lines 5, 18, 30-39; council\\disposition.md (grep for logistic/chaos_models/sweep, lines 55-112); results\\gates_b24_s20261128.json (grep for code_sha256); results\\run_b24_s20261128.json (grep). File mtimes via ls -l --time-style=full-iso for shuffle_sweep_b24.json, shuffle_mechanism2_b24.json, probe_shuffle_sweep.py, chaos_models.py. Ran no Python, no processes, no writes."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CI2",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI2-dataflow.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "High",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "961-974, reached from 685-689",
+          "finding": "finish_late accepts any cliffs file whose SHA matches no DONE row and appends a new DONE row (logged_afterwards=True) from the file's current contents; an edited cliffs file is legitimized, prints 'nothing to do', exits 0, and the original row's mismatch is never flagged.",
+          "evidence": "run.py:966-967 tests only the current file's SHA; 968-971 append from the current contents; pass9_diff.txt:504-526 tests only a missing DONE row.",
+          "fix": "Require the file SHA to match the newest DONE row or halt; only append a late row when no DONE row exists, and check cliffs against ladder_state first."
+        },
+        {
+          "n": 2,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "201-208, 172-183, 192-198",
+          "finding": "ledger_append does not repair a partial last line; the next row merges onto the fragment and ledger_rows drops both. A torn controls PASS row can leave the seal permanently unrestorable (safe refusal, but a trap); a torn DONE row is re-added by finish_late.",
+          "evidence": "Writer appends json+newline with no last-byte check; current ledger ends with newline and parses (34 rows), so no fragment exists today.",
+          "fix": "Check the last byte before appending and prepend a newline if needed; make ledger_rows report unreadable lines."
+        },
+        {
+          "n": 3,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "753-787, 758-771",
+          "finding": "Resume trusts metrics_<T>.csv as is: rows of completed rungs are kept without a content or row-count check, so deleted or edited rows for k < next_k are not detected; cliffs come from ladder_state, so the CSV can diverge from the cliffs silently.",
+          "evidence": "Lines 766-767 keep any row with int(r[3]) < next_k; no hash or count check follows.",
+          "fix": "Record a SHA per completed rung (state or ledger) and halt on mismatch; halt if a completed rung has too few rows."
+        },
+        {
+          "n": 4,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "691-696, 722-728, 731-737, 780-783",
+          "finding": "Silent restart from rung 0: if ladder_state and all ladder files are gone but config_<T>.json remains, the guard does not fire (no leftovers), the config check passes, a fresh state starts at rung 0, and a second ladder_start row is appended with no halt.",
+          "evidence": "Guard at 692 requires leftovers; config check at 734 compares only the frozen block; ledger_start written at 783 without comparing earlier STARTED rows.",
+          "fix": "Halt when config_<T>.json or an earlier ladder_start row exists and the state file is missing; require --fresh."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1017, 1027, 1086-1087",
+          "finding": "--shuffle-k is accepted with --phase ladder and silently ignored, so an operator who types a different k set gets no notice that it was not applied.",
+          "evidence": "Controls block at 1027 runs only for controls/all; phases = [a.phase] at 1087.",
+          "fix": "Refuse --shuffle-k with --phase ladder (exit 2, nothing changed), as --fresh already is at 1018-1021."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1026-1046, 1074-1075, 1081-1083, 553-558",
+          "finding": "The k set and reuse decision are taken pre-lock and used under the lock; the REUSED ledger row (1075) is written before the re-check, so it can record a set no longer on the passing record. The later check at 553-558 halts, so no wrong result is produced.",
+          "evidence": "Row written at 1075 before the re-check at 1081-1083.",
+          "fix": "Write the k_set_reused row after re-reading the controls record under the lock."
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "227-237, 1064-1065",
+          "finding": "An unreadable run record returns a dict without status, so the KILLED check silently skips logging an earlier killed running process.",
+          "evidence": "load_run_record returns {'previous_record_unreadable': ...} with no status.",
+          "fix": "Log a KILLED-unknown row in that case."
+        },
+        {
+          "n": 8,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "186-198",
+          "finding": "last_ledger picks the last PASS row by file position, not by utc; the ledger is not time-ordered (backfilled rows 13-14 at 08:09Z follow row 12 at 09:10Z), so an appended older-timestamp row could become 'last'. A matching SHA is still required, so exposure is small.",
+          "evidence": "Ledger rows 12-14 checked read-only.",
+          "fix": "Select the newest PASS row by utc, or require exactly one PASS row per (b, seed, code)."
+        },
+        {
+          "n": 9,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "52, 63-65",
+          "finding": "START_CODE_HASH is computed after Python compiles run.py, leaving a millisecond window where an edit is hashed as new code while old code runs.",
+          "evidence": "Hash taken at line 52 from disk, after compile.",
+          "fix": "Hash run.py bytes read before import or record the compiled-source hash."
+        },
+        {
+          "n": 10,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "267-270, 201-208",
+          "finding": "The lock is per (b, seed) but the ledger is shared by all seeds, so concurrent seeds can append to the same file without a cross-process lock; interleaving is unlikely.",
+          "evidence": "Lock key is lock_<tag>.lck; append at 201-208 is unlocked.",
+          "fix": "Take a ledger lock around each append."
+        }
+      ],
+      "holds": [
+        "Learners receive only x_hat and labels (chaos_models.py:1-3, 32-66, 94-119, 131-149, 185-214; run.py:837-906); test cells used only in scoring (run.py:842-843, 869, 883, 907) and the Bayes ceiling (841), which is not a learner.",
+        "Selection on validation only (run.py:862-870, 877, 893-896; chaos_models.py:200-203).",
+        "Alpha and k set fixed at ladder start: frozen recomputed from the sealed controls (run.py:707-711), checked against state (712-721) and config (731-737).",
+        "Controls seal enforced at 673-677, 1030-1034, 1081-1083; detects an edit of the record alone.",
+        "Cross-run pairing: exact-tag files_for (104-111), ledger filtered by b and seed (186-188), gates and controls b/seed checks (537-541, 668-672), --b refused before writes (1013-1016).",
+        "Code and data pinned: code_unchanged at 126-134 and 924; controls code and data checked at 678 and 682.",
+        "Pause, kill and crash are recorded (926-934, 1064-1072, 1103-1116).",
+        "Results archived, not deleted (archive 297-316; guards 431-447; prepare 451-455; controls 559). The ledger is only appended to.",
+        "Current state: no controls record on disk; the earlier PASS rows lack controls_sha256 so the seal correctly reads False; run record ok at prepare; no ladder rows."
+      ],
+      "not_checked": [
+        "chaos_data.py, chaos_bayes.py, and the full chaos_stats.py beyond the auc diff.",
+        "unit_tests.log contents; the 43 unit tests were not run.",
+        "backfill_ledger*.py beyond their write lines.",
+        "Windows msvcrt.locking behaviour on the zero-byte lock file.",
+        "Concurrent multi-process runs (reasoned from code, not tested).",
+        "No .jsonl session transcript was opened (excluded by the brief)."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "The claim holds in the current code. finish_late (run.py:961) is reached from phase_ladder at run.py:686-689 whenever cliffs_{T}.json exists. It searches the ledger only for a DONE row whose cliffs_sha256 equals the SHA of the file as it is now (run.py:966-967). If no row matches, it appends a new DONE row built from the current file's contents, with logged_afterwards=True (run.py:968-971). It then sets run_state to done when the run record is not done (run.py:972-974), and phase_ladder prints \"nothing to do\" and returns 0 (run.py:688-689). Nothing compares the file to the original DONE row (run.py:954-956), and the controls_sealed and code/data checks in phase_ladder (run.py:673-684) are not applied to the cliffs file. So an edited cliffs file is accepted and written into the ledger as a new DONE row, and the original mismatch is never flagged. This lets an unapproved change into the record, which is the High criterion. The reader's proposed fix (accept only a late row when no DONE row exists, or halt when the SHA differs from the newest DONE row) fits this code. I did not run a reproduction, so the finding rests on reading the code. The normal path (write file at 953, DONE row at 954-956 with the same SHA) is not affected.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 940-974 (ladder tail, finish_late). Read run.py lines 660-699 (phase_ladder preamble, controls_sealed halts, finish_late call at 686-689). Read run.py lines 196-215 (controls_sealed, ledger_append, require_json). Grepped run.py for finish_late, logged_afterwards, sha256_file, cliffs_sha256 (line refs 114, 198, 204, 634, 687, 709, 956, 964-971). Grepped harness\\ for cliffs_sha256, DONE, logged_afterwards: hits in run.py:954-970, test_harness.py:397-405 (grep hit only, not opened), and the backfill_ledger*.py scripts (not relevant to this path). Did not open any .jsonl transcript. Did not touch results\\ or harness\\ for writing. No scratch reproduction and no processes started. Nothing to clean up."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is real, but by the rule it is Medium, not High. Verified: run.py:685-689 returns early when cliffs_b24_s20261128.json exists, after the controls checks at 667-684, and calls finish_late. finish_late (961-974) checks only whether some DONE row carries the current file's SHA (966-967). If none does, it appends a new DONE row with logged_afterwards=True built from the file's current contents (968-971). The original DONE row written at 954-956 keeps the original SHA and is never compared, so the rerun prints \"nothing to do\" and exits 0 (688-689). Nothing else reads cliffs_sha256: grep finds only run.py:956 and 967. The unit test (pass9_diff.txt:504-526) covers only the missing-row case, and unit_tests.log:99-100 shows only the \"already finished\" message. The finding's proposed harm is therefore real. Why Medium and not High: the edit must be made by hand to an already-finished result file, which the harness does not prevent anywhere; the harness changes no number itself; and the original DONE row with the original SHA stays in results_ledger.jsonl, so the mix is visible to anyone who reads the ledger. The brief states the sealing guarantee only for the controls record (BRIEF.md:328-329, 424), and its clean-finish test (BRIEF.md:298-299) asks for a DONE row whose cliffs_sha256 matches the file. After a rerun an edited file would satisfy that test, which is a wrong-result / mixed-record risk, so Medium. The fix in the finding (match the newest DONE row or halt) is sound and should be applied before the ladder runs. Note: the ladder has not run yet (per the task), so this is not yet a recorded result.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:930-974 (finish_late, cliffs write path tail), run.py:660-699 (phase_ladder start, controls checks 667-684, cliffs early return 685-689), run.py:170-204 (ledger_rows, last_ledger, controls_sealed, ledger_append), Grep for cliffs_sha256 / logged_afterwards / cliffs_ across C:\\Fidelity\\experiments\\chaos-horizon\\harness (hits at run.py:956, 967, 968-970; test_harness.py:405, 466; unit_tests.log:99-100), C:\\Fidelity\\experiments\\chaos-horizon\\council\\pass9_diff.txt:495-534 (test_killed_run_is_logged_and_late_finish_is_recorded, lines 504-526), C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:296-301 (finished-and-clean rule), 326-329 (sealed controls), 416-425 (guarantee rows, incl. line 424). No report file written. No process started. No transcript opened. Harness and unit tests not run."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is true of the current code. ledger_append (run.py:201-208) opens the ledger in append mode and writes json plus a newline with no check of the last byte, so a torn, newline-less fragment left by a crash is extended by the next row. ledger_rows (run.py:172-183) then fails to parse that merged line and silently drops it, which loses both the fragment and the new row. I reproduced this in my scratch copy (council\\scratch-CI2-v2\\merge_probe.py, run with -I -B): after a torn controls PASS fragment, a following HALTED row was also dropped, and only the gates row survived. The mechanism needs a crash mid-write, so it is plausible rather than routine. Severity is Medium under the rule because it silently loses ledger rows on an operator path.\n\nThe reader's \"unrestorable\" wording is overstated. controls_sealed (run.py:192-198) would be False with the PASS row gone. Phase \"all\" with --shuffle-k set skips the early check (run.py:1027, 1030) and re-runs controls because of the test at run.py:1081, which appends a fresh PASS row, and last_ledger takes the last match. The halt message at run.py:1031-1033 also names that route. So the trap is a refusal plus a recoverable rerun, not a permanent lock. The finish_late path (run.py:961-971) re-adds a missing DONE row marked logged_afterwards=True, which is by design. Ledger_rows also silently skips unreadable lines (run.py:181-182) with no report, which is the second half of the proposed fix and is accurate.\n\nNot a refutation: the reader's proposed fix is sound (check the last byte before append, prepend a newline if needed, and report unreadable lines), and the current ledger has no fragment (reader's evidence, not re-checked by me). Note the code is frozen for this pass, so the fix is a later change.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py: lines 160-169 (read_json halt path), 172-183 (ledger_rows, silent skip at 181-182), 186-189 (last_ledger), 192-198 (controls_sealed), 201-208 (ledger_append, no last-byte check, open mode \"a\", fsync at 208), 560-589 (controls phase start and plan), 961-975 (finish_late, DONE check and append at 966-971), 1025-1090 (phase-all gating, controls_sealed halt at 1030-1034, rerun condition at 1081-1083, KILLED/REUSED appends). Grepped run.py for ledger_rows, ledger_append and controls_sealed call sites. Ran a probe in C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CI2-v2\\merge_probe.py with C:/MarbleGp/tools/python312/python.exe -I -B; it used its own temp file, exited normally, and no process remains. Did not open harness\\chaos_*.py, test_harness.py, results\\ records, or any .jsonl transcript. Did not run the real ledger or any harness phase. Did not write a separate report file (the output is this structured return), and did not write to harness\\ or results\\. Did not check whether an OS-level append or fsync could prevent the torn write on this machine, or how often crashes occur mid-write. Did not verify the reader's claim that the current ledger has 34 parseable rows with no fragment."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The defect is real. ledger_append (run.py:201-208) opens the ledger in append mode and writes json plus newline with no check of the last byte. If a crash leaves a partial last line, the next append concatenates onto it, and ledger_rows (run.py:172-183) silently drops the merged line, so both rows disappear. The most likely trigger is the normal crash-then-resume path: the resume writes a \"killed\" row (run.py:1066) onto the fragment. Consequences, checked against the code: (a) a torn controls PASS row makes controls_sealed false (run.py:192-198), so the ladder halts (run.py:674, 1031). That is a safe refusal and no measured number changes, but the halt text says the record was \"edited\", which misdirects the operator toward a --fresh restart. (b) A lost DONE row is re-added by finish_late (run.py:961-971), so that case is recoverable. (c) The KILLED audit row is lost silently. This meets the Medium text \"operator action that loses results\" only at the audit-record level. No part of the brief guarantees ledger repair. BRIEF.md:338 covers metrics rows, not the ledger. BRIEF.md:417 is about commands erasing results, not crashes. The refusal path is the existing safeguard, so I am keeping Medium at the low end. Nothing in the code repairs the fragment or makes ledger_rows report unreadable lines. The unit test for torn state (test_harness.py:366-375) tears a record file, not a ledger line.",
+            "checked": "Opened and read: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:160-214 (read_json, ledger_rows, last_ledger, controls_sealed, ledger_append, require_json); run.py:955-975 (ladder DONE row and finish_late); run.py:1058-1077 (resume path writes the KILLED row). Grepped: run.py for ledger references (lines 172-1113, including 524, 633, 674, 783, 932, 954, 1031, 1066, 1075, 1106, 1113); C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md for ledger, append, seal, torn and hash (lines 6, 19, 77, 235, 279-339, 360-366, 416-425); harness\\test_harness.py for ledger, torn and append (lines 317-534). Did not run any code, tests or processes, so no PIDs to clean up. Did not write a report file and did not touch harness\\, results\\ or D:. Did not open the council reports, disposition.md, pass9_diff.txt or the ledger contents."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Low",
+            "reason": "The claim is true of the current code. Resume at run.py:753-779 reads metrics_<T>.csv and keeps every row whose k column (index 3, matching the write_row layout at line 797) is below state[\"next_k\"] (lines 764-767). The only check is the header test (760-762). Nothing hashes the CSV or counts rows per completed rung, and nothing logs when a completed-rung row is missing, because the drop log fires only when len(keep) != len(rows) (770-775), which a deleted or edited completed-rung row does not trigger. The CSV is never read again to make a decision: cliffs and verdicts come from the in-memory state persisted to ladder_state (936-938), and the cliffs file hash (956) covers only cliffs_<T>.json. So a deleted or edited completed-rung row changes the record, not the measured cliffs or verdicts. That is why I rate it Low rather than the reader's Medium. The damage is to the per-rung record and its audit trail; the Medium wording (\"operator action that loses or mixes results\") only partly applies. The proposed fix (per-rung SHA or row-count check) is reasonable hardening. No reproduction was run; the verdict rests on reading the code. Not refuted. No report file was written, because the agent rules forbid report .md files; the findings are returned here.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 686-730 (ladder start, frozen block, state init), 730-800 (resume and CSV handling at 753-787; write_row at 794-799), and 915-960 (per-rung state write at 925-927; cliffs and verdicts from state at 936-938; cliffs hash at 953-956). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\harness for metrics_, next_k, sha256, row counts (run.py 72-73, 691-696, 753-787, 925-927, 956; test_harness.py 473, 500, 562). Did not run a reproduction in the scratch folder. Did not open results\\, the ledger, or any .jsonl transcript. Did not check whether test_harness.py covers resume with deleted rows. Did not check council\\disposition.md for an earlier ruling on this path. No process started. No report file written."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "By the severity rule this is hardening, not a Medium defect. The finding is true as stated: on resume, completed-rung rows in metrics_<T>.csv are kept by a per-row filter only (run.py:764-767, int(r[3]) < next_k). No hash or row-count check follows (run.py:770-779). Nothing in the code path produces a mixed or lost record, though. Rows of the unfinished rung are dropped and redone (758-769, which matches BRIEF lines 338-339), and the drop is archived first (770-775). The rewrite goes through tmp plus replace_retry (776-779). A missing file halts (755-757). The only way a completed row goes missing or changes is outside the harness (a hand edit, an external copy or disk fault). BRIEF lines 338-339 promise drop-and-redo and a halt on a missing file, not detection of edited completed rows, so no stated guarantee is broken. The cliffs-versus-CSV divergence needs an operator edit, and the proposed fix is a useful cheap addition (a per-rung SHA or row count recorded in ladder_state) but is hardening. Note: the finding's wording says rows \"are kept without a content or row-count check\", which is accurate. Not a measured-number change in the normal path.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 730-805 (resume block 753-787, write_row 794-801, config write 739-751). Grep of run.py for sha/hash/row_count/next_k/metrics_ (ladder hash uses at lines 198, 690-711, 952-956, 964-970; metrics_ only at 72-73, 691, 753). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md for metrics/rows (lines 301-305, 312, 323-324, 336-339, 417-423). Did not open any .jsonl, did not touch D:, harness or results files, ran no processes, wrote no report file."
+          }
+        },
+        {
+          "n": 4,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The claim is true of the current code. Finding CI2 #4 (run.py 691-696, 722-728, 731-737, 780-783) is a real gap.\n\nTraced path: with config_b24_s20261128.json present, ladder_state_ absent, and metrics_/c1_seed_/c2_/b_mlp_ files absent, the guard at run.py:692 does not fire because it only checks those four prefixes (its list at 691). Config is compared only against the frozen block at 734, and frozen is recomputed from the sealed controls record at 708-711, so it matches. The else branch at 722-728 then builds a fresh state with next_k=0. Because state is absent, 781-783 write the state and append a second ladder_start STARTED row via ledger_append, with no check of earlier rows. Nothing else in the harness checks for a prior ladder_start row: grep for ladder_start finds only run.py:783 and a test at test_harness.py:364.\n\nThe unit test at test_harness.py:366-382 covers missing state only while metrics files remain (the leftovers guard fires), so the no-leftovers case is untested.\n\nReachability: --fresh always runs controls, which archives config_ (run.py:559), and guard_ladder archives ladder progress (run.py:433-447). So the state-missing-with-config-present case needs a manual deletion or move of ladder files, followed by --phase ladder or --phase all without --fresh. A crash between config write (739-751) and state write (782) also leaves config without state, but in that window no ladder_start row exists yet, so it yields one row, not two.\n\nSeverity rationale: the restart is seeded and frozen identically, so measured numbers should reproduce, which argues against High. The harm is provenance: a second STARTED row and mixed ledger history from a silent restart, which the CH4 #4 guard was meant to stop. Medium is the honest rating, at the low end of Medium.\n\nCaveat on the proposed fix: \"config exists and state missing, halt\" would also halt the crash window at 739-782. The distinguishing test should be config or a prior ladder_start row present with state missing. The ledger currently has no ladder_start rows (results_ledger.jsonl has none), so no run has been affected yet.\n\nNot reproduced by execution: I judged the code path by reading. Running it would need the fake-learner test fixture.",
+            "checked": "Opened and read: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 100-111 (files_for), 428-447 (guard_ladder), 670-830 (phase_ladder: guards 686-696, state init 712-729, config check 731-751, resume/ledger 753-787), 1035-1109 (main dispatch, lock, phases). Grep over harness for LADDER_PROGRESS (run.py:73), ladder_start/STARTED (run.py:783, test_harness.py:364), config_ (run.py:72, 559, 731). Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\test_harness.py lines 362-384 (test covering missing state). Ran ls on harness\\ and results\\ (read-only). Ledger check: grep for ladder_start/STARTED in results\\results_ledger.jsonl gave no output. Did not open any .jsonl transcript, did not write to harness\\ or results\\, did not start any process. No scratch reproduction, no report file written (system rule against report .md files), so no PIDs to clean up."
+          }
+        },
+        {
+          "n": 4,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Finding CI2 #4 is real as a code gap but does not reach Medium under the rule. Verified the path: with ladder_state absent and no metrics_/c1_seed_/c2_/b_mlp_ leftovers, the guard at run.py:691-696 does not fire; the config check at 731-737 compares only the frozen block (matches on a rerun with the same controls); the state is rebuilt at 723-728 and a second ladder_start STARTED row is appended at 780-783 with no comparison to earlier rows. Harm is bounded: (1) the frozen block (alpha, N, k set, controls/code/data hashes) is recomputed from the sealed controls record at 707-710 and must match config at 734, so no changed setting can enter; (2) no leftover files survive, so no rung rows from an old run can mix into metrics_ (the CSV is created fresh at 786-787); (3) the harness never produces this state by itself: archive() moves the progress files together with config_ (guard_ladder 433-447, prepare archive line 454 with DERIVED, controls 559), so the only path to config-present/state-and-leftovers-absent is manual deletion, which has already removed the results; (4) the code path is deterministic (threads=1, seeded, run.py:664), so a restart from rung 0 reproduces the same numbers rather than changing them. The one real effect is an audit one: the ledger carries two STARTED rows and no halt, which contradicts the stated intent at run.py:692 (\"no silent restart from rung 0\", council CH4 #4, traced to CH4-live.md:13 finding 3d). The proposed fix would also halt a benign crash case: config is written at 739 before the state at 782, so a crash between those lines leaves config with no state and no leftovers, and the proposed rule would force --fresh there with no data loss. Recommend the hardening as Low: add a check that ledger has no prior STARTED row for this tag, or halt when config exists without state and the ledger has a STARTED row. No measured number, stated guarantee (BRIEF §4/§7 rows cited only at BRIEF.md:420, which concerns owner k-set changes, not this path) or leak is changed.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 660-800 (phase_ladder: guard 691-696, frozen block 707-711, state init 712-729, config check and write 731-751, metrics resume 753-779, state and ledger_start 780-787). Grep of run.py for ladder_start, config_, leftover, --fresh, fresh (lines 5-1094). Opened run.py 425-455 (guard_ladder 431-447, prepare archive at 451-454), run.py 66-95 (DERIVED, LADDER_PROGRESS, CSV_COLUMNS, CONTROL1_DEVIATION, tag constants), run.py 104-111 (files_for), run.py 201-208 (ledger_append), run.py 297-310 (archive). Grep across C:\\Fidelity\\experiments\\chaos-horizon *.md for silent, restart from rung, resume point, ladder_state, returning BRIEF.md:225/336/420/425 and council files CH4-live.md, CI2-dataflow.md, CB4-runtime.md, CB3-operator.md, CA2-dataflow.md, CA4-process.md, CI4-process.md, disposition.md (search hits only, not full reads). Did not read BRIEF.md in full, did not read council\\pass9_diff.txt, did not read results\\ (no ledger, commands.log or config/state files), did not read harness\\test_harness.py or unit_tests.log, did not read chaos_data.py/chaos_stats.py/chaos_bayes.py/chaos_models.py. Did not run any code or process, so no PIDs to clean up, did not touch D:, did not use git or network. No report file was written: the agent rules bar report .md files, so the verdict is returned here instead of at a report path.\""
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CI3",
+      "report_path": "C:/Fidelity/experiments/chaos-horizon/council/CI3-consistency.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Low",
+          "file": "council/disposition.md",
+          "line": "45-53",
+          "finding": "The 'After the go-ahead' section has two header rows and a stray text block, so the table reads as two broken tables.",
+          "evidence": "Lines 47-48 and 52-53 both carry the 'When / What happened' header.",
+          "fix": "Delete the first header block and keep one header."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "council/disposition.md",
+          "line": "98",
+          "finding": "The CB3 disposition names two High findings; council/CB3-operator.md has three High rows (rows 1-3, 35-37). Row 3 (council gate not enforced by code or command) gets no disposition, although BRIEF.md:273-275 says the lead keeps that gate. The raw count 16 is correct (3 High, 8 Medium, 5 Low).",
+          "evidence": "CB3-operator.md rows 35-50 counted 3 High, 8 Medium, 5 Low.",
+          "fix": "Add a note to the CB3 row that High 3 is held by the lead per BRIEF section 7."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "council/reports/CB3.md",
+          "line": "18",
+          "finding": "The copy in reports/ is the 18-line hand-back. It says the 16-row table is 'in the report file', but that table exists only in council/CB3-operator.md, while BRIEF.md:368-369 says every reader's report is on disk in reports/<ID>.md.",
+          "evidence": "reports/CB3.md has 18 lines and no table; CB3-operator.md has 16 rows.",
+          "fix": "Copy the table into reports/CB3.md, or point BRIEF.md:368-369 and reports/CB3.md:18 to CB3-operator.md."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "BRIEF.md",
+          "line": "225",
+          "finding": "BRIEF:225 lists the ledger event 'kill'; run.py writes 'killed' (run.py:1066; BRIEF:297-298 also says killed). The ledger also holds refusal (1), diagnostic (8), correction (1) and owner_decision (2) rows that BRIEF:225 omits; run.py never writes those four (only comments at run.py:79 and 87).",
+          "evidence": "grep of run.py ledger_append calls gives 11 event names, none of the four; the rows come from backfill_ledger*.py or hand appends.",
+          "fix": "Change 'kill' to 'killed' and state that the four other events are written by backfill or by hand, with their source."
+        }
+      ],
+      "holds": [
+        "N = 6x(b+11)+26 = 236 and alpha 8.4746e-5 (run.py:707-708); one-k N 221, alpha 9.05e-5 (BRIEF:232).",
+        "26 checks = 4 shuffle k x5 + 5 beyond + 1 memoriser (run.py:582-615); ALL PASS print at run.py:636.",
+        "Binomial thresholds recomputed exactly: 504 at 8.4746e-5, 502 at 9.05e-5, 499 at 1e-4 (BRIEF:248; test_harness.py:93-96).",
+        "k ranges: gate1 k_max 44 (run.py:384), cliffs k_max 34 (run.py:475), gate4 k=b-8=16 (run.py:501), gate4b and beyond k=44 (run.py:505, 582, 609), shuffle k accepted in 1..34 (run.py:993), censored string (run.py:936).",
+        "Seed offsets +1 (run.py:383), +2/+4 (run.py:413,417), +5 (run.py:610); shuffle streams [seed,3,k] and [seed,4,k] (run.py:587-588); default seed 20261128 (run.py:5).",
+        "Splits and sampling: N_BITS 299, Random(seed) (chaos_data.py:21,101); edges 4/7, 5/7 (chaos_data.py:26); quotas 131072/32768/65536 and 262144 draws; 0 cell overlap (gates JSON).",
+        "Gate values in gates_b24_s20261128.json match BRIEF:153-162 (gate2 max|z| 2.059/2.865/2.843; gate4 0.99628; gate4b 0.501007 z 0.36; gate1 45000 checked; gate1b 1403 cases, 10 recomputed); near_factor 100 (run.py:409); MP_PREC 400 (chaos_data.py:25).",
+        "43 test_def methods and unit_tests.log 'Ran 43 ... OK'; RunControl class has 16 (test_harness.py:256 on).",
+        "Exit codes 0/2/3/4 (run.py:65,168,264,282,934) and statuses (run.py:253,258,931,957,1105,1112) match BRIEF section 7.",
+        "CSV columns identical to BRIEF:225 (run.py:70-71).",
+        "Model constants: WIDTHS, RATES, STEPS 4000, BATCH 256, default 64/3e-3 (chaos_models.py:15-19); L-BFGS max_iter 200 (chaos_models.py:102); candidate counts 12 / C2 12 then 3 (chaos_models.py:185-214; run.py:896); A1 bits 4..b (run.py:864); memoriser k 10 (run.py:605).",
+        "Verdict rule KEEP d>=2, PRUNE d<=0, INCONCLUSIVE otherwise, censored INCONCLUSIVE (run.py:641-658) matches BRIEF:252-260; cliff second-quiet-rung logic (run.py:910-920) matches BRIEF:246.",
+        "Ledger: 34 rows, 21 logged_afterwards (11+8+2), none with code_sha256; gate row 10:29:24Z carries code 1bd6693c, data 3f66b86d matching gates JSON and run record.",
+        "Code hash recomputed read-only at 10:38:40Z equals 1bd6693c... (gates JSON, run record, ledger, unit log line 1, disposition:230).",
+        "Pass-8 table: raw 9/11/14/8 = 42 and kept H/M 2/1/0/2 = 5 match CH1-CH3 and CH4-live; CH3's five Mediums (F1,F5,F6,F7,F9) are the downgraded set.",
+        "Other pass raw totals recomputed from report rows (pass1 47, pass2 65, code pass1 67, pass2-code 14/10/16/6, pass3 15/8/17/11/4, pass4 9/13/13/5, pass5 11/9/14/10/6, pass6 10/11/10/3, pass7 47 with 9 kept H/M) all match disposition.md.",
+        "Bayes table BRIEF:122-124 matches gate0/bayes_exact.log b=24 section at all 13 offsets; shuffle_sweep, shuffle_mechanism2 and shuffle_null figures match BRIEF:172, 179-188.",
+        "owner_decision (09:29:06Z) and correction (10:27:26Z) rows agree with BRIEF:379-390."
+      ],
+      "not_checked": [
+        "Pass-1 'distinct kept High/Medium after merging: 14' (disposition.md:8) was not recomputed by merging findings.",
+        "Per-reader kept counts for pass 1 (A1-A5), pass 2 (B1-B4) and pass 3 (CC1-CC5) beyond the raw totals; the H/M grep tally covered passes 4-8 and CA1-CA5 only.",
+        "BRIEF:218 timings and the 'about 10 minutes' controls estimate (BRIEF:277), which are not in a saved record.",
+        "Owner quotes and owner_words_pass8.md transcription (owner-words domain).",
+        "Codex branch and G-numbered gate-0 facts (BRIEF sections 1-2).",
+        "No harness run, probe or test re-run; the 43-test result is taken from unit_tests.log.",
+        "pass9_diff.txt contents (diff reader's domain).",
+        "Timestamps in the council sections (07:19:44Z, 09:12:52Z, transcript line numbers) were not matched to the session transcript, which was not opened."
+      ],
+      "verdicts": []
+    },
+    {
+      "reader": "CI4",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI4-process.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "201-208, 172-183, 186-189",
+          "finding": "ledger_append does not check for a trailing newline; a torn last line gets the next row glued onto it, and ledger_rows silently skips the glued line, so a PASS or DONE row can vanish from the seal check and finish_late.",
+          "evidence": "run.py:173 says a torn last line is possible; :181-182 skip unreadable lines silently; :186-189 last_ledger and :292-293 finish_late depend on those rows. The current ledger ends with a newline, so this has not happened yet.",
+          "fix": "Before appending, if the file is non-empty and its last byte is not newline, write a newline first; count and report skipped lines."
+        },
+        {
+          "n": 2,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\probe_shuffle_mechanism.py",
+          "line": "45 (also probe_shuffle_mechanism2.py:44)",
+          "finding": "Probes write shuffle_mechanism_b24.json and shuffle_mechanism2_b24.json into R.RESULTS with mode w: no OS lock, no archive, overwrite of an existing result if re-run.",
+          "evidence": "probe_shuffle_mechanism.py:45 and probe_shuffle_mechanism2.py:44 use open(...,'w'); the probes import run as R (probe_cross_process.py:18). Probes are outside CODE_FILES, so the code hash does not cover them.",
+          "fix": "Archive before writing, take the lock, or move the probes out of results."
+        },
+        {
+          "n": 3,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\backfill_ledger2.py",
+          "line": "43 (also backfill_ledger.py:42, backfill_ledger3.py:20, backfill_ledger4.py:31)",
+          "finding": "Backfill scripts append to results_ledger.jsonl without the OS lock and without fsync, unlike ledger_append (run.py:206-207); concurrent use with a live run could interleave rows.",
+          "evidence": "Direct opens in mode a at the cited lines; ledger_append at run.py:205-208 does fsync.",
+          "fix": "Retire the backfill scripts, or route their writes through ledger_append under the lock."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1060-1063, 1117-1119",
+          "finding": "log_cmd runs between acquire_lock and the try block, so an exception there exits without release_lock in-process; the OS still releases the lock at exit, but the brief's release-on-every-exit-path rule is not met in-process.",
+          "evidence": "run.py:1060 acquire, :1061 locked flag, :1062 log_cmd, :1063 try, :1117-1119 finally.",
+          "fix": "Move the log_cmd call inside the try."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1027-1059, 159-162",
+          "finding": "Pre-lock checks read files that a lock holder may archive between exists() and open(); read_json catches only ValueError and UnicodeDecodeError, so FileNotFoundError becomes a traceback. Nothing is written, but a second run during a live run gets a misleading message rather than exit 3.",
+          "evidence": "run.py:1028 sha256_file after os.path.exists; :159-162 narrow except clause.",
+          "fix": "Catch OSError in the pre-lock path, or attempt the lock before the reads."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1027, 1030, 1081, 552-559",
+          "finding": "An explicit --shuffle-k skips all pre-lock guards, and phase_controls re-runs a passing controls record with the same k set without --fresh (it halts only on a different k set), archiving the sealed record; nothing is erased, but the documented --fresh gate (docstring :11-12) is not enforced.",
+          "evidence": "run.py:1027 guard only when shuffle_ks is None; :552-559 halt only on differing k; :1047-1051 message says re-running needs only --shuffle-k; ARCHIVED ledger row is written by archive.",
+          "fix": "Require --fresh when all_pass is true, or document the behaviour as intended."
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1035-1037, 1074-1085",
+          "finding": "reused_k and shuffle_ks are decided from pre-lock reads and not re-read under the lock, so the REUSED ledger row can be stale; phase guards re-check, so no wrong result follows.",
+          "evidence": "run.py:1035-1037 pre-lock; :1075 REUSED row written under lock from the pre-lock value.",
+          "fix": "Re-read the controls record under the lock before writing the REUSED row."
+        },
+        {
+          "n": 8,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "772, 776-777, 148-149",
+          "finding": "Stale .tmp and .before_resume.tmp files are overwritten without archive; the live metrics file still holds the same rows until the replace at 779, so no data is lost.",
+          "evidence": "shutil.copy2 at :772 and open(tmp,'w') at :777 and :149.",
+          "fix": "Archive stale temp files first, or accept as a nit."
+        },
+        {
+          "n": 9,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "38-61, 250-251, 361-362",
+          "finding": "Neither -I nor -B is enforced; without -B a run writes harness\\__pycache__ outside results. The run record only records the flags. No __pycache__ exists now.",
+          "evidence": "Module imports at :54-61 with no sys.dont_write_bytecode; flags recorded at :250-251; find under chaos-horizon returned nothing.",
+          "fix": "Set sys.dont_write_bytecode = True before the import block (next pass; changes the code hash)."
+        },
+        {
+          "n": 10,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "926",
+          "finding": "ladder_state is overwritten at every rung (atomic write_json, no archive); the previous rung's state is replaced. This is a checkpoint by design and the metrics rows are append-only, so it is noted only for the never-delete rule.",
+          "evidence": "run.py:926 write_json(state_name, state).",
+          "fix": "Accept, or keep the previous rung's state in the archive folder."
+        },
+        {
+          "n": 11,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\test_harness.py",
+          "line": "263, 270",
+          "finding": "Unit tests create a mkdtemp folder under system TEMP and rmtree it in tearDown; this is scratch only, not results or records.",
+          "evidence": "test_harness.py:263 mkdtemp, :270 shutil.rmtree with ignore_errors.",
+          "fix": "None needed."
+        }
+      ],
+      "holds": [
+        "Every run.py write is under results\\ built from __file__ (run.py:38, :67); no D: or C:\\MarbleGp write path in code (grep); interpreter libraries are read only (:21).",
+        "Atomic writes: tmp, fsync, replace for records (:147-153), torch (:217-224), data (:459-464), metrics resume (:776-779).",
+        "No deletion in run.py: only os.replace, copy2 and w opens; moved files go to a fresh archive_ folder with exist_ok=False (:297-316, :304).",
+        "Lock is taken before any phase write (:1060); the only pre-lock write is os.makedirs(RESULTS) at :1022, after the argument checks.",
+        "Argument refusals write nothing: --b refusal (:1013-1016), shuffle-k parse (:1017, :990-995), --fresh with ladder (:1018-1021).",
+        "Pre-lock read_json exits 2 without writing (:162-168); controls_sealed and _passed are read-only (:192-198, :977-981).",
+        "load_run_record archives rather than deletes (:236) and is only called under the lock (:243, :972, :1064); archive does not call run_state, so no recursion.",
+        "finish_late is called only from phase_ladder (:687) after the seal check (:673); it appends DONE only when no readable row has the same sha (:966-967) and never rewrites cliffs; no loop.",
+        "Killed-row logic runs only after the lock and only when the prior status is running (:1064-1072).",
+        "files_for uses exact tag matching (:104-111); seed 2026112 does not match 20261128.",
+        "No unbounded loops: rung and split loops are bounded; replace_retry is 20 tries (:138-144).",
+        "Current state: run record status ok at 2026-11-28T10:29:24Z; ledger ends with a newline; no __pycache__ or .pyc under chaos-horizon."
+      ],
+      "not_checked": [
+        "No run of any kind was executed (no process started, so no PID to confirm); writes made inside torch or mpmath internals were not observed, only read paths in source.",
+        "D: was not touched or listed; the no-D:-access claim comes from source reading only.",
+        "Concurrency was not exercised by a two-process test; findings 5 and 7 come from reading.",
+        "unit_tests.log and the probe outputs were not re-run or verified.",
+        "Numerical correctness (cliff rule, frozen block arithmetic, verdicts) belongs to other lenses.",
+        "Git and network were not used."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The claim is true of the current code. ledger_append (run.py:201-208) opens the ledger in append mode, writes json plus \"\\n\", fsyncs, and never checks whether the existing file ends in a newline. A torn last line from a crash therefore gets the next row glued onto it. ledger_rows (run.py:172-183) catches ValueError on each line and silently skips the whole glued line, so the new row (and any PASS or DONE it carries) is invisible to readers. The docstring at run.py:173 already anticipates a torn last line, so the risk is acknowledged in the code and unhandled on the write path. The downstream effects are real: last_ledger (186-189) feeds controls_sealed (192-198), which gates the ladder at run.py:673 and 1030/1081, so a lost controls PASS forces a re-run or halt rather than a silent wrong number. finish_late (961-967) would append a duplicate DONE row marked logged_afterwards if its DONE row was glued and lost. Medium fits the stated rule (operator action that loses or mixes results). The reader's line citation for finish_late was wrong: it cited 292-293, which is release_lock (run.py:286-294). The correct dependency is run.py:961-967. This does not change the verdict.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:160-320 (read_json error path 160-169, ledger_rows 172-183, last_ledger 186-189, controls_sealed 192-198, ledger_append 201-208, halt 257-264, release_lock 286-294, archive 297-309) and 961-974 (finish_late). Grepped run.py for finish_late, ledger_rows, last_ledger and controls_sealed to map callers at lines 673, 687, 1030, 1081 and 961-967. Confirmed the write path has no trailing-newline check and the read path silently skips unparseable lines. Did not reproduce the glue scenario in a scratch copy; the logic is direct from the code, so reproduction was not needed to decide. Did not open harness\\test_harness.py, results\\ or any transcript. Started no processes. Wrote no report file, because the verdict is returned in StructuredOutput."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The defect is real and matches the Medium rule. ledger_append (run.py:205-208) opens the file in append mode and writes the row plus a newline without first checking whether the existing file ends in a newline. After a crash that leaves a torn last line, the next row is glued onto it. ledger_rows (run.py:177-182) then fails to parse that combined line and drops it silently, so the new row is unreadable to every reader. last_ledger (run.py:186-189) feeds controls_sealed (run.py:197-198), which the ladder uses at run.py:673. A lost controls PASS row therefore halts the ladder with a message that blames an edit (\"edited, or the process stopped before sealing it\", run.py:674-675), which is a misleading halt that could prompt a wrong operator action. Nothing in this path changes a measured number: the halt fails closed, and the seal check cannot be bypassed. The rule's \"mixes or loses results\" wording still applies to a row that every reader silently skips.\n\nTwo corrections to the finding. (a) The cited finish_late at \":292-293\" is wrong. Those lines are the except branch of release_lock (run.py:286-294). finish_late is defined at run.py:961 and called at run.py:687. (b) The effect on finish_late is not a lost result. If its DONE row is unreadable, the function appends a second DONE row marked logged_afterwards (run.py:966-971). That is a duplicate row, not a lost outcome.\n\nTrigger rarity: a torn line needs a crash during a roughly 100-byte write before fsync. The first append after a crash is the killed row (run.py:1066), so the glue would also swallow that audit record. The reader's proposed fix (newline check before append, plus a count of skipped lines) is a sound hardening and stays within the frozen code's intent. The brief's own words (BRIEF.md:417, \"No result can be erased by a command from now on\") still hold, since the glued bytes remain on disk.\n\nNot verified: whether results_ledger.jsonl currently ends with a newline. I did not check its last byte.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 160-309 (ledger_rows 172-183, last_ledger 186-189, controls_sealed 192-198, ledger_append 201-208, halt 257-264, acquire_lock/release_lock 267-294, archive 297-314). Opened run.py 961-972 (finish_late) and 668-677 (controls sealed check in ladder). Grep of run.py for ledger|finish_late|last_ledger (call sites at 524, 633, 674, 687, 783, 932, 954, 1031, 1066, 1075, 1106, 1113). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md for ledger|torn|newline|append (lines 6, 19, 77, 225, 257, 279, 289, 293, 296, 299, 303, 310, 325, 328-331, 337-339, 361, 384, 417, 420, 422-425). Did not open any .jsonl transcript, did not read the ledger or results, did not run any process, did not write any file, did not touch D:."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding holds for the current code. probe_shuffle_mechanism.py:45-46 and probe_shuffle_mechanism2.py:44-45 open the result JSON in R.RESULTS with mode \"w\" and dump directly, with no lock, no archive() call and no existence check. R.RESULTS is the real results folder (run.py:67). Re-running a probe silently replaces the earlier shuffle_mechanism_b24.json or shuffle_mechanism2_b24.json. Neither probe takes the run.py lock (acquire_lock, run.py:267-283), which only guards the main run. The probes do not write the ledger, so there is no ledger interleaving from them. Why Medium and not High: the probes are seeded (seeds 1..200), so a re-run should reproduce the same numbers except for the cross-process BLAS variation the harness already discloses (cross_process_probe.log). The console logs shuffle_mechanism_b24.log and shuffle_mechanism2_b24.log also exist in results\\, so the values survive outside the JSON. The rule \"operator action that loses or mixes results\" still fits, since the JSON that BRIEF.md:174-181 cites is overwritten without a record. The claim that the probes are outside CODE_FILES is also true (run.py:40 lists only the five harness modules), but that is a hash-coverage note, not part of the overwrite defect.",
+            "checked": "Opened and read: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\probe_shuffle_mechanism.py lines 1-47 (write at 45-46, drop logic at 30, docstring output path at 9). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\probe_shuffle_mechanism2.py lines 1-46 (write at 44-45). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\probe_cross_process.py lines 1-34 (import run as R at line 18). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py: lines 36-46 (CODE_FILES at line 40, five harness modules only), lines 52-63 (module-level hash check, no writes at import), line 67 (RESULTS), lines 267-300 (acquire_lock, release_lock, archive; the lock is only taken in the main run path around line 1060). Grep of harness\\ and results\\ names (no code change). Directory listing of C:\\Fidelity\\experiments\\chaos-horizon\\results (read only): shuffle_mechanism_b24.json, shuffle_mechanism2_b24.json and their .log files are present, and archive_* folders show that prepare archives run files, not probe outputs. Nothing executed: no probe was run, no process was started, no file in harness\\ or results\\ was written, and D: was not touched. No report file was written, per the no-report-files rule, so the findings are returned in this output."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding holds as stated, at Medium. Both probes open their result file with mode \"w\" and no archive step: probe_shuffle_mechanism.py:45-46 and probe_shuffle_mechanism2.py:44-45. The probes import run as R (probe_shuffle_mechanism.py:21, probe_cross_process.py:18), but run.py's CODE_FILES tuple lists only run.py, chaos_data.py, chaos_stats.py, chaos_bayes.py and chaos_models.py (run.py:40), so the probes are outside the code hash. Nothing in the code checks the probe outputs. The run.py archive() helper exists (run.py:297) but the probes do not call it. The harm is limited. Both probes are seeded and deterministic over the logistic learner, so a plain re-run should reproduce the same numbers and only the old file is lost. Overwriting is still a real loss path: an edit to a probe (which the hash does not see) followed by a re-run silently replaces the file that BRIEF.md:174-181 cites for the 50.10 % and 49.69 % shuffle numbers, with no ledger row. That fits Medium (\"an operator action that loses or mixes results\"). It does not reach High: the BRIEF guarantee \"Nothing is deleted.\" (BRIEF.md:302) and \"No result can be erased by a command from now on\" (BRIEF.md:417) are scoped to the run.py phase commands (prepare, controls, resume, and so on), not to the standalone probe scripts, so the probe overwrite does not clearly break a stated guarantee. The proposed fix (archive before write, or move probe outputs under an archive helper) is sound, and it is hardening that also restores the BRIEF citations' traceability. Note that the probe overwrite does not change any number in the current records. I did not run any probe.",
+            "checked": "Opened (read-only): C:\\Fidelity\\experiments\\chaos-horizon\\harness\\probe_shuffle_mechanism.py lines 1-47 (open(...,'w') at :45-46; import run as R at :21; deterministic seeds at :38). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\probe_shuffle_mechanism2.py lines 1-46 (open(...,'w') at :44-45; import at :19). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\probe_cross_process.py lines 1-30 (import run as R at :18; sys.path insert at :12). C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 296-340 (§7: \"Nothing is deleted.\" at :302; archive list :303-308; process control :315-316; sealed controls :328-331; files list :335-339) and line 174-181 (shuffle citations to shuffle_mechanism2_b24.json and shuffle_mechanism_b24.json) and line 417 (change row \"No result can be erased by a command from now on\"). Grep over harness\\*.py and BRIEF*.md: run.py:40 CODE_FILES tuple, run.py:297 def archive, run.py:140/144 os.replace, run.py:174/205 ledger append; council\\CC1-claims.md:15 and :22 and council\\CD1-goalposts.md:23 (prior notes on the same probe files). No processes started. No file written: I did not create the report file, because the system instructions bar report .md files and the structured output carries the verdict. Results directory and harness were not written to."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Low",
+            "reason": "Core claim holds in part. Verified by reading the code: backfill_ledger.py:42-45, backfill_ledger2.py:43-45 and backfill_ledger3.py:20-22 open results_ledger.jsonl in append mode with no os.fsync and no lock. backfill_ledger4.py:31-34 does flush and fsync, so the finding is wrong to list ledger4 as lacking fsync. The contrast \"unlike ledger_append (run.py:206-207), which has the OS lock\" is also wrong: ledger_append (run.py:201-208) takes no lock and only fsyncs (run.py:207-208). The OS lock is a run-level lock acquired once at run.py:267-281 and held by the whole run (run.py:1060-1061, released at 1118-1119). Backfills never take that lock, so a backfill during a live run would have no protection, which is the real concern. Severity is Low rather than Medium: the four backfill scripts are one-off manual tools (ledger2 and ledger3 have run-twice guards, ledger4 has a marker check), each write is a small single-line append, and the missing fsync only affects durability after a crash, not the value of any measured row. The fix (route through a locked, fsynced writer, or retire the scripts) is still reasonable hardening. Nothing in the code path changes a measured number.",
+            "checked": "Opened and read: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\backfill_ledger2.py:1-47; backfill_ledger.py:1-47 (append at 42-45, no fsync); backfill_ledger3.py:1-24 (append at 20-22); backfill_ledger4.py:1-40 (append at 31-32, flush and fsync at 33-34). Read run.py:180-230 (ledger_append at 201-208, fsync at 207-208, no lock inside it). Grep over harness\\ for lock/msvcrt/fcntl found run.py:267-291 (acquire_lock/release_lock: msvcrt.locking or fcntl.flock on results\\lock_b<b>_s<seed>.lck), run.py:1060-1061 and 1118-1119 (lock held for the whole run). Grep for fsync and append-mode opens across harness\\ (list above). Not run: no scratch reproduction of an interleave, since the claim is about code structure and the concurrency case needs a live run, which I did not start. No processes started. No writes to harness\\ or results\\. No report .md file written, because the system rules forbid report files; findings are returned here. Did not open any .jsonl transcript, did not touch D:, no git or network."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Finding CI4 #3 is real as code but does not meet the Medium bar, and one of its claims is wrong.\n\nVerified: backfill_ledger2.py:43 opens results_ledger.jsonl in mode \"a\" with no OS lock and no fsync. backfill_ledger.py:42 and backfill_ledger3.py:20 do the same. ledger_append at run.py:205-208 does fsync.\n\nWrong claim: backfill_ledger4.py:31-34 does fsync (line 34) and flush (line 33). Only the lock is missing there. The finding's \"without fsync\" applies to three scripts, not four.\n\nWhy it is Low:\n1. None of the four scripts can run again. backfill_ledger.py:9-10 refuses if the ledger exists. backfill_ledger2.py:13-14, backfill_ledger3.py:10-11 and backfill_ledger4.py:17-18 refuse if their marker is already present. All four have already run (results_ledger.jsonl lines 13-18, 26-27, and the 09:37Z and 10:27Z notes in commands.log). So no live exposure exists now.\n2. Even if a backfill overlapped a live run, the effect would be a dropped or mixed ledger line, not a changed number. ledger_rows (run.py:172-183) silently skips unparsable lines. The only downstream gate is controls_sealed (run.py:192-198), which fails closed (the ladder halts, run.py:674). No measured number is computed from the ledger.\n3. The proposed fix would not add locking as written. ledger_append takes no lock. The per-run OS lock is acquire_lock (run.py:267-283), held only by run.py processes. Routing the backfill through ledger_append would still not take lock_b24_s20261128.lck. A real fix would have to acquire that lock explicitly.\n\nAdjacent, not in this finding: ledger_append itself (run.py:201-208) is not serialized across different seeds or processes. That is a pre-existing hardening point, not a Medium here.\n\nStill worth doing as hardening: retire the four backfill scripts or add the same lock and fsync, and fix the \"without fsync\" wording for ledger4.",
+            "checked": "Opened and read: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\backfill_ledger2.py:1-47 (guard 12-14, append 43-45). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\backfill_ledger3.py:1-24 (guard 9-11, append 20-22). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\backfill_ledger4.py:1-40 (guard 15-18, append 31-34). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\backfill_ledger.py:1-45 (guard 9-10, append 42-45). C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:172-183 (ledger_rows), 186-198 (last_ledger, controls_sealed), 201-208 (ledger_append), 267-291 (acquire_lock, release_lock), 674 (halt on sealed mismatch, via grep). C:\\Fidelity\\experiments\\chaos-horizon\\results\\run_b24_s20261128.json (status ok, updated 2026-11-28T10:29:24Z). Grep over C:\\Fidelity\\experiments\\chaos-horizon\\harness for ledger|fsync|lock. Grep over C:\\Fidelity\\experiments\\chaos-horizon\\results\\commands.log (prepare/controls/backfill lines 1-37, including the 09:37:03Z and 10:27:26Z notes). Grep over C:\\Fidelity\\experiments\\chaos-horizon\\results\\results_ledger.jsonl (backfill rows and run rows 08:09Z to 10:29Z). Grep over C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md (ledger and archive lines, including the §7 and §8 decision rows). No process was started. Nothing was written to harness\\ or results\\. No report file was written, because the system rules forbid report .md files; the findings are returned here instead. Nothing was opened under D:. No .jsonl session transcript was opened."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CI5",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI5-live.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "High",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "~178-186 (controls_sealed), ~651 (controls ledger row)",
+          "finding": "The controls seal covers only the controls file. Editing controls shuffle_ks and the matching controls_sha256 in the ledger passes, and the ladder runs with the changed k set.",
+          "evidence": "Attack A4 in scratch-CI5: exit 0, run status done, ladder_start frozen block carries the new k set [8,16], DONE row written. Fake learners, copy only.",
+          "fix": "Seal the ledger too (hash chain over rows, or a second independent record checked by the ladder) and halt on any mismatch."
+        },
+        {
+          "n": 2,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "~734 (check), ~740 (write)",
+          "finding": "Only config frozen is compared; config top-level alpha and n_tests are written but never checked, so editing them changes the record with no halt.",
+          "evidence": "Attack B4: config top-level alpha set to 0.01 and n_tests to 5; exit 0, DONE; cliffs file still alpha 8.85e-05.",
+          "fix": "Compare the top-level fields to frozen as well, or remove them from the record."
+        },
+        {
+          "n": 3,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "~953-957 (DONE ledger append on rerun)",
+          "finding": "Deleting cliffs after a finished ladder makes a rerun rebuild cliffs and append a second DONE row silently; the second file has different bytes, so the first row's cliffs_sha256 is stale. No archive, no halt.",
+          "evidence": "Attack D3: two DONE rows; first cliffs_sha256 e0ab2243..., second 5a8fa32b..., which matches the file on disk; cliffs values identical.",
+          "fix": "When state shows the ladder finished, halt on a missing cliffs file (or only re-run finish_late); never append a second DONE row."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "~157-166 (read_json) and its docstring",
+          "finding": "Docstring promises a clean exit 2 for hand-broken records, but valid JSON of the wrong shape (list or null) raises AttributeError: exit 1 with a traceback. Run record is set to crashed; no silent write.",
+          "evidence": "Attacks C3, C4, C6, C11: exit 1, Traceback in out.txt, status crashed.",
+          "fix": "Check isinstance dict in read_json and halt with exit 2."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "ledger and run record writes (run_state)",
+          "finding": "After a hard kill the run record stays status running with only a STARTED ledger row; resume fixes it, but a monitor would show a stale running state.",
+          "evidence": "E1, E2, E3 after-kill reports; resumed runs reach done with cliffs equal to the reference.",
+          "fix": "Document in the runbook; optionally flag a stale running record on start."
+        }
+      ],
+      "holds": [
+        "Controls record edits (k set, all_pass, code hash) halt with exit 2 before any ladder write (A1-A3); a different k set under --phase all is refused (A5).",
+        "Frozen ladder settings edited in ladder_state or config, singly or in pairs, halt with exit 2 and no DONE row (B1, B2, B3, B5, B6).",
+        "Torn JSON (truncated) in controls, ladder_state, config and cliffs halts cleanly with exit 2 and a reason (C2, C5, C7, C10); torn run record is archived and rebuilt (C8, C9, C12); torn last ledger line is skipped (C13).",
+        "ladder_state deleted with progress present halts (D1); --phase all --fresh archives the old ladder files (D2).",
+        "Hard kill mid-rung (E1, E3 twice) and at cliffs creation (E2): resume reaches done, cliffs equal the uninterrupted reference, metrics rows equal the reference ignoring wall_s, peak_mb, fit_s, no duplicate (model,k) rows; E2 back-filled its DONE row as logged_afterwards.",
+        "Harness code edited mid-run halts (F5); code edited after a pause halts on restart with nothing changed (F6). Wrong b or seed records and a data byte appended halt (F1, F2, F3, F4).",
+        "No process from scratch-CI5 remains; killed PIDs confirmed gone."
+      ],
+      "not_checked": [
+        "Real learners and real step counts: all numbers come from fakes (5 steps, one candidate); fakes record adam_steps 4000 in settings.",
+        "Two concurrent launches on one results folder (lock under contention).",
+        "Hard kill during prepare or controls, or during archive() itself.",
+        "--max-minutes pause combined with a kill.",
+        "Ledger tampering beyond the A4 two-file case; no ledger hash check.",
+        "Unit tests (test_harness.py, 43) not run by me; no full diff review beyond the pass-9 diff for context.",
+        "D: drive not touched; no git, no network; .jsonl transcripts not opened."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "Finding CI5 #1 is TRUE of the current code, so I did not refute it. Editing controls_<tag>.json and the controls_sha256 of the last controls PASS row in results_ledger.jsonl together passes the seal. Path: controls_sealed (harness\\run.py:192-198) only compares the last PASS row's controls_sha256 with the file's SHA-256 and does not check the ledger itself. phase_ladder then reads shuffle_ks from the edited controls file (run.py:667-710; frozen block at 709 is recomputed from it), and the ladder runs with the new k set. The --phase all path (run.py:1030-1036, 1081-1083) also trusts the edited file once the ledger matches. Reader's line cites are off: ~178-186 is ledger_rows (run.py:172-183), and ~651 is inside verdicts() (run.py:641-658). The controls ledger row is at run.py:633-634. The reader's A4 result was not reproduced (scratch-CI5-v1 folder does not exist; the harness imports torch, numpy and mpmath at module level, so a full run was not cheap). Severity: the gap is already documented by the author. run.py:193-195 says 'not for a matching edit of the record and the ledger together', and BRIEF.md:328-330 says 'an edit of both the record and the ledger together is not caught'. BRIEF.md:424 claims only that a hand edit of any ONE record is caught, so the two-file edit is outside the stated guarantee, not a breach of it. A deliberate forgery of two files is needed, so I rate it Medium rather than High. The reader's proposed fix (hash chain or independent record) is a valid hardening. Reader's 'High' label is a council call; my rule-based view is Medium.",
+            "checked": "Opened and read: harness\\run.py:150-215 (write_json, read_json, ledger_rows, last_ledger, controls_sealed, ledger_append); harness\\run.py:211-264 (require_json, halt); harness\\run.py:600-690 (controls result write and seal at 626-637, verdicts(), phase_ladder start and controls checks at 661-689); harness\\run.py:975-985 (_passed); grep of run.py for ledger, sha256, seal, shuffle_ks (lines 633-634, 673-710, 726-743, 954-956, 1017-1113); BRIEF.md grep for seal/tamper/sha256 (lines 6, 235, 366, 424); BRIEF.md lines 328-330 (sealed-controls limitation statement); council\\disposition.md line 225 (CH4 live finding and fix). Confirmed the scratch folder council\\scratch-CI5-v1 does not exist. Listed council\\reports (A1..CH3 present). Nothing was run, nothing was written to harness\\ or results\\, no process was started, D: was not touched, no transcript opened. No report file was written (system rule against report .md files); findings are returned here."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Finding 1 (reader CI5 #1, labelled High) is refuted by the severity rule. The gap is real but it is documented, and the attack needs a deliberate two-file forgery. (a) The seal works as stated for a single-file edit: controls_sealed() (run.py:192-198) compares the ledger's controls_sha256 with the file, and the ladder halts on a mismatch (run.py:673-677), so editing shuffle_ks in the controls record alone is caught. (b) The harm needs the ledger row and the record both edited. The code says so (run.py:193-195: \"Tamper-evident for an edit of the record alone, not for a matching edit of the record and the ledger together\"), and BRIEF.md:328-330 says the same: \"an edit of both the record and the ledger together is not caught.\" (c) The brief's guarantee at BRIEF.md:424 is scoped to \"a hand edit of any one record.\" Attack A4 is outside that scope. (d) Nothing changes a measured number without that deliberate joint edit. The ordinary k-set change path is gated: phase_controls refuses a different k set over a passing record unless --fresh (run.py:554-556), and k-set reuse is logged (BRIEF.md:420). (e) The proposed hash chain is not a real fix, because anyone who edits both files can recompute the chain. A fix needs an anchor outside the directory, for example a hash printed in the console log or held by the owner. That makes it hardening. Recommendation: no code change for this pass. Add a sentence to the brief stating that the k set is not protected against a joint edit, and consider an external anchor later. Caveat: the A4 scratch result was not opened, so I rely on the code reading, not on the run.",
+            "checked": "Opened (read-only): C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:150-209 (write_json, read_json, ledger_rows, last_ledger, controls_sealed at 192-198, ledger_append); run.py:610-689 (controls result and ledger row at 615-637, verdicts at 641-658, phase_ladder start and seal check at 661-684); run.py:700-712 (frozen block, which takes shuffle_ks and controls_sha256 from the controls record and does not check them against the ledger); run.py:1024-1040 (k-set reuse path in main). Grep over *.py in C:\\Fidelity\\experiments\\chaos-horizon for controls_sha256, controls_sealed, shuffle_ks, ledger (output persisted, only the first lines were read). C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md: grep for seal/tamper/ledger/shuffle, then lines 326-332 (sealed controls paragraph), 379-410 (k decision wording, spot-checked by grep), 418-424 (decision table rows), 224-225 (ledger record description, by grep). No process was started. No files were written. Not opened: C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CI5 (A4 evidence), council\\disposition.md, council\\reports\\CI5.md, council\\pass9_diff.txt, harness\\test_harness.py, unit_tests.log, results\\ (other than none), any .jsonl transcript. No report file was written."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Low",
+            "reason": "The finding is true of the current code. run.py:739-741 writes top-level \"alpha\" and \"n_tests\" into config_{T}.json, and the only check on that file is run.py:734, which compares cfg.get(\"frozen\") to frozen. Editing the top-level alpha or n_tests therefore passes the check and the run proceeds. A grep of harness\\ for \"cfg[\", \"cfg.get\" and \"config_\" shows no code reads the top-level alpha or n_tests from the config; the only reader is run.py:734. The ladder's real alpha is taken from the state at run.py:729 and checked at run.py:715, and cliffs use that value (run.py:939, 954). So the edit changes the record but not the computed cliffs or verdicts. That makes the reader's Medium overstated: the harm is a misleading run record (an operator or a later reader of config_*.json could take a wrong alpha), not a changed number. Suggest Low under the stated rule, or Medium only if the config is treated as the record of truth for the write-up. The proposed fix (compare or drop the top-level fields) is sound. I did not run the B4 reproduction in a scratch copy; the verdict rests on reading the code and the grep.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 700-750 (frozen block at 704-711, state check at 712-721, state init at 722-728, alpha assignment at 729, config check at 731-737, config write at 739-749). Grep of run.py for frozen|alpha|n_tests (lines 704-970 hits incl. 848, 910, 939, 948, 954-955). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\harness for \"cfg[\", \"cfg.get\", \"config_\" (hits: run.py:72, 559, 731, 734 only). Read C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI5-live.md (finding #2 and its B4 evidence, lines 9 and 22). Listed harness and council folders. Did not run any process. Did not write a report file: the system rule against report .md files overrides the task's request for one, so the findings are returned here only."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "The finding holds as stated. The brief states a guarantee: BRIEF.md:235-236 says a hand edit of alpha, N or the k set \"in any one file halts the run\", and BRIEF.md:424 says alpha and N are compared with \"the ladder state and config\". The code checks only cfg[\"frozen\"] (run.py:734-737), which holds alpha and n_tests (run.py:708). The config's top-level \"n_tests\" and \"alpha\" (run.py:740) are written and never read or compared anywhere in harness\\*.py (grep of harness\\ shows only writes at run.py:740 and reads of the state's top-level values at run.py:715-718). So an edit to them passes silently, and the record then disagrees with itself. That is a stated guarantee not honoured, and an unflagged edit getting through, so High by the rule text. Counterweight, which is why this is not a wrong-number defect: the computed alpha comes from frozen (run.py:729), and the cliffs and ledger outputs use that variable (run.py:939, 954-955), so the attacker's edit does not change any measured number (the reader's observed cliffs file kept alpha 8.85e-05). Nothing reads the config top-level values, so no computation is affected. The config file's SHA is not recorded in the ledger or cliffs record (only controls, data, code and cliffs hashes are, run.py:709, 634, 956), so no later hash check refuses the edited config. Fix is small: add n_tests and alpha to the comparison at run.py:734, or drop them from the record. No mitigation by a later check was found.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 690-779 (frozen block 704-711, state check 712-721, config check/write 731-751, alpha use 729). Grep of run.py for alpha|n_tests|config_|cfg, showing 707-740, 939, 955, 970, 1028, 1073 and sha256_file uses at 114, 198, 513, 547, 634, 682, 709, 956, 964. Grep of C:\\Fidelity\\experiments\\chaos-horizon\\harness for config_|\"alpha\"|n_tests (run.py:72, 559, 707-740, 939, 955; test_harness.py:360). Read C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 232-237 (guarantee at 235-236). Grep of BRIEF.md for config|alpha (lines 236, 304, 335, 412, 416, 424, 427). Did not open results\\ or any .jsonl transcript, did not run the harness or the unit tests, did not open council\\ reports or pass9_diff.txt. No processes started; no report file written (none was needed for a verdict and the no-report-file rule applies)."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "Finding CI5 #3 is true of the current code. After cliffs_<T>.json is deleted, the existence guard at run.py:686-689 does not fire, so the ladder re-enters. The leftovers check at run.py:691-696 passes because the state file exists, and the frozen-settings check at run.py:712-721 passes because nothing was edited. The state already has every learner's cliff and the Bayes cliff, so already_done is True (run.py:835) and the rung loop is skipped (run.py:836). The code then rebuilds `cliffs` from the state (run.py:936-938), writes cliffs_<T>.json with a new finished_utc (run.py:939-953, timestamp at 952), and appends a second DONE row with a new cliffs_sha256 (run.py:954-956). Nothing archives the old file or halts. ledger_append (run.py:201-208) is append-only with no dedupe, so two DONE rows result. The cliff values are identical because they come from the same state, so no measured number changes. The harm is a ledger with two DONE rows for the same b/seed, the first with a now-stale cliffs_sha256, which can mix results for an operator. finish_late (run.py:961-974) exists for the related case but is bypassed by this path, since the file is absent at line 686. Medium fits the stated rule (operator action that mixes results); it is not High because no number changes.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 900-1000 (ladder loop end, cliffs rebuild, DONE append 953-957, finish_late 961-974, parse_shuffle_ks). Opened run.py 676-760 (controls/cliffs existence guard 685-689, leftovers check 691-697, frozen-state check 712-735, state init 722-728, resume block 753-787). Opened run.py 750-840 (next_k/CSV resume 754-779, C2 checkpoint check 826-830, already_done and loop head 835-836). Opened run.py 201-225 (ledger_append at 201-208 with no dedupe; save_torch). Grepped run.py for cliffs/DONE/finish_late/next_k/ladder_state/kmax to confirm call sites (lines 72-73, 456, 560, 641-646, 685-688, 701, 723-728, 836, 925-958, 961-974). Did not run anything; no processes started. No scratch reproduction was made, and no report .md file was written, since the system instructions forbid report files and the verdict is returned here."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "Finding CI5 #3 holds as stated, at Medium, not High and not Low. Mechanism confirmed: after a finished ladder, if the operator deletes cliffs_{T}.json, phase_ladder skips the cliffs-file branch (run.py:686 is false), passes the state and frozen-settings checks (712-721), and reaches the loop with already_done=True (835-836), so no rung runs. It then rebuilds the cliffs dict from the stored state and writes the file again (936-953) and appends a second ladder/DONE row (954-956) with no archive row and no halt. The rebuilt file has different bytes because finished_utc is set by utc_now() at 952, so the first DONE row's cliffs_sha256 goes stale. Medium fits the rule's \"operator action that loses or mixes results\": the original cliffs file is lost without archive, and the ledger now holds two DONE rows with different hashes. Not High: cliff values, verdicts and the data/code/control hash checks are unchanged on rerun, so no measured number changes and no stated guarantee is broken. The BRIEF's \"nothing is deleted\" rule (BRIEF.md:302-308) covers harness actions, not a manual delete, and the finish_late path (961-974) matches any DONE row by sha, so it does not mix results on its own. The only mitigation is that the trigger is a manual deletion after DONE; the harness has no check that catches it. Proposed fix (halt on missing cliffs when the state is finished, never a second DONE row) is the right hardening.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 900-958 (ladder end: cliffs dict, write_json at 953, DONE ledger_append at 954-956, run_state done at 957); 961-974 (finish_late); 660-697 (phase_ladder start, controls and code/data checks, cliffs-exists early return at 685-689, leftovers check 691-696, run_state running at 697); 704-730 (frozen settings and state load, state reuse at 712-728); 732-751 (config write); 826-837 (C2 checkpoint check and already_done loop guard at 835-836). Grep of run.py for DONE|cliffs_sha256|finish_late (lines 687, 954, 956, 961-970). Grep of BRIEF.md for DONE|rerun|finish_late|cliffs; read BRIEF.md 290-308 (rerun/finish rules, \"Nothing is deleted\" and archive list, clean-finish criteria at 298-301). No process started. No file written. Did not open the ledger, so I did not verify the reader's sha values (e0ab2243..., 5a8fa32b...) or the two DONE rows; I did not open the reader's report or pass9_diff.txt; I did not run the harness or a unit test on the rerun path."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CI6",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CI6-diff.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "172-183, 201-208",
+          "finding": "A crash mid-append leaves a partial last ledger line with no newline. The next ledger_append writes onto that line, so the complete row is skipped by ledger_rows. A glued controls PASS row causes a false halt at the ladder (run.py:673). A glued DONE row causes finish_late to append a duplicate DONE row.",
+          "evidence": "Scratch probe with python -I -B using the same read and write logic: a complete DONE row written after a torn line is not read (DONE row visible: False). Probe: C:\\Users\\Pierro\\AppData\\Local\\Temp\\claude\\278cd9609e2073c7\\24e516ff-aafb-492e-9f52-c95999a26d68\\scratchpad\\ci6\\torn_ledger_probe.py. Consequence path: run.py:198 controls_sealed, run.py:673 halt, run.py:966-967 finish_late.",
+          "fix": "In ledger_append, write a newline first if the file is non-empty and does not end with one (or move the torn tail to an archive file, never delete it). Add a unit test: torn line, then append, then ledger_rows must include the new row."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "714, 733-734, 668-670, 678, 244",
+          "finding": "Valid JSON that is not an object (for example a null or list value for frozen, or a list-shaped record) raises AttributeError, which is a traceback. This breaks the CH4 #3 promise of a clean halt for hand-broken records; the run ends as crashed.",
+          "evidence": "state.get at run.py:714, cfg.get at 734, controls.get at 668 and 678, state.setdefault at 244. read_json (run.py:159-161) returns any JSON type.",
+          "fix": "Make read_json require a dict and halt with the same reason text otherwise."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1097-1098; chaos_stats.py:78",
+          "finding": "A one-class auc now halts with the message non-finite output: auc needs both classes. The reason text is wrong for this case.",
+          "evidence": "run.py:1098 prefixes every FloatingPointError with non-finite output; chaos_stats.py:78 raises the one-class error.",
+          "fix": "Use a separate exception type or reword the halt text for auc."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1012, 1035-1040, 1078-1083, 1089",
+          "finding": "CURRENT[phase] is still start during the under-lock _passed reads, so a torn record found there is logged with phase start in the run record and ledger halt row.",
+          "evidence": "Phase is set at run.py:1012 and only inside the loop at run.py:1089.",
+          "fix": "Set CURRENT[phase] to a lock-check phase name before run.py:1073."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "52, 63",
+          "finding": "START_CODE_HASH hashes files on disk at process start, not the bytes Python compiled. An edit to run.py between compile and line 52 is not caught. Pre-existing; window is milliseconds.",
+          "evidence": "run.py:43-52 and 63.",
+          "fix": "Hardening only: hash the source Python loaded, or note the window in the record."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "711, 727, 955",
+          "finding": "frozen_sha256 is written to state, config and DONE rows but never compared on resume; the real guard is the dict equality at run.py:715 and 734.",
+          "evidence": "Grep of frozen_sha in run.py.",
+          "fix": "Compare it on resume, or drop the label."
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\test_harness.py",
+          "line": "no test; run.py:166-168, 235-237, 537-539, 668-670, 734-737, 1043-1045",
+          "finding": "New branches with no test: torn ledger line, unreadable run record archive, pre-lock torn controls exit, gates and controls b/seed mismatch, config frozen mismatch, the changed-since message.",
+          "evidence": "Test names in test_harness.py (lines 341-571) do not cover these branches.",
+          "fix": "Add one test per branch; the torn-ledger test first."
+        }
+      ],
+      "not_checked": [
+        "Did not run test_harness.py or run.py; the 43/43 result is taken from harness\\unit_tests.log and not confirmed against the current code hash.",
+        "Did not run chaos_data.py, chaos_models.py or chaos_bayes.py; read only the parts run.py calls.",
+        "Did not inspect results\\ records or any .jsonl transcript.",
+        "Did not test msvcrt locking on Windows or the archive() copy path under real locks.",
+        "The roughly 7 percent figure at run.py:630-631 is an inference from a normal approximation; labelled as inference in the code, not re-derived.",
+        "No process was started except the scratch probe, which exited. No writes to harness\\ or results\\; only council\\CI6-diff.md was written."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "Finding CI6 #1 holds in the current code. ledger_append opens results_ledger.jsonl in append mode and writes json + \"\\n\" with no check that the file ends in a newline (run.py:205-208). If a crash left a partial last line with no newline, the next row is written onto that same line, and ledger_rows drops the whole glued line because json.loads fails (run.py:178-182). Nothing in the harness repairs the ledger tail: the only \"torn last line\" handling is for the metrics CSV (run.py:765-769), not the ledger. Consequences as stated: a glued PASS controls row makes controls_sealed return False (run.py:192-198), so the ladder halts at run.py:673 with a false \"not sealed\" halt. A glued DONE row means the finish_late check (run.py:966-967) finds no DONE row and appends a duplicate DONE row (run.py:968). Both are operator-visible losses or mixing of results, not silent wrong numbers, so Medium fits the severity rule. Reproduction: a scratch probe (council\\scratch-CI6-v1\\probe.py, run with python -I -B) that copies the same append and read logic reports \"DONE row visible: False\" after a torn line. The probe is a re-implementation, not a run of run.py itself. Proposed fix is sound: add a newline before the append when the file is non-empty and lacks a trailing newline, or archive the torn tail; a unit test for torn-then-append is missing from harness\\test_harness.py (I grepped its ledger tests and found none). No report .md file was written, because the system rule says to return findings in the reply; the findings are in this structured output.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:150-183 (read_json, ledger_rows), 186-198 (last_ledger, controls_sealed), 201-208 (ledger_append), 660-684 (phase_ladder controls checks, incl. 673 halt), 758-784 (ladder resume, CSV torn-line handling at 765-769, ledger_append at 783), 950-975 (ladder DONE append at 954, finish_late at 961-971). Grepped run.py for results_ledger, ledger_append, endswith, torn (all ledger_append call sites: 259, 314, 524, 633, 783, 932, 954, 968, 1066, 1075, 1106, 1113). Grepped harness\\test_harness.py for ledger usage (lines 317-534; no torn-line ledger test found). Ran C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CI6-v1\\probe.py with C:\\MarbleGp\\tools\\python312\\python.exe -I -B (temp dir only; process exited normally, no background process). Did not open any .jsonl transcript; did not touch harness\\ or results\\ or D:."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Finding CI6 #1 is real but, under the severity rule, it is Low (hardening), not Medium. Confirmed mechanism: ledger_append (run.py:205-208) opens in \"a\" mode and writes the row directly after any torn bytes with no newline, so the complete row is glued to the partial line. ledger_rows (run.py:178-182) then fails to parse the combined line and drops it, so the complete row is invisible to readers. Consequences checked. (1) A glued controls PASS row: controls_sealed (run.py:197-198) finds no matching PASS and the ladder halts at run.py:673 with a clear message, exit 2, nothing destroyed. This is a false halt, not a false pass: an older PASS row with a different sha cannot match a rewritten controls file, so no unsealed record reaches the ladder. (2) A glued ladder DONE row: finish_late (run.py:966-971) appends a second DONE row marked logged_afterwards with the note that the writer stopped before its row. That provenance note is inaccurate in this case, but the cliffs file and the numbers are untouched. No number changes, no leak, no unapproved change gets through, and no ledger row is rewritten or erased (the glued line stays in the file, BRIEF line 6 \"never rewritten\" holds). The worst operator path is following the halt text (run.py:674-677), which archives rather than deletes (BRIEF line 417 and 424 hold). The brief's crash handling (BRIEF line 225) names a crash between the record and its row, not a crash inside the row write, so this is a coverage gap in the documented recovery, which fits Low. The proposed fix (newline before append when the file does not end in one, or archive the torn tail) is sound and worth doing as hardening, with the proposed unit test. Real rows were not checked for an existing torn tail; results_ledger.jsonl was not opened.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 150-220 (read_json, ledger_rows 172-183, last_ledger 186-189, controls_sealed 192-198, ledger_append 201-208, require_json 211-214), lines 660-684 (phase_ladder controls checks, halt at 673), lines 950-975 (ladder DONE row write 954-957, finish_late 961-974). Grepped C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md for ledger, torn, append-only, crash (lines 6, 225, 279-339, 417-430) and harness\\test_harness.py for torn/ledger_rows (lines 366-375 torn-state test; no test for a torn ledger line followed by an append). Did NOT run the scratch probe torn_ledger_probe.py or any new probe; the glue behaviour is verified by reading the append-mode write, not by execution. Did not open results\\results_ledger.jsonl, any .jsonl transcript, or any other results file. Did not touch harness\\ or results\\ and wrote no report file (the system note forbids report .md files; findings are returned here). No process was started; no PID to clean up. No git, network, install, or D: access."
+          }
+        }
+      ]
+    }
+  ]
+}

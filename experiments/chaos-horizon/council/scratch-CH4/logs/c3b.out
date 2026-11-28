@@ -1,0 +1,27 @@
+driver argv: ['run.py', '--phase', 'all', '--b', '24', '--seed', '20261128'] sleep: 0.0 pid: 38324
+Traceback (most recent call last):
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3b\drive.py", line 76, in <module>
+    run.main()
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3b\harness\run.py", line 898, in main
+    if a.phase == "all" and data_hash and _passed(ctl_name, code_sha256=CURRENT["code"], data_sha256=data_hash):
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3b\harness\run.py", line 855, in _passed
+    rec = read_json(name)
+          ^^^^^^^^^^^^^^^
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3b\harness\run.py", line 151, in read_json
+    return json.load(fh)
+           ^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 5 column 18 (char 135)
+EXIT_CODE 1

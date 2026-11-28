@@ -1,0 +1,195 @@
+{
+  "b": 24,
+  "seed": 20261128,
+  "code_sha256": "fbb253f8175c291111442134812d00491d36eb543ba3bb649816d88a8be0c080",
+  "data_sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b",
+  "data": {
+    "draws": 262144,
+    "mpmath_recomputed": 15,
+    "quotas": {
+      "train": 131072,
+      "val": 32768,
+      "test": 65536
+    },
+    "sizes": {
+      "train": 131072,
+      "val": 32768,
+      "test": 65536
+    },
+    "distinct_cells": {
+      "train": 128746,
+      "val": 32174,
+      "test": 64412
+    },
+    "seconds": 4.5
+  },
+  "gate1_labels": {
+    "samples": 1000,
+    "seed_offset": 1,
+    "k_max": 44,
+    "checked": 45000,
+    "ties_skipped": 0,
+    "mismatches": 0,
+    "first_mismatch": null,
+    "pass": true
+  },
+  "gate1b_rounding": {
+    "samples": 2000,
+    "mpmath_recomputed": 0,
+    "mismatches": 0,
+    "near_boundary_scan": 400000,
+    "near_boundary_cases": 1403,
+    "near_recomputed": 10,
+    "near_mismatches": 0,
+    "pass": true
+  },
+  "gate2_base_rate": {
+    "band": "0.5 +- 4 SE (cell-clustered, worst case)",
+    "k_range": [
+      0,
+      34
+    ],
+    "also_k": [
+      44
+    ],
+    "pass": true,
+    "max_abs_z_per_split": {
+      "train": {
+        "max_abs_z": 2.059,
+        "at_k": 19
+      },
+      "val": {
+        "max_abs_z": 2.865,
+        "at_k": 4
+      },
+      "test": {
+        "max_abs_z": 2.843,
+        "at_k": 21
+      }
+    },
+    "rows_shown": [
+      {
+        "split": "train",
+        "k": 0,
+        "rate": 0.49986,
+        "se": 0.001419,
+        "z": -0.1,
+        "ok": true
+      },
+      {
+        "split": "train",
+        "k": 1,
+        "rate": 0.50105,
+        "se": 0.001419,
+        "z": 0.74,
+        "ok": true
+      },
+      {
+        "split": "train",
+        "k": 34,
+        "rate": 0.50025,
+        "se": 0.001419,
+        "z": 0.18,
+        "ok": true
+      },
+      {
+        "split": "train",
+        "k": 44,
+        "rate": 0.50083,
+        "se": 0.001419,
+        "z": 0.59,
+        "ok": true
+      },
+      {
+        "split": "val",
+        "k": 0,
+        "rate": 0.50122,
+        "se": 0.002834,
+        "z": 0.43,
+        "ok": true
+      },
+      {
+        "split": "val",
+        "k": 1,
+        "rate": 0.50146,
+        "se": 0.002834,
+        "z": 0.52,
+        "ok": true
+      },
+      {
+        "split": "val",
+        "k": 34,
+        "rate": 0.50211,
+        "se": 0.002834,
+        "z": 0.74,
+        "ok": true
+      },
+      {
+        "split": "val",
+        "k": 44,
+        "rate": 0.50208,
+        "se": 0.002834,
+        "z": 0.73,
+        "ok": true
+      },
+      {
+        "split": "test",
+        "k": 0,
+        "rate": 0.50104,
+        "se": 0.002007,
+        "z": 0.52,
+        "ok": true
+      },
+      {
+        "split": "test",
+        "k": 1,
+        "rate": 0.49701,
+        "se": 0.002007,
+        "z": -1.49,
+        "ok": true
+      },
+      {
+        "split": "test",
+        "k": 34,
+        "rate": 0.49605,
+        "se": 0.002007,
+        "z": -1.97,
+        "ok": true
+      },
+      {
+        "split": "test",
+        "k": 44,
+        "rate": 0.49854,
+        "se": 0.002007,
+        "z": -0.73,
+        "ok": true
+      }
+    ]
+  },
+  "gate3_disjoint": {
+    "method": "set intersection of cell ids",
+    "overlap": {
+      "train&val": 0,
+      "train&test": 0,
+      "val&test": 0
+    },
+    "pass": true
+  },
+  "gate4_bayes": {
+    "split": "val",
+    "k": 16,
+    "bayes_acc": 0.99627685546875,
+    "line": 0.99,
+    "pass": true
+  },
+  "gate4b_bayes_at_chance": {
+    "split": "val",
+    "k": 44,
+    "bayes_acc": 0.501007080078125,
+    "band": "0.5 +- 3 SE = +-0.00850",
+    "z": 0.36,
+    "pass": true
+  },
+  "all_pass": true,
+  "finished_utc": "2026-11-28T11:46:19Z"
+}

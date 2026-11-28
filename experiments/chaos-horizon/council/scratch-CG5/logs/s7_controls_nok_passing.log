@@ -1,0 +1,3 @@
+argv: ['run.py', '--phase', 'controls'] crash: False
+the last controls run did not pass (see controls_b24_s20261128.json); pass --shuffle-k <k set> to run them again after looking at why; nothing was changed
+EXIT_CODE 2 fast_train_calls 0

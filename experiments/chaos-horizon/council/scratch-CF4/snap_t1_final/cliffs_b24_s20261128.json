@@ -1,0 +1,71 @@
+{
+  "b": 24,
+  "seed": 20261128,
+  "alpha": 8.474576271186441e-05,
+  "n_tests_planned": 236,
+  "cliffs": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 1,
+    "C1_regrow": 1,
+    "C2_curriculum": 5
+  },
+  "cliffs_minus_b": {
+    "A1_lookup": -3,
+    "A2_logistic": -21,
+    "B_mlp": -23,
+    "C1_regrow": -23,
+    "C2_curriculum": -19
+  },
+  "bayes_cliff": 29,
+  "bayes_cliff_minus_b": 5,
+  "cliffs_minus_bayes_cliff": {
+    "A1_lookup": -8,
+    "A2_logistic": -26,
+    "B_mlp": -28,
+    "C1_regrow": -28,
+    "C2_curriculum": -24
+  },
+  "types_note": "a cliff is an int k, or the string 'censored above <b+10>' when the learner never lost its edge; differences are null for censored learners",
+  "verdicts_vs_B": {
+    "C1_regrow": {
+      "verdict": "PRUNE",
+      "margin_rungs": 0,
+      "candidate": 1,
+      "baseline_B": 1,
+      "tag": "single seed"
+    },
+    "C2_curriculum": {
+      "verdict": "KEEP",
+      "margin_rungs": 4,
+      "candidate": 5,
+      "baseline_B": 1,
+      "tag": "single seed"
+    }
+  },
+  "verdict_rule": "Candidate vs plain baseline B on held-out cliffs [proposal; single seed]: KEEP if the candidate's cliff is at\n    least 2 rungs later than B's, PRUNE if it is not later at all, INCONCLUSIVE if 1 rung later (inside the +-1 spread\n    a perfect model's cliff shows) or if either is censored.",
+  "anti_correlation_k": {
+    "A1_lookup": [],
+    "A2_logistic": [
+      2
+    ],
+    "B_mlp": [],
+    "C1_regrow": [],
+    "C2_curriculum": [
+      3,
+      4
+    ]
+  },
+  "c1_seed": {
+    "width": 16,
+    "lr": 0.001,
+    "val_rmse": 0.1,
+    "fit_s": 0.0,
+    "candidates": 1,
+    "adam_steps": 4000
+  },
+  "rule": "cliff = first of two consecutive rungs with two-sided p >= alpha (max of exact binomial and cell-clustered z); each learner stops after the second (confirming) quiet rung; the 2 % bound counts tests, it does not cover the data-dependent stopping",
+  "tag": "learners: measured on held-out test data, single seed; Bayes: float64 interval ceiling scored on the same test labels",
+  "code_sha256": "181f4e40b29af85d73e39109883e2769d637ca0d01c96d7dd5fcaa63b8c28649",
+  "finished_utc": "2026-11-28T09:32:47Z"
+}

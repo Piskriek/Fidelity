@@ -1,0 +1,3 @@
+MODE normal ARGV ['run.py', '--phase', 'all'] RESULTS C:\Fidelity\experiments\chaos-horizon\council\scratch-CF4\results
+the data file changed since the controls ran (k set [8, 12, 16, 20]), so this ladder cannot simply resume; to start over: --phase all --fresh --shuffle-k <k set> (old files are archived); nothing was changed
+EXIT 2

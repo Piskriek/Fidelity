@@ -1,0 +1,56 @@
+...................C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=6s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+.the last controls run did not pass (see controls_b24_s5.json); pass --shuffle-k <k set> to run them again after looking at why; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '0'; nothing was changed
+--fresh has no effect with --phase ladder; use --phase all --fresh to start over (old files are archived); nothing was changed
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+HALTED in ladder: non-finite output: MLP produced non-finite scores
+next step: look at the learner's settings and the record; do not change a setting to make it pass without the owner's word
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.another run holds C:\Users\Pierro\AppData\Local\Temp\chaos_runctl_doz4m227\lock_b24_s1.lck; refusing to start
+..--shuffle-k must be comma-separated whole numbers, got ''; nothing was changed
+--shuffle-k must be comma-separated whole numbers, got '1,,2'; nothing was changed
+--shuffle-k must be comma-separated whole numbers, got 'abc'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '0'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '35'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '8,40'; nothing was changed
+............
+----------------------------------------------------------------------
+Ran 36 tests in 22.525s
+
+OK

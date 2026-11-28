@@ -1,0 +1,46 @@
+command: C:\MarbleGp\tools\python312\python.exe -B -Werror::ResourceWarning -m unittest discover -s tools -p test_fidelity*.py -v  (cwd: GitHub main 4c5730e5 copy at C:\Users\Pierro\AppData\Local\Temp\claude\278cd9609e2073c7\24e516ff-aafb-492e-9f52-c95999a26d68\scratchpad\fidelity-main-4c5730e5)
+started: 2026-11-28T06:52:33Z
+test_arena_adapter_requires_model_and_hashes_exact_question (test_fidelity_fractal.FidelityFractalTests.test_arena_adapter_requires_model_and_hashes_exact_question) ... ok
+test_authored_card_invalid_fields_are_rejected_with_reason (test_fidelity_fractal.FidelityFractalTests.test_authored_card_invalid_fields_are_rejected_with_reason) ... ok
+test_authored_card_regrows_declared_state_interfaces_and_tests (test_fidelity_fractal.FidelityFractalTests.test_authored_card_regrows_declared_state_interfaces_and_tests) ... ok
+test_candidate_labels_and_skipped_checks_are_explicit (test_fidelity_fractal.FidelityFractalTests.test_candidate_labels_and_skipped_checks_are_explicit) ... ok
+test_cli_unicode_crlf_and_output_safety (test_fidelity_fractal.FidelityFractalTests.test_cli_unicode_crlf_and_output_safety) ... ok
+test_cycle_reports_candidates_not_semantic_certainty (test_fidelity_fractal.FidelityFractalTests.test_cycle_reports_candidates_not_semantic_certainty) ... ok
+test_extraction_caps_report_omissions (test_fidelity_fractal.FidelityFractalTests.test_extraction_caps_report_omissions) ... ok
+test_finite_numeric_extraction_and_float_guards (test_fidelity_fractal.FidelityFractalTests.test_finite_numeric_extraction_and_float_guards) ... ok
+test_invalid_inputs_and_depths_fail_closed (test_fidelity_fractal.FidelityFractalTests.test_invalid_inputs_and_depths_fail_closed) ... ok
+test_invalid_reasoner_reflections_fail_closed (test_fidelity_fractal.FidelityFractalTests.test_invalid_reasoner_reflections_fail_closed) ... ok
+test_json_input_rejects_nonfinite_numbers_deep_nesting_and_unpaired_surrogates (test_fidelity_fractal.FidelityFractalTests.test_json_input_rejects_nonfinite_numbers_deep_nesting_and_unpaired_surrogates) ... 
+  test_json_input_rejects_nonfinite_numbers_deep_nesting_and_unpaired_surrogates (test_fidelity_fractal.FidelityFractalTests.test_json_input_rejects_nonfinite_numbers_deep_nesting_and_unpaired_surrogates) (text='[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[') ... FAIL
+test_maximum_depth_and_seven_regrowth_layers_are_bounded (test_fidelity_fractal.FidelityFractalTests.test_maximum_depth_and_seven_regrowth_layers_are_bounded) ... ok
+test_model_failures_and_output_caps_are_not_silenced (test_fidelity_fractal.FidelityFractalTests.test_model_failures_and_output_caps_are_not_silenced) ... ok
+test_model_worker_deadline_covers_remaining_bounded_rungs (test_fidelity_fractal.FidelityFractalTests.test_model_worker_deadline_covers_remaining_bounded_rungs) ... ok
+test_node4_adapter_failure_preserves_existing_output (test_fidelity_fractal.FidelityFractalTests.test_node4_adapter_failure_preserves_existing_output) ... ok
+test_node4_to_python_adapter_round_trip_with_mock_provider (test_fidelity_fractal.FidelityFractalTests.test_node4_to_python_adapter_round_trip_with_mock_provider) ... ok
+test_optional_model_calls_are_explicit_and_unverified (test_fidelity_fractal.FidelityFractalTests.test_optional_model_calls_are_explicit_and_unverified) ... ok
+test_reduce_groups_excess_sections_without_silent_loss (test_fidelity_fractal.FidelityFractalTests.test_reduce_groups_excess_sections_without_silent_loss) ... ok
+test_reduce_uses_bounded_nested_python_processes (test_fidelity_fractal.FidelityFractalTests.test_reduce_uses_bounded_nested_python_processes) ... ok
+test_regrow_receives_only_seed_core_and_preserves_seal (test_fidelity_fractal.FidelityFractalTests.test_regrow_receives_only_seed_core_and_preserves_seal) ... ok
+test_retained_projection_comparison_detects_changes_without_claiming_semantic_review (test_fidelity_fractal.FidelityFractalTests.test_retained_projection_comparison_detects_changes_without_claiming_semantic_review) ... ok
+test_seed_requires_both_matching_seals (test_fidelity_fractal.FidelityFractalTests.test_seed_requires_both_matching_seals) ... ok
+test_subprocess_pipes_close_after_success_and_failure (test_fidelity_fractal.FidelityFractalTests.test_subprocess_pipes_close_after_success_and_failure) ... ok
+test_cycle_carries_model_reduction_into_regrowth_through_mock_http (test_fidelity_model_adapter.AdapterTests.test_cycle_carries_model_reduction_into_regrowth_through_mock_http) ... ok
+test_explicit_configuration_and_endpoint_security (test_fidelity_model_adapter.AdapterTests.test_explicit_configuration_and_endpoint_security) ... ok
+test_key_file_and_redirects_do_not_leak_credentials (test_fidelity_model_adapter.AdapterTests.test_key_file_and_redirects_do_not_leak_credentials) ... ok
+test_node4_to_engine_to_mock_http_provider (test_fidelity_model_adapter.AdapterTests.test_node4_to_engine_to_mock_http_provider) ... ok
+test_provider_errors_and_malformed_responses_fail_closed (test_fidelity_model_adapter.AdapterTests.test_provider_errors_and_malformed_responses_fail_closed) ... ok
+
+======================================================================
+FAIL: test_json_input_rejects_nonfinite_numbers_deep_nesting_and_unpaired_surrogates (test_fidelity_fractal.FidelityFractalTests.test_json_input_rejects_nonfinite_numbers_deep_nesting_and_unpaired_surrogates) (text='[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Pierro\AppData\Local\Temp\claude\278cd9609e2073c7\24e516ff-aafb-492e-9f52-c95999a26d68\scratchpad\fidelity-main-4c5730e5\tools\test_fidelity_fractal.py", line 214, in test_json_input_rejects_nonfinite_numbers_deep_nesting_and_unpaired_surrogates
+    with self.subTest(text=text[:30]), self.assertRaises(ff.FidelityError):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FidelityError not raised
+
+----------------------------------------------------------------------
+Ran 28 tests in 93.261s
+
+FAILED (failures=1)
+finished: 2026-11-28T06:54:08Z exit=1

@@ -1,0 +1,6 @@
+data: {"draws": 262144, "mpmath_recomputed": 15, "quotas": {"train": 131072, "val": 32768, "test": 65536}, "sizes": {"train": 131072, "val": 32768, "test": 65536}, "distinct_cells": {"train": 128746, "val": 32174, "test": 64412}, "seconds": 5.2}
+gate 1: {"samples": 1000, "k_max": 44, "checked": 45000, "ties_skipped": 0, "mismatches": 0, "first_mismatch": null, "pass": true} 
+gate 1b: {"samples": 2000, "mpmath_recomputed": 0, "mismatches": 0, "pass": true}
+gate 2: pass
+gate 3: {"overlap": {"train&val": 0, "train&test": 0, "val&test": 0}, "pass": true}
+gate 4: {"k": 16, "bayes_acc_on_test_labels": 0.99676513671875, "line": 0.99, "pass": true}

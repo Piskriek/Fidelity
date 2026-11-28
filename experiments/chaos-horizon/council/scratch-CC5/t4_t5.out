@@ -1,0 +1,96 @@
+== TEST 4: phase_controls(b=24, offsets=-16,-12,-8,-4) ==
+control shuffle   A1_lookup        k=8   acc=0.5001 z=+0.04 ok
+control shuffle   A2_logistic      k=8   acc=0.5002 z=+0.06 ok
+control shuffle   B_mlp            k=8   acc=0.5017 z=+0.59 ok
+control shuffle   C2_curriculum    k=8   acc=0.5017 z=+0.61 ok
+control shuffle   C1_regrow        k=8   acc=0.4983 z=-0.59 ok
+control selftest  planted_label    k=8   acc=1.0000 z=+176.44 caught
+control shuffle   A1_lookup        k=12  acc=0.4990 z=-0.36 ok
+control shuffle   A2_logistic      k=12  acc=0.4946 z=-1.92 ok
+control shuffle   B_mlp            k=12  acc=0.4979 z=-0.75 ok
+control shuffle   C2_curriculum    k=12  acc=0.4971 z=-1.03 ok
+control shuffle   C1_regrow        k=12  acc=0.5021 z=+0.75 ok
+control selftest  planted_label    k=12  acc=1.0000 z=+176.44 caught
+control shuffle   A1_lookup        k=16  acc=0.5052 z=+1.82 ok
+control shuffle   A2_logistic      k=16  acc=0.5061 z=+2.15 ok
+control shuffle   B_mlp            k=16  acc=0.4931 z=-2.42 ok
+control shuffle   C2_curriculum    k=16  acc=0.5035 z=+1.24 ok
+control shuffle   C1_regrow        k=16  acc=0.4988 z=-0.43 ok
+control selftest  planted_label    k=16  acc=1.0000 z=+176.44 caught
+control shuffle   A1_lookup        k=20  acc=0.5026 z=+0.92 ok
+control shuffle   A2_logistic      k=20  acc=0.5018 z=+0.65 ok
+control shuffle   B_mlp            k=20  acc=0.5020 z=+0.71 ok
+control shuffle   C2_curriculum    k=20  acc=0.5016 z=+0.56 ok
+control shuffle   C1_regrow        k=20  acc=0.4980 z=-0.71 ok
+control selftest  planted_label    k=20  acc=1.0000 z=+176.44 caught
+control beyond    A1_lookup        k=44  acc=0.4967 z=-1.15 ok
+control beyond    A2_logistic      k=44  acc=0.5009 z=+0.32 ok
+control beyond    B_mlp            k=44  acc=0.4979 z=-0.73 ok
+control beyond    C2_curriculum    k=44  acc=0.4977 z=-0.82 ok
+control beyond    C1_regrow        k=44  acc=0.4979 z=-0.73 ok
+control selftest  planted_label    k=44  acc=1.0000 z=+176.44 caught
+control memoriser memoriser        k=10  acc=0.5025 z=+0.89 ok
+control selftest  planted_copy5pct k=44  acc=0.5221 z=+7.80 caught
+shuffle_ks: [8, 12, 16, 20] | shuffle_k_offsets: [-16, -12, -8, -4] | control_checks: 26
+all_pass: True | rows: 32
+planted rows (k, learner, acc, ok): [(8, 'planted_label', 1.0, True), (12, 'planted_label', 1.0, True), (16, 'planted_label', 1.0, True), (20, 'planted_label', 1.0, True), (44, 'planted_label', 1.0, True), (44, 'planted_copy5pct', 0.52209, True)]
+planted_label rows per k: [8, 12, 16, 20, 44]
+deviations: {'control1_k': {'planned_in_brief_v3': 'label shuffle at k = 1', 'halted_record': 'results/pre_fix_1/controls_b24.halted-1.json', 'cause_measured': 'results/shuffle_mechanism_b24.json (train base rate 0.50105 -> 200/200 above 50 %; 0.49847 -> 0/200), results/shuffle_sweep_b24.json', 'pre_registered': False, 'owner_decision': 'pending: which k values to use for the shuffle control'}}
+settings.steps: 4000 (patched fits use 5 steps; the record still says cm.STEPS)
+band: 0.5 +- 3 SE = +-0.00850 se: 0.002833783495544775
+controls log tail:
+{
+  "first_started_utc": "2026-11-28T08:44:17Z",
+  "pid": 28532,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe t4_t5.py",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "process_started_utc": "2026-11-28T08:44:17Z",
+  "status": "ok",
+  "phase": "controls",
+  "updated_
+
+-- offsets out of range --
+(-30,) AssertionError: shuffle k values must lie in 4 .. b + 10
+control shuffle   A1_lookup        k=22  acc=0.5014 z=+0.51 ok
+control shuffle   A2_logistic      k=22  acc=0.5009 z=+0.32 ok
+control shuffle   B_mlp            k=22  acc=0.5008 z=+0.27 ok
+control shuffle   C2_curriculum    k=22  acc=0.4996 z=-0.14 ok
+control shuffle   C1_regrow        k=22  acc=0.5034 z=+1.18 ok
+control selftest  planted_label    k=22  acc=1.0000 z=+176.44 caught
+control beyond    A1_lookup        k=44  acc=0.4967 z=-1.15 ok
+control beyond    A2_logistic      k=44  acc=0.5009 z=+0.32 ok
+control beyond    B_mlp            k=44  acc=0.4979 z=-0.73 ok
+control beyond    C2_curriculum    k=44  acc=0.4977 z=-0.82 ok
+control beyond    C1_regrow        k=44  acc=0.4979 z=-0.73 ok
+control selftest  planted_label    k=44  acc=1.0000 z=+176.44 caught
+control memoriser memoriser        k=10  acc=0.5025 z=+0.89 ok
+control selftest  planted_copy5pct k=44  acc=0.5221 z=+7.80 caught
+(-2,) accepted (unexpected)
+
+== TEST 5: guards ==
+se_half([])                  -> ValueError: se_half needs at least one sample
+se_half(float [])            -> ValueError: se_half needs at least one sample
+cluster_z_p one cluster      -> ValueError: cluster_z_p needs at least two clusters
+cluster_z_p empty            -> ValueError: cluster_z_p needs at least two clusters
+test_vs_chance one cluster   -> ValueError: cluster_z_p needs at least two clusters
+binom n=0                    -> ValueError: n must be positive
+auc one class                -> nan
+balanced_acc empty           -> 0.0
+auc with NaN score           -> 1.0
+
+-- Lookup --
+predict before fit             -> RuntimeError: Lookup.predict called before fit
+fit on empty, predict          -> (array([1], dtype=int8), array([0.5]))
+fit on empty, predict empty    -> (array([], dtype=int8), array([], dtype=float64))
+fit empty with int dtype x     -> (array([1], dtype=int8), array([0.5]))
+predict x==1.0 with bits 24    -> (array([1], dtype=int8), array([1.]))
+fit with y not int8            -> (array([0], dtype=int8), array([0.]))
+
+-- seeded make_mlp repeatability --
+same weights after other draws: True
+different seed differs: True
+train_mlp repeatable with same seed after other draws: True
+train_mlp default steps bound at import: None

@@ -1,0 +1,14 @@
+argv: ['run.py', '--phase', 'controls', '--shuffle-k', '16'] crash: False
+Traceback (most recent call last):
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CG5\drive.py", line 103, in <module>
+    run.main()
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CG5\harness\run.py", line 920, in main
+    phase_controls(a.b, a.seed, shuffle_ks, a.fresh or "prepare" in phases)
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CG5\harness\run.py", line 466, in phase_controls
+    if gates.get("data_sha256") != sha256_file(path(f"data_{T}.npz")):
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CG5\harness\run.py", line 96, in sha256_file
+    with open(p, "rb") as fh:
+         ^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CG5\\results\\data_b24_s20261128.npz'
+EXIT_CODE 1 fast_train_calls 0

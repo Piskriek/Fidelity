@@ -1,0 +1,10 @@
+import json
+g = json.load(open(r"C:\Fidelity\experiments\chaos-horizon\results\gates_b24_s20261128.json", encoding="utf-8"))
+print("g2 max", g["gate2_base_rate"]["max_abs_z_per_split"], "pass", g["gate2_base_rate"]["pass"])
+print("g1b", {k: v for k, v in g["gate1b_rounding"].items()})
+print("g1", {k: v for k, v in g["gate1_labels"].items() if k != "first_mismatch"})
+print("g3", g["gate3_disjoint"])
+print("g4", g["gate4_bayes"]["bayes_acc"], g["gate4_bayes"]["pass"])
+print("g4b", g["gate4b_bayes_at_chance"]["bayes_acc"], g["gate4b_bayes_at_chance"]["z"], g["gate4b_bayes_at_chance"]["pass"])
+print("data", {k: v for k, v in g["data"].items()})
+print("all_pass", g["all_pass"], "finished", g["finished_utc"])

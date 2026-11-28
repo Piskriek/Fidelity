@@ -1,0 +1,53 @@
+{
+  "b": 24,
+  "seed": 20261128,
+  "alpha": 9.049773755656108e-05,
+  "n_tests_planned": 221,
+  "cliffs": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 5,
+    "C1_regrow": 1,
+    "C2_curriculum": 5
+  },
+  "cliffs_minus_b": {
+    "A1_lookup": -3,
+    "A2_logistic": -21,
+    "B_mlp": -19,
+    "C1_regrow": -23,
+    "C2_curriculum": -19
+  },
+  "bayes_cliff": 29,
+  "bayes_cliff_minus_b": 5,
+  "cliffs_minus_bayes_cliff": {
+    "A1_lookup": -8,
+    "A2_logistic": -26,
+    "B_mlp": -24,
+    "C1_regrow": -28,
+    "C2_curriculum": -24
+  },
+  "anti_correlation_k": {
+    "A1_lookup": [],
+    "A2_logistic": [
+      2
+    ],
+    "B_mlp": [
+      2
+    ],
+    "C1_regrow": [],
+    "C2_curriculum": [
+      4
+    ]
+  },
+  "c1_seed": {
+    "width": 16,
+    "lr": 0.01,
+    "val_rmse": 0.1,
+    "fit_s": 5.0,
+    "candidates": 1,
+    "compute_steps": 4000
+  },
+  "rule": "cliff = first of two consecutive rungs with two-sided p >= alpha (max of exact binomial and cell-clustered z); each learner stops after the second (confirming) quiet rung",
+  "tag": "learners: measured on held-out test data, single seed; Bayes: exact ceiling scored on the same test labels",
+  "finished_utc": "2026-11-28T08:45:34Z"
+}

@@ -1,0 +1,707 @@
+{
+ "attack": "C1_gates_truncated_before_controls",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "a passing controls record exists (k set [8, 12]); to run the controls again pass --shuffle-k <k set> (a different k set also needs --fresh and the owner's word); nothing was changed",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "ok",
+  "phase": "controls"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C4_gates_null_before_controls",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "a passing controls record exists (k set [8, 12]); to run the controls again pass --shuffle-k <k set> (a different k set also needs --fresh and the owner's word); nothing was changed",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "ok",
+  "phase": "controls"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C11_cliffs_list_after_done",
+ "exit": 1,
+ "traceback": true,
+ "last_out": [
+  "AttributeError: 'list' object has no attribute 'get'",
+  "EXIT_CODE 1"
+ ],
+ "run": {
+  "status": "crashed",
+  "phase": "ladder",
+  "reason": "AttributeError: 'list' object has no attribute 'get'"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "ladder/DONE",
+  "crash/CRASHED"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": "WRONG SHAPE list",
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C12_run_record_truncated_after_done",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "ladder already finished: results/cliffs_b24_s20261128.json exists; nothing to do",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "ladder/DONE",
+  "archive/ARCHIVED"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {
+  "archive_20261128T104653265289Z_unreadable-run-record_p18760": [
+   "run_b24_s20261128.json"
+  ]
+ },
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C13_ledger_torn_last_line",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "None/None",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "D1_state_deleted_with_progress",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "ladder files exist but the ladder state is missing, so the resume point is unknown"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys_digest": "60d05c0d8b19a9ef"
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "D2_state_deleted_phase_all_fresh",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "archive/ARCHIVED",
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {
+  "archive_20261128T104808207205Z_prepare_p35456": [
+   "b_mlp_b24_s20261128_k0.pt",
+   "c1_seed_b24_s20261128.pt",
+   "c2_b24_s20261128_k0.pt",
+   "config_b24_s20261128.json",
+   "controls_b24_s20261128.json",
+   "data_b24_s20261128.npz",
+   "gates_b24_s20261128.json",
+   "metrics_b24_s20261128.csv",
+   "run_b24_s20261128.json"
+  ]
+ },
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "D3_cliffs_deleted_after_done",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "ladder/DONE",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 2,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "D4_config_deleted_midladder",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "D5_run_record_deleted_midladder",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "F1_gates_record_other_seed",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "a passing controls record exists (k set [8, 12]); to run the controls again pass --shuffle-k <k set> (a different k set also needs --fresh and the owner's word); nothing was changed",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "ok",
+  "phase": "controls"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "F2_controls_record_other_b_seed",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the controls record is for another b or seed"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "F3_renamed_other_seed_files",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "ok",
+  "phase": "controls"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s999.json",
+  "data_b24_s999.npz",
+  "gates_b24_s999.json",
+  "lock_b24_s20261128.lck",
+  "lock_b24_s999.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json",
+  "run_b24_s999.json"
+ ]
+}
+{
+ "attack": "F4_data_file_byte_appended",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the data file does not match the one the controls used"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "F6_harness_code_edited_then_fresh_restart_no_fresh_flag",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the harness code changed since the controls ran"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys_digest": "60d05c0d8b19a9ef"
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+D_DONE

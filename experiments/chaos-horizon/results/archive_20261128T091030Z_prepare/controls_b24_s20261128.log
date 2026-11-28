@@ -1,0 +1,14 @@
+control shuffle   A1_lookup        k=16  acc=0.5052 z=+1.82 ok
+control shuffle   A2_logistic      k=16  acc=0.5012 z=+0.43 ok
+control shuffle   B_mlp            k=16  acc=0.4950 z=-1.77 ok
+control shuffle   C2_curriculum    k=16  acc=0.4988 z=-0.43 ok
+control shuffle   C1_regrow        k=16  acc=0.5012 z=+0.43 ok
+control selftest  planted_label    k=16  acc=1.0000 z=+176.44 caught
+control beyond    A1_lookup        k=44  acc=0.4967 z=-1.15 ok
+control beyond    A2_logistic      k=44  acc=0.5009 z=+0.32 ok
+control beyond    B_mlp            k=44  acc=0.4979 z=-0.73 ok
+control beyond    C2_curriculum    k=44  acc=0.5019 z=+0.66 ok
+control beyond    C1_regrow        k=44  acc=0.4985 z=-0.52 ok
+control selftest  planted_label    k=44  acc=1.0000 z=+176.44 caught
+control memoriser memoriser        k=10  acc=0.5025 z=+0.89 ok
+control selftest  planted_copy5pct k=44  acc=0.5221 z=+7.80 caught

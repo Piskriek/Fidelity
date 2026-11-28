@@ -1,0 +1,97 @@
+k=2   A1_lookup      acc=0.9998 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=2   A2_logistic    acc=0.4863 bayes=1.0000 p=9.65e-12 signal wall=6s
+k=2   C1_regrow      acc=0.4998 bayes=1.0000 p=9.04e-01 quiet wall=0s
+k=3   A1_lookup      acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=3   A2_logistic    acc=0.5005 bayes=1.0000 p=8.20e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9990 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=4   A2_logistic    acc=0.5029 bayes=1.0000 p=1.55e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9987 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=6   A1_lookup      acc=0.9955 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=7   A1_lookup      acc=0.9922 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=8   A1_lookup      acc=0.9847 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=9   A1_lookup      acc=0.9802 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=10  A1_lookup      acc=0.9622 bayes=0.9999 p=0.00e+00 signal wall=1s
+k=11  A1_lookup      acc=0.9463 bayes=0.9999 p=0.00e+00 signal wall=1s
+k=12  A1_lookup      acc=0.9165 bayes=0.9998 p=0.00e+00 signal wall=1s
+k=13  A1_lookup      acc=0.8687 bayes=0.9995 p=0.00e+00 signal wall=1s
+k=14  A1_lookup      acc=0.8109 bayes=0.9988 p=0.00e+00 signal wall=1s
+k=15  A1_lookup      acc=0.7354 bayes=0.9980 p=0.00e+00 signal wall=1s
+k=16  A1_lookup      acc=0.6626 bayes=0.9968 p=0.00e+00 signal wall=1s
+k=17  A1_lookup      acc=0.5969 bayes=0.9940 p=0.00e+00 signal wall=1s
+k=18  A1_lookup      acc=0.5542 bayes=0.9887 p=2.04e-165 signal wall=1s
+k=19  A1_lookup      acc=0.5226 bayes=0.9800 p=1.77e-30 signal wall=1s
+k=20  A1_lookup      acc=0.5092 bayes=0.9649 p=2.86e-06 signal wall=1s
+k=21  A1_lookup      acc=0.5038 bayes=0.9388 p=5.53e-02 quiet wall=1s
+k=22  A1_lookup      acc=0.4999 bayes=0.8953 p=9.78e-01 quiet wall=1s
+cliffs: {"A1_lookup": 21, "A2_logistic": 3, "B_mlp": 0, "C1_regrow": 1, "C2_curriculum": 0} bayes: 29
+CRASH_B keyset equal to full: True rows 66 vs 66
+CRASH_B {
+ "run_status": "done",
+ "run_phase": "ladder",
+ "run_reason": null,
+ "run_pid": 1196,
+ "csv_rows": 66,
+ "dup_keys": 0,
+ "bayes_rows": 31,
+ "max_k_per_model": {
+  "A1_lookup": 22,
+  "A2_logistic": 4,
+  "B_mlp": 1,
+  "Bayes": 30,
+  "C1_regrow": 2,
+  "C2_curriculum": 1
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 0,
+  "C1_regrow": 1,
+  "C2_curriculum": 0
+ },
+ "bayes_cliff": 29,
+ "learner_rows_after_cliff": {
+  "A1_lookup": [
+   22
+  ],
+  "A2_logistic": [
+   4
+  ],
+  "B_mlp": [
+   1
+  ],
+  "C1_regrow": [
+   2
+  ],
+  "C2_curriculum": [
+   1
+  ]
+ },
+ "learner_rows_at_or_before_cliff_gap": {
+  "A1_lookup": [
+   21
+  ],
+  "A2_logistic": [
+   3
+  ],
+  "B_mlp": [
+   0
+  ],
+  "C1_regrow": [
+   1
+  ],
+  "C2_curriculum": [
+   0
+  ]
+ },
+ "lock_present": false,
+ "c2_files": 2,
+ "calls": {
+  "sc": 0,
+  "c1": 0
+ }
+}
+CRASH_B
+   commands.log tail:
+   2026-11-28T08:24:44Z  C:\MarbleGp\tools\python312\python.exe run.py --phase ladder --b 24 --seed 20261128  (flags: -I=1 -B=1)
+   2026-11-28T08:25:10Z  C:\MarbleGp\tools\python312\python.exe run.py --phase ladder --b 24 --seed 20261128  (flags: -I=1 -B=1)
+   2026-11-28T08:25:10Z  resume: dropped 2 metrics rows of unfinished rung 2

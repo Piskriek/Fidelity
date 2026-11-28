@@ -1,0 +1,6 @@
+base rate k=1: {'train': 0.5010452270507812, 'val': 0.50146484375, 'test': 0.49700927734375} val SE 0.00283
+A2_logistic {'k': 16, 'shuffles': 50, 'mean': np.float64(0.5023), 'sd': np.float64(0.003), 'min': np.float64(0.4966), 'max': np.float64(0.5087), 'max_abs_z': 3.08, 'share_above_half': 0.82, 'seconds': 2.6}
+A1_lookup {'k': 16, 'shuffles': 20, 'mean': np.float64(0.4994), 'sd': np.float64(0.0005), 'min': np.float64(0.498), 'max': np.float64(0.5002), 'max_abs_z': 0.6892, 'share_above_half': 0.15, 'seconds': 2.3}
+B_mlp {'k': 16, 'shuffles': 4, 'mean': np.float64(0.5006), 'sd': np.float64(0.0032), 'min': np.float64(0.4963), 'max': np.float64(0.504), 'max_abs_z': 1.4108, 'share_above_half': 0.75, 'seconds': 69.1}
+C2_curriculum {'k': 16, 'shuffles': 4, 'mean': np.float64(0.5015), 'sd': np.float64(0.0043), 'min': np.float64(0.4974), 'max': np.float64(0.506), 'max_abs_z': 2.1323, 'share_above_half': 0.5, 'seconds': 70.1}
+C1_regrow {'k': 16, 'shuffles': 4, 'mean': np.float64(0.5), 'sd': np.float64(0.0014), 'min': np.float64(0.4988), 'max': np.float64(0.5012), 'max_abs_z': 0.4308, 'share_above_half': 0.5, 'seconds': 71.2}

@@ -1,0 +1,20 @@
+Refuter report: CL5 finding #1 (pass 12). Verdict: NOT REFUTED (claim is true of current code).
+
+Claim: BRIEF.md:484 says a hand edit of the gates record halts the run, but on --phase ladder it does not.
+
+Code trace:
+- run.py:619 phase_controls loads gates; run.py:622 gates_sealed() check; halts at 622-624 (controls phase only).
+- run.py:252-256 gates_sealed() is defined and read only at run.py:622 and run.py:1298.
+- run.py:703 writes gates_sha256 into the controls record; no reader of controls['gates_sha256'] exists anywhere in run.py (case-insensitive grep for "gate" over the file shows no such read).
+- phase_ladder (run.py:749 onward) reads controls, controls_sealed, data file, and code/version fields only. No gates read in the ladder path (case-insensitive grep: no hits between lines 607 and 1298 other than none).
+- run.py:1298-1299 (phase "all" planning only): a gates record that fails gates_sealed() does NOT halt; it adds "prepare" to the phase list, which reruns prepare and rewrites the gates record. So in --phase all the edited record is replaced, not halted on.
+- For --phase ladder, planning sets phases = [a.phase] (run.py:1306-1307) with no gates check at all.
+
+Consequences:
+- No measured number changes on the ladder path: the ladder does not consume gate values; it uses the controls record (sealed, run.py:761) and the data file hash (run.py:785).
+- The stated guarantee in BRIEF.md:484 ("A hand edit of ... the gates record now halts the run") is false for --phase ladder. Also the reader's "planning (run.py:1298)" halt is imprecise: at 1298 there is no halt, only a rerun of prepare.
+- Edit of gates record together with its ledger row is the known scope in BRIEF section 7 "Sealed records" (not this finding).
+
+Proposed fix options (for the owner or the lead): add a gates_sealed check at the top of phase_ladder (mirroring run.py:622-624), or narrow BRIEF.md:484 to the controls and all-phase paths.
+
+Not checked: did not run the harness on a scratch copy (the reproduction needs prepared data, which is expensive; the code reading is decisive). Did not open any .jsonl transcript. Did not read results\ or harness\ for writes. No process started.

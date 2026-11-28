@@ -1,0 +1,7 @@
+started 2026-11-28T09:47:00Z
+within-process threads=4 C1 float64 regression: max |difference| = 0.000e+00
+within-process threads=4 A2 logistic L-BFGS: max |difference| = 0.000e+00
+within-process threads=1 C1 float64 regression: max |difference| = 0.000e+00
+within-process threads=1 A2 logistic L-BFGS: max |difference| = 0.000e+00
+cross-process proc1 threads=1: C1 9e772478daf143b4  A2 b4554bb13bf1cd7c
+cross-process proc2 threads=1: C1 9e772478daf143b4  A2 b4554bb13bf1cd7c

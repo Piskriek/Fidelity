@@ -1,0 +1,10 @@
+driver argv: ['run.py', '--phase', 'all', '--b', '24', '--seed', '20261128', '--shuffle-k', '8,12,16,20'] sleep: 0.5 pid: 24452
+k=1   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=1   A2_logistic    acc=0.4970 bayes=1.0000 p=1.36e-01 quiet wall=4s
+k=1   B_mlp          acc=0.4970 bayes=1.0000 p=1.36e-01 quiet wall=1s
+k=1   C1_regrow      acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6423 bayes=1.0000 p=0.00e+00 signal wall=1s
+HALTED in ladder: the harness code changed while this run was going; results would not match one code version
+next step: keep the edit only if it was intended (record why), then start over with --phase all --fresh --shuffle-k <same k set>; the old run is archived, nothing is deleted
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+EXIT_CODE 2

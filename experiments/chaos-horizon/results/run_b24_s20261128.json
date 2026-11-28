@@ -1,0 +1,14 @@
+{
+  "first_started_utc": "2026-11-28T08:09:36Z",
+  "pid": 31396,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py --phase prepare",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "process_started_utc": "2026-11-28T12:38:41Z",
+  "status": "ok",
+  "phase": "prepare",
+  "updated_utc": "2026-11-28T12:38:54Z",
+  "code_sha256_at_start": "95257243e36843bd18a0065d7d36a52921930a1b44843a21df4a053ee427f9c3"
+}

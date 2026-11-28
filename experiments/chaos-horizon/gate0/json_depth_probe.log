@@ -1,0 +1,8 @@
+python 3.12.10 Windows AMD64 recursionlimit 1000
+depth 1000: parsed, no error
+depth 1500: parsed, no error
+depth 2000: parsed, no error
+depth 3000: RecursionError
+depth 5000: RecursionError
+depth 10000: RecursionError
+depth 100000: RecursionError

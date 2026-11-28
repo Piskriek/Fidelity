@@ -1,0 +1,23 @@
+{
+  "first_started_utc": "2026-11-28T10:34:32Z",
+  "pid": 16924,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe run.py --phase ladder --max-minutes 0.0001",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "code_sha256_at_start": "1bd6693cb21147dafe28c008c84d0e587496dada411c927962f895bc8152a894",
+  "process_started_utc": "2026-11-28T10:37:47Z",
+  "status": "paused",
+  "phase": "ladder",
+  "updated_utc": "2026-11-28T10:37:56Z",
+  "next_k": 1,
+  "cliffs": {
+    "A1_lookup": null,
+    "A2_logistic": null,
+    "B_mlp": null,
+    "C1_regrow": null,
+    "C2_curriculum": null
+  },
+  "reason": "--max-minutes 0.0001 reached; resumable"
+}

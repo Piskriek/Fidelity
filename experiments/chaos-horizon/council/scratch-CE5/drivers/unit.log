@@ -1,0 +1,12 @@
+...................another run holds C:\Users\Pierro\AppData\Local\Temp\chaos_runctl_mbuxah2d\lock_b24_s1.lck; refusing to start
+.--shuffle-k must be comma-separated whole numbers, got ''; nothing was changed
+--shuffle-k must be comma-separated whole numbers, got '1,,2'; nothing was changed
+--shuffle-k must be comma-separated whole numbers, got 'abc'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '0'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '35'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '8,40'; nothing was changed
+...........
+----------------------------------------------------------------------
+Ran 31 tests in 9.899s
+
+OK

@@ -1,0 +1,25 @@
+{
+  "first_started_utc": "2026-11-28T09:00:42Z",
+  "pid": 17332,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe run.py --phase controls --shuffle-k 3 --fresh",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "process_started_utc": "2026-11-28T09:00:59Z",
+  "status": "halted",
+  "phase": "controls",
+  "updated_utc": "2026-11-28T09:01:00Z",
+  "next_k": 1,
+  "cliffs": {
+    "A1_lookup": null,
+    "A2_logistic": null,
+    "B_mlp": null,
+    "C1_regrow": null,
+    "C2_curriculum": null
+  },
+  "reason": "shuffle k values must lie in 4 .. b + 10",
+  "detail": [
+    3
+  ]
+}

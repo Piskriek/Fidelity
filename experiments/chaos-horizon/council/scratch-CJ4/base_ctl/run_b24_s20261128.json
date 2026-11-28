@@ -1,0 +1,14 @@
+{
+  "first_started_utc": "2026-11-28T11:15:36Z",
+  "pid": 23404,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe run.py --phase controls --shuffle-k 8,12,16,20",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "code_sha256_at_start": "021be9850facba06e642fd35b04b1767b599a1be8d302aed55b91a662d14b2cc",
+  "process_started_utc": "2026-11-28T11:16:16Z",
+  "status": "ok",
+  "phase": "controls",
+  "updated_utc": "2026-11-28T11:16:31Z"
+}

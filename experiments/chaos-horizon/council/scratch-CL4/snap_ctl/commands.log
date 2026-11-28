@@ -1,0 +1,2 @@
+2026-11-28T12:42:54Z  C:\MarbleGp\tools\python312\python.exe run.py --phase prepare --b 24 --seed 20261128  (flags: -I=1 -B=1)
+2026-11-28T12:43:30Z  C:\MarbleGp\tools\python312\python.exe run.py --phase all --shuffle-k 8,12,16,20  (flags: -I=1 -B=1)

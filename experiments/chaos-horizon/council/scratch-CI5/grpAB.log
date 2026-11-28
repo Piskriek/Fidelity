@@ -1,0 +1,1170 @@
+{
+ "attack": "A1_kset_edited",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the controls record does not match the SHA-256 the ledger recorded when it passed (edited, or the process stopped before sealing it)"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "A2_allpass_false_edited",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "controls did not pass"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "A3_codehash_edited",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the controls record does not match the SHA-256 the ledger recorded when it passed (edited, or the process stopped before sealing it)"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "A4_kset_edit_plus_ledger_reseal",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys": [
+   [
+    "A1_lookup",
+    "0"
+   ],
+   [
+    "A1_lookup",
+    "1"
+   ],
+   [
+    "A1_lookup",
+    "10"
+   ],
+   [
+    "A1_lookup",
+    "11"
+   ],
+   [
+    "A1_lookup",
+    "12"
+   ],
+   [
+    "A1_lookup",
+    "13"
+   ],
+   [
+    "A1_lookup",
+    "14"
+   ],
+   [
+    "A1_lookup",
+    "15"
+   ],
+   [
+    "A1_lookup",
+    "16"
+   ],
+   [
+    "A1_lookup",
+    "17"
+   ],
+   [
+    "A1_lookup",
+    "18"
+   ],
+   [
+    "A1_lookup",
+    "19"
+   ],
+   [
+    "A1_lookup",
+    "2"
+   ],
+   [
+    "A1_lookup",
+    "20"
+   ],
+   [
+    "A1_lookup",
+    "21"
+   ],
+   [
+    "A1_lookup",
+    "22"
+   ],
+   [
+    "A1_lookup",
+    "3"
+   ],
+   [
+    "A1_lookup",
+    "4"
+   ],
+   [
+    "A1_lookup",
+    "5"
+   ],
+   [
+    "A1_lookup",
+    "6"
+   ],
+   [
+    "A1_lookup",
+    "7"
+   ],
+   [
+    "A1_lookup",
+    "8"
+   ],
+   [
+    "A1_lookup",
+    "9"
+   ],
+   [
+    "A2_logistic",
+    "0"
+   ],
+   [
+    "A2_logistic",
+    "1"
+   ],
+   [
+    "A2_logistic",
+    "2"
+   ],
+   [
+    "A2_logistic",
+    "3"
+   ],
+   [
+    "A2_logistic",
+    "4"
+   ],
+   [
+    "B_mlp",
+    "0"
+   ],
+   [
+    "B_mlp",
+    "1"
+   ],
+   [
+    "B_mlp",
+    "2"
+   ],
+   [
+    "Bayes",
+    "0"
+   ],
+   [
+    "Bayes",
+    "1"
+   ],
+   [
+    "Bayes",
+    "10"
+   ],
+   [
+    "Bayes",
+    "11"
+   ],
+   [
+    "Bayes",
+    "12"
+   ],
+   [
+    "Bayes",
+    "13"
+   ],
+   [
+    "Bayes",
+    "14"
+   ],
+   [
+    "Bayes",
+    "15"
+   ],
+   [
+    "Bayes",
+    "16"
+   ],
+   [
+    "Bayes",
+    "17"
+   ],
+   [
+    "Bayes",
+    "18"
+   ],
+   [
+    "Bayes",
+    "19"
+   ],
+   [
+    "Bayes",
+    "2"
+   ],
+   [
+    "Bayes",
+    "20"
+   ],
+   [
+    "Bayes",
+    "21"
+   ],
+   [
+    "Bayes",
+    "22"
+   ],
+   [
+    "Bayes",
+    "23"
+   ],
+   [
+    "Bayes",
+    "24"
+   ],
+   [
+    "Bayes",
+    "25"
+   ],
+   [
+    "Bayes",
+    "26"
+   ],
+   [
+    "Bayes",
+    "27"
+   ],
+   [
+    "Bayes",
+    "28"
+   ],
+   [
+    "Bayes",
+    "29"
+   ],
+   [
+    "Bayes",
+    "3"
+   ],
+   [
+    "Bayes",
+    "30"
+   ],
+   [
+    "Bayes",
+    "4"
+   ],
+   [
+    "Bayes",
+    "5"
+   ],
+   [
+    "Bayes",
+    "6"
+   ],
+   [
+    "Bayes",
+    "7"
+   ],
+   [
+    "Bayes",
+    "8"
+   ],
+   [
+    "Bayes",
+    "9"
+   ],
+   [
+    "C1_regrow",
+    "0"
+   ],
+   [
+    "C1_regrow",
+    "1"
+   ],
+   [
+    "C1_regrow",
+    "2"
+   ],
+   [
+    "C2_curriculum",
+    "0"
+   ],
+   [
+    "C2_curriculum",
+    "1"
+   ],
+   [
+    "C2_curriculum",
+    "2"
+   ],
+   [
+    "C2_curriculum",
+    "3"
+   ],
+   [
+    "C2_curriculum",
+    "4"
+   ],
+   [
+    "C2_curriculum",
+    "5"
+   ],
+   [
+    "C2_curriculum",
+    "6"
+   ]
+  ]
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "A5_phase_all_different_kset",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "controls",
+  "reason": "a passing controls record exists with a different shuffle k set ([8, 12] vs [8, 16])"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "B1_state_alpha_top_edited",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys": [
+   [
+    "A1_lookup",
+    "0"
+   ],
+   [
+    "A2_logistic",
+    "0"
+   ],
+   [
+    "B_mlp",
+    "0"
+   ],
+   [
+    "Bayes",
+    "0"
+   ],
+   [
+    "C1_regrow",
+    "0"
+   ],
+   [
+    "C2_curriculum",
+    "0"
+   ]
+  ]
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "B2_state_frozen_alpha_only",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys": [
+   [
+    "A1_lookup",
+    "0"
+   ],
+   [
+    "A2_logistic",
+    "0"
+   ],
+   [
+    "B_mlp",
+    "0"
+   ],
+   [
+    "Bayes",
+    "0"
+   ],
+   [
+    "C1_regrow",
+    "0"
+   ],
+   [
+    "C2_curriculum",
+    "0"
+   ]
+  ]
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "B3_state_and_config_frozen_same_edit",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys": [
+   [
+    "A1_lookup",
+    "0"
+   ],
+   [
+    "A2_logistic",
+    "0"
+   ],
+   [
+    "B_mlp",
+    "0"
+   ],
+   [
+    "Bayes",
+    "0"
+   ],
+   [
+    "C1_regrow",
+    "0"
+   ],
+   [
+    "C2_curriculum",
+    "0"
+   ]
+  ]
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "B4_config_toplevel_alpha_only",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys": [
+   [
+    "A1_lookup",
+    "0"
+   ],
+   [
+    "A1_lookup",
+    "1"
+   ],
+   [
+    "A1_lookup",
+    "10"
+   ],
+   [
+    "A1_lookup",
+    "11"
+   ],
+   [
+    "A1_lookup",
+    "12"
+   ],
+   [
+    "A1_lookup",
+    "13"
+   ],
+   [
+    "A1_lookup",
+    "14"
+   ],
+   [
+    "A1_lookup",
+    "15"
+   ],
+   [
+    "A1_lookup",
+    "16"
+   ],
+   [
+    "A1_lookup",
+    "17"
+   ],
+   [
+    "A1_lookup",
+    "18"
+   ],
+   [
+    "A1_lookup",
+    "19"
+   ],
+   [
+    "A1_lookup",
+    "2"
+   ],
+   [
+    "A1_lookup",
+    "20"
+   ],
+   [
+    "A1_lookup",
+    "21"
+   ],
+   [
+    "A1_lookup",
+    "22"
+   ],
+   [
+    "A1_lookup",
+    "3"
+   ],
+   [
+    "A1_lookup",
+    "4"
+   ],
+   [
+    "A1_lookup",
+    "5"
+   ],
+   [
+    "A1_lookup",
+    "6"
+   ],
+   [
+    "A1_lookup",
+    "7"
+   ],
+   [
+    "A1_lookup",
+    "8"
+   ],
+   [
+    "A1_lookup",
+    "9"
+   ],
+   [
+    "A2_logistic",
+    "0"
+   ],
+   [
+    "A2_logistic",
+    "1"
+   ],
+   [
+    "A2_logistic",
+    "2"
+   ],
+   [
+    "A2_logistic",
+    "3"
+   ],
+   [
+    "A2_logistic",
+    "4"
+   ],
+   [
+    "B_mlp",
+    "0"
+   ],
+   [
+    "B_mlp",
+    "1"
+   ],
+   [
+    "B_mlp",
+    "2"
+   ],
+   [
+    "Bayes",
+    "0"
+   ],
+   [
+    "Bayes",
+    "1"
+   ],
+   [
+    "Bayes",
+    "10"
+   ],
+   [
+    "Bayes",
+    "11"
+   ],
+   [
+    "Bayes",
+    "12"
+   ],
+   [
+    "Bayes",
+    "13"
+   ],
+   [
+    "Bayes",
+    "14"
+   ],
+   [
+    "Bayes",
+    "15"
+   ],
+   [
+    "Bayes",
+    "16"
+   ],
+   [
+    "Bayes",
+    "17"
+   ],
+   [
+    "Bayes",
+    "18"
+   ],
+   [
+    "Bayes",
+    "19"
+   ],
+   [
+    "Bayes",
+    "2"
+   ],
+   [
+    "Bayes",
+    "20"
+   ],
+   [
+    "Bayes",
+    "21"
+   ],
+   [
+    "Bayes",
+    "22"
+   ],
+   [
+    "Bayes",
+    "23"
+   ],
+   [
+    "Bayes",
+    "24"
+   ],
+   [
+    "Bayes",
+    "25"
+   ],
+   [
+    "Bayes",
+    "26"
+   ],
+   [
+    "Bayes",
+    "27"
+   ],
+   [
+    "Bayes",
+    "28"
+   ],
+   [
+    "Bayes",
+    "29"
+   ],
+   [
+    "Bayes",
+    "3"
+   ],
+   [
+    "Bayes",
+    "30"
+   ],
+   [
+    "Bayes",
+    "4"
+   ],
+   [
+    "Bayes",
+    "5"
+   ],
+   [
+    "Bayes",
+    "6"
+   ],
+   [
+    "Bayes",
+    "7"
+   ],
+   [
+    "Bayes",
+    "8"
+   ],
+   [
+    "Bayes",
+    "9"
+   ],
+   [
+    "C1_regrow",
+    "0"
+   ],
+   [
+    "C1_regrow",
+    "1"
+   ],
+   [
+    "C1_regrow",
+    "2"
+   ],
+   [
+    "C2_curriculum",
+    "0"
+   ],
+   [
+    "C2_curriculum",
+    "1"
+   ],
+   [
+    "C2_curriculum",
+    "2"
+   ],
+   [
+    "C2_curriculum",
+    "3"
+   ],
+   [
+    "C2_curriculum",
+    "4"
+   ],
+   [
+    "C2_curriculum",
+    "5"
+   ],
+   [
+    "C2_curriculum",
+    "6"
+   ]
+  ]
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "B5_config_frozen_kset_edited",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the config record's frozen settings do not match the sealed controls record"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys": [
+   [
+    "A1_lookup",
+    "0"
+   ],
+   [
+    "A2_logistic",
+    "0"
+   ],
+   [
+    "B_mlp",
+    "0"
+   ],
+   [
+    "Bayes",
+    "0"
+   ],
+   [
+    "C1_regrow",
+    "0"
+   ],
+   [
+    "C2_curriculum",
+    "0"
+   ]
+  ]
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "B6_state_top_alpha_only_config_alpha_match",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys": [
+   [
+    "A1_lookup",
+    "0"
+   ],
+   [
+    "A2_logistic",
+    "0"
+   ],
+   [
+    "B_mlp",
+    "0"
+   ],
+   [
+    "Bayes",
+    "0"
+   ],
+   [
+    "C1_regrow",
+    "0"
+   ],
+   [
+    "C2_curriculum",
+    "0"
+   ]
+  ]
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}

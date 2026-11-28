@@ -1,0 +1,14 @@
+total 3629
+drwxr-xr-x 1 Pierro 197121       0 11:34:27 archive_20261128T093427801226Z_prepare_p33360
+-rw-r--r-- 1 Pierro 197121    2640 11:34:56 b_mlp_b24_s20261128_k0.pt
+-rw-r--r-- 1 Pierro 197121    2256 11:34:54 c1_seed_b24_s20261128.pt
+-rw-r--r-- 1 Pierro 197121     246 11:34:27 commands.log
+-rw-r--r-- 1 Pierro 197121    1562 11:34:54 config_b24_s20261128.json
+-rw-r--r-- 1 Pierro 197121    8039 11:34:54 controls_b24_s20261128.json
+-rw-r--r-- 1 Pierro 197121 3671514 11:34:33 data_b24_s20261128.npz
+-rw-r--r-- 1 Pierro 197121    3424 11:34:42 gates_b24_s20261128.json
+-rw-r--r-- 1 Pierro 197121     975 11:34:54 ladder_state_b24_s20261128.json
+-rw-r--r-- 1 Pierro 197121       0 11:34:27 lock_b24_s20261128.lck
+-rw-r--r-- 1 Pierro 197121     671 11:34:56 metrics_b24_s20261128.csv
+-rw-r--r-- 1 Pierro 197121    1006 11:34:56 results_ledger.jsonl
+-rw-r--r-- 1 Pierro 197121     688 11:34:56 run_b24_s20261128.json

@@ -1,0 +1,5 @@
+started 2026-11-28T09:19:49Z
+within-process threads=4: max |score difference| between two seeded trainings = 0.000e+00
+within-process threads=1: max |score difference| between two seeded trainings = 0.000e+00
+cross-process proc1 threads=1: sha256(scores) = 36b83c0255f4fc56
+cross-process proc2 threads=1: sha256(scores) = 36b83c0255f4fc56

@@ -1,0 +1,177 @@
+{
+  "b": 24,
+  "seed": 20261128,
+  "code_sha256": "cab78e9ff832b98bfe272769ec51eddd6f376494b2c602910636615bb7c08ba8",
+  "data_sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b",
+  "split": "val",
+  "se": 0.002833783495544775,
+  "band": "0.5 +- 3 SE = +-0.00850",
+  "shuffle_ks": [
+    16
+  ],
+  "control_checks": 11,
+  "deviations": {
+    "control1_k": {
+      "planned_in_brief_v3": "label shuffle at k = 1",
+      "halted_record": "results/pre_fix_1/controls_b24.halted-1.json",
+      "evidence": "results/shuffle_null_b24.json, shuffle_mechanism_b24.json, shuffle_mechanism2_b24.json, shuffle_sweep_b24.json",
+      "chosen_after_seeing_validation_shuffle_outcomes": true,
+      "pre_registered": false,
+      "owner_decision": "the k set is passed explicitly with --shuffle-k; there is no default"
+    }
+  },
+  "settings": {
+    "A1_bits": 24,
+    "mlp_width": 64,
+    "mlp_rate": 0.003,
+    "adam_steps_per_fit": 4000,
+    "c2_base": "default MLP trained on real k = 0 labels",
+    "memoriser_k": 10,
+    "threads": 1,
+    "note": "fixed learner settings, not tuned on validation; the shuffle k set itself was chosen after seeing validation shuffle outcomes (see deviations)"
+  },
+  "rows": [
+    {
+      "control": "shuffle",
+      "learner": "A1_lookup",
+      "k": 16,
+      "acc": 0.50516,
+      "z": 1.82,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "A2_logistic",
+      "k": 16,
+      "acc": 0.50122,
+      "z": 0.43,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "B_mlp",
+      "k": 16,
+      "acc": 0.50122,
+      "z": 0.43,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "C2_curriculum",
+      "k": 16,
+      "acc": 0.5033,
+      "z": 1.16,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "shuffle",
+      "learner": "C1_regrow",
+      "k": 16,
+      "acc": 0.49878,
+      "z": -0.43,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "selftest",
+      "learner": "planted_label",
+      "k": 16,
+      "acc": 1.0,
+      "z": 176.44,
+      "inside_band": false,
+      "planted_leak": true,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "A1_lookup",
+      "k": 44,
+      "acc": 0.49673,
+      "z": -1.15,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "A2_logistic",
+      "k": 44,
+      "acc": 0.50092,
+      "z": 0.32,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "B_mlp",
+      "k": 44,
+      "acc": 0.49792,
+      "z": -0.73,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "C2_curriculum",
+      "k": 44,
+      "acc": 0.49768,
+      "z": -0.82,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "beyond",
+      "learner": "C1_regrow",
+      "k": 44,
+      "acc": 0.49792,
+      "z": -0.73,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "selftest",
+      "learner": "planted_label",
+      "k": 44,
+      "acc": 1.0,
+      "z": 176.44,
+      "inside_band": false,
+      "planted_leak": true,
+      "ok": true
+    },
+    {
+      "control": "memoriser",
+      "learner": "memoriser",
+      "k": 10,
+      "acc": 0.50253,
+      "z": 0.89,
+      "inside_band": true,
+      "planted_leak": false,
+      "ok": true
+    },
+    {
+      "control": "selftest",
+      "learner": "planted_copy5pct",
+      "k": 44,
+      "acc": 0.52209,
+      "z": 7.8,
+      "inside_band": false,
+      "planted_leak": true,
+      "ok": true
+    }
+  ],
+  "all_pass": true,
+  "finished_utc": "2026-11-28T09:16:42Z"
+}

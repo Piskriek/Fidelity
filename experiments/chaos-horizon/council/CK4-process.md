@@ -1,0 +1,41 @@
+# CK4 process, file and sandbox safety (pass 11, Lens Set A)
+
+Reader: CK4. Scope: run.py and chaos_data.py, chaos_stats.py, chaos_bayes.py, chaos_models.py, static reading only. Nothing was run, nothing was written under harness\ or results\, no network. Times UTC.
+
+## What holds
+
+- `-I -B` is enforced before any third-party import: run.py:38-42 (module level), re-checked in main at run.py:1111-1114. The check runs before run.py:44-61 (sys.path insert, numpy/torch/mpmath imports).
+- Nothing is written before the lock except one directory and the lock file itself: run.py:1128 (`os.makedirs(RESULTS)`), run.py:300 (`os.open` of the lock). Argument refusals (1115-1127) and the pre-lock checks (1133-1165) only read and `sys.exit(2)`, with "nothing was changed".
+- The lock is taken at run.py:1166 and released in `finally` at 1237-1239, which covers SystemExit (1221-1222, halts, pause exit 4), KeyboardInterrupt and any BaseException. A failed acquire closes its fd (309-311, exit 3).
+- No deletion anywhere: grep of run.py and all chaos_* files finds no `remove`, `unlink`, `rmtree`. Every move goes through `archive` (326-345), which makes a fresh folder with `exist_ok=False` (333) and copies the run record.
+- Archive-before-replace holds for derived records: prepare 484-489, controls 585-594, c1 orphan 872, checkpoints 855-858, metrics resume 839-844 (dropped rows archived, not erased).
+- No subprocess, thread or worker pool. torch threads pinned to 1 (569, 699). The only `open(` calls are in run.py; chaos_data, chaos_stats, chaos_bayes and chaos_models have no file or process calls. No reference to D: or C:\MarbleGp in code (only the -I usage docstring at run.py:4 and 21). The interpreter path is the only external read.
+- Loops are bounded: build_dataset `max_draws` (chaos_data.py:106-108), rung range (run.py:909), k and bits ranges.
+- `files_for` seed boundary (run.py:109-116): tag must be followed by `.` or `_`, so seed 20261128 never matches a longer seed. Glob is non-recursive, so archive folders are not re-read.
+- read_json missing-file and wrong-shape handling (run.py:161-180): pre-lock exits 2 with no write; under the lock it halts and records. The FileNotFoundError branch falls through correctly.
+- Ledger torn-line handling (run.py:183-202 strict decode; 220-234 newline guard) holds for a single writer.
+- Whole-config comparison (run.py:761-782) covers library versions and ignores only `written_utc`. Frozen block for alpha, N, k set (734-758) holds.
+- Live process check at review time (Win32_Process): four python.exe processes, all blender-mcp extension processes started 2026/11/27. No harness process is running.
+
+## Findings
+
+| # | severity | file:line | finding | evidence | fix |
+|---|---|---|---|---|---|
+| 1 | High | run.py:552, 559-560, 575-584 | The gates record is not sealed. phase_controls trusts `gates_*.json` on its `all_pass` flag and its code and data hashes. The gate PASS row stores `data_sha256` but not the gates file hash, and no g1 to g4 value is re-derived. A hand edit that sets `all_pass` true lets controls and the ladder run on failed gates. BRIEF §7 line 230 says a gate record is "re-checked by hash"; the code checks only the data file. | Line 575 `gates.get("all_pass") is not True`; line 559 ledger row has no gates sha; no other read of g1 to g4. | Store `gates_sha256` in the gates PASS row. Check it in phase_controls (575) and in the ladder's frozen block. Or re-derive g1 to g4 from the data at controls start. |
+| 2 | High | run.py:748-758, 803-808, 931-932, 991, 1009-1027 | Ladder state fields that decide the result are not checked. Only the frozen fields (alpha, N, k set, hashes) are compared. `cliff`, `consecutive`, `first_quiet`, `bayes_cliff`, `bayes_consecutive`, `anti` and `c1` are trusted. A hand-edited `cliff["B_mlp"]` before the finish makes the learner skip its rungs (931-932) and writes the edited value into cliffs (1009). The DONE row then seals that cliffs file (1028-1031), so the edit is recorded as the result. | Frozen check at 750-758 covers only `frozen` and top-level n_tests, alpha, control_checks, shuffle_ks. | On every start, recompute the cliff fields from the metrics CSV rows (k, p_two_sided) and compare with the state. Or record the state sha in each rung's ledger row. |
+| 3 | Medium | run.py:826-838, 897, 906, 971 | Completed metrics rows and model checkpoints (`c1_seed_`, `b_mlp_`, `c2_*.pt`) are not hashed. Resume keeps finished rows after count and key checks only (832-838). It loads checkpoints (897, 906) with `weights_only=True`, which stops code execution but not a weight edit. A hand edit changes reported accuracy or the C2 chain silently. The brief's "Sealed records" scope (BRIEF §7 line 347) covers controls and cliffs only, so this is a gap in stated scope, not a broken claim. | No sha of rows or `.pt` files in any record or ledger row. | Put a sha of each rung's rows and each checkpoint in the rung's ledger row, and check it on resume. |
+| 4 | Low | run.py:1142 | Pre-lock `tuple(read_json(ctl_name)["shuffle_ks"])` raises KeyError or TypeError for a PASS controls record without a list `shuffle_ks`. That is a traceback, exit 1, with no write. It contradicts the "wrong-shape halts cleanly" claim. | `_passed` (1075-1079) checks only `all_pass`. | Use `.get` and check for a list. Exit 2 with "nothing was changed". |
+| 5 | Low | run.py:651, 734, 765, 771 | Under the lock, `controls["control_checks"]`, `["shuffle_ks"]`, `["code_sha256"]`, `["data_sha256"]` raise KeyError, which records "crashed" rather than halting. Reachable only for a sealed record written by older code. | Sealed by SHA only, so the keys are present for current code. | Use `.get` and halt on a missing key. |
+| 6 | Low | run.py:165-170, 258-266, 1086 | read_json and load_run_record catch only FileNotFoundError and ValueError. On Windows a scanner lock (the code's own comment at 147) raises PermissionError, which escapes as a traceback. Pre-lock nothing is written. Under the lock it is a "crashed" record. | Only the `open` at 165 and 259 is unguarded for OSError. | Catch OSError too and route it to the same halt path. |
+| 7 | Low | run.py:44, 59-61 | `sys.path.insert(0, HERE)` puts the harness folder ahead of site-packages before numpy, torch and mpmath are imported. `-I` does not stop this. A file named `numpy.py` or `torch.py` added to harness\ would be imported. | Folder contents now: no such names. | Append HERE to sys.path after the third-party imports, or check the module `__file__` paths after import. |
+| 8 | Low | run.py:224-234, 1173; lock at 296-312 | The lock is per (b, seed), but ledger_append (shared `results_ledger.jsonl`) and commands.log are shared across seeds. Two different seeds can run at once. The newline guard reads the last byte and then appends, which is not atomic across processes. No interleaving was observed; it is untested. | Lock key `lock_<tag>.lck` at 299. | Take one ledger-level lock for appends, or refuse concurrent runs for any seed. |
+| 9 | Low | run.py:136-149, 300-312 | Hygiene: a crash between write and replace leaves `run_<tag>.json.tmp` (and `write_json` tmp files), which no archive list names. Later writes overwrite it silently. | Only DERIVED and ladder progress are archived. | Include the run record tmp in an archive list or name tmp files uniquely per pid. |
+
+## NOT CHECKED
+
+- No run, no fault injection, no Procmon trace. The file-write claims come from reading code, not from observing a run.
+- Whether torch, numpy or mpmath write caches into their site-packages or user folders on import. That is outside the code and not verified.
+- Windows msvcrt locking semantics (LK_NBLCK on a 0-byte file, release order) were not tested. Two-process behaviour (finding 8) is untested.
+- I did not diff pass11_diff.txt line by line. I read the current code in full for run.py and grepped the chaos_* modules for IO and process calls, but did not read chaos_models.py, chaos_stats.py and chaos_bayes.py line by line for numeric or leak issues (not my lens).
+- test_harness.py, the probes and backfill scripts are outside the code hash and outside this lens.
+- Current record hashes (gates, controls, ledger) were not re-verified against their SHA values.

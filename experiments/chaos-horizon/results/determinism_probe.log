@@ -1,0 +1,2 @@
+threads=4: max |score difference| between two identical C2 trainings = 2.977e-02
+threads=1: max |score difference| between two identical C2 trainings = 0.000e+00

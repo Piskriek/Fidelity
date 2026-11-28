@@ -1,0 +1,556 @@
+# Unified diff: the code the previous council pass reviewed (fbb253f8175c2911..., copy at C:\Fidelity\experiments\chaos-horizon\council\scratch-CK5\harness) -> current harness (95257243e36843bd...)
+# Written by the lead session for the next council pass's fresh diff reader (pass12_diff.txt).
+
+--- pass8/run.py
++++ current/run.py
+@@ -36,12 +36,13 @@
+ from datetime import datetime, timezone
+ 
+ if __name__ == "__main__" and not (sys.flags.isolated and sys.flags.dont_write_bytecode):
+-    # before any other import, so nothing (no __pycache__) is written into the harness folder (CJ3 #5, CJ4 #1, CJ5 #2)
++    # before any harness or numerical import (only the standard library above has loaded), so nothing (no
++    # __pycache__) is written into the harness folder (CJ3 #5, CJ4 #1, CJ5 #2; wording CK1 #2)
+     print("start run.py with python -I -B (isolated mode, no .pyc written into the harness folder); nothing was "
+           "changed", flush=True)
+     sys.exit(2)
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-sys.path.insert(0, HERE)
++sys.path.append(HERE)        # last, so a stray numpy.py or torch.py in this folder cannot shadow the real one (CK4 #7)
+ CODE_FILES = ("run.py", "chaos_data.py", "chaos_stats.py", "chaos_bayes.py", "chaos_models.py")
+ 
+ 
+@@ -149,13 +150,31 @@
+     os.replace(src, dst)
+ 
+ 
+-def write_json(name: str, obj) -> None:
++def json_bytes(obj) -> bytes:
++    return json.dumps(obj, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)).encode("utf-8")
++
++
++def write_bytes(name: str, data: bytes) -> None:
+     tmp = path(name + ".tmp")
+-    with open(tmp, "w", encoding="utf-8") as fh:
+-        json.dump(obj, fh, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
++    with open(tmp, "wb") as fh:
++        fh.write(data)
+         fh.flush()
+         os.fsync(fh.fileno())
+     replace_retry(tmp, path(name))
++
++
++def write_json(name: str, obj) -> str:
++    """Atomic write of exactly these bytes (no newline translation); returns their SHA-256, which a seal stores."""
++    data = json_bytes(obj)
++    write_bytes(name, data)
++    return hashlib.sha256(data).hexdigest()
++
++
++def runtime_versions() -> dict:
++    """The interpreter and libraries a result was computed with; the controls record them and the ladder must match
++    (council CK5 #3: results from two library versions are never mixed)."""
++    return {"python": sys.version.split()[0], "numpy": np.__version__, "torch": torch.__version__,
++            "mpmath": mpmath.__version__}
+ 
+ 
+ def read_json(name: str):
+@@ -166,6 +185,8 @@
+             obj = json.load(fh)
+     except FileNotFoundError:                             # moved by another process between a check and the read
+         reason = f"record {name} disappeared while it was being read"
++    except OSError as e:                                  # e.g. a scanner holding the file on Windows (council CK4 #6)
++        reason = f"record {name} could not be read ({type(e).__name__}: {e}); try the same command again"
+     except (ValueError, UnicodeDecodeError) as e:        # json.JSONDecodeError is a ValueError
+         reason = f"record {name} is unreadable (torn or edited): {type(e).__name__}: {e}"
+     else:
+@@ -206,6 +227,33 @@
+     rows = [r for r in ledger_rows() if r.get("b") == b and r.get("seed") == seed and r.get("event") == event
+             and r.get("verdict") == verdict]
+     return rows[-1] if rows else None
++
++
++def metrics_rows_kept(csv_path: str, next_k: int):
++    """(all rows, header + rows of the completed rungs k < next_k) of a metrics file, read the same way at save time
++    and at resume, so their fingerprints compare like with like. A torn or short line is not kept."""
++    if not os.path.exists(csv_path):
++        return [], []
++    with open(csv_path, newline="", encoding="utf-8") as fh:
++        rows = list(csv.reader(fh))
++
++    def rung(r):
++        try:
++            return int(r[3]) if len(r) == len(CSV_COLUMNS) else None
++        except ValueError:
++            return None
++    return rows, rows[:1] + [r for r in rows[1:] if rung(r) is not None and rung(r) < next_k]
++
++
++def rows_sha(rows: list) -> str:
++    return hashlib.sha256(json.dumps(rows).encode("utf-8")).hexdigest()
++
++
++def gates_sealed(b: int, seed: int) -> bool:
++    """True if the gates record on disk is the one whose SHA-256 the last gates PASS row recorded (council CK4 #1)."""
++    name = path(f"gates_{tag(b, seed)}.json")
++    row = last_ledger(b, seed, "gates", "PASS")
++    return bool(row) and os.path.exists(name) and row.get("gates_sha256") == sha256_file(name)
+ 
+ 
+ def controls_sealed(b: int, seed: int) -> bool:
+@@ -549,14 +597,14 @@
+              "gate1b_rounding": g1b, "gate2_base_rate": g2, "gate3_disjoint": g3, "gate4_bayes": g4,
+              "gate4b_bayes_at_chance": g4b, "all_pass": all(g["pass"] for g in (g1, g1b, g2, g3, g4, g4b)),
+              "finished_utc": utc_now()}
+-    write_json(f"gates_{tag(b, seed)}.json", gates)
++    gates_sha = write_json(f"gates_{tag(b, seed)}.json", gates)
+     if not gates["all_pass"]:
+         halt("prepare", "a gate failed",
+              {"gate1": g1, "gate1b": g1b, "gate2_failing_rows": [r for r in g2_rows if not r["ok"]], "gate3": g3,
+               "gate4": g4, "gate4b": g4b},
+              next_step="find the cause in the gate record before any change; a failed gate means the data or the "
+                        "label code is wrong")
+-    ledger_append("gates", "prepare", "PASS", data_sha256=gates["data_sha256"],
++    ledger_append("gates", "prepare", "PASS", data_sha256=gates["data_sha256"], gates_sha256=gates_sha,   # the seal
+                   gate1_mismatches=g1["mismatches"], gate4_bayes=bacc, gate4b_bayes=bacc_z)
+     run_state("ok", "prepare")
+ 
+@@ -569,19 +617,22 @@
+     torch.set_num_threads(1)  # repeatable with seeded weights, 4 or 1 threads and across processes (results/determinism_probe2.log)
+     T = tag(b, seed)
+     gates = require_json(f"gates_{T}.json", "controls")
++    redo = ("rerun --phase prepare (it archives the gates, controls and config records, so the controls run again "
++            "after it; with --fresh if a ladder exists)")                    # council CK3 #8
++    if not gates_sealed(b, seed):                                  # council CK4 #1: the gates are sealed too
++        halt("controls", "the gates record does not match the SHA-256 the ledger recorded when it passed (edited, or "
++             "prepare stopped before sealing it)", f"gates_{T}.json", next_step=redo)
+     if gates.get("b") != b or gates.get("seed") != seed:          # council CH4 #8: a record of another run
+         halt("controls", "the gates record is for another b or seed", [gates.get("b"), gates.get("seed")],
+-             next_step="rerun --phase prepare")
++             next_step=redo)
+     if gates.get("all_pass") is not True:                         # council CJ4 D2: a missing key halts, not crashes
+-        halt("controls", "gates did not pass", None, next_step="rerun prepare after finding the gate's cause")
++        halt("controls", "gates did not pass", None, next_step="find the gate's cause first, then " + redo)
+     if not os.path.exists(path(f"data_{T}.npz")):
+-        halt("controls", "the data file is missing", f"data_{T}.npz", next_step="rerun --phase prepare")
++        halt("controls", "the data file is missing", f"data_{T}.npz", next_step=redo)
+     if gates.get("code_sha256") != CURRENT["code"]:
+-        halt("controls", "the gates were produced by different harness code", None,
+-             next_step="rerun --phase prepare (with --fresh if a ladder exists)")
++        halt("controls", "the gates were produced by different harness code", None, next_step=redo)
+     if gates.get("data_sha256") != sha256_file(path(f"data_{T}.npz")):
+-        halt("controls", "the data file does not match the one the gates checked", None,
+-             next_step="rerun --phase prepare")
++        halt("controls", "the data file does not match the one the gates checked", None, next_step=redo)
+     progress = guard_ladder(b, seed, fresh, "controls")
+     old_ctl = path(f"controls_{T}.json")
+     if not fresh and os.path.exists(old_ctl):
+@@ -649,6 +700,7 @@
+ 
+     n_checks = sum(1 for r in rows if not r["planted_leak"])
+     result = {"b": b, "seed": seed, "code_sha256": code_unchanged("controls"), "data_sha256": gates["data_sha256"],
++              "gates_sha256": sha256_file(path(f"gates_{T}.json")), "versions": runtime_versions(),
+               "split": "val", "se": se, "band": f"0.5 +- 3 SE = +-{band:.5f}",
+               "shuffle_ks": list(shuffle_ks), "control_checks": n_checks,
+               "deviations": {"control1_k": CONTROL1_DEVIATION},
+@@ -712,8 +764,16 @@
+              "or the process stopped before sealing it"
+              + (f"; the ledger also has {unreadable} unreadable line(s), so the PASS row may be one torn by a crash"
+                 if unreadable else "") + ")", f"controls_{T}.json",
+-             next_step="put back the record that passed (from the newest results/archive_* folder that holds it), or "
+-                       "run the controls again with the same --shuffle-k; a different k set needs the owner's word")
++             next_step="the controls record on disk is not the sealed one: if a controls run stopped before sealing "
++                       "it, run the controls again with the same --shuffle-k (the unsealed record is archived); if it "
++                       "was edited, put back the record that passed from the newest results/archive_* folder; a "
++                       "different k set needs the owner's word")                  # council CK2 #5
++    if controls.get("versions") != runtime_versions():                 # council CK5 #3
++        halt("ladder", "the interpreter or library versions differ from the ones the controls ran with",
++             {"controls": controls.get("versions"), "now": runtime_versions()},
++             next_step="run with the same interpreter and libraries (C:\\MarbleGp\\tools\\python312); if the change "
++                       "is intended, run the controls again with the same --shuffle-k (with --fresh if a ladder "
++                       "exists); results from two library versions are never mixed")
+     if controls.get("code_sha256") != CURRENT["code"]:
+         halt("ladder", "the harness code changed since the controls ran", None,
+              next_step="if not intended, put the original harness files back and rerun the same command; otherwise "
+@@ -738,6 +798,17 @@
+     frozen_sha = hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()
+     alpha = frozen["alpha"]                                    # fixed when the ladder started; checked below
+     state_name, cfg_name, cliffs_name = f"ladder_state_{T}.json", f"config_{T}.json", f"cliffs_{T}.json"
++    csv_file = path(f"metrics_{T}.csv")
++
++    def save_state(st, note):
++        """Ledger row first, holding the SHA-256 of the exact bytes and of the completed rungs' metrics rows, then the
++        file: a crash between the two leaves the previous save valid (council CK4 #2, CK5 #1)."""
++        data = json_bytes(st)
++        ledger_append("state", "ladder", "SAVED", next_k=st["next_k"], note=note, frozen_sha256=frozen_sha,
++                      state_sha256=hashlib.sha256(data).hexdigest(),
++                      metrics_rows_sha256=rows_sha(metrics_rows_kept(csv_file, st["next_k"])[1]))
++        write_bytes(state_name, data)
++
+     done_rows = [r for r in ledger_rows() if r.get("b") == b and r.get("seed") == seed and r.get("event") == "ladder"
+                  and r.get("verdict") == "DONE" and r.get("frozen_sha256") == frozen_sha]
+     no_copy = ("; if no archive folder holds a copy, do not rebuild or edit files by hand: stop and tell the owner "
+@@ -756,9 +827,28 @@
+                  next_step="put back the ladder state that this ladder wrote (newest results/archive_* folder), or "
+                            "start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); "
+                            "never edit alpha or the k set by hand" + no_copy)
++    # The state's own seal (council CK4 #2, CK5 #1): every save writes a ledger row with the SHA-256 of the exact bytes
++    # first, then the file, so the file on disk must match the last row (or the one before it, when a crash fell
++    # between the row and the file). This covers the result fields (cliffs, counts, first quiet rungs, the C1 seed
++    # settings) and, through them, the checkpoint fingerprints and the metrics rows of the completed rungs.
++    state_row = None
++    if state is not None:
++        saves = [r for r in ledger_rows() if r.get("b") == b and r.get("seed") == seed and r.get("event") == "state"
++                 and r.get("frozen_sha256") == frozen_sha]
++        disk = sha256_file(path(state_name))
++        match = [r for r in saves[-2:] if r.get("state_sha256") == disk]
++        if not match:
++            halt("ladder", "the ladder state does not match the SHA-256 the ledger recorded when this ladder last "
++                 "saved it (edited by hand?)", state_name,
++                 next_step="put back the ladder state this ladder wrote (newest results/archive_* folder), or start "
++                           "over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived)" + no_copy)
++        state_row = match[-1]
++        if state_row is not saves[-1]:
++            print("note: the last state save did not complete (a crash between its ledger row and the file); resuming "
++                  "from the save before it", flush=True)
+     # the whole config record (every field but its write time) must be what this code and these sealed controls would
+     # write, so any hand edit or a change of library version halts (council CI5 #2, CJ4 B1)
+-    cfg_expected = json.loads(json.dumps({
++    cfg_expected = json.loads(json_bytes({
+         "b": b, "seed": seed, "learners": LEARNERS, "k_range": [0, kmax], "n_tests": n_tests, "alpha": alpha,
+         "frozen": frozen, "frozen_sha256": frozen_sha,
+         "control_checks": controls["control_checks"], "shuffle_ks": controls["shuffle_ks"],
+@@ -804,31 +894,27 @@
+                  "cliff": {m: None for m in LEARNERS}, "anti": {m: [] for m in LEARNERS}, "c2_width": None,
+                  "c2_compute_steps": 0, "c1": None, "n_tests": n_tests, "alpha": frozen["alpha"],
+                  "control_checks": controls["control_checks"], "shuffle_ks": controls["shuffle_ks"],
+-                 "frozen": frozen, "frozen_sha256": frozen_sha,
++                 "frozen": frozen, "frozen_sha256": frozen_sha, "checkpoints": {},
+                  "bayes_cliff": None, "bayes_consecutive": 0, "bayes_first_quiet": None}
+-        write_json(state_name, state)              # the state first, so no crash leaves ladder files without it
+         ledger_append("ladder_start", "ladder", "STARTED", frozen=frozen, frozen_sha256=frozen_sha)
++        save_state(state, "created")               # the state first, so no crash leaves ladder files without it
+ 
+     if not os.path.exists(path(cfg_name)):
+         write_json(cfg_name, {**cfg_expected, "written_utc": utc_now()})
+ 
+-    csv_file = path(f"metrics_{T}.csv")
+     if state["next_k"] > 0:
+         if not os.path.exists(csv_file):
+             halt("ladder", "metrics file is missing although the ladder state says rungs were done", csv_file,
+                  next_step="--phase all --fresh --shuffle-k <k set> (the partial ladder is archived)")
+-        with open(csv_file, newline="", encoding="utf-8") as fh:      # drop rows of an unfinished rung
+-            rows = list(csv.reader(fh))
++        rows, keep = metrics_rows_kept(csv_file, state["next_k"])      # drop rows of an unfinished rung
+         if not rows or rows[0] != CSV_COLUMNS:
+             halt("ladder", "metrics file is empty or has an unexpected header", csv_file,
+                  next_step="--phase all --fresh --shuffle-k <k set>")
+-        keep = [rows[0]]
+-        for r in rows[1:]:
+-            try:
+-                if len(r) == len(CSV_COLUMNS) and int(r[3]) < state["next_k"]:
+-                    keep.append(r)
+-            except ValueError:
+-                pass                                   # a torn last line from a crash; its rung is redone
++        if state_row is None or rows_sha(keep) != state_row.get("metrics_rows_sha256"):   # council CK5 #2, CK4 #3
++            halt("ladder", "the metrics rows of the completed rungs differ from the ones recorded at the last state "
++                 "save (a row edited, added or removed by hand?)", csv_file,
++                 next_step="put back the metrics file from the newest results/archive_* folder, or start over with "
++                           "--phase all --fresh --shuffle-k <k set>" + no_copy)
+         keys = [(r[0], int(r[3])) for r in keep[1:]]
+         bayes_ks = sorted(k for m, k in keys if m == "Bayes")
+         if len(keys) != len(set(keys)) or bayes_ks != list(range(state["next_k"])):    # council CJ4 B12, B16
+@@ -856,6 +942,7 @@
+         if os.path.exists(path(name)):        # a checkpoint of a rung being redone: archived, not overwritten
+             archive([path(name)], "redo")
+         save_torch(obj, name)
++        state["checkpoints"][name] = sha256_file(path(name))   # sealed with the state at the end of the rung
+ 
+     def write_row(model, k, n, acc, score, p, se_kind, bacc_bayes, steps_rung, steps_cum, wall, settings, tags):
+         edge = (acc - 0.5) / (bacc_bayes - 0.5) if bacc_bayes - 0.5 > 1e-9 else float("nan")
+@@ -878,23 +965,35 @@
+         state["c1"] = {"width": sel["width"], "lr": sel["lr"], "val_rmse": sel["val_rmse"],
+                        "fit_s": round(time.perf_counter() - t0, 1), "candidates": sel["candidates"],
+                        "adam_steps": sel["candidates"] * cm.STEPS}
+-        write_json(state_name, state)
++        state["checkpoints"][c1_file] = sha256_file(path(c1_file))
++        save_state(state, "C1 seed chosen")
+         print("C1 seed:", json.dumps(state["c1"]), flush=True)
+     if not os.path.exists(path(c1_file)):
+         halt("ladder", "C1 seed file is missing although the ladder state records one", c1_file,
+              next_step="--phase all --fresh --shuffle-k <k set> (the partial ladder is archived)")
+-    def load_checkpoint(name, dtype):                  # council CJ4 B14: an unreadable checkpoint halts, not crashes
++
++    def load_checkpoint(name, dtype, width):
++        """Only the checkpoint whose SHA-256 the sealed state recorded is loaded (council CK2 #1, CK4 #3); an unreadable
++        one halts instead of crashing (CJ4 B14)."""
++        want = (state.get("checkpoints") or {}).get(name)
++        if want is None or sha256_file(path(name)) != want:
++            halt("ladder", f"checkpoint {name} does not match the SHA-256 recorded in the sealed ladder state "
++                 "(swapped or edited?)", name,
++                 next_step="put it back from the newest results/archive_* folder that holds it, or start over with "
++                           "--phase all --fresh --shuffle-k <k set>" + no_copy)
+         try:
+             blob = torch.load(path(name), weights_only=True)
++            if blob["width"] != width:
++                raise ValueError(f"width {blob['width']} where the state says {width}")
+             model = cm.make_mlp(blob["width"], dtype)
+             model.load_state_dict(blob["state"])
+             return model
+         except Exception as e:                         # torch raises several types for a broken file
+-            halt("ladder", f"checkpoint {name} is unreadable: {type(e).__name__}", name,
++            halt("ladder", f"checkpoint {name} is unreadable: {type(e).__name__}: {e}", name,
+                  next_step="put it back from the newest results/archive_* folder that holds it, or start over with "
+                            "--phase all --fresh --shuffle-k <k set>" + no_copy)
+ 
+-    c1_model = load_checkpoint(c1_file, torch.float64)
++    c1_model = load_checkpoint(c1_file, torch.float64, state["c1"]["width"])
+     c1_model.eval()
+ 
+     c2_prev = None
+@@ -903,7 +1002,7 @@
+         if not os.path.exists(f):
+             halt("ladder", "C2 checkpoint for the previous rung is missing; refusing a silent cold start", f,
+                  next_step="--phase all --fresh --shuffle-k <k set> (the partial ladder is archived)")
+-        c2_prev = load_checkpoint(os.path.basename(f), torch.float32)
++        c2_prev = load_checkpoint(os.path.basename(f), torch.float32, state["c2_width"])
+ 
+     already_done = all(state["cliff"][m] is not None for m in LEARNERS) and state["bayes_cliff"] is not None
+     for k in ([] if already_done else range(state["next_k"], kmax + 1)):   # a crash after the last rung: no extra rung
+@@ -996,7 +1095,7 @@
+ 
+         code_unchanged("ladder")
+         state["next_k"] = k + 1
+-        write_json(state_name, state)
++        save_state(state, f"rung {k} finished")
+         run_state("running", "ladder", next_k=k + 1, cliffs=state["cliff"])
+         if all(state["cliff"][m] is not None for m in LEARNERS) and state["bayes_cliff"] is not None:
+             break
+@@ -1139,7 +1238,12 @@
+                   "--shuffle-k <same k set>; nothing was changed", flush=True)
+             sys.exit(2)
+         if a.phase == "all" and data_hash and _passed(ctl_name, code_sha256=CURRENT["code"], data_sha256=data_hash):
+-            shuffle_ks = tuple(read_json(ctl_name)["shuffle_ks"])
++            stored = read_json(ctl_name).get("shuffle_ks")
++            if not (isinstance(stored, list) and stored and all(isinstance(k, int) for k in stored)):   # CK4 #4
++                print(f"the passing controls record has no usable shuffle k set ({stored!r}); run the controls again "
++                      "with --shuffle-k <k set>; nothing was changed", flush=True)
++                sys.exit(2)
++            shuffle_ks = tuple(stored)
+             reused_k = True
+             print(f"using the shuffle k set of the passing controls record: {list(shuffle_ks)}", flush=True)
+         elif a.phase == "all" and _passed(ctl_name):
+@@ -1191,8 +1295,8 @@
+             ledger_append("k_set_reused", "all", "REUSED", shuffle_ks=list(shuffle_ks))
+         if a.phase == "all":
+             phases = []
+-            if a.fresh or not (data_hash and _passed(f"gates_{T}.json", code_sha256=CURRENT["code"],
+-                                                     data_sha256=data_hash)):
++            if a.fresh or not (data_hash and gates_sealed(a.b, a.seed) and _passed(
++                    f"gates_{T}.json", code_sha256=CURRENT["code"], data_sha256=data_hash)):
+                 phases.append("prepare")
+             if "prepare" in phases or a.fresh or not controls_sealed(a.b, a.seed) or not _passed(
+                     f"controls_{T}.json", code_sha256=CURRENT["code"], data_sha256=data_hash,
+@@ -1218,6 +1322,10 @@
+                 halt(ph, f"input guard failed: {e}", None,
+                      next_step="find which array broke the guard before anything else; this is the leak check, so "
+                                "nothing is rerun or changed until the cause is recorded")
++            except cs.InputError as e:          # a statistics input of the wrong shape (council CK5 #4)
++                halt(ph, f"statistics input check failed: {e}", None,
++                     next_step="find which scores or labels had the wrong shape; nothing is rerun or changed until "
++                               "the cause is recorded")
+     except SystemExit:
+         raise
+     except KeyboardInterrupt:
+--- pass8/chaos_stats.py
++++ current/chaos_stats.py
+@@ -4,6 +4,10 @@
+ import math
+ 
+ import numpy as np
++
++
++class InputError(ValueError):
++    """Scores, labels or cluster ids of the wrong shape: a failed check, which run.py turns into a halt (CK5 #4)."""
+ 
+ 
+ def _log_pmf_half(n: int, j: np.ndarray) -> np.ndarray:
+@@ -49,7 +53,7 @@
+     """Both tests; the decision uses the larger (more conservative) p-value."""
+     correct = np.asarray(correct)
+     if correct.shape != np.asarray(clusters).shape or not np.isin(correct, (0, 1)).all():   # council CJ2 #7
+-        raise ValueError("test_vs_chance needs a 0/1 array with one cluster id per sample")
++        raise InputError("test_vs_chance needs a 0/1 array with one cluster id per sample")
+     k = int(correct.sum())
+     n = int(correct.size)
+     p_exact = binom_two_sided_p(k, n)
+@@ -76,7 +80,7 @@
+         raise FloatingPointError("auc: scores must be finite")
+     y = np.asarray(y).astype(bool)
+     if y.shape != scores.shape:                                                              # council CJ2 #6
+-        raise ValueError("auc needs one label per score")
++        raise InputError("auc needs one label per score")
+     pos, neg = int(y.sum()), int((~y).sum())
+     if pos == 0 or neg == 0:              # undefined; halts the run like any non-finite score (council CH2 #6)
+         raise FloatingPointError("auc: needs both classes in the labels")
+--- pass8/test_harness.py
++++ current/test_harness.py
+@@ -95,6 +95,18 @@
+         self.assertLess(cs.binom_two_sided_p(32768 + 499, 65536), 1e-4)
+         self.assertGreaterEqual(cs.binom_two_sided_p(32768 + 498, 65536), 1e-4)
+         self.assertLess(cs.binom_two_sided_p(32768 - 499, 65536), 1e-4)
++        # the brief's figures (council CK3 #9): 504 above half at the four-k line, 502 at the one-k line
++        for above, line in ((504, 0.02 / 236), (502, 0.02 / 221)):
++            self.assertLess(cs.binom_two_sided_p(32768 + above, 65536), line)
++            self.assertGreaterEqual(cs.binom_two_sided_p(32768 + above - 1, 65536), line)
++
++    def test_shape_checks_raise_input_error(self):                        # council CJ2 #6, #7, CK6 #2
++        with self.assertRaises(cs.InputError):
++            cs.auc(np.array([0.1, 0.9, 0.5]), np.array([1, 0]))
++        with self.assertRaises(cs.InputError):
++            cs.test_vs_chance(np.array([1, 0, 1]), np.array([1, 2]))
++        with self.assertRaises(cs.InputError):
++            cs.test_vs_chance(np.array([2, 0]), np.array([1, 2]))
+ 
+     def test_cluster_equals_normal_for_singletons(self):
+         rng = np.random.default_rng(6)
+@@ -311,14 +323,20 @@
+                                                        "data_sha256": dh}),
+                           (f"controls_b24_s{seed}.json", {"b": 24, "seed": seed, "all_pass": True, "code_sha256": code,
+                                                           "data_sha256": dh, "control_checks": 26,
+-                                                          "shuffle_ks": [8, 12, 16, 20]})):
++                                                          "shuffle_ks": [8, 12, 16, 20],
++                                                          "versions": self.R.runtime_versions()})):
+             with open(os.path.join(self.tmp, name), "w", encoding="utf-8") as fh:
+                 json.dump(rec, fh)
+-        ctl = os.path.join(self.tmp, f"controls_b24_s{seed}.json")       # the seal a passing controls run writes
++        self._seal("gates", f"gates_b24_s{seed}.json", seed)              # the seals a passing prepare and
++        self._seal("controls", f"controls_b24_s{seed}.json", seed)        # controls run write
++        return seed
++
++    def _seal(self, event, name, seed):
++        import json
++        key = {"gates": "gates_sha256", "controls": "controls_sha256"}[event]
+         with open(os.path.join(self.tmp, "results_ledger.jsonl"), "a", encoding="utf-8") as fh:
+-            fh.write(json.dumps({"b": 24, "seed": seed, "event": "controls", "verdict": "PASS",
+-                                 "controls_sha256": self.R.sha256_file(ctl)}) + "\n")
+-        return seed
++            fh.write(json.dumps({"b": 24, "seed": seed, "event": event, "verdict": "PASS",
++                                 key: self.R.sha256_file(os.path.join(self.tmp, name))}) + "\n")
+ 
+     def _ledger(self):
+         import json
+@@ -612,47 +630,91 @@
+         self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
+         self.assertIn("unreadable line", self._run_record(seed)["reason"])
+ 
+-    def test_paused_ladder_record_edits_halt(self):                    # council CJ4 B1, B12, B14, B16
++    def _put(self, name, data: bytes):
++        with open(os.path.join(self.tmp, name), "wb") as fh:
++            fh.write(data)
++
++    def _get(self, name) -> bytes:
++        with open(os.path.join(self.tmp, name), "rb") as fh:
++            return fh.read()
++
++    def test_paused_ladder_record_edits_halt(self):     # council CJ4 B1, B12, B14, B16; CK2 #1, CK4 #2, #3, CK5 #1, #2
+         seed = self._small_world()
+         restore = self._fake_learners()
+         T = f"b24_s{seed}"
+-        names = (f"config_{T}.json", f"metrics_{T}.csv", f"c1_seed_{T}.pt", f"ladder_state_{T}.json")
+-
+-        def snapshot():
+-            out = {}
+-            for n in names:
+-                with open(os.path.join(self.tmp, n), "rb") as fh:
+-                    out[n] = fh.read()
+-            return out
+-
+-        def put_back(snap):
+-            for n, data in snap.items():
+-                with open(os.path.join(self.tmp, n), "wb") as fh:
+-                    fh.write(data)
++        names = (f"config_{T}.json", f"metrics_{T}.csv", f"c1_seed_{T}.pt", f"ladder_state_{T}.json",
++                 f"c2_{T}_k0.pt", f"b_mlp_{T}_k0.pt", f"data_{T}.npz")
+         try:
+             self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
+-            good = snapshot()
++            good = {n: self._get(n) for n in names}
++            metrics = good[f"metrics_{T}.csv"].decode()
++            first = metrics.splitlines()[1]
+             cases = (
+                 ("config widths", lambda: self._edit_json(f"config_{T}.json", lambda r: r.update(widths=[1])),
+                  "config record"),
+-                ("duplicated metrics row", lambda: open(os.path.join(self.tmp, f"metrics_{T}.csv"), "a",
+-                                                        encoding="utf-8").write(good[f"metrics_{T}.csv"].decode()
+-                                                                                .splitlines()[1] + "\n"),
+-                 "metrics file does not match"),
+-                ("garbage C1 seed", lambda: open(os.path.join(self.tmp, f"c1_seed_{T}.pt"), "wb").write(b"junk"),
+-                 "is unreadable"),
++                ("duplicated metrics row", lambda: self._put(f"metrics_{T}.csv", (metrics + first + "\r\n").encode()),
++                 "metrics rows of the completed rungs differ"),
++                ("metrics value edited", lambda: self._put(f"metrics_{T}.csv", metrics.replace(
++                    first, first.replace(first.split(",")[5], "0.999999", 1), 1).encode()),
++                 "metrics rows of the completed rungs differ"),
++                ("garbage C1 seed", lambda: self._put(f"c1_seed_{T}.pt", b"junk"), f"checkpoint c1_seed_{T}.pt"),
++                ("C2 checkpoint swapped", lambda: self._put(f"c2_{T}_k0.pt", good[f"c1_seed_{T}.pt"]),
++                 f"checkpoint c2_{T}_k0.pt"),                 # (the fakes give B and C2 byte-identical checkpoints)
++                ("cliff edited", lambda: self._edit_json(f"ladder_state_{T}.json",
++                                                         lambda r: r["cliff"].update(C2_curriculum=2)),
++                 "last saved it"),
+                 ("resume point moved", lambda: self._edit_json(f"ladder_state_{T}.json",
+                                                                lambda r: r.update(next_k=r["next_k"] + 2)),
+-                 "metrics file does not match"),
++                 "last saved it"),
++                ("data file missing", lambda: os.replace(os.path.join(self.tmp, f"data_{T}.npz"),
++                                                         os.path.join(self.tmp, "data_aside.npz")),
++                 "data file is missing"),
+             )
+             for label, damage, words in cases:
+                 damage()
+                 self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2, label)
+                 self.assertIn(words, self._run_record(seed)["reason"], label)
+-                put_back(good)
++                for n, data in good.items():
++                    self._put(n, data)
+             self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 0)        # the real files resume
+         finally:
+             restore()
++
++    def test_crash_between_state_row_and_file_resumes(self):           # the seal never strands a good run
++        import json
++        seed = self._small_world()
++        restore = self._fake_learners()
++        try:
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
++            last = [r for r in self._ledger() if r["event"] == "state"][-1]
++            with open(os.path.join(self.tmp, "results_ledger.jsonl"), "a", encoding="utf-8") as fh:
++                fh.write(json.dumps({**last, "next_k": last["next_k"] + 1, "state_sha256": "f" * 64}) + "\n")
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 0)
++        finally:
++            restore()
++
++    def test_gates_seal_versions_and_missing_fields(self):            # council CK4 #1, CK5 #3, CK6 #3
++        seed = self._small_world()
++        g = f"gates_b24_s{seed}.json"
++        self._edit_json(g, lambda r: r.update(all_pass=True, note="edited"))      # an edit breaks the seal
++        self.assertEqual(self._main("--phase", "controls", "--shuffle-k", "8,12,16,20", "--seed", str(seed)), 2)
++        self.assertIn("gates record does not match", self._run_record(seed)["reason"])
++        self._edit_json(g, lambda r: r.pop("all_pass"))
++        self._seal("gates", g, seed)                                               # sealed, but no all_pass field
++        self.assertEqual(self._main("--phase", "controls", "--shuffle-k", "8,12,16,20", "--seed", str(seed)), 2)
++        self.assertIn("gates did not pass", self._run_record(seed)["reason"])
++        c = f"controls_b24_s{seed}.json"
++        self._edit_json(c, lambda r: r.update(versions={**r["versions"], "torch": "0.0.0"}))
++        self._seal("controls", c, seed)
++        self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
++        self.assertIn("library versions differ", self._run_record(seed)["reason"])
++
++    def test_ledger_line_with_broken_bytes_is_counted_not_read(self):  # council CJ5 #5, CK6 #5
++        p = os.path.join(self.tmp, "results_ledger.jsonl")
++        with open(p, "wb") as fh:
++            fh.write(b'{"b": 24, "event": "gates"}\n{"b": 24, "note": "\xff\xfe"}\n[1, 2]\n')
++        rows, bad = self.R.ledger_rows(count_unreadable=True)
++        self.assertEqual((len(rows), bad), (1, 2))
+ 
+     def test_k_set_reuse_needs_the_same_data_file(self):               # the owner's "k-set data-hash check"
+         seed = self._small_world()

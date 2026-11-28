@@ -1,0 +1,23 @@
+driver argv: ['run.py', '--phase', 'all', '--b', '24', '--seed', '20261128', '--shuffle-k', '8,12,16,20'] sleep: 0.0 pid: 26656
+k=5   A1_lookup      acc=0.9987 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=5   C2_curriculum  acc=0.5001 bayes=1.0000 p=9.78e-01 quiet wall=5s
+k=6   A1_lookup      acc=0.9955 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=6   C2_curriculum  acc=0.5050 bayes=1.0000 p=1.35e-02 quiet wall=0s
+k=7   A1_lookup      acc=0.9922 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=8   A1_lookup      acc=0.9847 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=9   A1_lookup      acc=0.9802 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=10  A1_lookup      acc=0.9622 bayes=0.9999 p=0.00e+00 signal wall=1s
+k=11  A1_lookup      acc=0.9463 bayes=0.9999 p=0.00e+00 signal wall=1s
+k=12  A1_lookup      acc=0.9165 bayes=0.9998 p=0.00e+00 signal wall=1s
+k=13  A1_lookup      acc=0.8687 bayes=0.9995 p=0.00e+00 signal wall=1s
+k=14  A1_lookup      acc=0.8109 bayes=0.9988 p=0.00e+00 signal wall=1s
+k=15  A1_lookup      acc=0.7354 bayes=0.9980 p=0.00e+00 signal wall=1s
+k=16  A1_lookup      acc=0.6626 bayes=0.9968 p=0.00e+00 signal wall=1s
+k=17  A1_lookup      acc=0.5969 bayes=0.9940 p=0.00e+00 signal wall=1s
+k=18  A1_lookup      acc=0.5542 bayes=0.9887 p=2.04e-165 signal wall=1s
+k=19  A1_lookup      acc=0.5226 bayes=0.9800 p=1.77e-30 signal wall=1s
+k=20  A1_lookup      acc=0.5092 bayes=0.9649 p=2.86e-06 signal wall=1s
+k=21  A1_lookup      acc=0.5038 bayes=0.9388 p=5.53e-02 quiet wall=1s
+k=22  A1_lookup      acc=0.4999 bayes=0.8953 p=9.78e-01 quiet wall=1s
+cliffs: {"A1_lookup": 21, "A2_logistic": 3, "B_mlp": 1, "C1_regrow": 1, "C2_curriculum": 5} bayes: 29 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 1, "baseline_B": 1, "tag": "single seed"}, "C2_curriculum": {"verdict": "KEEP", "margin_rungs": 4, "candidate": 5, "baseline_B": 1, "tag": "single seed"}}
+EXIT_CODE 0

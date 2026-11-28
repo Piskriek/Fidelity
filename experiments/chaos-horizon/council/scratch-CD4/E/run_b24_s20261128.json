@@ -1,0 +1,17 @@
+{
+  "first_started_utc": "2026-11-28T09:03:31Z",
+  "pid": 19700,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe run.py --phase controls --shuffle-k 35",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "process_started_utc": "2026-11-28T09:05:29Z",
+  "status": "halted",
+  "phase": "controls",
+  "updated_utc": "2026-11-28T09:05:29Z",
+  "reason": "shuffle k values must lie in 4 .. b + 10",
+  "detail": [
+    35
+  ]
+}

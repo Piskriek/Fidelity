@@ -1,0 +1,6 @@
+run1 MKL_CBWR=(unset) acc=0.502930 sha=0972fb9f002600eb
+run2 MKL_CBWR=(unset) acc=0.500885 sha=a42b0af4ec140e1a
+run1 MKL_CBWR=COMPATIBLE acc=0.504059 sha=364f2c3bc480671a
+run2 MKL_CBWR=COMPATIBLE acc=0.503082 sha=dd19a26923ed9f54
+run1 mode=strict MKL_CBWR=(unset) acc=0.503723 sha=19c08d63a79b640b
+run2 mode=strict MKL_CBWR=(unset) acc=0.500793 sha=57836583daaee9f0

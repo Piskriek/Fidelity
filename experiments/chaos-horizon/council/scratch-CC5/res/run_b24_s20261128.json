@@ -1,0 +1,21 @@
+{
+  "first_started_utc": "2026-11-28T08:44:53Z",
+  "pid": 38176,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe run.py --phase all",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "process_started_utc": "2026-11-28T08:44:53Z",
+  "status": "done",
+  "phase": "ladder",
+  "updated_utc": "2026-11-28T08:45:34Z",
+  "next_k": 31,
+  "cliffs": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 5,
+    "C1_regrow": 1,
+    "C2_curriculum": 5
+  }
+}

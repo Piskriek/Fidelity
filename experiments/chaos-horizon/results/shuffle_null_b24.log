@@ -1,0 +1,5 @@
+A2_logistic {'shuffles': 200, 'mean': np.float64(0.5768), 'sd': np.float64(0.0806), 'min': np.float64(0.5015), 'max': np.float64(0.7474), 'share_above_half': 1.0, 'seconds': 14.6}
+A1_lookup {'shuffles': 50, 'mean': np.float64(0.4993), 'sd': np.float64(0.0008), 'min': np.float64(0.4976), 'max': np.float64(0.5007), 'share_above_half': 0.18, 'seconds': 6.4}
+B_mlp {'shuffles': 8, 'mean': np.float64(0.5902), 'sd': np.float64(0.1073), 'min': np.float64(0.4985), 'max': np.float64(0.7198), 'share_above_half': 0.875, 'seconds': 129.5}
+C2_curriculum {'shuffles': 8, 'mean': np.float64(0.5286), 'sd': np.float64(0.1037), 'min': np.float64(0.2953), 'max': np.float64(0.6257), 'share_above_half': 0.875, 'seconds': 124.4}
+C1_regrow {'shuffles': 8, 'mean': np.float64(0.5208), 'sd': np.float64(0.0895), 'min': np.float64(0.4274), 'max': np.float64(0.7328), 'share_above_half': 0.5, 'seconds': 128.8}

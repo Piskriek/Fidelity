@@ -1,0 +1,26 @@
+driver argv: ['run.py', '--phase', 'all', '--b', '24', '--seed', '20261128', '--shuffle-k', '8,12,16,20'] sleep: 0.0 pid: 24528
+Traceback (most recent call last):
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3a\drive.py", line 76, in <module>
+    run.main()
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3a\harness\run.py", line 948, in main
+    phase_ladder(a.b, a.seed, a.max_minutes)
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3a\harness\run.py", line 617, in phase_ladder
+    state = read_json(state_name)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\c3a\harness\run.py", line 151, in read_json
+    return json.load(fh)
+           ^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\MarbleGp\tools\python312\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 4 column 2 (char 37)
+EXIT_CODE 1

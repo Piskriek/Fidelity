@@ -1,0 +1,67 @@
+C1 seed: {"width": 16, "lr": 0.01, "val_rmse": 0.1, "fit_s": 5.0, "candidates": 1, "compute_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   A2_logistic    acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   B_mlp          acc=0.7583 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.7583 bayes=1.0000 p=0.00e+00 signal wall=0s
+paused after rung 0 (budget 0.001 min); rerun the ladder phase to continue
+after pause at rung 0 status: paused
+k=1   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=1   A2_logistic    acc=0.4970 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   B_mlp          acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   C1_regrow      acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+second run raised: injected crash in C2 warm start at k=1
+run record: crashed | reason: RuntimeError: injected crash in C2 warm start at k=1
+state next_k: 1 | c2_compute_steps: 4000
+rows on disk after crash, by k: {0: 6, 1: 5}
+c2 checkpoints: ['c2_b24_s20261128_k0.pt']
+k=1   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=1   A2_logistic    acc=0.4970 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   B_mlp          acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   C1_regrow      acc=0.5030 bayes=1.0000 p=1.36e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.7149 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A1_lookup      acc=0.9998 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=2   A2_logistic    acc=0.4863 bayes=1.0000 p=9.65e-12 signal wall=0s
+k=2   B_mlp          acc=0.4220 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   C1_regrow      acc=0.4998 bayes=1.0000 p=9.04e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.4998 bayes=1.0000 p=9.04e-01 quiet wall=0s
+k=3   A1_lookup      acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=3   A2_logistic    acc=0.5005 bayes=1.0000 p=8.20e-01 quiet wall=0s
+k=3   B_mlp          acc=0.5005 bayes=1.0000 p=8.20e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5087 bayes=1.0000 p=1.32e-05 signal wall=0s
+k=4   A1_lookup      acc=0.9990 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=4   A2_logistic    acc=0.5029 bayes=1.0000 p=1.55e-01 quiet wall=0s
+k=4   B_mlp          acc=0.5248 bayes=1.0000 p=3.50e-35 signal wall=0s
+k=4   C2_curriculum  acc=0.4728 bayes=1.0000 p=9.11e-42 signal wall=0s
+k=5   A1_lookup      acc=0.9987 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=5   B_mlp          acc=0.4999 bayes=1.0000 p=9.78e-01 quiet wall=0s
+k=5   C2_curriculum  acc=0.5001 bayes=1.0000 p=9.78e-01 quiet wall=0s
+k=6   A1_lookup      acc=0.9955 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=6   B_mlp          acc=0.4969 bayes=1.0000 p=1.28e-01 quiet wall=0s
+k=6   C2_curriculum  acc=0.4969 bayes=1.0000 p=1.28e-01 quiet wall=0s
+k=7   A1_lookup      acc=0.9922 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=8   A1_lookup      acc=0.9847 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=9   A1_lookup      acc=0.9802 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=10  A1_lookup      acc=0.9622 bayes=0.9999 p=0.00e+00 signal wall=1s
+k=11  A1_lookup      acc=0.9463 bayes=0.9999 p=0.00e+00 signal wall=1s
+k=12  A1_lookup      acc=0.9165 bayes=0.9998 p=0.00e+00 signal wall=1s
+k=13  A1_lookup      acc=0.8687 bayes=0.9995 p=0.00e+00 signal wall=1s
+k=14  A1_lookup      acc=0.8109 bayes=0.9988 p=0.00e+00 signal wall=1s
+k=15  A1_lookup      acc=0.7354 bayes=0.9980 p=0.00e+00 signal wall=1s
+k=16  A1_lookup      acc=0.6626 bayes=0.9968 p=0.00e+00 signal wall=1s
+k=17  A1_lookup      acc=0.5969 bayes=0.9940 p=0.00e+00 signal wall=1s
+k=18  A1_lookup      acc=0.5542 bayes=0.9887 p=2.04e-165 signal wall=1s
+k=19  A1_lookup      acc=0.5226 bayes=0.9800 p=1.77e-30 signal wall=1s
+k=20  A1_lookup      acc=0.5092 bayes=0.9649 p=2.86e-06 signal wall=1s
+k=21  A1_lookup      acc=0.5038 bayes=0.9388 p=5.53e-02 quiet wall=1s
+k=22  A1_lookup      acc=0.4999 bayes=0.8953 p=9.78e-01 quiet wall=1s
+cliffs: {"A1_lookup": 21, "A2_logistic": 3, "B_mlp": 5, "C1_regrow": 1, "C2_curriculum": 5} bayes: 29
+after resume rows by k: {0: 6, 1: 6, 2: 6, 3: 5, 4: 5, 5: 4, 6: 4, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 2, 15: 2, 16: 2, 17: 2, 18: 2, 19: 2, 20: 2, 21: 2, 22: 2, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1, 29: 1, 30: 1}
+duplicate (split,k,model) rows: [] count 0
+run record: done | cliffs exists: True
+commands.log:
+2026-11-28T08:45:01Z  C:\MarbleGp\tools\python312\python.exe run.py --phase all --max-minutes 0.001  (flags: -I=1 -B=1)
+2026-11-28T08:45:08Z  C:\MarbleGp\tools\python312\python.exe run.py --phase all  (flags: -I=1 -B=1)
+2026-11-28T08:45:09Z  C:\MarbleGp\tools\python312\python.exe run.py --phase all  (flags: -I=1 -B=1)
+2026-11-28T08:45:09Z  resume: dropped 5 metrics rows of unfinished rung 1
+

@@ -1,0 +1,33 @@
+# B2 skill-compliance review of BRIEF v2
+
+Lens: sq-distortion-check v9.6 (SKILL.md §2 P1–P14, §3.2 Checks 0–15, §5 gate). Read-only. No scripts run; I read the gate0 logs and probe scripts, the A1–A5 reports, and spot-checked `fidelity_fractal.py:28` and `:89-95` in the scratchpad copy (both resolve as BRIEF says).
+
+**Overall:** The v1 Highs on the cell leak (A2 #1), the one-sided test (A2 #4), the "b−2" ceiling (A1 #1, A4 #1) and uniform-x sampling (A4 #2) are fixed in the text. Three problems remain: the run may outlive a turn, the council has no convergence rule, and the GitHub fetch has no recorded approval. The Bayes table also does not match the log it cites.
+
+**Check status:** 0 partly; 1 partly; 2 partly; 3 met; 4 partly; 5 partly; 7 met (estimates tagged); 8 partly (boundary operators are consistent: `≥1e-4` vs `<1e-4` at BRIEF:139–140, `k+2 ≤ 290` at :136, `≥99 %` at :112); 9 partly; 10 partly; 11 partly; 12 partly; 14 met (gaps listed in §8); 15 partly. P1, P2, P4, P6, P9, P13, P14 met. P3, P5, P8, P10 partly. P11 missed (no disposition record).
+
+**A1–A5 High findings:** Resolved: A1 #1, A2 #1, A4 #1, A4 #2, A2 #4. Partly: A2 #2 (b=16 sizes, see #9). Not resolved: A5 #1, A5 #2, A5 #4 (see #1, #3, #4).
+
+| # | severity | BRIEF line | check or law | finding | fix |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | High | 156–159, 153–155 | P3 (SKILL:48); SKILL:130; CLAUDE §3.4 | The background run may outlive the turn. The end-of-turn check stops it only "when it finishes or when the owner asks". The stop-before-turn-end rule is not met. | Log PID and command line. Stop at turn end. A longer run needs the owner's recorded yes. |
+| 2 | High | 153–155, 179–180 | P10 (SKILL:55); §1 items 2 and 4 (SKILL:27–38); Tier 3 (SKILL:71) | The council is one pass. There is no Set A / Set B alternation, no two-clean-pass rule, no raw and kept counts, and no fresh reader on changed lines. "Six fresh readers" (:179) is a single pass. | Write the convergence rule into §7 and §9, with lens sets, raw and kept counts, and a diff reader. |
+| 3 | High | 161; 45 | Downloads need an owner yes (system rule); A5 #2 | The seed command runs from a GitHub fetch made at Gate 0 (G8, :45). No owner approval is recorded. | Record the owner's approval, or ask before the seal step, with file, source and size. |
+| 4 | Medium | 3, 153–155 | P10 (SKILL:55); P8 (SKILL:53) | One go-ahead only (Gate 0). No owner decision point between controls and the 1–2 h run. | Add a stop-and-ask after the controls. |
+| 5 | Medium | 86–88 vs gate0/bayes_ceiling.log | Check 12 (SKILL:87); Check 1 | Row cites the log, but values differ. Log k=18 (b=16, +2) is 55.2 %, not 55.0. Log +1 is 59.07 %. Log k=21 and k=22 are both 50.45 %; the table gives 50.6 and 50.3. The row mixes b=16 and b=24 columns. The +20 column is in no log: the loop stops at b+6 (`bayes_ceiling.py`). | Regenerate the row from one run with its command. Add +20 from a logged run. |
+| 6 | Medium | 112 | Check 12 (SKILL:87) | Gate 4 requires Bayes ≥ 99 % for k = 0..b−8. The log covers only k = b−6..b+6 (b=24: k=18–30). The range k ≤ b−8 is unmeasured. | Run and save the k=0..b−8 range. |
+| 7 | Medium | 139–140 | Check 8 (SKILL:83) | A significant below-50 % result is neither a cliff nor chance, so the ladder keeps climbing. The oracle dips to 46 % at b+2 (:92). The rule also says nothing if k+2 reaches 290 without two consecutive non-significant values. | Define both: significant dips count as stop or as non-cliff, and "no cliff found" is an outcome. |
+| 8 | Medium | 139, 141–143 | Check 8 (SKILL:83); Check 12 | Up to 289 k per model × five learners (A-lookup, A-logistic, B, C1, C2) plus controls exceeds 200 tests. The line stays fixed at p < 1e-4. The "2 % or less" claim holds only if the line is recomputed as 0.02/N. | State N as the planned test count and use 0.02/N. |
+| 9 | Medium | 104, 145 | Check 2; Check 8 | At b=16 the test count is whatever the cell split gives. The σ = 0.195 % and the "cliff quoted at 65,536" both assume 65,536. | Log n per run. Recompute σ and the ±0.76 % line from n. |
+| 10 | Medium | 110, 113 | Check 8 (SKILL:83) | σ is not defined for the base-rate gate or the controls (no n given). The 3σ halt on each control is a false-halt risk across about eleven controls `[inference]`. | State n for each gate. Say whether the 3σ halt is intended. |
+| 11 | Medium | 136–140, 110 | Check 0 (SKILL:75) | Purpose lines (≤ 6 words) are given for some rules (:102, :112, :117) but not for the cliff rule, k+2 ≤ 290, the base-rate gate or ±4σ. | Add a `why=` line to each rule. |
+| 12 | Medium | 34, 38–51 | Check 12 (SKILL:87); Check 1 | Line 34 names "G16", but the table ends at G14. G8 and G14 are "measured" with no saved output; line 34 names only G1–G7 as unsaved. G10's "verified: grep" has no saved grep. | Remove G16. List every unsaved row and save output or re-tag it. |
+| 13 | Medium | 43, 161 | Check 10; P5 (SKILL:50) | The G6 probe is cited as a relative `scratchpad\probe_torch.py`. The seed command depends on a scratchpad copy that a cleanup can remove. | Copy needed sources into the experiment folder, or record absolute paths. |
+| 14 | Medium | 103 | P11 (SKILL:56); §1 item 3 (SKILL:34) | No disposition file maps each v1 finding to a v2 change. The `council\` folder has only reports and scratch. | Add `council\disposition.md` with a file:line check for each High and Medium. |
+| 15 | Medium | 102–104 | Check 2 (SKILL:78) | Target sizes 2^17 : 2^15 : 2^16 are 57 / 14 / 29 %, not the 60 / 15 / 25 % cell split. | State one rule. |
+| 16 | Low | 103 | Check 1 | "1,288 shared values": A2 counted 1,288 test samples that share a cell, not values. | Fix the wording. |
+| 17 | Low | 106 | Check 9 (SKILL:84) | "Learners see only x̂ and the label" would expose the label at prediction. | Train: x̂, label, k. Test: x̂, k. |
+| 18 | Low | 78 | Check 15 (SKILL:90) | "ties never arise" is "almost never" (chance about 2^−(298−k) per sample). | Reword. |
+| 19 | Low | 124 | Check 15 | Lookup cliff "should come out lower" is labelled `[inference]`, which is correct. A4 #3 is not otherwise resolved (A4 measured 21 on non-cell splits, a leaked setup). | Keep the label; note that the 21 is contaminated. |
+
+**Did not check:** the owner's chat record (the quotes at :22–25 are not verified word for word, P1); whether A1–A5 ran on `haiku` (owner CLAUDE §2 requires it); the harness (none exists); any run, probe or live process, and D: locks; the Codex branch; b = 32 values; the scratch-A2 and scratch-A4 outputs beyond their existence; the safety-permission lens, which belongs to another voice.

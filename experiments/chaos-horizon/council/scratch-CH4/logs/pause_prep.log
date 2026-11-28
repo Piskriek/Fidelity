@@ -1,0 +1,9 @@
+driver argv: ['run.py', '--phase', 'prepare', '--b', '24', '--seed', '20261128'] sleep: 0.0 pid: 1452
+data: {"draws": 262144, "mpmath_recomputed": 15, "quotas": {"train": 131072, "val": 32768, "test": 65536}, "sizes": {"train": 131072, "val": 32768, "test": 65536}, "distinct_cells": {"train": 128746, "val": 32174, "test": 64412}, "seconds": 4.0}
+gate 1: {"samples": 1000, "seed_offset": 1, "k_max": 44, "checked": 45000, "ties_skipped": 0, "mismatches": 0, "first_mismatch": null, "pass": true} 
+gate 1b: {"samples": 2000, "mpmath_recomputed": 0, "mismatches": 0, "near_boundary_scan": 400000, "near_boundary_cases": 1403, "near_recomputed": 10, "near_mismatches": 0, "pass": true}
+gate 2: pass {"train": {"max_abs_z": 2.059, "at_k": 19}, "val": {"max_abs_z": 2.865, "at_k": 4}, "test": {"max_abs_z": 2.843, "at_k": 21}}
+gate 3: {"method": "set intersection of cell ids", "overlap": {"train&val": 0, "train&test": 0, "val&test": 0}, "pass": true}
+gate 4: {"split": "val", "k": 16, "bayes_acc": 0.99627685546875, "line": 0.99, "pass": true} 
+gate 4b: {"split": "val", "k": 44, "bayes_acc": 0.501007080078125, "band": "0.5 +- 3 SE = +-0.00850", "z": 0.36, "pass": true}
+EXIT_CODE 0

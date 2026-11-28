@@ -1,0 +1,450 @@
+{
+ "attack": "C1_gates_truncated_before_controls",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "a passing controls record exists (k set [8, 12]); to run the controls again pass --shuffle-k <k set> (a different k set also needs --fresh and the owner's word); nothing was changed",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "ok",
+  "phase": "controls"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C2_controls_truncated_before_ladder",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "record controls_b24_s20261128.json is unreadable (torn or edited): JSONDecodeError: Expecting value: line 106 column 18 (char 2664)"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C3_controls_list_before_ladder",
+ "exit": 1,
+ "traceback": true,
+ "last_out": [
+  "AttributeError: 'list' object has no attribute 'get'",
+  "EXIT_CODE 1"
+ ],
+ "run": {
+  "status": "crashed",
+  "phase": "ladder",
+  "reason": "AttributeError: 'list' object has no attribute 'get'"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "crash/CRASHED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C4_gates_null_before_controls",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "a passing controls record exists (k set [8, 12]); to run the controls again pass --shuffle-k <k set> (a different k set also needs --fresh and the owner's word); nothing was changed",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "ok",
+  "phase": "controls"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": null,
+ "cliffs": null,
+ "results_files": [
+  "commands.log",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C5_ladder_state_truncated_midladder",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "record ladder_state_b24_s20261128.json is unreadable (torn or edited): JSONDecodeError: Expecting property name enclosed in double quotes: line 39 column 1 (char 704)"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys_digest": "60d05c0d8b19a9ef"
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C6_ladder_state_list_midladder",
+ "exit": 1,
+ "traceback": true,
+ "last_out": [
+  "AttributeError: 'list' object has no attribute 'get'",
+  "EXIT_CODE 1"
+ ],
+ "run": {
+  "status": "crashed",
+  "phase": "ladder",
+  "reason": "AttributeError: 'list' object has no attribute 'get'"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "crash/CRASHED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys_digest": "60d05c0d8b19a9ef"
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C7_config_truncated_midladder",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "record config_b24_s20261128.json is unreadable (torn or edited): JSONDecodeError: Expecting value: line 40 column 5 (char 988)"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 0,
+ "archives": {},
+ "metrics": {
+  "rows": 6,
+  "dup_model_k": 0,
+  "keys_digest": "60d05c0d8b19a9ef"
+ },
+ "cliffs": null,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C8_run_record_truncated_midladder",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "archive/ARCHIVED",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {
+  "archive_20261128T104350398321Z_unreadable-run-record_p37268": [
+   "run_b24_s20261128.json"
+  ]
+ },
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C9_run_record_badbytes_midladder",
+ "exit": 0,
+ "traceback": false,
+ "last_out": [
+  "cliffs: {\"A1_lookup\": 21, \"A2_logistic\": 3, \"B_mlp\": 1, \"C1_regrow\": 1, \"C2_curriculum\": 5} bayes: 29 verdicts: {\"C1_regrow\": {\"verdict\": \"PRUNE\", \"margin_rungs\": 0, \"candidate\": 1, \"baseline_B\": 1, \"tag\": \"single seed\"}, \"C2_curriculum\": {\"verdict\": \"KEEP\", \"margin_rungs\": 4, \"candidate\": 5, \"baseline_B\": 1, \"tag\": \"single seed\"}}",
+  "EXIT_CODE 0"
+ ],
+ "run": {
+  "status": "done",
+  "phase": "ladder"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "pause/PAUSED",
+  "archive/ARCHIVED",
+  "ladder/DONE"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {
+  "archive_20261128T104437850920Z_unreadable-run-record_p22384": [
+   "run_b24_s20261128.json"
+  ]
+ },
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": {
+  "A1_lookup": 21,
+  "A2_logistic": 3,
+  "B_mlp": 1,
+  "C1_regrow": 1,
+  "C2_curriculum": 5
+ },
+ "bayes_cliff": 29,
+ "alpha": 8.849557522123894e-05,
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+{
+ "attack": "C10_cliffs_truncated_after_done",
+ "exit": 2,
+ "traceback": false,
+ "last_out": [
+  "Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.",
+  "EXIT_CODE 2"
+ ],
+ "run": {
+  "status": "halted",
+  "phase": "ladder",
+  "reason": "record cliffs_b24_s20261128.json is unreadable (torn or edited): JSONDecodeError: Unterminated string starting at: line 46 column 19 (char 1050)"
+ },
+ "ledger": [
+  "gates/PASS",
+  "controls/PASS",
+  "ladder_start/STARTED",
+  "ladder/DONE",
+  "halt/HALTED"
+ ],
+ "ledger_done_rows": 1,
+ "archives": {},
+ "metrics": {
+  "rows": 72,
+  "dup_model_k": 0,
+  "keys_digest": "e423627576fa763e"
+ },
+ "cliffs": "UNREADABLE Unterminated string starting at: line 46 column 19 (char 1050)",
+ "results_files": [
+  "b_mlp_b24_s20261128_k0.pt",
+  "b_mlp_b24_s20261128_k1.pt",
+  "b_mlp_b24_s20261128_k2.pt",
+  "c1_seed_b24_s20261128.pt",
+  "c2_b24_s20261128_k0.pt",
+  "c2_b24_s20261128_k1.pt",
+  "c2_b24_s20261128_k2.pt",
+  "c2_b24_s20261128_k3.pt",
+  "c2_b24_s20261128_k4.pt",
+  "c2_b24_s20261128_k5.pt",
+  "c2_b24_s20261128_k6.pt",
+  "cliffs_b24_s20261128.json",
+  "commands.log",
+  "config_b24_s20261128.json",
+  "controls_b24_s20261128.json",
+  "data_b24_s20261128.npz",
+  "gates_b24_s20261128.json",
+  "ladder_state_b24_s20261128.json",
+  "lock_b24_s20261128.lck",
+  "metrics_b24_s20261128.csv",
+  "results_ledger.jsonl",
+  "run_b24_s20261128.json"
+ ]
+}
+Traceback (most recent call last):
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CI5\attack.py", line 615, in <module>
+    ATT[n](n)
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CI5\attack.py", line 411, in C11_cliffs_list_after_done
+    return report(d, rc, name)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Fidelity\experiments\chaos-horizon\council\scratch-CI5\attack.py", line 131, in report
+    rec["cliffs"] = c.get("cliffs")
+                    ^^^^^
+AttributeError: 'list' object has no attribute 'get'
+CD_DONE

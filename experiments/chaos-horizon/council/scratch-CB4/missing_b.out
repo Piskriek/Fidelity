@@ -1,0 +1,30 @@
+MISSING_B removed c2_b24_s20261128_k0.pt next_k 1
+HALTED in ladder: C2 checkpoint for the previous rung is missing; refusing a silent cold start
+MISSING_B: SystemExit code 2
+MISSING_B csv unchanged: True
+MISSING_B {
+ "run_status": "halted",
+ "run_phase": "ladder",
+ "run_reason": "C2 checkpoint for the previous rung is missing; refusing a silent cold start",
+ "run_pid": 37700,
+ "csv_rows": 6,
+ "dup_keys": 0,
+ "bayes_rows": 1,
+ "max_k_per_model": {
+  "A1_lookup": 0,
+  "A2_logistic": 0,
+  "B_mlp": 0,
+  "Bayes": 0,
+  "C1_regrow": 0,
+  "C2_curriculum": 0
+ },
+ "lock_present": false,
+ "c2_files": 0,
+ "calls": {
+  "sc": 0,
+  "c1": 0
+ }
+}
+MISSING_B
+   commands.log tail:
+   (no commands.log)

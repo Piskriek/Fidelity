@@ -1,0 +1,3 @@
+driver argv: ['run.py', '--phase', 'prepare', '--b', '24', '--seed', '20261128', '--fresh'] sleep: 0.0 pid: 35760
+another run holds C:\Fidelity\experiments\chaos-horizon\council\scratch-CH4\cli\results\lock_b24_s20261128.lck; refusing to start
+EXIT_CODE 3

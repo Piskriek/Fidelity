@@ -1,0 +1,5 @@
+argv: ['run.py', '--phase', 'controls', '--shuffle-k', '16'] crash: False
+HALTED in controls: a passing controls record exists with a different shuffle k set ([8, 12, 16, 20] vs [16])
+next step: changing the k set after a passing run needs the owner's word; record it, then rerun with --fresh (the old record is archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+EXIT_CODE 2 fast_train_calls 0

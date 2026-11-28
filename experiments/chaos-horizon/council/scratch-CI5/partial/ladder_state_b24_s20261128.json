@@ -1,0 +1,64 @@
+{
+  "next_k": 1,
+  "consecutive": {
+    "A1_lookup": 0,
+    "A2_logistic": 0,
+    "B_mlp": 0,
+    "C1_regrow": 0,
+    "C2_curriculum": 0
+  },
+  "first_quiet": {
+    "A1_lookup": null,
+    "A2_logistic": null,
+    "B_mlp": null,
+    "C1_regrow": null,
+    "C2_curriculum": null
+  },
+  "cliff": {
+    "A1_lookup": null,
+    "A2_logistic": null,
+    "B_mlp": null,
+    "C1_regrow": null,
+    "C2_curriculum": null
+  },
+  "anti": {
+    "A1_lookup": [],
+    "A2_logistic": [],
+    "B_mlp": [],
+    "C1_regrow": [],
+    "C2_curriculum": []
+  },
+  "c2_width": 64,
+  "c2_compute_steps": 4000,
+  "c1": {
+    "width": 16,
+    "lr": 0.003,
+    "val_rmse": 0.8886728174980814,
+    "fit_s": 6.1,
+    "candidates": 1,
+    "adam_steps": 4000
+  },
+  "n_tests": 226,
+  "alpha": 8.849557522123894e-05,
+  "control_checks": 16,
+  "shuffle_ks": [
+    8,
+    12
+  ],
+  "frozen": {
+    "n_tests": 226,
+    "alpha": 8.849557522123894e-05,
+    "control_checks": 16,
+    "shuffle_ks": [
+      8,
+      12
+    ],
+    "controls_sha256": "9b4a2fffad01f2e4b02dc7d9c739847044607b32edc76ed671a82d79d8ee69bb",
+    "code_sha256": "1bd6693cb21147dafe28c008c84d0e587496dada411c927962f895bc8152a894",
+    "data_sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+  },
+  "frozen_sha256": "f61a7318f6807c0996fc98da7e50887c47bb6aa7bd07044ebd84ab338ae6d38a",
+  "bayes_cliff": null,
+  "bayes_consecutive": 0,
+  "bayes_first_quiet": null
+}

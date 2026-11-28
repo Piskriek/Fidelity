@@ -1,0 +1,4 @@
+2026-11-28T08:45:01Z  C:\MarbleGp\tools\python312\python.exe run.py --phase all --max-minutes 0.001  (flags: -I=1 -B=1)
+2026-11-28T08:45:08Z  C:\MarbleGp\tools\python312\python.exe run.py --phase all  (flags: -I=1 -B=1)
+2026-11-28T08:45:09Z  C:\MarbleGp\tools\python312\python.exe run.py --phase all  (flags: -I=1 -B=1)
+2026-11-28T08:45:09Z  resume: dropped 5 metrics rows of unfinished rung 1

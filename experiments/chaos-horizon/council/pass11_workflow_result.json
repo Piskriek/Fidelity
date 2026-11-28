@@ -1,0 +1,784 @@
+{
+  "workflow_run": "wf_c5b698d0-805",
+  "task": "w0rmrt95n",
+  "note": "copied by the lead session from the workflow's own result",
+  "summary": [
+    {
+      "reader": "CK1",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK1-claims.md",
+      "raw": 5,
+      "hm": [],
+      "surviving_both_refuters": []
+    },
+    {
+      "reader": "CK2",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK2-dataflow.md",
+      "raw": 5,
+      "hm": [
+        1,
+        2
+      ],
+      "surviving_both_refuters": [
+        1
+      ]
+    },
+    {
+      "reader": "CK3",
+      "failed": false,
+      "report_path": "C:/Fidelity/experiments/chaos-horizon/council/CK3-consistency.md",
+      "raw": 9,
+      "hm": [],
+      "surviving_both_refuters": []
+    },
+    {
+      "reader": "CK4",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK4-process.md",
+      "raw": 9,
+      "hm": [
+        1,
+        2,
+        3
+      ],
+      "surviving_both_refuters": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "reader": "CK5",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK5-live.md",
+      "raw": 4,
+      "hm": [
+        1,
+        2,
+        3
+      ],
+      "surviving_both_refuters": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "reader": "CK6",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK6-diff.md",
+      "raw": 9,
+      "hm": [],
+      "surviving_both_refuters": []
+    }
+  ],
+  "detail": [
+    {
+      "reader": "CK1",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK1-claims.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "461",
+          "finding": "§11 row says '27 run-control tests of 54'; current file has 55 tests total and 28 RunControl tests, and disposition pass-10 says 55 (27 run-control).",
+          "evidence": "harness\\test_harness.py has 55 test methods, RunControl class 28; harness\\unit_tests.log:358 'Ran 55 tests… OK'; results\\commands.log 11:41:10Z records a test added after the 11:38 run, which should have raised the total.",
+          "fix": "Restate as 55 total / 28 run-control with the pass it refers to; reconcile council\\disposition.md pass-10 count."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "357",
+          "finding": "§7 says the -I -B check 'runs before any other import'; stdlib imports (argparse…datetime) run before the check.",
+          "evidence": "harness\\run.py:28-37 imports precede the check at run.py:38; harness/numpy/mpmath imports come at run.py:50+.",
+          "fix": "Say 'before any harness or numerical import'."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "259",
+          "finding": "Owner-word citation points to owner_words_v2.md:548; the quoted heading is at line 549 (entry starts at 524). Quote is verbatim.",
+          "evidence": "council\\owner_words_v2.md:549 '### A. Explicit License to Falsify (\"Zero-Ego Pruning\")'.",
+          "fix": "Change :548 to :549."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "204-206",
+          "finding": "'The last controls run ... z = +176 ... +7.8' has no pointer; the ledger row for that run is stamped 08:50:53Z, about 2 minutes before its archived record's finished_utc 08:52:47Z.",
+          "evidence": "results\\archive_20261128T091030Z_prepare\\controls_b24_s20261128.json (planted_label z 176.44; planted_copy5pct z 7.8 at k=44; code b0a3dffd…). Ledger line 19 is a backfilled logged_afterwards row.",
+          "fix": "Cite the archive path in §4 and note the ledger row time is backfilled."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "42",
+          "finding": "'proven here' is used for the bit-shift identity whose derivation is a single sentence in §3 and is not written out in any file; support is numeric plus standard algebra.",
+          "evidence": "gate0\\check_bit_rule.log: 16,000 labels, 0 mismatches; council\\reports\\A4.md identity check to 1.5e-97; BRIEF.md:108 states the identity.",
+          "fix": "Write the one-line derivation in §3 or use 'derived and checked'."
+        }
+      ],
+      "holds": [
+        "Code hash fbb253f8175c2911… recomputed from the five harness files; equal to gates_b24_s20261128.json, run_b24_s20261128.json, unit_tests.log line 1 and the 11:46:19Z gates ledger row. File write times (SAST) are before the 11:45 unit run, so the log describes the current files.",
+        "Gates record (results\\gates_b24_s20261128.json): all_pass true; gate1 45,000 checked, 0 mismatches; gate1b 1,403 near-boundary cases, 10 recomputed, 0 mismatches; gate2 maxima 2.059/2.865/2.843 and k=44 z 0.59/0.73/-0.73 match BRIEF.md:161; gate3 0 overlap; gate4 0.99628 at k=16; gate4b 0.501007, z 0.36 (BRIEF.md:163-164).",
+        "Bayes table BRIEF.md:125 matches all 13 b=24 cells in gate0\\bayes_exact.log; b=16 within 0.12 point (BRIEF.md:127); 46.2% at k=b+2 matches gate0\\bayes_ceiling.log (BRIEF.md:132).",
+        "gate0\\check_bit_rule.log 16,000 labels 0 mismatches (G13); gate0\\json_depth_probe.log depth 2000 parses, 3000 RecursionError (G12); gate0\\fractal_tests.log 28 run, 1 FAIL (G11 27/28).",
+        "B4.md:13 (78.7/7.0/13.7 % at b+5/b+4/b+6, 20,000 trials) and B4.md:17 (285 ties in 131,072 at k=290) match BRIEF.md:129 and 114.",
+        "CA5.md:25 (22,499/45,000 shifted-label mismatches; 45,000 inverted), CA5.md:16-22 (a2 30/40 at k=16; beyond 1/1; 1% and 0.5% copies 0/40), CA5.md:45 (naive 0.70 vs clustered 0.0525) match BRIEF.md §4 and §6.",
+        "A4.md:14 uniform-phi baselines 0.4994-0.5014 and A4.md:17 70.7% at k=1 match BRIEF.md:116-117; A2.md:9 1,288 shared test samples matches BRIEF.md:59.",
+        "Exact two-sided binomial recomputed at n=65,536: 33,272 (504 above half) at 8.47e-5 and 33,270 (502) at 9.05e-5, matching BRIEF.md:252-254.",
+        "Alpha and N: N=6x35+26=236 and 210+11=221; 0.02/236=8.47e-5, 0.02/221=9.05e-5 (BRIEF.md:236-238).",
+        "Shuffle sweep: results\\shuffle_sweep_b24.json and the code021be9850fac rerun are identical at every k (outside-band 52.5/55/37.5/0/0/2/0 %; above-half 79% at k=16, 29.5% at k=12); matches BRIEF.md:186-193.",
+        "results\\shuffle_null_b24.json: B 59.02% (7/8 above), C1 52.08% (4/8, SD 8.95, range 42.74-73.28), C2 52.86% (7/8); matches BRIEF.md:185-186.",
+        "results\\shuffle_mechanism2_b24.json: 200/200 above at train base 50.10%, none above at 49.69%; shuffle_null2 max |z| 3.08 over 50 shuffles; matches BRIEF.md:174-183.",
+        "Determinism logs: probe1 2.977e-02 at 4 threads, 0 at 1 thread; probe2/probe3 identical within and across processes (BRIEF.md:223).",
+        "Pass-3 controls archive record (results\\archive_20261128T091030Z_prepare\\controls_b24_s20261128.json): planted label z 176.44 and 5% copy z 7.8 match BRIEF.md:204-206 (see finding 4 for the pointer).",
+        "Ledger (results\\results_ledger.jsonl): 40 rows, 21 logged_afterwards (BRIEF.md:230 holds); no controls PASS row under the current code; owner_decision (line 22) and correction (line 32) rows present.",
+        "Append-only and nothing deleted: backfill_ledger*.py open the ledger only in 'a' mode; run.py has no os.remove/unlink/rmtree; os.replace only at run.py:145-149, 246, 494, 846-852.",
+        "Learner input guard run.py:380-400 checks x_hat = m/2^b and 0/1 labels; all nine call sites (run.py:614-913) pass cells, so 'by construction' (BRIEF.md:147-151) holds.",
+        "Split rule BRIEF.md:143-144 matches chaos_data.py:26 (4/7, 5/7) and :76.",
+        "Exit codes and messages: halt exit 2 (run.py:293), lock exit 3 (run.py:311), pause exit 4 (run.py:1007); halt() appends NO_GOALPOST (run.py:286-292); controls PASS line format at run.py:671 with 26 checks at 4 k.",
+        "Owner quotes verbatim in council\\owner_words_v2.md: lines 20, 38, 44, 51, 125, 470 (entry :467 = transcript line 2675), 549, 577, 580, 591; the file holds 20 entries as stated.",
+        "Council pass counts (BRIEF.md:386-409) match reader files CA1-5, CB1-4, CC1-5, CD1-4, CE1-5, CF1-4, CG1-5, CH1-4, CI1-6, CJ1-5 and disposition.md:238-290 (pass 9: 5 distinct, 1 High, 4 Medium; pass 10: 1 distinct High).",
+        "~7% chance of a clean halt at 26 checks (1-(1-0.0027)^26 = 0.070) is correctly labelled [inference] (BRIEF.md:10 section)."
+      ],
+      "not_checked": [
+        "Session transcripts (.jsonl) not opened (instruction): transcript line numbers (226, 2675, 2930, 3285), the 'byte for byte' extraction claim (owner_words_v2.md:3), owner message timestamps and the replies at 09:22:55Z and 09:41:06Z were not verified.",
+        "Laptop/environment facts G1-G10, G14, the Codex branch, D: venv contents (G7/G8) and GitHub main were not checked.",
+        "No unit tests, run.py, gates, controls, ladder or probes were run; stats were recomputed only from saved files. No processes started; no writes to harness\\ or results\\.",
+        "Timing figures (18.5/18.3/19.9 s, 107 s, about 10 minutes) are stated as unsaved and were not checked.",
+        "Only the specific council figures listed were checked against their reports; the other reader reports, CJ4 attack counts (75), and pass11_diff.txt were not checked.",
+        "Ladder and late-finish code paths (run.py ~1025-1070), _passed (run.py:217) and the archived pass-3 code hash b0a3dffd… against a source snapshot were not verified.",
+        "CA5's 70% naive false-alarm figure is taken from CA5.md:45 as reported; its output was not saved, so it was not reproduced."
+      ],
+      "verdicts": []
+    },
+    {
+      "reader": "CK2",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK2-dataflow.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "870-906, 877-881, 967-971",
+          "finding": "C1 seed and C2 warm-start checkpoints load with no hash and no width cross-check against ladder state; a swapped checkpoint loads silently and changes C1/C2 predictions.",
+          "evidence": "load_checkpoint (886-895) takes width from the file blob; state c1.width (879) and c2_width (967) are never compared; checkpoints are outside the frozen block (735-738). Brief §6 (line 368) only promises existence checks. Needs a manual file change; a crash cannot produce it.",
+          "fix": "Store a SHA-256 of each checkpoint in ladder_state when written and verify on load; halt if blob width differs from state c1.width or c2_width."
+        },
+        {
+          "n": 2,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "761-782",
+          "finding": "New full config comparison includes python, numpy, torch and mpmath versions, so a crash-resume after any library or interpreter update halts; the only offered next steps are restore or start over, and start over archives a good partial ladder.",
+          "evidence": "cfg_expected fields 768-773; halt text 779-782; guard_ladder start-over path 466-480. This is a legitimate crash refused by a new check in this pass.",
+          "fix": "Compare only number-affecting settings, or halt with a safe next step (same versions, or a recorded owner decision). Surface the trade-off to the owner."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "832-838",
+          "finding": "Metrics resume check verifies duplicates and one Bayes row per completed rung but not that each learner active at a completed rung has its row; a missing learner row passes and is never rewritten.",
+          "evidence": "Rows are fsynced per write (862-867) and state is written after the rung (998-999), so a crash cannot produce a gap; only a hand edit or an earlier bug can. The check is narrower than the code comment implies.",
+          "fix": "Derive the expected (model, k) set from state cliffs and compare with the kept rows."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "873-876 vs 626",
+          "finding": "In the ladder, C1 training targets passed to select_c1 are not guarded by visible(target=...); controls do check them.",
+          "evidence": "Targets are 4x(1-x) of xtr, which passed visible at 873, so values lie in [0,1]; hardening only. chaos_models.py:202-203 computes targets inside select_c1.",
+          "fix": "Add a visible(..., target=4.0*xtr*(1.0-xtr)) call before select_c1 at line 876."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1137-1139",
+          "finding": "After a crash that left an unsealed controls record, the halt says put back the record that passed, but the file on disk is the new unsealed record; wording only.",
+          "evidence": "Recovery works: a rerun with the same --shuffle-k passes, since phase_controls (587-593) refuses only a different k set.",
+          "fix": "Reword to: rerun the controls with the same --shuffle-k; the unsealed record is archived first."
+        }
+      ],
+      "holds": [
+        "Learners receive only x_hat plus labels or C1 targets; every ladder call is visible-guarded (run.py:873-874, 911-913).",
+        "Test labels reach only scoring (run.py:910, 915, 944, 956, 961, 978, 980); test cells go only to the Bayes ceiling (914).",
+        "Selection uses validation only: A1 bits (937-941), B and C2 via select_classifier (chaos_models.py:185-197, run.py:966-969), C1 by validation MSE (chaos_models.py:200-214).",
+        "Frozen block recomputed each start and matched against ladder state (735-758); controls seal checked against ledger (709-716); code and data hashes checked (717-727); DONE row matched on frozen_sha256 (741-742).",
+        "Finished-ladder path cross-checks cliffs file against DONE sha or against state and frozen settings (1043-1069, 783-791).",
+        "Cross-run pairing is blocked by exact tag matching and b/seed filters on every ledger lookup (109-116, 205-208, 216, 741).",
+        "Resume halts on missing metrics, C1 seed or C2 checkpoint, and on state-missing leftovers (793-797, 818-819, 883-885, 901-905); redone rungs are archived, not overwritten (849-858).",
+        "Crash windows are ordered so a crash leaves a redoable rung or an archived file (998-999 state after rung; 1027-1031 cliffs before DONE; 220-233 torn-line handling; 1003-1007 pause; 1171-1179 kill detection).",
+        "Nothing is deleted; prepare, controls and resume archive first (488-489, 594, 841-842, 857, 872).",
+        "alpha and k set can change only through --fresh with a logged reuse or an explicit owner-word halt (1119-1165, 587-593)."
+      ],
+      "not_checked": [
+        "Did not run the 55 unit tests or read harness\\unit_tests.log, so test coverage of the new checks (run.py 709-727, 759-782, 832-838, 886-895) is unknown.",
+        "Did not read chaos_stats.py, chaos_bayes.py, or the test_harness.py assertions beyond grep hits.",
+        "Did not read results\\ logs or ledger rows; no ladder has run, so resume paths were checked by reading, not by a live trace.",
+        "Did not confirm that cm.WIDTHS, cm.RATES and other constants JSON-round-trip (run.py:761-773).",
+        "Did not test C2 warm-start equality between an uninterrupted run and a resume (checkpoint round trip).",
+        "Did not start any process; no D: drive access; no writes under harness\\ or results\\."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is true of the current code. (1) C1 width is recorded in state at run.py:878 (state[\"c1\"][\"width\"]) and the file blob width is read back at run.py:888-889 (blob[\"width\"]); nothing compares the two, and no hash of any checkpoint is stored in ladder state (state init at run.py:804-807 holds no checkpoint hash). (2) C2 width is recorded at run.py:967 (state[\"c2_width\"]) and the warm-start checkpoint is loaded via load_checkpoint at run.py:906 with the blob width; no comparison exists. (3) The frozen block (run.py:735-738) holds alpha, N, k set, controls, code and data hashes only; checkpoints are absent. (4) BRIEF.md:368 promises only existence checks on resume, so no stated guarantee is broken. Nuance: a width-only hand edit of a blob would fail load_state_dict (strict, run.py:890) and halt via the except at run.py:892-895, so the silent case is a whole-file swap of a same-width checkpoint from another run (or a consistent blob of a different width). That case loads silently and changes C1/C2 predictions (C1 at run.py:958, C2 at run.py:969-972). The proposed fix (SHA-256 per checkpoint in ladder state, verified on load, plus width cross-check against state c1.width and c2_width) addresses it. Severity kept at Medium because a same-width swap could plausibly mix results; the brief scope and the code comment at run.py:745-746 (which covers state and config only) do not claim checkpoint protection, so it is a real gap, not a broken promise. I did not reproduce it with torch.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 720-780 (frozen block, state and config checks), 845-906 (save_checkpoint at 855-858, c1 seed creation and state write at 869-885, load_checkpoint at 886-895, C1 load at 897-898, C2 prev load at 900-906), 909-984 (rung loop, B_mlp save at 951, C1 predict at 958, C2 width set at 967, warm start at 969, checkpoint save at 971, settings at 974-977). Grep of run.py for sha/width/checkpoint/c2_width/c1 references, and for def save_torch/write_json/read_json/archive (run.py:152, 161, 243, 326). Read C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 360-373 (resume promise at line 368). No reproduction run, no Python started, no processes started, no writes to harness\\ or results\\, no D: access, no transcripts opened. Did not open council\\disposition.md or the unit tests."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding stands at Medium, with one correction to its wording. The defect is real: C1 and C2 checkpoints are loaded from fixed filenames with no hash and no comparison to ladder state. Frozen-block fingerprints cover only controls, code and data (run.py:735-738), and sealed records are limited to controls, cliffs and the ladder DONE row (BRIEF.md:347-353). Checkpoints are outside that seal, and the brief promises only existence checks for them (BRIEF.md:368). So the brief states no integrity guarantee that this breaks. The silent case is narrower than the finding says. If the swapped blob has a different width, load_state_dict raises a shape error, the broad except at run.py:892 catches it, and the run halts as \"unreadable\" (run.py:893). The silent wrong load needs a same-width checkpoint, for example a C1 seed or a C2 rung restored from an earlier archive_* folder with the wrong contents. The halt text at run.py:894-895 itself prescribes restoring from archive_*, so that operator path is plausible. It can change C1/C2 predictions and mix results, which fits the Medium rule. It is not High: it needs an operator file action that BRIEF.md forbids (line 355 \"do not rebuild or edit files by hand\"), and checkpoints were never a sealed record. A second, smaller point also holds. At run.py:971 the saved blob takes its width from state[\"c2_width\"] while the warm-start model's width comes from the loaded blob, so the two are never checked against each other. The proposed fix (SHA-256 of each checkpoint in ladder_state, verified on load, plus width cross-checks against state c1.width and c2_width) is sound hardening. I did not write a report file, because the system instructions forbid report files; findings are returned here.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:860-906 (write_row, C1 seed selection and save at 870-881, load_checkpoint 886-895, C1 and C2 loads 897-906). Read run.py:725-744 (controls check, frozen block at 735-738, frozen_sha at 738, no_copy at 743). Read run.py:930-984 (learner loop, B_mlp save at 951, C1 settings at 957-962, C2 cold/warm branch 963-978, C2 save at 971). Read C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:335-368 (run and halt rules, sealed records 347-353, files and missing-file halt at 364-368), and 355-379 for the \"no hand edit\" line at 355. Grep of run.py for sha256, load_checkpoint, c1_seed, c2_, c1.width and c2_width (lines 30-1198), confirming no checkpoint hashing and no width comparison. Did not run any process. Did not write any file."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is true of the current code. The config record written at run.py:813 is cfg_expected, which includes \"python\" (full sys.version string), \"numpy\", \"torch\" and \"mpmath\" (run.py:771-772). On every start, run.py:776-777 compares every key except written_utc, so a changed interpreter or library version makes `differ` non-empty and halt() fires at run.py:778-782. Nothing in that path is handled elsewhere, so the claim is not refuted. The halt text offers only \"put back the config\" or \"start over with --phase all --fresh\", and the start-over path (guard_ladder, run.py:466-480) archives the progress rather than deleting it, so no results are lost. The defect is a usability and operator-burden problem: a legitimate library update forces a restart of a good partial ladder. Medium is the reader's label and fits the severity rule's \"operator action that ... mixes results\" only loosely. It is closer to Low on the \"loses results\" axis, since archiving prevents loss. The trade-off is also deliberate: the code comments at run.py:759-760 say a library version change halts (citing CI5 #2 and CJ4 B1), so this is a design choice to surface to the owner, not a code error. The proposed fix (compare only number-affecting settings, or offer a recorded owner decision) is a policy choice, not a correction.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 730-800 (ladder start, frozen block, cfg_expected at 761-773, compare at 774-782, halt text at 779-782). Opened run.py lines 440-500 (gate1b_rounding, guard_ladder at 465-481 with the start-over text at 473-480, phase_prepare start at 484-490). Grepped run.py for cfg_expected, def halt, and \"numpy\": halt defined at run.py:286; cfg_expected at 761; version keys at 772; differ comparison at 776-777; config write at run.py:813 (write_json(cfg_name, {**cfg_expected, \"written_utc\": ...})). Did not run any reproduction, did not create the scratch folder, did not open the results folder, the ledger, or test_harness.py, and did not check the BRIEF.md owner decisions. The report file was not written, per the no-report-files rule. Only this verdict is returned."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Assuming the finding is true, the harm is operator friction, not a changed number, a broken stated guarantee, a leak, or a lost or mixed result. (1) No measured number changes: the halt stops the run before any rung is computed (run.py:778-782). (2) The brief does not state a library-version halt. Brief line 230 says only that the config record includes library versions, and the brief's stated halt guarantee at line 240 covers alpha, N and the k set. The version comparison is a code-level design choice (run.py:759-760 comment, CI5 #2 and CJ4 B1), so the proposed change is a design trade-off for the owner, not a fix to a stated guarantee. (3) Start over does not lose results: the path is \"--phase all --fresh --shuffle-k <k set>\" (run.py:479-480), and archive() moves files into results/archive_* and deletes nothing (run.py:326-333). The partial ladder is archived, so compute is wasted but no record is lost or mixed. (4) Real weakness in the message, which keeps this at Low rather than dismissing it: next_step names only \"put the original harness files back\" for code changes (run.py:474-477) and never tells the operator that a library version is the cause or how to restore an old library. The differing fields are printed (run.py:779-780), so the cause is visible. Wording only. Side observation outside this finding: the version fields in cfg_expected are read live (run.py:768-772), so a hand edit of those fields to the current versions passes silently. The brief's stated hand-edit guarantee (BRIEF line 240) names alpha, N and the k set only, so this does not break a stated guarantee here; the lead may want to note it for the owner.",
+            "checked": "Opened (read): C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 440-500 (gate1b_rounding and guard_ladder, incl. 465-481 start-over path), 730-800 (frozen block, cfg_expected at 761-773, halt at 774-782, leftovers and state checks). Grep/read of run.py: \"fresh\" occurrences (lines 5, 11, 138, 176, 468, 476-479, 585-593, 720-838, 885-895); archive() at 326-333. Read/grepped C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md: lines 32-34, 53, 62, 76-80, 141-158, 183, 223-240 (ladder N/alpha and hand-edit halt at 236-242), 272, 289-313 (resume and start-over), 335-345, 367-368, 457-473, 230 (config record includes library versions). Grepped council\\disposition.md for numpy/torch/library version (no requirement found there). Did NOT open council\\reports\\ for CI5, CJ4 or CK2, did not run test_harness.py, did not open results\\ files or the ledger, did not check whether the owner decided on library-version handling in BRIEF §10, did not check unit_tests.log. No processes started. No report .md file written: the system rule against report files overrode the task's report-path request, so the verdict is returned here only."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CK3",
+      "report_path": "C:/Fidelity/experiments/chaos-horizon/council/CK3-consistency.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Low",
+          "file": "BRIEF.md",
+          "line": "461; council/disposition.md:282",
+          "finding": "Run-control test count is wrong: BRIEF and disposition say 27 run-control tests (and BRIEF says 'of 54'). The RunControl class has 28 test methods, and the log has 28 RunControl entries; the total 55 is correct.",
+          "evidence": "test_harness.py:257 (class RunControl); awk count of 'def test_' in that class = 28; unit_tests.log has 28 'RunControl.' lines; 55 total = 6+2+28+4+8+5+2; disposition.md:258 says 21 run-control at pass 9 and disposition.md:282 lists 7 new tests, so 21+7 = 28",
+          "fix": "Change 27 to 28 at BRIEF.md:461 and disposition.md:282, and 54 to 55 in the same row"
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "council/disposition.md",
+          "line": "258",
+          "finding": "Pass 9 test arithmetic does not reconcile: 43 tests after pass 8 plus 5 new gives 48, but the list of new tests names six.",
+          "evidence": "disposition.md:231 ('43 of 43'), disposition.md:258 ('48 of 48'), disposition.md:258-260 lists six new tests",
+          "fix": "Reconcile the new-test list with the count"
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "council/disposition.md",
+          "line": "225",
+          "finding": "'all 44 earlier reports recovered' does not match the files: council/reports/ holds 41 reports for passes before pass 8 (A1-A5, B1-B4, CA1-CA5 to CG1-CG5).",
+          "evidence": "ls council/reports: 41 files with prefixes A, B, CA-CG; 57 files in total",
+          "fix": "Change 44 to 41, or name the other three"
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "council/disposition.md",
+          "line": "220",
+          "finding": "Says the pass-8 report CH4-live.md is in reports\\; it is only in council\\. reports\\ has CH4.md.",
+          "evidence": "ls council/ shows CH4-live.md; ls council/reports has CH4.md and no CH4-live.md",
+          "fix": "Write council\\CH4-live.md"
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "council/disposition.md",
+          "line": "265",
+          "finding": "Refuter counts cannot be checked on disk: the pass-10 header says 14 refuters and the pass-9 header says 24. Only council/reports/CJ1-refute-pass10.md exists.",
+          "evidence": "disposition.md:265 ('14 refuters'), disposition.md:238 ('24 refuters'); ls council/reports",
+          "fix": "Keep the refuter outputs, or say in the record that they were not saved"
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "BRIEF.md",
+          "line": "259",
+          "finding": "Cites council/owner_words_v2.md:548 for the 'Explicit License to Falsify' package. The heading is at line 549 and the message begins at line 524 (transcript line 2930).",
+          "evidence": "grep -n 'Zero-Ego' council/owner_words_v2.md -> 549; message header at line 524",
+          "fix": "Change to :549, or cite transcript line 2930"
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "harness/run.py",
+          "line": "39",
+          "finding": "The -I -B check is described as running 'before any other import' (also BRIEF.md:357), but stdlib imports at run.py:26-36 come first. Harmless, since stdlib imports never write into the harness folder.",
+          "evidence": "run.py:26-36 imports argparse, csv, ctypes, glob, hashlib, json, os, platform, sys, time, datetime; the check is at run.py:38-42",
+          "fix": "Say 'before any harness import'"
+        },
+        {
+          "n": 8,
+          "severity": "Low",
+          "file": "harness/run.py",
+          "line": "574",
+          "finding": "Halt next_step texts at run.py:574, 576, 578 and 584 say 'rerun --phase prepare' without two facts: prepare archives controls_ and config_ (so controls must run again), and prepare halts while a ladder exists unless --fresh. Only line 581 mentions --fresh.",
+          "evidence": "run.py:488-489 archives DERIVED (controls_, config_); guard_ladder run.py:465-481 halts when a ladder exists without --fresh; called from phase_prepare at run.py:485",
+          "fix": "Make each text name '--phase all --shuffle-k <k set>' and add --fresh when a ladder exists"
+        },
+        {
+          "n": 9,
+          "severity": "Low",
+          "file": "harness/test_harness.py",
+          "line": "93",
+          "finding": "The unit test checks counts 499 and 498 at alpha 1e-4, but does not pin the brief's figures (504 significant at 8.47e-5; 502 at 9.05e-5, BRIEF.md:252-254). My recomputation confirms the brief's figures; no test pins them.",
+          "evidence": "test_harness.py:93-97; binom_two_sided_p at n = 65,536: 504 gives p = 8.37e-5 (< 8.4746e-5), 503 gives 8.64e-5 (not significant); 502 gives 8.93e-5 (< 9.0498e-5), 501 gives 9.22e-5",
+          "fix": "Add assertions at alpha = min(1e-4, 0.02/236) and 0.02/221"
+        }
+      ],
+      "holds": [
+        "N = 236 and alpha = 8.4746e-5: run.py:734-735; one-k case 221 and 9.05e-5 also consistent; BRIEF.md:236-238.",
+        "26 control checks: run.py:650 (4 shuffle k x 5 learners + 5 beyond + 1 memoriser); BRIEF.md:166, 236; ledger one-k rows show 11.",
+        "Quotas 2^17 / 2^15 / 2^16: run.py:404; gates_b24_s20261128.json data.quotas and data.sizes; 262,144 draws, 0 shared cells.",
+        "k ranges: gate 1 kmax = min(b+20, 280, 62) = 44 (run.py:418; gates json k_max 44, 45,000 checked); gate 2 k 0..34 plus 44 (run.py:509-510; gates json); MAX_LABEL_K 62 and MAX_BAYES_K 44 match the brief.",
+        "Seed offsets and streams: run.py:417 (+1), 447 (+2), 451 (+4), 645 (+5), 622-623 ([seed,3,k] and [seed,4,k]); BRIEF.md:143-145, 229.",
+        "Exit codes: run.py:16-18 docstring; halt exit 2 (run.py:293); lock exit 3 (run.py:311); pause exit 4 (run.py:1007); BRIEF.md:285-296, 334-335.",
+        "Run statuses running/ok/halted/paused/stopped/crashed/done all written (run.py:287, 490, 561, 670, 1000, 1004, 1032, 1225, 1232); BRIEF.md:334.",
+        "Ledger event names: gates, controls, ladder_start, ladder DONE, halt, crash, pause, stop, killed (run.py:1173), archive (run.py:343), k_set_reused (run.py:1191); owner_decision, correction, refusal, diagnostic rows exist. 40 rows parse; 21 logged_afterwards (rows 1-11, 13-20, 26, 27), matching BRIEF.md:230.",
+        "CSV columns: run.py:75-76 identical to BRIEF.md:230.",
+        "File names match BRIEF.md:230 and 364-366 (data, gates, controls, config, ladder_state, metrics, cliffs, c1_seed, c2_<T>_k<k>.pt, b_mlp_<T>_k<k>.pt, run_, lock_, results_ledger.jsonl, commands.log).",
+        "Verdict rule: run.py:676-693 (KEEP margin >= 2, PRUNE <= 0, else INCONCLUSIVE, censored INCONCLUSIVE); matches BRIEF.md:258-267. Cliff rule run.py:983-993; one row past cliff run.py:908-909, 931-932; BRIEF.md:248-251.",
+        "Gate values: gates json vs BRIEF.md:154-164 (z 2.059/2.865/2.843; k=44 0.59/0.73/-0.73; 1,403 cases, 10 recomputed; gate 4 0.99628; gate 4b 0.50101 z 0.36).",
+        "Cliff thresholds recomputed: 504 is the first significant count at 8.4746e-5 and 502 at 9.05e-5, as BRIEF.md:252-254 says.",
+        "Shuffle records match BRIEF.md 177-193 and §10: sweep shares 52.5/55/37.5/0/0/2/0 %, 79 % and 29.5 % above half, z 3.08; shuffle_null B 7/8, C1 4/8 (SD 8.9, range 42.7-73.3), C2 7/8; mechanism2 200/200 at 50.10 % and 49.69 %.",
+        "Bayes table BRIEF.md:123-125 matches gate0/bayes_exact.log (b = 24 rows).",
+        "Unit tests: unit_tests.log 'Ran 55 tests ... OK'; class counts sum to 55; log header hash equals the recomputed code hash fbb253f8175c2911...c080.",
+        "Council counts for passes 8-10: pass 8 = 4 readers (CH1-CH4), pass 9 = 6 (CI1-CI6), pass 10 = 5 (CJ1-CJ5, CJ4-live.md, CJ4-attack_summary.jsonl with 75 lines). Raw counts 42 / 42 / 31 sum correctly; kept H/M counts 5 / 7 (5 distinct) / 2 (1 distinct) match their tables.",
+        "Owner messages: owner_words_v2.md has 20 transcript headers, matching the brief's 'all 20'.",
+        "Next-step text: every flag named exists in argparse (run.py:1099-1107); the results/archive_* folders named exist."
+      ],
+      "not_checked": [
+        "BRIEF §1 (G1-G15 facts), §2 (Codex diff) and the §3 label-check text; only the Bayes table was compared with gate0 logs.",
+        "Content of the probe_*.py and gate0 *.py scripts beyond their names.",
+        "Refuter reports for passes 9 and 10; council report content beyond counts, file names and headers.",
+        "Transcript line numbers in owner_words_v2.md (they refer to the session transcript, which I cannot read).",
+        "dimensional-translator/GATE0.md:138 (exists; content not read).",
+        "results/archive_* contents, scratch-* folders, CJ4-live.md measured numbers, probe outputs other than the shuffle records.",
+        "Unit tests and harness were not re-run; I checked the log, its header hash and the recomputed hash only.",
+        "PowerShell command quoting and exit-code behaviour in BRIEF §7 were not tested.",
+        "Process check: only foreground read-only python -I -B checks were run; none left running. The report is about 1,400 words, somewhat over the 1,200-word budget."
+      ],
+      "verdicts": []
+    },
+    {
+      "reader": "CK4",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK4-process.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "High",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "552, 559-560, 575-584",
+          "finding": "Gates record is not sealed: phase_controls trusts gates_*.json all_pass flag and code/data hashes; the gate PASS ledger row has no gates-file hash and no g1-g4 value is re-derived, so a hand edit to all_pass lets controls and the ladder run on failed gates. BRIEF section 7 line 230 says the gate record is re-checked by hash; code checks only the data file.",
+          "evidence": "run.py:575 gates.get(\"all_pass\") is not True; run.py:559-560 ledger row stores data_sha256 only.",
+          "fix": "Store gates_sha256 in the gates PASS row and check it in phase_controls and in the ladder frozen block, or re-derive g1-g4 from data at controls start."
+        },
+        {
+          "n": 2,
+          "severity": "High",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "748-758, 803-808, 931-932, 991, 1009-1031",
+          "finding": "Ladder state fields that decide the result (cliff, consecutive, first_quiet, bayes_cliff, anti, c1) are not checked; only frozen fields are compared. A hand-edited cliff before finish makes that learner skip rungs and is then sealed by the DONE row as the result.",
+          "evidence": "run.py:750-758 compares only frozen and top-level n_tests/alpha/control_checks/shuffle_ks; run.py:931-932 skips a learner whose cliff is set; run.py:1028-1031 seals cliffs after the edit.",
+          "fix": "On every start recompute cliff fields from metrics CSV rows (k, p_two_sided) and compare with state, or record the state sha per rung in the ledger."
+        },
+        {
+          "n": 3,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "826-838, 897, 906, 971",
+          "finding": "Completed metrics rows and model checkpoints (c1_seed_, b_mlp_, c2_*.pt) are not hashed; resume keeps finished rows after count and key checks only, and loads weights with weights_only=True, which does not stop a weight edit. This is outside the stated sealed-records scope (controls and cliffs only), so it is a gap, not a broken claim.",
+          "evidence": "No sha of rows or .pt files in any record or ledger row; run.py:832-838 check counts and keys only.",
+          "fix": "Record a sha of each rung's rows and each checkpoint in the rung's ledger row and check on resume."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1142",
+          "finding": "Pre-lock tuple(read_json(ctl_name)[\"shuffle_ks\"]) raises KeyError or TypeError for a PASS controls record without a list shuffle_ks: traceback, exit 1, no write; contradicts the wrong-shape-halts-cleanly claim.",
+          "evidence": "_passed (run.py:1075-1079) checks only all_pass.",
+          "fix": "Use .get and check for a list; exit 2 with nothing changed."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "651, 734, 765, 771",
+          "finding": "Under the lock, controls[...] key lookups raise KeyError which records crashed instead of halting; reachable only for a sealed record written by older code.",
+          "evidence": "run.py:734 controls[\"control_checks\"] and similar.",
+          "fix": "Use .get and halt on a missing key."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "165-170, 258-266",
+          "finding": "read_json and load_run_record catch only FileNotFoundError and ValueError; a Windows PermissionError from a scanner lock escapes as a traceback (pre-lock: no write; under lock: crashed record).",
+          "evidence": "run.py:165 and 259 open() calls are not guarded for OSError.",
+          "fix": "Catch OSError and route to the same halt path."
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "44, 59-61",
+          "finding": "sys.path.insert(0, HERE) puts the harness folder ahead of site-packages before numpy/torch/mpmath import; -I does not stop a planted numpy.py or torch.py in harness.",
+          "evidence": "run.py:44 then run.py:59-61 imports; folder currently holds no such names.",
+          "fix": "Append HERE after third-party imports or verify module __file__ paths after import."
+        },
+        {
+          "n": 8,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "224-234, 296-312, 1173",
+          "finding": "The lock is per (b, seed) but results_ledger.jsonl and commands.log are shared across seeds; two seeds can run at once and the newline guard (read last byte, then append) is not atomic across processes. Untested; no interleaving observed.",
+          "evidence": "lock key lock_<tag>.lck at run.py:299; ledger append at 231-234.",
+          "fix": "Use one ledger-level lock for appends or refuse concurrent runs for any seed."
+        },
+        {
+          "n": 9,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "136-158, 300-312",
+          "finding": "Hygiene: a crash between write and replace leaves run_<tag>.json.tmp (and other write_json tmp files) that no archive list names; later writes overwrite them silently.",
+          "evidence": "Only DERIVED and ladder progress are archived (run.py:109-116, 484-489).",
+          "fix": "Include run-record tmp in an archive list or use per-pid tmp names."
+        }
+      ],
+      "holds": [
+        "-I -B enforced before third-party imports: run.py:38-42 and main re-check 1111-1114",
+        "Pre-lock writes limited to makedirs (run.py:1128) and lock file creation (run.py:300); refusals and pre-lock checks (1115-1165) exit 2 with nothing written",
+        "Lock taken at run.py:1166 and released in finally (1237-1239) on SystemExit, KeyboardInterrupt and BaseException; failed acquire closes fd (309-311)",
+        "No deletion: no remove/unlink/rmtree in run.py or chaos_*; moves go through archive (326-345) into a fresh exist_ok=False folder",
+        "Archive-before-replace for derived records: prepare 484-489, controls 585-594, c1 orphan 872, checkpoints 855-858, metrics resume 839-844",
+        "No subprocess or threads; torch threads pinned to 1 (569, 699); no D: or C:\\MarbleGp reference beyond the interpreter and usage docstring; chaos_* modules have no file or process calls",
+        "Loops bounded (chaos_data.py:106-108 max_draws; run.py:909 rung range)",
+        "files_for seed boundary (run.py:109-116) holds; read_json missing-file and wrong-shape handling (161-180) holds before and under the lock",
+        "Ledger torn-line handling (183-202, 220-234) holds for a single writer; whole-config comparison (761-782) and frozen block for alpha/N/k set (734-758) hold",
+        "Live check at review time: four python.exe processes, all blender-mcp extension processes; no harness process running"
+      ],
+      "not_checked": [
+        "No run, fault injection or Procmon trace; file-write claims come from reading code only",
+        "Whether torch, numpy or mpmath write caches on import (outside the code, not verified)",
+        "Windows msvcrt locking semantics and two-process behaviour (finding 8) not tested",
+        "pass11_diff.txt not diffed line by line; chaos_models.py, chaos_stats.py and chaos_bayes.py not read line by line (grepped for IO and process calls only)",
+        "test_harness.py, probes and backfill scripts outside this lens and the code hash",
+        "Current gates, controls and ledger SHA values not re-verified"
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The factual claim holds in the current code. phase_controls (run.py:571-584) trusts gates_*.json for all_pass, code_sha256 and data_sha256, and nothing compares the gates file to a ledger value. The gates PASS row (run.py:559-560) stores only data_sha256. A hand edit of the gates file bypasses the gate check, while the controls record is sealed by a ledger hash (run.py:217-219, 669). The reader's line numbers are accurate. I rate it Medium rather than High because the attack needs a hand edit, which the ledger guarantee does not cover. It would be High if BRIEF.md:230 (\"gate record ... re-checked by hash\") is read as a stated guarantee. Fix either the brief wording or add a gates hash to the PASS row and check it in phase_controls and in the --phase all path (run.py:1194).",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 205-245 (last_ledger, controls_sealed, ledger_append, require_json), 520-590 (gates build, PASS row, phase_controls guards), 1186-1200 (--phase all gate check). Grepped run.py for gates_, sha256_file(, all_pass, controls_sealed. Opened C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 215-245 (line 230 gate-record sentence) and 345-350 (Sealed records). Wrote report C:\\Fidelity\\experiments\\chaos-horizon\\council\\reports\\pass11_CK4-refute.md. No scratch copy, no run, no writes to harness\\ or results\\, no processes started, no D: access."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "Finding CK4 #1 (labelled High) is real as a code gap, but by the severity rule it is Medium, not High.\n\n1. The mechanics are as stated. Gate pass state is read only from the flag: phase_controls halts only if gates.get(\"all_pass\") is not True (run.py:575-576). The gates file has no seal of its own. The PASS ledger row stores data_sha256 but no gates-file hash and no g1-g4 values (run.py:559-560). The controls record stores data_sha256 taken from the gates file (run.py:651) but not the gate verdict. _passed() also trusts all_pass and matches only code and data hashes, with no ledger check (run.py:1075-1079, used at 1194-1199).\n\n2. The harmful path. prepare fails, so write_json writes gates with all_pass false and a halt row is written (run.py:547-558). An operator hand-edits all_pass to true. Then --phase controls, or --phase all without --fresh, skips prepare (run.py:1194-1196) and controls run (run.py:585-669). The controls seal is written (run.py:669). The ladder checks the controls seal and the data hash (run.py:715-727), not the gates record. So the ladder can run on labels from a failed gate. That can change measured numbers, so it is not Low.\n\n3. Stated guarantees. BRIEF.md:230 says a gate record \"is re-checked by hash\". The only hash the gates record carries is data_sha256, and the code checks that at run.py:582 and run.py:1194-1195, so the literal wording is met. BRIEF.md:347-350 (\"Sealed records\") covers the controls record and the cliffs file only. BRIEF.md:463 covers controls, code, data, alpha, N and the k set. No stated guarantee says the gates verdict is sealed, so no stated guarantee is broken.\n\n4. Scope. The brief's stated exemption is \"an edit of a record AND its ledger row together\" (BRIEF.md:230, 347ff). A single-record gates edit is not covered by that exemption, so it is a hardening gap. The path also needs a deliberate hand edit that the brief's own process forbids: \"find the cause in the gate record before any change\" (run.py:557-558).\n\n5. Rating. Medium: it could plausibly lead to a wrong result through an operator action. It is not High because no stated guarantee is broken and the trigger is a deliberate edit of an unsealed record. I note that a reading of \"let an unapproved change through\" would fit High, so this is the one point the lead should weigh.\n\n6. Proposed fix. Storing a gates hash inside the gates file would not help, because the same hand edit would rewrite it. The hash must go in the ledger PASS row and be checked against that row in both phase_controls and _passed. Re-deriving g1-g4 at controls start would also work.\n\nNothing was run, no files were written, and no processes were started.",
+            "checked": "Opened, with file:line: run.py:200-230 (controls_sealed, ledger_append); run.py:530-600 (phase_prepare gates record, halt, PASS ledger row, phase_controls start); run.py:640-670 (controls result, controls seal); run.py:715-765 (ladder controls/data checks, frozen block, state checks); run.py:1180-1204 (phase all planning, _passed use); run.py:286-293 (halt); run.py:152-160 (write_json); run.py:237-240 (require_json); run.py:1075-1079 (_passed). BRIEF.md:226-242 (the table, the ladder and frozen text); BRIEF.md:229-230 (Records, including \"it is re-checked by hash\"); BRIEF.md:347-350 (Sealed records); BRIEF.md:455-468 (guarantee rows, grepped). test_harness.py grep hits at lines 302-312, 744, 798-804. results\\results_ledger.jsonl grep of gates rows (lines 1-40, including PASS rows 12, 21, 29, 31, 34, 36, 38, 40). The claim that the gates PASS row stores data_sha256 only was checked at run.py:559-560."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "The claim holds in the current code. On every start, run.py compares only the frozen block and four top-level fields (n_tests, alpha, control_checks, shuffle_ks) of the ladder state with the sealed controls record (run.py:750-758). Nothing compares the ladder state's per-learner decision fields (consecutive, first_quiet, cliff, bayes_consecutive, bayes_first_quiet, bayes_cliff, anti, c1) with the metrics CSV rows or with any hash. A learner with state[\"cliff\"][model] set is skipped (run.py:931-932). The cliff value is taken straight from state at the end (run.py:1009), written to cliffs_{T}.json (run.py:1027), and sealed in the DONE ledger row with cliffs_sha256 and the full cliffs_record (run.py:1028-1031). The finish_late path (run.py:784) only checks a cliffs file against its DONE row, so it does not catch this either. The state fields are also written by the ladder itself at run.py:803-808 and updated at 987-993, so a hand-edited state file is indistinguishable from a real one at restart. The code comment at run.py:745-746 says \"a hand edit of any one file halts the run\", and BRIEF.md:347-352 describes the sealed-record guarantee. Both are broken for the state's cliff fields, so this is a stated-guarantee break under the severity rule, not a known-scope item (the brief's known scope is an edit of a record and its ledger row together). Severity High is justified because a hand edit before the finish changes a reported cliff, and the DONE row then seals it. The reader's proposed fix is sound. I did not reproduce it on a scratch copy, since the code reading was already conclusive and the reproduction was not needed to settle the claim. No process was started and nothing was written.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 730-820 (frozen block, state and config checks at 745-797, state init at 802-813), 798-820, 860-882 (write_row and c1 seed), 920-1033 (bayes and learner loops, finish, cliffs record and DONE ledger row), and the grep for state_name, first_quiet, run_state and finish_late usage (lines 77-78, 269, 740-1036). Opened C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 347-352 (sealed records) and grep hits at 463 and 395-396 (CH4 change log and pass 8 history). Did not open any .jsonl transcript, did not run any code, did not touch harness\\ or results\\ writes, did not touch D:, started no process. Did not write a report file: the system instruction forbids report .md files, so the verdict is returned here instead."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "Finding CK4 #2 holds as stated, and the rule's High tier applies.\n\n1. Mechanism (confirmed in code). The start check compares only the frozen block and four top-level fields: run.py:750-758 builds found/top from state[\"frozen\"] and state[\"n_tests\"/\"alpha\"/\"control_checks\"/\"shuffle_ks\"]. Nothing compares state[\"cliff\"], \"consecutive\", \"first_quiet\", \"bayes_cliff\", \"bayes_consecutive\", \"bayes_first_quiet\", \"anti\" or \"c1\" with the metrics rows. The metrics check at run.py:816-838 only checks keys and the Bayes row count, not values.\n2. Result path. The learner loop skips any learner whose state cliff is set (run.py:931-932). The finish reads state cliffs (run.py:1009-1010), writes them to the cliffs file and the DONE row (run.py:1027-1031), and the break test uses them (run.py:1001). A hand-set cliff therefore changes the reported cliff and verdict (run.py:1011, verdicts_vs_B) and is sealed. This is a change to a measured number.\n3. Stated guarantee. BRIEF.md §7 (line 353): \"This makes an edit of one record visible\". §11 row 465 says \"A hand edit of any one file halts the run ... now holds after the finish too\". A single-file edit of ladder_state changing cliff is not visible, so the stated guarantee is broken. The \"known scope\" exemption (§7, \"an edit of a record AND its ledger row together\") does not cover it: only the state file is edited, and the DONE row is written by the run after the edit. The narrower §6 sentence names only alpha, N and the k set, so the defect is the gap between §6/§7 and §11 and what the code checks, not a violation of §6 alone.\n4. Not already covered. test_harness.py covers only edits of the cliffs file (lines 527-543: update of C1_regrow, deletion) and reads of the cliffs record (692-694). No test edits a cliff, consecutive, first_quiet or bayes field in the ladder state. The sealed DONE row (run.py:1030) only protects the cliffs file after the finish, not the state before it.\n5. Limits on severity. The trigger is a deliberate operator hand edit; no accidental path was found in the code. The proposed fix is only partial: recomputing cliffs from metrics rows fails if the metrics CSV is also edited, and the CSV is not value-checked (run.py:816-838). A sha256 per rung in the ledger would catch both. The fix does not change any current measured number (no control or ladder has run), so the harm is prospective.\n\nVerdict: real, with the rule's High tier met by the stated-guarantee wording and the unapproved-change path. Not refuted. (Medium would be the fallback if the owner reads §7/§11 as covering only frozen fields.)",
+            "checked": "Opened and read: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 730-1035 (state load and frozen check 747-758; config check 761-782; cliffs/finish 783-791; state init 802-808; ladder loop 908-1002; finish 1009-1033; finish_late signature 1036-1041). Metrics-resume key check 816-838. C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 1-475 (key statements at §6 line 240-242, §7 lines 347-355, §11 row line 465 and 467). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\harness\\test_harness.py for cliff/first_quiet/consecutive: hits at lines 395, 527-548, 692-694 (cliffs-file edits only). Not run: no code, tests, probes or processes were started; nothing written. No file was written: the system instruction forbids report .md files, so the report path the task asked for was not created and the verdict is returned here."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is true of the current code. Completed metric rows are kept on resume after only a count and key check (run.py:820-848: rows with k < next_k are kept; keys and Bayes-rung coverage are checked at 832-838). No hash is taken of any metrics row, c1_seed_, b_mlp_ or c2_ checkpoint. The only SHA-256 uses in run.py are for the code, data, controls, cliffs and frozen block (run.py:49-53, 119-120, 217, 547-548, 651-669, 717-738, 763-765). Checkpoints are loaded with weights_only=True (run.py:888) at C1 (897), at the warm start of C2 (906), and saved at 951 and 971, so a hand edit of weights is not detected. BRIEF.md:347-351 and the table row at BRIEF.md:463 claim sealing only for the controls record and the cliffs file, so the gap is outside the stated scope, as the reader said. Medium is reasonable: a hand edit of a finished rung row or a C2 checkpoint would change later measured numbers without any check firing. I did not reproduce it because the claim is an absence in code, which grep confirms.",
+            "checked": "Read run.py:800-999 (resume logic 816-848, C1 load 870-898, C2 warm-start load 900-906, loop writes 909-999, esp. 951, 971, 888). Grep for sha256/hashlib across C:\\Fidelity\\experiments\\chaos-horizon\\harness (run.py:30, 49-53, 119-120, 217, 223, 547-582, 651-669, 717-765, 807-810). Read BRIEF.md:345-351 and grep of BRIEF.md for \"sealed\" (lines 240, 286, 347, 370-372, 396, 463). Did not run a reproduction in scratch; did not open results\\ or any .jsonl transcript; no process started; no report file written, since the system instructions forbid report .md files and the verdict is returned here."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "Finding is real and the Medium label holds under the rule, though the harm needs operator action. Not a broken stated guarantee: BRIEF.md:347-355 seals only the controls record, the cliffs file and the DONE row, and says an edit of a record and its ledger row together is not caught. Metrics rows and c1/b_mlp/c2 checkpoints are not claimed sealed, so this is outside that promise. Harm path: run.py:826-838 keeps finished rows after count and key checks only (no sha), so a hand-edited row value passes silently and then feeds the cliffs (sealed later from state, not rows). run.py:897 and :906 load checkpoints with weights_only=True, which blocks code execution but not a swapped or edited weight file; load_checkpoint (run.py:886-895) checks only blob width and state_dict shape. The halt text at run.py:837-838 and :894-895 tells the operator to restore files from results\\archive_* folders, and nothing ties a restored file to its seed, run or rung. A restore from another run (for example a different seed, same T name) would load with no error and mix results; that is the plausible wrong-result path. It needs an operator or hand error, so it is not High. Wording-only Low does not fit, since the gap changes what a resume can trust. Fix (hash per rung in ledger, check on resume) is proportionate. Note the brief's own stated scope (BRIEF.md:347) does not list these files, so the reader's \"gap, not a broken claim\" framing is correct.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 810-998 (resume row filter 820-848, checkpoint save/load 855-906, rung loop and write_row 908-982). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md for sealed/sha/hash/weights_only (lines 32, 59, 143-145, 190-193, 230, 240, 247, 256-257, 286-311, 332-355, 370-372, 390, 396, 421, 455, 462-468). Read BRIEF.md lines 326-355 (process control and sealed-records scope, 347-355). Not opened: any .jsonl transcript, results\\ folder, unit_tests.log, test_harness.py, chaos_models.py (load/save helpers, archive() and save_torch() bodies), council reports. No commands run, no processes started, no writes made, no D: access, no network."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CK5",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK5-live.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "High",
+          "file": "harness/run.py",
+          "line": "750-752, 803-808, 987-993, 1009",
+          "finding": "The ladder state's result fields (cliff, consecutive, first_quiet, bayes_cliff, anti) are not covered by the frozen check. A hand edit mid-ladder silently changes the reported cliffs, which breaks BRIEF.md:353 ('an edit of one record visible').",
+          "evidence": "Live S1: cliff C2_curriculum set 5 to 2 while paused; exit 0; cliffs file reports 2. Live S2: bayes_cliff set to 0; cliffs file reports 0. Fake-learner numbers, but the mechanism is the same for real runs.",
+          "fix": "Recompute cliffs from the metrics rows on every start and compare with state, or put a SHA-256 of the state's result fields into the frozen block and the ledger at each rung."
+        },
+        {
+          "n": 2,
+          "severity": "High",
+          "file": "harness/run.py",
+          "line": "820-838",
+          "finding": "Metrics CSV values (acc, p_two_sided, score, settings) are never checked or sealed; only model, k and the per-rung Bayes row are checked. The published per-rung table can be edited without any halt, and cliffs (computed from state) do not show the change.",
+          "evidence": "Live M5: acc set to 0.999999 and p to 1e-99 on one C2 row while paused; exit 0; edited values survive into the final metrics file.",
+          "fix": "Hash the metrics file at each rung boundary, store the hash in state and the ledger, and compare on resume."
+        },
+        {
+          "n": 3,
+          "severity": "Medium",
+          "file": "harness/run.py",
+          "line": "651-660, 761-782, 813",
+          "finding": "The controls record carries no library versions; the config that does is first written at the ladder's first start from the current versions, so a version change between controls and first ladder start is not detected. The comment at run.py:760 says a version change halts.",
+          "evidence": "Live C2: controls passed on torch 2.5.1+cpu; ladder first start under simulated torch 2.4.0 (drive.py --torch-version). Exit 0; config records 2.4.0; cliffs produced.",
+          "fix": "Write library versions (and the interpreter) into the controls record before sealing, and compare them at the ladder's start."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "harness/chaos_stats.py",
+          "line": "52, 79; run.py:1213-1220",
+          "finding": "The new ValueError raises from CJ2 #6 and #7 are not handled as halts. A shape error ends as status crashed with exit 1 and a traceback (run.py:1230), not a halt with a reason.",
+          "evidence": "By reading only; not run live.",
+          "fix": "Catch ValueError beside GuardError and halt with a reason, or raise GuardError from these checks."
+        }
+      ],
+      "holds": [
+        "Resume after kills at 2, 6, 12, 20, 25, 35, 45 s and at rung 0 (next_k 0 at kill): every rerun exits 0; cliffs and metric rows equal the uninterrupted reference (timing columns ignored). No false halt from the new metrics checks (live R0-R3, R70-R72, K4).",
+        "os._exit at the cliffs write, then rerun: exit 0 and DONE row written (live R5). os._exit at the resume's first archive move, then rerun: exit 0, no row lost or duplicated (live R6).",
+        "Kill inside controls then --phase all: exit 0, controls rerun, killed row logged (live K1). k-set change through --phase all after a passing record: exit 2 under the lock, nothing moved (live K2).",
+        "Pause and torn metrics line resume: exit 0, rows identical (live M1, M2). Duplicated metric row and deleted Bayes row: exit 2 with the designed halt (live M3, M4).",
+        "Config torch field edited mid-ladder: exit 2 naming torch (live C1). Controls record edited: exit 2 seal (live C3). Torn PASS row: exit 2 naming the unreadable line; torn line before resume: exit 0 (live L1, L2).",
+        "Two ladders at once: exit 0 and 3, no double rows (live P1). Seed-20261128 records copied to seed 7: exit 2 (live X1). Cliffs edited after DONE: exit 2 (live M6).",
+        "Real results and ledger not written by this pass (last write 11:46 UTC, before the first run at 11:50 UTC). No process left running. Code hash of the copies fbb253f8175c2911... matches the frozen hash."
+      ],
+      "not_checked": [
+        "Real learners: B, C1 and C2 ran on 5-step fakes (A1, A2 and Bayes real); no real timing, memory or cliff measured.",
+        "test_harness.py (55 tests) not rerun.",
+        "Crash points inside prepare and inside prepare/controls archive moves; kills were at wall-clock times, so boundaries were hit only roughly.",
+        "Gates record edited by hand with --phase all; a torn metrics line in mid-row; two seeds with real data (only X1).",
+        "Edits of a record together with its ledger row (known scope, BRIEF section 7). Behaviour on D: (not touched)."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "The claim is true of the current code. On every start the frozen check (harness/run.py:748-758) compares only the frozen block and four top-level fields (n_tests, alpha, control_checks, shuffle_ks). The result fields cliff, bayes_cliff, consecutive, first_quiet and anti are never compared with anything. The loop skips a learner whose cliff is already set (run.py:908, 931) and never recomputes bayes_cliff (run.py:920-926). The cliffs record and the DONE ledger row are then written from the edited state (run.py:1009-1031), so the sha check (run.py:1046) and finish_late (run.py:1053-1064) both pass. No test covers these fields (test_harness.py:352-361, 561-571). The gap contradicts the BRIEF.md:353 wording \"an edit of one record visible\". By the brief's rule (a hand edit changes a reported measured number), this is High. I did not rerun the reader's live S1/S2 reproduction; the static trace shows the same mechanism.",
+            "checked": "Opened harness/run.py lines 730-1075 (frozen block 731-758, config check 759-782, cliffs-file and DONE branches 783-791, state init 802-808, resume checks 816-838, learner loop 908-995, finish 997-1033, finish_late 1036-1072). Grepped run.py for cliff/finish_late/code_unchanged and harness/test_harness.py for state cliff/bayes_cliff/frozen references (test_harness.py:352-361, 561-571). Read BRIEF.md:340-356 (Sealed records paragraph). Wrote the report to C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CK5-v1\\refute_CK5_1.md. Did not run the harness, did not write to harness\\ or results\\, started no processes."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "Finding 1 (CK5 #1, harness/run.py:750-752, 803-808, 987-993, 1009) holds on the code as read. The start-time check at run.py:748-756 compares only the frozen block (n_tests, alpha, control_checks, shuffle_ks, and the controls, code and data hashes) and the top-level fields n_tests, alpha, control_checks, shuffle_ks. The result fields cliff, consecutive, first_quiet, anti, bayes_cliff, bayes_consecutive and bayes_first_quiet are written at run.py:803-808 and updated at run.py:920-928 and 987-993, and are never compared against anything on resume. Nothing recomputes them from metrics_*.csv (resume at run.py:820-845 reads only row keys and counts), and the ledger has no per-rung rows (only STARTED, PAUSED, DONE). So a hand edit of cliff or bayes_cliff in ladder_state while paused passes the check, and the loop break at run.py:1001 and the output at run.py:1010-1030 use the edited value. The DONE row then records the edited cliffs and cliffs_sha256 (run.py:1028-1030), so the change is sealed rather than caught. This is not the brief's stated scope exclusion (which covers only an edit of a record together with the ledger, BRIEF.md:353-354). It contradicts two stated guarantees. BRIEF.md:352-353 says the start check 'makes an edit of one record visible', and the disposition row at BRIEF.md:465 says '\"A hand edit of any one file halts the run\" now holds after the finish too'. An unapproved change to the measured cliff therefore goes through silently, which is the High criterion. The mechanism is not only fake-learner: nothing in the code depends on the learner type. I did not reproduce the live S1/S2 probes and did not run the harness. The reader's evidence is accepted as stated, and the code reading confirms the mechanism. The proposed fix (recompute cliffs from metrics on every start, or hash the state's result fields into the frozen block and the ledger each rung) is appropriate. Note for the fix: the same gap applies to metrics_*.csv values (p and acc are not recomputed on resume), so the fix should cover the metrics rows too.",
+            "checked": "Opened and read: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:735-810 (frozen block, state/config checks, state init), 820-850 (resume of metrics CSV: row keys and counts only), 908-930 (Bayes cliff update), 980-1010 (per-learner cliff update, loop break, output), 1010-1030 (cliffs record and DONE row), 1036-1070 (finish_late). Grepped run.py for frozen/sha256/first_quiet/bayes_cliff/consecutive/ledger_append to map every writer and check. Opened C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:340-365 (sealed-records paragraph, including lines 352-353 and the scope exclusion at 353-354), and grepped it for the frozen-block references at lines 396, 402, 465, 467. Grepped C:\\Fidelity\\experiments\\chaos-horizon\\results\\results_ledger.jsonl for rung/ladder rows (no per-rung rows found; I did not read the ledger further). Did not run any process, did not write to harness or results, did not touch D:, and did not open any .jsonl session transcript. No report file written (the system rule against report .md files overrides the task's request for one); findings are returned here."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "CONFIRMED (code-truth). The claim holds at the cited lines. On resume, harness/run.py:820-821 reads metrics_<T>.csv, and the only checks are the header (822), the int parse of column 3 (k) for keeping rows (826-831), uniqueness of (model,k) pairs and the Bayes-k list (832-838). No column other than k is validated, and no hash of the file is stored or compared. The kept rows are then rewritten unchanged at 845-848, so an edited acc or p in a completed rung survives into the final file. Nothing in run.py reads the metrics values back except the k field. The only other write path is append in write_row (860-867), which never re-reads the file. The metrics file is not in any seal: the code hash, controls hash and cliffs hash cover other files (run.py:669, 736-738, 1030, 1043-1046). A search for metrics or csv hashing in run.py found nothing (grep: sha256 only at 48-53, 119-128, 217, 547-582, 651-738, 1043-1067). The cliffs and verdicts are computed from in-memory state[\"cliff\"] and state[\"bayes_cliff\"] (run.py:1009-1033), not from the CSV, so editing the CSV leaves cliffs_<T>.json and the DONE row unchanged. That matches the reader's point that the cliffs do not show the edit. BRIEF.md (line 314, 327, 365-368) names the metrics file as a progress and archive item and does not claim it is sealed; the sealing claim at BRIEF.md:463 covers only the controls record. So the edit is not in the stated known scope (§7 \"Sealed records\" covers an edit of a record and its ledger row together, which is not this case; here no ledger row is involved at all). Severity: High under the rule, since an unapproved change to measured numbers passes silently and the published per-rung table is the artefact that carries them. Minor wording point for the lead, not a separate defect: the claim that \"model\" is checked is partly inaccurate. run.py:832 checks only uniqueness of (model,k) pairs; no model name is validated against LEARNERS. The proposed fix (hash the metrics file at each rung boundary, store it in state and the ledger, compare on resume) is consistent with the code. It must run before the rewrite at 845-848, or the rewrite will silently re-hash the edited file.",
+            "checked": "harness/run.py:75-78 (CSV_COLUMNS, DERIVED, LADDER_PROGRESS); harness/run.py:119-128 (sha256_file, code_hash); harness/run.py:152-164 (write_json, read_json); harness/run.py:220-223 (ledger_append); harness/run.py:669, 672 (controls seal); harness/run.py:731-738 (frozen block hashes); harness/run.py:780-838 (resume block: metrics read, header check, k parse, keys and Bayes uniqueness check, the finding's cited range 820-838); harness/run.py:839-848 (kept-row rewrite, archive of pre-drop copy); harness/run.py:850-867 (fresh metrics file and write_row append); harness/run.py:994-1033 (cliff computation from state, cliffs record, DONE ledger row); harness/run.py:1043-1069 (finish_late cliffs-file check); grep over harness/run.py for metrics, csv, sha256, hash, seal; BRIEF.md grep for metrics and seal (lines 240, 314, 327, 339, 365-372, 396, 461-467). Not reproduced live: I did not run M5 on a scratch copy. The code trace was enough to decide the verdict, and a full ladder state would be needed to reproduce it cheaply. No process was started and no file was written; no report .md file was written, per the instruction not to write report files in this run."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "Not High. The finding is real as stated: harness/run.py never hashes or checks metrics_*.csv values. The only checks on that file are the header, the row count per rung and one Bayes row per rung (run.py:816-838), and on resume it keeps every row with k < next_k as it is (run.py:826-829, 846-848). So an edited acc or p value on a completed rung survives. But the brief does not state a guarantee that covers this file. BRIEF.md:347-350 seals the controls record and the cliffs file only. BRIEF.md:367 says metrics rows are appended and flushed, with no integrity claim, and the guarantee table (BRIEF.md:455) covers code and data hashes in gates, controls, config and the run record, not metrics. The verdict is not changed by the edit: cliffs are built from the in-memory state (run.py:800-808, 1025-1030), not re-read from the CSV, so the edited number does not reach the cliffs. The harness also changes nothing on its own: the edit needs a deliberate hand edit while the run is paused. The residual risk is a wrong published per-rung table that no halt catches, which is a plausible wrong result (Medium), not a broken stated guarantee or a harness-produced wrong number (High). The proposed fix (hash the CSV at each rung boundary, store it in state and the ledger, compare on resume) is a reasonable hardening step. Scope note: the brief's sealed-record exception (BRIEF.md:347-350, edit of a record and its ledger row together) does not cover this file at all, since no ledger row seals it.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:780-870 (ladder start, metrics CSV resume logic, write_row at 860-867). Grep of harness\\run.py for metrics, sha, hash, sealed, csv (lines 48-57, 65-68, 119-137, 211-223, 471, 547-582, 651-669, 709-738, 742-765, 792-853, 1025-1067, 1134-1198). Read C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:343-350 (sealed records). Grep of BRIEF.md for sealed/metrics/hash (lines 32, 191, 230, 240, 286, 314-372, 390-468). Not opened: any harness\\test_harness.py test, results\\ files, the council reports, or the cliffs code body at run.py:1000-1070 beyond the grep hits. Did not run the live M5 reproduction. Did not write a report file: the system rule against report files applies, so this structured output is the report. No process started, so none to stop. Never touched D:, harness\\, or results\\."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is true of the current code. The controls record (run.py:651-661) carries no interpreter or library versions. The ladder writes the config with the current torch, numpy, mpmath and python versions (run.py:761-773, 812-813). The config is compared only if it already exists (run.py:774-782), so on the first ladder start after controls a version change is not detected, and the frozen block (run.py:734-738) has no version fields either. The comment at run.py:760 overstates the guard. Medium is fair because the ladder can produce cliffs under a library the controls never certified. I did not reproduce the live C2 run; that part rests on the reader's report. Report written to C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CK5-v3\\CK5-3_refutation.md.",
+            "checked": "Read harness/run.py:540-630 and 630-830 (controls record write at 651-661; controls seal at 668-669; ladder start checks at 696-813, including controls_sealed at 709, frozen block at 734-738, config comparison at 774-782, first config write at 812-813, version fields at 771-772). Grep of harness/*.py for __version__, CURRENT, code_unchanged, controls_sealed, require_json (run.py:80, 131, 211, 237, 772). Grep of BRIEF.md for \"version\" (lines 32, 34, 183, 230; no library-version rule). Wrote report at council/scratch-CK5-v3/CK5-3_refutation.md. Did not run any process."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CK6",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CK6-diff.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "36-40",
+          "finding": "Comment says the -I -B check runs before any other import, but ten stdlib imports (lines 26-36) come before it. Harmless, since no harness module is imported before the check.",
+          "evidence": "run.py:26-36 stdlib imports; run.py:38 check.",
+          "fix": "Reword the comment to 'before any harness import'."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\chaos_stats.py",
+          "line": "51-52, 78-79",
+          "finding": "New ValueError guards in test_vs_chance and auc have no unit test. The auc tests (test_harness.py:119-135) cover NaN and one class only.",
+          "evidence": "No test calls test_vs_chance; no test passes mismatched shapes to auc.",
+          "fix": "Add assertRaises cases for mismatched cluster shape, non-0/1 array, and mismatched auc shape."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "575, 706",
+          "finding": "The all_pass is not True branches for a missing key are untested.",
+          "evidence": "No test writes a controls or gates record without all_pass.",
+          "fix": "Add one test per phase."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "721-724",
+          "finding": "The ladder data-file-missing halt is untested.",
+          "evidence": "No test deletes the data npz before --phase ladder.",
+          "fix": "Add a test."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "193-201",
+          "finding": "Invalid UTF-8 bytes and non-object JSON ledger lines are untested. test_torn_ledger_line_does_not_swallow_the_next_row covers torn JSON only.",
+          "evidence": "test_harness.py:459 scope.",
+          "fix": "Add a test with a b'\\xff' line and a '[1]' line."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "886-906",
+          "finding": "The C2 checkpoint path of load_checkpoint is untested; only the garbage-C1 case runs.",
+          "evidence": "test_harness.py:615-656.",
+          "fix": "Add a garbage-C2 case."
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "177-189",
+          "finding": "cfg_expected is serialised with json.dumps and no default=, unlike write_json. Safe today because chaos_models.py:15-18 holds plain tuples and ints; a numpy scalar added there would raise TypeError before any halt.",
+          "evidence": "chaos_models.py:15-18; run.py:155.",
+          "fix": "Add the same default= as write_json."
+        },
+        {
+          "n": 8,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\test_harness.py",
+          "line": "639",
+          "finding": "Lambda open(..., 'a').write(...) is never closed; the unit log shows a ResourceWarning.",
+          "evidence": "harness\\unit_tests.log line 271.",
+          "fix": "Use a with-block."
+        },
+        {
+          "n": 9,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "461",
+          "finding": "Row says '27 run-control tests of 54'. The suite has 55 (log: Ran 55 tests), and the paused-ladder test (test_harness.py:615) is not listed in that row.",
+          "evidence": "unit_tests.log tail; test_harness.py:615.",
+          "fix": "Update the count and list the test."
+        }
+      ],
+      "holds": [
+        "-I -B check (run.py:38-42) runs before the harness imports; covered by test_start_without_dash_B_writes_nothing (test_harness.py:576-592).",
+        "GuardError (run.py:375-398) is a ValueError subclass; no except in the harness wraps visible(); handler at run.py:1217 follows FloatingPointError, so nothing is shadowed; tested at test_harness.py:666-680.",
+        "load_checkpoint (run.py:886-895): halt raises SystemExit, which except Exception does not catch; garbage-C1 case tested at test_harness.py:615-656.",
+        "State and config checks (run.py:747-786) run before the cliffs branch; cfg_expected uses only names bound earlier; the single finish_late caller (run.py:784) matches the new signature (run.py:1036-1037).",
+        "Crash-resume: write order Bayes row (run.py:917), learner rows (981), state (998-999); keep filter (run.py:828) drops a half-written rung before the check at 834; each rung writes one Bayes row, so the Bayes-row check holds on legitimate resume.",
+        "Strict ledger decoding (run.py:189-202): real results_ledger.jsonl has 40 non-blank lines, all valid UTF-8 dict JSON, no BOM; no false unreadable halt today.",
+        "Gate 2 at k=b+20 (run.py:79-101): at_k mapping correct; labels accept k=44 (MAX_LABEL_K=62); gates_b24_s20261128.json gate2_base_rate has also_k [44] with z 0.59/0.73/-0.73, matching BRIEF.md:161.",
+        "Code hash recomputed read-only: fbb253f8175c2911... matches unit_tests.log header and the gates record code_sha256; log shows Ran 55 tests OK, written after the last edits to run.py and test_harness.py.",
+        "Callers of test_vs_chance (run.py:916, 980) and auc (run.py:944, 948, 956, 978) pass one label per sample; new guards do not fire on current callers.",
+        "BRIEF.md §7 (lines 332-368) and §11 (lines 465, 467) match the code for -I -B, GuardError, missing all_pass halts, data-file halt, ledger decoding and config comparison."
+      ],
+      "not_checked": [
+        "Did not re-run the unit tests or the gates; relied on the log hash and timestamp.",
+        "Did not read run.py:484-675 (phase_prepare, phase_controls) line by line; only changed hunks and their callers.",
+        "Did not check cm.make_mlp, select_classifier or c1_predict signatures beyond call sites.",
+        "Did not check _small_world, _main or _fake_learners internals in test_harness.py.",
+        "Did not check Windows-only CRLF behaviour of the torn-line tests on another platform.",
+        "Did not read disposition.md or prior pass reports; did not open any .jsonl transcript.",
+        "Did not check the beyond control's labels beyond the k=44 gate-2 values."
+      ],
+      "verdicts": []
+    }
+  ]
+}

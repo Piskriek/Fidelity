@@ -1,0 +1,41 @@
+driver argv: ['run.py', '--phase', 'all', '--b', '24', '--seed', '20261128', '--shuffle-k', '8,12,16,20', '--max-minutes', '0.001'] sleep: 0.2 pid: 38588
+control shuffle   A1_lookup        k=8   acc=0.5001 z=+0.04 ok
+control shuffle   A2_logistic      k=8   acc=0.5008 z=+0.28 ok
+control shuffle   B_mlp            k=8   acc=0.5017 z=+0.59 ok
+control shuffle   C2_curriculum    k=8   acc=0.5045 z=+1.59 ok
+control shuffle   C1_regrow        k=8   acc=0.4983 z=-0.59 ok
+control selftest  planted_label    k=8   acc=1.0000 z=+176.44 caught
+control shuffle   A1_lookup        k=12  acc=0.4990 z=-0.36 ok
+control shuffle   A2_logistic      k=12  acc=0.4947 z=-1.86 ok
+control shuffle   B_mlp            k=12  acc=0.5021 z=+0.75 ok
+control shuffle   C2_curriculum    k=12  acc=0.4991 z=-0.33 ok
+control shuffle   C1_regrow        k=12  acc=0.5021 z=+0.75 ok
+control selftest  planted_label    k=12  acc=1.0000 z=+176.44 caught
+control shuffle   A1_lookup        k=16  acc=0.5052 z=+1.82 ok
+control shuffle   A2_logistic      k=16  acc=0.5012 z=+0.43 ok
+control shuffle   B_mlp            k=16  acc=0.5012 z=+0.43 ok
+control shuffle   C2_curriculum    k=16  acc=0.5033 z=+1.16 ok
+control shuffle   C1_regrow        k=16  acc=0.4988 z=-0.43 ok
+control selftest  planted_label    k=16  acc=1.0000 z=+176.44 caught
+control shuffle   A1_lookup        k=20  acc=0.5026 z=+0.92 ok
+control shuffle   A2_logistic      k=20  acc=0.4980 z=-0.71 ok
+control shuffle   B_mlp            k=20  acc=0.5020 z=+0.71 ok
+control shuffle   C2_curriculum    k=20  acc=0.5011 z=+0.39 ok
+control shuffle   C1_regrow        k=20  acc=0.4980 z=-0.71 ok
+control selftest  planted_label    k=20  acc=1.0000 z=+176.44 caught
+control beyond    A1_lookup        k=44  acc=0.4967 z=-1.15 ok
+control beyond    A2_logistic      k=44  acc=0.5009 z=+0.32 ok
+control beyond    B_mlp            k=44  acc=0.4979 z=-0.73 ok
+control beyond    C2_curriculum    k=44  acc=0.4977 z=-0.82 ok
+control beyond    C1_regrow        k=44  acc=0.4979 z=-0.73 ok
+control selftest  planted_label    k=44  acc=1.0000 z=+176.44 caught
+control memoriser memoriser        k=10  acc=0.5025 z=+0.89 ok
+control selftest  planted_copy5pct k=44  acc=0.5221 z=+7.80 caught
+C1 seed: {"width": 16, "lr": 0.003, "val_rmse": 0.8886728174980814, "fit_s": 0.3, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   A2_logistic    acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   B_mlp          acc=0.9379 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.9379 bayes=1.0000 p=0.00e+00 signal wall=0s
+paused after rung 0 (budget 0.001 min); rerun the same command to continue
+EXIT_CODE 4

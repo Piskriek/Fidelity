@@ -1,0 +1,53 @@
+{
+  "schema": "fidelity-invariant-card-v1",
+  "purpose": "Measure how many steps ahead each learner predicts the logistic map 4x(1-x), against the exact information ceiling for the input precision.",
+  "falsifiable_test": "The harness is wrong if any learner beats the exact Bayes ceiling by more than 4 SE on held-out data, if a negative control leaves 50 % +- 3 SE, or if a harness label disagrees with direct 400-bit iteration.",
+  "elements": [
+    {
+      "title": "Orbit generator",
+      "noun_verb": "map shifts bits",
+      "state": [
+        {"name": "phi", "unit": null, "range": "0 to 0.5"},
+        {"name": "x_hat", "unit": null, "range": "0 to 1"}
+      ],
+      "numbers": [
+        {"value": 24, "unit": "bits"},
+        {"value": 300, "unit": "bits"}
+      ],
+      "operators": [
+        {"name": "step", "inputs": ["x"], "outputs": ["x"]},
+        {"name": "round", "inputs": ["x"], "outputs": ["x_hat"]}
+      ],
+      "invariants": [
+        {"statement": "label(k) = 1 iff bit k+1 of phi differs from bit k+2 of phi", "why": "labels follow real dynamics"},
+        {"statement": "no x_hat cell appears in two splits", "why": "no shared inputs"}
+      ]
+    },
+    {
+      "title": "Bayes ceiling",
+      "noun_verb": "interval bounds accuracy",
+      "state": [
+        {"name": "bayes_acc", "unit": "%", "range": "50 to 100"}
+      ],
+      "invariants": [
+        {"statement": "Bayes accuracy depends only on k - b", "why": "ceiling scales with precision"},
+        {"statement": "Bayes accuracy is 50.00 % at k = b + 20", "why": "information runs out"}
+      ]
+    },
+    {
+      "title": "Learners",
+      "noun_verb": "models predict labels",
+      "invariants": [
+        {"statement": "no learner exceeds the Bayes ceiling by more than 4 SE on held-out data", "why": "ceiling bounds every learner"},
+        {"statement": "learners see only x_hat and training labels", "why": "no hidden information"}
+      ]
+    },
+    {
+      "title": "Stop rule",
+      "noun_verb": "rule finds cliff",
+      "invariants": [
+        {"statement": "cliff = first of two consecutive rungs not significant at two-sided p < 1e-4", "why": "detect loss of signal"}
+      ]
+    }
+  ]
+}

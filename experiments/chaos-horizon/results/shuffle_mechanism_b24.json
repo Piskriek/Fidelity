@@ -1,0 +1,21 @@
+{
+  "k": 1,
+  "shuffles": 200,
+  "val_base_rate": 0.50146484375,
+  "original": {
+    "train_rows": 131072,
+    "train_base_rate": 0.5010452270507812,
+    "mean": 0.5767721557617187,
+    "min": 0.50146484375,
+    "max": 0.7474365234375,
+    "share_above_half": 1.0
+  },
+  "base_rate_below_half": {
+    "train_rows": 130398,
+    "train_base_rate": 0.4984662341446955,
+    "mean": 0.43461715698242187,
+    "min": 0.249420166015625,
+    "max": 0.49853515625,
+    "share_above_half": 0.0
+  }
+}

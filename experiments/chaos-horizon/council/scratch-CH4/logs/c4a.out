@@ -1,0 +1,5 @@
+driver argv: ['run.py', '--phase', 'all', '--b', '24', '--seed', '20261128', '--shuffle-k', '8,12,16,20'] sleep: 0.0 pid: 13084
+HALTED in prepare: a ladder (in progress or finished) exists for this b and seed (and the harness code changed since its controls ran)
+next step: to resume it unchanged: --phase ladder (or --phase all with the same code, data and k set); to start over: --phase all --fresh (the old ladder moves to results/archive_*/, nothing is deleted)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+EXIT_CODE 2

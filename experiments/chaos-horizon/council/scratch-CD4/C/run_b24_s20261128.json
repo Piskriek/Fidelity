@@ -1,0 +1,31 @@
+{
+  "first_started_utc": "2026-11-28T09:02:02Z",
+  "pid": 23392,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe run.py --phase all --max-minutes 0.0001",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "process_started_utc": "2026-11-28T09:02:52Z",
+  "status": "halted",
+  "phase": "controls",
+  "updated_utc": "2026-11-28T09:02:53Z",
+  "next_k": 2,
+  "cliffs": {
+    "A1_lookup": null,
+    "A2_logistic": null,
+    "B_mlp": null,
+    "C1_regrow": null,
+    "C2_curriculum": null
+  },
+  "reason": "ladder progress exists for this b and seed; rerun with --fresh to delete it (including any finished result), or use --phase ladder / --phase all to resume",
+  "detail": [
+    "b_mlp_b24_s20261128_k0.pt",
+    "b_mlp_b24_s20261128_k1.pt",
+    "c1_seed_b24_s20261128.pt",
+    "c2_b24_s20261128_k0.pt",
+    "c2_b24_s20261128_k1.pt",
+    "ladder_state_b24_s20261128.json",
+    "metrics_b24_s20261128.csv"
+  ]
+}

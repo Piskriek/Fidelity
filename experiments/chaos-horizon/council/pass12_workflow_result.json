@@ -1,0 +1,649 @@
+{
+  "workflow_run": "wf_48aa9057-03b",
+  "task": "wu62i5f8q",
+  "note": "copied by the lead session from the workflow result",
+  "summary": [
+    {
+      "reader": "CL1",
+      "failed": false,
+      "report_path": "Not written. The agent rules forbid writing .md report files, so the full report is this structured result. The requested path C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL1-owner-words.md was not created.",
+      "raw": 6,
+      "hm": [
+        1
+      ],
+      "surviving_both_refuters": [],
+      "missing_verdicts": []
+    },
+    {
+      "reader": "CL2",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL2-skill.md",
+      "raw": 6,
+      "hm": [
+        1
+      ],
+      "surviving_both_refuters": [],
+      "missing_verdicts": []
+    },
+    {
+      "reader": "CL3",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL3-operator.md",
+      "raw": 10,
+      "hm": [
+        1
+      ],
+      "surviving_both_refuters": [],
+      "missing_verdicts": []
+    },
+    {
+      "reader": "CL4",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL4-live.md",
+      "raw": 3,
+      "hm": [
+        1,
+        2
+      ],
+      "surviving_both_refuters": [
+        1
+      ],
+      "missing_verdicts": []
+    },
+    {
+      "reader": "CL5",
+      "failed": false,
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL5-diff.md",
+      "raw": 8,
+      "hm": [
+        1,
+        2,
+        3
+      ],
+      "surviving_both_refuters": [],
+      "missing_verdicts": []
+    }
+  ],
+  "detail": [
+    {
+      "reader": "CL1",
+      "report_path": "Not written. The agent rules forbid writing .md report files, so the full report is this structured result. The requested path C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL1-owner-words.md was not created.",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "437-448",
+          "finding": "The owner's shuffle k-set choice (8, 12, 16, 20) rests on a false-alarm premise that the lead later limited to logistic regression only. The corrections were sent but the owner has not confirmed them, and the drafter of the pasted reply is not recorded.",
+          "evidence": "Owner reply (owner_words_v2.md:577-599, 09:22:42Z) says 'your table shows 0%, 0%, 2%, 0%' and 'zero added false-alarm cost'. The sweep behind those numbers is logistic only (BRIEF.md:188-194). BRIEF.md:443-446 gives about 7% per run for a clean halt across 26 checks. Corrections were sent at 09:22:55Z and 09:41:06Z, and owner_words_v2.md has no owner message after 09:22:42Z. BRIEF.md:447-448 keeps the choice 'as the owner gave it'.",
+          "fix": "Before any controls run, put one question to the owner with the corrected figures (logistic-only sweep, about 7% per-run clean-halt risk, catch rate unchanged). Record the reply in the ledger and name who drafted the pasted reply."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\owner_words_pass8.md",
+          "line": "block 'before line 1448', about lines 119-146",
+          "finding": "The summary given before the owner's go-ahead says 'Proven' and 'Best possible accuracy, computed exactly', but the Bayes ceiling is a float64 sum. BRIEF.md §0 later downgrades this to 'derived and checked' and 'computed, not proven'.",
+          "evidence": "owner_words_pass8.md 'before line 1448' block (07:19:44Z question box); owner go-ahead at owner_words_v2.md transcript line 1448 (07:21:18Z); BRIEF.md:42-46 wording.",
+          "fix": "Add a line to BRIEF §10 stating that the go-ahead was given on the earlier wording, and keep BRIEF §0 as the operative wording."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "458-461",
+          "finding": "The order of the k-set questions is misstated. The owner's 'i think gemini has the answer' (08:41:47Z) came after the 'Which k values' ask (08:39:24Z) and before the 'Your Gemini reading' ask (08:55:39Z). The brief presents the reverse order. The 08:55:39Z ask was never answered and is not recorded as superseded.",
+          "evidence": "owner_words_pass8.md question list (lines 2598 and 2871 asks); owner_words_v2.md transcript line 2675 (08:41:47Z).",
+          "fix": "Correct the sequence in BRIEF §10 and record the 08:55:39Z ask as superseded by the 09:12:52Z ask."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "261-262 and 492",
+          "finding": "The KEEP margin (2 rungs) and the INCONCLUSIVE band are attributed to 'owner intuition #08'. The owner's forwarded text supports only the PRUNE-on-tie-or-loss part.",
+          "evidence": "owner_words_v2.md:549-551 ('retire the extra complexity immediately' if a baseline beats or ties). The 2-rung KEEP margin is not in the owner's words.",
+          "fix": "Attribute the KEEP margin and the INCONCLUSIVE band to the lead as [proposal], and keep the owner attribution for PRUNE only."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\results\\results_ledger.jsonl",
+          "line": "22",
+          "finding": "The owner_decision row marks the owner-words cut as '[pasted]' rather than '[…]'. The cut hides the pasted rationale. The correction row at line 32 fixes the marker only in the record.",
+          "evidence": "ledger line 22 owner_words field; ledger line 32 correction row.",
+          "fix": "No change to the append-only ledger. Keep line 32 as the record, and use '[…]' for cuts in later quotes."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\owner_words_v2.md",
+          "line": "11-15",
+          "finding": "The owner's 'Yes, update it' (06:19:32Z) answered the offer to update the installed skill copy. The update is in place, but BRIEF.md §11 and the ledger do not record it.",
+          "evidence": "C:\\Users\\Pierro\\.claude\\skills\\sq-distortion-check\\SKILL.md line 8 contains the GitHub paragraph; file mtime 2026-11-28 08:20; reduce-regrow and compassion-loop are installed.",
+          "fix": "Record the skill update in the ledger or BRIEF §11."
+        }
+      ],
+      "not_checked": [
+        "Transcript fidelity of owner_words_v2.md and owner_words_pass8.md. I was not allowed to open the .jsonl transcripts, so I compared the two extracts with each other, with BRIEF.md and with the ledger only.",
+        "The text of the lead's correction messages (09:22:55Z and 09:41:06Z). They are not in the owner-word sources.",
+        "Who drafted the pasted k-set reply. The brief says only 'drafted for them'.",
+        "Whether CE5's live tests were actually finished. The folder council\\scratch-CE5 exists; I did not read its contents.",
+        "Behaviour of the code. I read constants, rules and diffs (run.py, chaos_stats.py, chaos_models.py, chaos_data.py and the pass9-12 diffs), but I did not run the unit tests or the harness. unit_tests.log was checked only for its header hash 95257243.... I did not recompute the code hash.",
+        "Learner internals beyond the grep lines: the Lookup bins, the Logistic fit, the C1 clip, the Memoriser, and the Bayes predictor.",
+        "The council reports and disposition.md, which I did not read.",
+        "The dimensional-translator GATE0.md link cited at BRIEF.md:264."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is true of the current record, so it is not refuted. (1) The owner's pasted reply at owner_words_v2.md:577-599 (stamped 09:22:42.177Z at line 574) does cite \"0%, 0%, 2%, 0%\" clean false alarms and \"zero added false-alarm cost\" (wording at line 593 is \"essentially zero added false-alarm cost\"; a paraphrase, not a material error). (2) The sweep behind those figures is logistic-only, 200 shuffles per k: BRIEF.md:188-194. (3) BRIEF.md:443-446 records the correction (other learners not swept; about 7% chance that at least one of 26 clean checks halts, labelled [inference]). 1-(1-0.0027)^26 is about 6.8%, consistent with that. (4) BRIEF.md:446-448 says both corrections were sent (09:22:55Z, 09:41:06Z), no owner reply is recorded, and the choice is kept as given. The owner_words_v2.md file has no message after line 574, so no reply is in that record. (5) The ledger also shows the decision as event owner_decision at results_ledger.jsonl:22 (decided about 09:25Z, later corrected to 09:22:42Z by the row at line 32, 10:27:26Z). That correction fixes the timestamp only, not the unanswered premise. Also the reader's \"drafter not recorded\" point holds: BRIEF.md:438 says only \"a reply drafted for them\". Severity Medium is defensible: the k set was adopted on a premise the lead says is partly wrong, and a halted clean check forces an operator cause-finding step. The controls have not run, so no number is yet lost. I did not write a .md report file, because the agent rules forbid report files; the findings are returned here.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:180-204 (shuffle sweep and k-set text), BRIEF.md:425-460 (section 10 owner decision and corrections). Opened C:\\Fidelity\\experiments\\chaos-horizon\\council\\owner_words_v2.md:565-602 (owner reply at 574-599; file ends at 600). Ran grep over results\\results_ledger.jsonl and council\\owner_words_v2.md for 09:22:55, 09:41:06, owner_decision, 09:22:42. Printed results\\results_ledger.jsonl:22 (owner_decision row) and :32 (correction row, 10:27:26Z). Did not run any reproduction or simulation. Did NOT check: the sweep JSON files (results\\shuffle_sweep_b24.json and the code021be9850fac variant), the sweep code, the two correction messages at 09:22:55Z and 09:41:06Z (not in owner_words_v2.md), who drafted the pasted reply (no session transcript opened, as instructed), the other four learners at any k, the harness code (not relevant to this claim), and any owner message stored outside owner_words_v2.md. No processes were started, and nothing was written under harness\\ or results\\. No report file was written; findings returned in this verdict."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Finding CL1 #1 (BRIEF.md:437-448) is real in part, but by the severity rule it is wording or process hardening, not Medium. (1) No measured number changes. The k-set choice changes the planned control count (11 vs 26 checks, BRIEF.md:450-454) and no run has happened yet (results\\ has no controls output). (2) The brief already states the corrected premise on the page: logistic-only sweep, 0 of 200 / 0 of 200 / 4 of 200 / 0 of 200 (BRIEF.md:190-194, 443-446), and the clean-halt risk of about 7% per run (BRIEF.md:444-446). A reader of §10 sees the corrections next to the owner decision, so the record is not misleading. (3) A halt is a stated failed check: \"its cause is found and recorded before anything changes\" (BRIEF.md:447-448). A clean false halt therefore costs a re-check, not a silent wrong result, and the halted record is kept (BRIEF.md:195). (4) The 2% at k=16 and 7% clean-halt figures are labelled [inference] and sourced to a stated sweep, so the claim strength is marked. The open gaps are real but bounded: the owner has not confirmed the corrections (I saw no owner message after 09:22:42Z in the lines I read, owner_words_v2.md:574-600), and the pasted reply's drafter is not named (BRIEF.md:438 says only \"drafted for them\"; the pasted text at owner_words_v2.md:579-598 is in a different voice). That is a provenance and informed-consent gap worth fixing before controls run, which the finding's proposed fix does, but it does not by itself let a leak through, change a measured number, or lose results. Recommend the owner-confirmation step as a Low process item, not a blocker. Note: the task asked for a report file, but the environment forbids writing report .md files, so I wrote none and am returning the findings here.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:180-204 (shuffle mechanism and k-sweep, incl. 188-194 sweep figures and the 195 halted-record pointer); C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:425-454 (§9 post-results readers, §10 k-set decision, corrections at 442-448, options at 449-454); C:\\Fidelity\\experiments\\chaos-horizon\\council\\owner_words_v2.md:565-602 (owner message at 577-577 with 09:22:42Z, pasted reply 579-598, closing at 600). Not opened: results\\results_ledger.jsonl, shuffle_sweep_b24*.json, council\\reports\\CL1*, council\\disposition.md, harness code. No processes started. No files written."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CL2",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL2-skill.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\unit_tests.log; harness\\test_harness.py; council\\disposition.md",
+          "line": "log header; test_harness.py mtime 14:35:44",
+          "finding": "The '59 of 59 unit tests pass' claim is not backed by a run on the current test file: the log is from 12:37:38Z and test_harness.py was written at 14:35:44. Counts (59 total, 31 RunControl) still match.",
+          "evidence": "unit_tests.log header 'run at 2026-11-28T12:37:38Z'; file mtime 14:35:44; disposition.md 'After the fixes: 59 of 59'. Check 12 UNSUPPORTED for the current file.",
+          "fix": "Rerun test_harness.py with -I -B in the foreground, keep the new log, record it, then run the controls."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "350-364",
+          "finding": "Overclaim in BRIEF section 7: 'a hand edit of a checkpoint halts the run'. Only checkpoints that are loaded are verified (C1 at run.py:996, previous C2 rung at run.py:1005). B checkpoints (run.py:1050) and older C2 checkpoints are never checked. No number changes from those edits, since the results are already in sealed metrics rows.",
+          "evidence": "run.py:975-994 verifies the hash only on load; no load of b_mlp_ files in run.py.",
+          "fix": "Narrow the sentence in BRIEF section 7, or hash-check every checkpoint at start."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "836-848",
+          "finding": "The state seal accepts the second-to-last save silently. A restored copy of the previous state file passes, with a note that describes it as a crash between row and file. The section 7 claim does not cover this rollback. Redo is deterministic and archived, so no number should change.",
+          "evidence": "run.py:839-848 (match over saves[-2:]); redo archiving at run.py:926-930, 936-937, 941-945.",
+          "fix": "Make the note say the file matches the previous save (crash or restored copy), and state the rollback case in section 7."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\chaos_stats.py",
+          "line": "94-99",
+          "finding": "balanced_accuracy uses max(1, denominator), so an absent class is silently scored instead of halting. auc halts on the same case (chaos_stats.py:85-86). The value reaches only the C1 metrics column (run.py:1060), not a decision.",
+          "evidence": "chaos_stats.py:85-86 vs :97-98; run.py:1060.",
+          "fix": "Raise on an absent class, as auc does."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "mtime 14:32:43",
+          "finding": "run.py and chaos_stats.py were rewritten at 14:32 (chaos_stats.py 14:32:49), after the last gates PASS row (12:38:54) and the last commands.log row (12:38:55), with no log entry. The code hash is unchanged (identical bytes), so the gates and test log still apply.",
+          "evidence": "file mtimes; recomputed hash 95257243... equals the gates row code_sha256.",
+          "fix": "Log the rewrite in commands.log, or confirm content by hash before the controls run."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CL4\\drive.py",
+          "line": "process 17972 started 2026-11-28 14:42:41",
+          "finding": "Another reader's scratch driver ran prepare with the real seed (--phase prepare --b 24 --seed 20261128). It sets run.RESULTS to scratch-CL4\\results, so real results were not touched. It had exited when checked. Not mine; not stopped by me.",
+          "evidence": "Get-CimInstance command line; drive.py run.RESULTS assignment; Get-Process returned no PID 17972.",
+          "fix": "Lead to note the scratch run, since the real seed name in a scratch folder can be confused with the record."
+        }
+      ],
+      "not_checked": [
+        "Did not rerun the unit tests; read test_harness.py only for names and counts, not assertions.",
+        "Did not read chaos_data.py, chaos_models.py or chaos_bayes.py, so Check 5 and 8 on the models and the split are not covered.",
+        "Did not check the BRIEF section 3 Bayes table against gate0\\bayes_exact.log, the B4 78.7 % figure, or CA5 counts.",
+        "Read disposition.md only at its tail; did not read reports CK1-CK6 or the pass 12 diff beyond its header.",
+        "Did not apply Check 3, 13 or 14 to this code.",
+        "Did not run any control or ladder; did not write to harness\\ or results\\; scratch files are in council\\scratch-CL2\\.",
+        "Did not open any .jsonl session transcript."
+      ],
+      "holds": [
+        "Code hash 95257243e36843bd... recomputed and equal to the gates PASS row, run record and unit-test log header.",
+        "Gate values match BRIEF: gate 2 max |z| 2.059/2.865/2.843; gate 1 45,000 checks, 0 mismatches; gate 1b 1,403 near-boundary cases, 10 mpmath recomputes; gate 3 zero overlap; gate 4 99.63 %; gate 4b 50.10 % z 0.36 (gates json).",
+        "Significance line: 504 above half significant at alpha 8.47e-5, 502 at 9.05e-5 (line_check.py through chaos_stats.test_vs_chance).",
+        "N = 236 and alpha 8.47e-5 with four k (run.py:794-795); 221 and 9.05e-5 with one k; 26 control checks (run.py:701).",
+        "Recounts: 59 unit tests, 31 RunControl (test_harness.py:269); pass 11 raw 41 and surviving High/Medium 7 match disposition.md.",
+        "Owner quotes used in BRIEF section 10 and 0 appear verbatim in owner_words_v2.md (lines 549, 577, 580).",
+        "Seal ordering: ledger row before file (run.py:803-812); state and checkpoint checks at run.py:834-848 and 975-994; metrics_rows_kept at run.py:232-245.",
+        "Verdict rule and censored direction labels match BRIEF section 6 (run.py:728-745).",
+        "Guards present: auc rejects non-finite scores and one-class labels; test_vs_chance and se_half reject wrong shape or empty input (chaos_stats.py:54-86, 71-72)."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Not a defect",
+            "reason": "The finding compares times in different zones. test_harness.py was last written 2026-11-28 12:35:44Z (harness\\test_harness.py mtime; the finding's 14:35:44 is SAST, UTC+2). The unit_tests.log header records a run at 12:37:38Z, after that edit, and the header code hash 95257243e36843bd... matches the brief's frozen hash. I copied harness\\*.py to council\\scratch-CL2-v1\\ and reran test_harness.py with -I -B in the foreground: Ran 59 tests, OK, exit 0. The process exited. Counts match (59 total, 31 run-control). The claim \"59 of 59 unit tests pass\" is supported by current code. Residual: a fresh log in harness\\ would be harmless but is not required.",
+            "checked": "Read via PowerShell: harness\\ directory listing with mtimes (run.py 12:32:43Z, chaos_stats.py 12:32:49Z, test_harness.py 12:35:44Z, unit_tests.log 12:38:32Z); harness\\unit_tests.log lines 1-5 and tail (header \"run at 2026-11-28T12:37:38Z on code hash 95257243e36843bd...\", \"Ran 59 tests\", \"OK\"); council\\disposition.md line 40 and line 309 (\"After the fixes: 59 of 59\"); harness\\test_harness.py code-hash helper (line with code_hash/sha256_file, not fully read). Reproduction: copied harness\\*.py to council\\scratch-CL2-v1\\, ran C:\\MarbleGp\\tools\\python312\\python.exe -I -B test_harness.py in the foreground (exit 0, 59 tests OK, 66.9 s; output council\\scratch-CL2-v1\\rerun.out and rerun.err; process exited). Report written to C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CL2-v1\\refute_CL2_1.txt. Not checked: results\\ folder, controls, ladder, recomputation of the code SHA-256, Check 12 status, the brief's gates, and test contents beyond the run."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Not a defect",
+            "reason": "The finding compares two timestamps in different zones. The test file mtime 14:35:44 is local (+0200), which is 12:35:44Z, and the log header is 12:37:38Z. The test file was therefore written about two minutes before the logged run, so the log was run on the current test file. The log file's own mtime (14:38:32 +0200 = 12:38:32Z) also falls after the run start, which is consistent. The log holds 59 result lines, all \"ok\", with 0 FAIL/ERROR, ends with \"Ran 59 tests ... OK\" (unit_tests.log:413-415), and test_harness.py defines 59 test methods. The header's code hash 95257243e36843bd... (unit_tests.log line 1) is the frozen code hash the brief names, so the run covers the frozen code. The \"59 of 59\" claim in disposition.md:309 therefore holds for the current test file. The brief's stated guarantees (BRIEF.md:350-357 sealed records, :480 run-control tests, :484-487) are not affected by a rerun. A fresh rerun is a reasonable hygiene step, but its absence changes no measured number and no guarantee, and it does not lead to a wrong result. By the severity rule this is Low at most, and since the claim holds, it is not a defect.",
+            "checked": "Read/ran: C:\\Fidelity\\experiments\\chaos-horizon\\harness\\unit_tests.log lines 1, 413-415 (header 12:37:38Z; 59 \"ok\" lines; \"Ran 59 tests ... OK\"); harness\\test_harness.py mtime via ls (14:35:44 +0200 = 12:35:44Z) and 59 \"    def test_\" matches; harness\\unit_tests.log mtime 14:38:32 +0200; council\\disposition.md:103, :120, :141, :164, :182, :207, :231, :258, :283, :309 (59 of 59 after the fixes; mtime 14:40:51 +0200 for the file itself); BRIEF.md:45, :121, :243-244, :289, :350-357, :480, :482, :484-487 (sealed records, run-control tests, code hash). Current UTC from `date -u` = 12:47:32Z. Not opened: any .jsonl transcript. No files written, no processes started. No report file written; the verdict is returned here."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CL3",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL3-operator.md",
+      "holds": [
+        "Exit codes match the brief: 2 halt (run.py:341), 3 lock (run.py:358-359), 4 pause (run.py:1103-1106), 0 on finish (main returns).",
+        "The -I -B refusal runs before any import or write (run.py:38-43 and run.py:1210-1213); --help ran with -I -B, exit 0, text matches brief section 7.",
+        "Power loss or Stop-Process is recognised as killed on the next start (run.py:1276-1283); the OS lock is released when the process ends (run.py:352-363).",
+        "Ledger row before file for the ladder state (run.py:803-810), so a crash between them resumes from the last matching save; the resume note is printed at run.py:847-848.",
+        "Rows of an unfinished rung are dropped and archived on resume (run.py:925-933).",
+        "Library version check halts before any ladder work on start or resume (run.py:771-776).",
+        "Gates, cliffs and config seal halts carry complete next steps (run.py:620-624, 841-846, 869-872, 1146-1150).",
+        "Controls count of 26 checks matches 4 x 5 + 5 + 1 (run.py:713, 722-724); the about-7 percent false-alarm figure is arithmetically right."
+      ],
+      "not_checked": [
+        "Did not run controls, the ladder, prepare or the unit tests; only run.py --help was run (exit 0, no process left running).",
+        "Did not execute any section 7 PowerShell command; PowerShell 7 correctness is by reading only.",
+        "Did not open results\\, the ledger, commands.log or any .jsonl transcript.",
+        "Did not check chaos_data.py, chaos_stats.py, chaos_bayes.py, chaos_models.py or the frozen code hash.",
+        "Did not verify Windows msvcrt locking, Start-Process redirection or the tool time limit on a real machine.",
+        "Some phase_ladder line numbers are approximate (from grep and reading), as noted in the report."
+      ],
+      "findings": [
+        {
+          "n": 1,
+          "severity": "Medium",
+          "file": "run.py",
+          "line": "763-770 (also 1236-1239)",
+          "finding": "Controls-seal halt says 'if it was edited, put back the record that passed from the newest archive', but no archive holds that record unless a later controls run replaced it; the PASS row keeps only the SHA. It lacks the no-copy fallback used by other seal halts, and its rerun advice omits --fresh, which guard_ladder requires when a ladder exists.",
+          "evidence": "PASS row stores only controls_sha256 (run.py:720-721); archive happens only before a rerun (run.py:645); guard_ladder refuses without --fresh (run.py:516-528).",
+          "fix": "Append the no_copy text and 'with --fresh if a ladder exists' to both messages."
+        },
+        {
+          "n": 2,
+          "severity": "Low",
+          "file": "run.py",
+          "line": "287, 790",
+          "finding": "Halts pass no next_step, so the console prints no next-step line.",
+          "evidence": "halt() prints next step only when non-empty (run.py:338-339).",
+          "fix": "Pass a next_step to each halt."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "run.py",
+          "line": "322-324, 336",
+          "finding": "Halt detail goes only to the run record, which the next start's run_state('running') clears; the ledger halt row keeps only the reason.",
+          "evidence": "run.py:322-324 pops detail for running/ok/done; run.py:336 ledger row has reason only.",
+          "fix": "Print detail to the console and add it to the ledger halt row."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "run.py",
+          "line": "588-599",
+          "finding": "Gates record has no library versions, so controls can run under different libraries from the prepare that produced the gates, unchecked.",
+          "evidence": "versions written only at run.py:703 and read at run.py:771; gate values feed no ladder number.",
+          "fix": "Record versions in the gates record and check them in phase_controls."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "run.py",
+          "line": "847-848",
+          "finding": "Crash-between-row-and-file note appears only on the resumed run's console, not in the ledger or run record; for a dangling first save the saves check is skipped, no note prints, and a second ladder_start row is appended.",
+          "evidence": "Note at run.py:847-848 is inside the state-file branch; state-None branch skips the saves check.",
+          "fix": "Write a ledger resume row with the note, including the first-save case."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "run.py",
+          "line": "888, 1099",
+          "finding": "updated_utc is not refreshed between run start and the first rung end (covers C1 seed selection and rung 0, which can take about 10 minutes), so the hung-run test has no baseline for rung 0.",
+          "evidence": "run_state calls refreshing updated_utc are at run.py:888 and 1099 only.",
+          "fix": "Add a heartbeat after the C1 seed print."
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "BRIEF.md",
+          "line": "section 7, Commands item 2",
+          "finding": "The Start-Process example has no --max-minutes, so a ladder started exactly as written cannot be paused, while the text says to add it.",
+          "evidence": "Example and prose disagree.",
+          "fix": "Put --max-minutes in the example line."
+        },
+        {
+          "n": 8,
+          "severity": "Low",
+          "file": "BRIEF.md",
+          "line": "section 7, Commands item 1",
+          "finding": "'Run this step once' conflicts with 'Repeating it with the same k set is allowed'.",
+          "evidence": "Both sentences in item 1.",
+          "fix": "State that a second run with the same k set is allowed and archives the first."
+        },
+        {
+          "n": 9,
+          "severity": "Low",
+          "file": "run.py",
+          "line": "771-776",
+          "finding": "Version-halt next step does not name where the old versions are recorded or how to restore them.",
+          "evidence": "Versions stored in controls record field 'versions' (run.py:703).",
+          "fix": "Name the field and the restore step."
+        },
+        {
+          "n": 10,
+          "severity": "Low",
+          "file": "BRIEF.md",
+          "line": "section 7, Process control",
+          "finding": "'A library update in the middle of a ladder halts it' overstates: the check runs only at start or resume, so a change during a live process is seen at the next start.",
+          "evidence": "Check at run.py:771 runs only in phase_ladder start.",
+          "fix": "Say 'between pause and resume'."
+        }
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Low",
+            "reason": "The claim holds in the code. The controls-seal halt at run.py:763-770 tells the operator to restore the passing record \"from the newest results/archive_* folder\", but the only archive call that could hold it is at run.py:645, which runs before a controls rerun, so a first-run PASS that was never rerun has no archived copy. The PASS row keeps only controls_sha256 (run.py:720-721), so the ledger cannot reproduce the file. The other seal halts add the no_copy text (run.py:814-815 defines it, used at 829-983), and this one does not. The rerun advice at 767-770 and 1236-1239 gives \"--shuffle-k <same k set>\" without --fresh, but guard_ladder (run.py:516-528, called from the controls phase at run.py:636) refuses without --fresh when a ladder exists, so that advice can be wrong. The halts are safe (they stop the run and change nothing), so the issue is operator guidance only. I rate it Low rather than Medium because nothing measured changes and the advice gap cannot mix results by itself, though a hand edit is a plausible operator response to the missing copy. I did not run anything, and I did not write a report file because the system instructions forbid report .md files; the findings are returned here instead.",
+            "checked": "Opened (read only) C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py: 700-730 (controls PASS, halt at 714-718, ledger seal at 719-721); 505-530 (guard_ladder, 513-529, --fresh refusal at 516-528); 630-660 (phase_controls start, guard_ladder call at 636, archive at 645); 748-800 (phase_ladder, controls_sealed halt at 761-770, rerun advice at 774-776, no_copy defined at 814-815); 190-201 (load-record helper, archive advice at 196); 255-265 (gates_sealed and controls_sealed definitions); 1220-1249 (main-path controls seal message at 1235-1239). Grep of run.py for no_copy, newest, controls_sealed, archive, _passed, archive_ (hits at lines 14, 196, 259, 374-380, 528, 769, 783, 814-829, 843-884, 916-994, 1136-1163, 1174). Not run: no Python, no scratch copy, no unit tests, no probes. Not checked: harness\\test_harness.py, the archive() body beyond its signature (374-380), _passed body (1174), ledger_rows/last_ledger, results\\ files, council\\ files, and whether the ladder can be in progress at the controls-seal halt in practice."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "The finding is true as a wording gap. The controls-seal halt at run.py:763-770 tells the operator to restore the passing record \"from the newest results/archive_* folder\", but the PASS row stores only the SHA (run.py:720-721). archive() (run.py:374-386) runs only before a controls rerun (run.py:645), so on a first run there is often no archive copy. The rerun advice also omits --fresh, though guard_ladder (run.py:516-528, called at 636) would refuse without it. The no_copy fallback was added to the other seal halts in pass 11 (council/pass11_diff.txt:160; run.py:814-815) but not here. This does not change a measured number, break a stated guarantee, or let a leak or unapproved change through. controls_sealed (run.py:259-265) refuses any record whose SHA differs from the ledger's, and the ladder refuses a mismatched record at run.py:761, so a wrong restored file cannot feed a verdict. The two refusals (missing --fresh, missing copy) are non-destructive. The only plausible harm is operator confusion or a hand edit, which falls under the stated \"Sealed records\" limit (BRIEF.md:350-356). Under the rule this is wording/hardening, so Low, and it is refuted as a Medium. The fix is still worth making.",
+            "checked": "Opened (read-only): C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:513-529 (guard_ladder), 630-645 (controls preamble, guard_ladder call at 636, archive at 645), 659-722 (record(), controls result, halt at 714-718, PASS ledger row at 720-721), 748-776 (ladder seal check at 761-770, rerun advice at 771-776), 814-815 (no_copy text), 1174-1178 (_passed), 1222-1248 (phase-all seal halt at 1235-1239 and shuffle-k reuse). Also read run.py:259-265 (controls_sealed), 268-280 (ledger_append, append-only), 374-386 (archive, moves files to archive_* folders). Read C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md:345-356 (Sealed records). Grep hits in council\\pass11_diff.txt:160-334 (no_copy origin in pass 11) and council\\CL3-operator.md:14. No ledger rows, results, or .jsonl transcripts opened. No process started; no file written; no report file created."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CL4",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL4-live.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "High",
+          "file": "harness/run.py",
+          "line": "1296-1307; 622; BRIEF.md:484",
+          "finding": "The gates record is checked only by the controls phase (run.py:622) and by --phase all (run.py:1298). --phase ladder never reads it, so an edited gates record is accepted, although BRIEF.md:484 says a hand edit of the gates record halts the run. No cliff or metric changes, since gates do not feed the ladder.",
+          "evidence": "E8 (copy): gate4_bayes 0.99627 set to 0.5 while paused at state save 12; --phase ladder rc 0; 73/73 metric rows and all cliffs identical to reference; the edited gates file stays at 0.5 (t/E8_gates_edit/results/gates_b24_s20261128.json). E8b (same edit, --phase all): rc 2, HALTED in prepare, nothing rebuilt.",
+          "fix": "Call gates_sealed(b, seed) at every ladder start and halt if false, or put the gates SHA-256 into the frozen block."
+        },
+        {
+          "n": 2,
+          "severity": "Medium",
+          "file": "harness/run.py",
+          "line": "839; 845-847",
+          "finding": "A rollback of the ladder state file by one genuine save is accepted (saves[-2:] window). The run prints 'the last state save did not complete (a crash between its ledger row and the file)', which misdescribes an edit. It drops the rung's rows (archived) and redoes the rung. The two-save window is not described as an attack surface in BRIEF.md:350-357.",
+          "evidence": "R1: state file put back to genuine save 11 after save 12; rc 0; log 'resume: dropped 2 metrics rows of unfinished rung 9'; 73/73 rows and cliffs identical (t/R1_rollback_one_save/results/commands.log). Identical result only because the fakes are deterministic; with a non-identical learner a rollback could change a number. R2 (rollback by two saves) halts with rc 2.",
+          "fix": "Decide and state the window, or record a monotonic save counter in both the file and the ledger row so a one-save rollback is visible; at minimum reword the note for the rollback case."
+        },
+        {
+          "n": 3,
+          "severity": "Low",
+          "file": "harness/run.py",
+          "line": "975-983; used at 996 and 1005",
+          "finding": "A checkpoint's SHA-256 is verified only when it is loaded. An edited C2 checkpoint of a learner whose cliff is already set is never checked or reported. Numbers do not change (metric rows are sealed), but the file no longer matches what the state recorded.",
+          "evidence": "E7: one byte appended to c2_b24_s20261128_k11.pt at save 12 (C2 cliff already 5); rc 0; cliffs and 73 rows identical.",
+          "fix": "Verify every checkpoint SHA-256 recorded in the state at each start (hash only), or document that unused checkpoints are not verified."
+        }
+      ],
+      "holds": [
+        "Hard kills at 11 moments (K1-K9: external kills at save rows 2, 6, 20, 33 and file replaces 2, 12, 33; in-process exits before/after a file at row 2, file 6, row 33): every rerun exits 0, no false halt, cliffs 21/3/1/1/5 and 73 metric rows identical to the reference (timing columns excluded).",
+        "Torn ledger lines: a torn state row with the file at the previous save is accepted (L1, run.py:839); a torn line between saves is skipped (L4); a torn metrics line is dropped and archived (E6); a torn row with the file at the newer save halts (L2).",
+        "Halts as designed: state result field and trailing byte (E1, E2, run.py:841); metric value, removed row, duplicated row (E3-E5, run.py:914); C1 seed checkpoint (E7b, run.py:979); controls record (E9, run.py:763); config torch field (E10); all state rows deleted (L3); state file deleted (O1); rollback by two saves (R2); an old archived state after --fresh (R3, frozen check).",
+        "Nothing lost: lost_basenames empty in all 29 valid attacks; resumes archive (dropped rows, redo files) and never delete (run.py:928, 937, 943)."
+      ],
+      "not_checked": [
+        "Power loss or machine stop (not a process kill): fsync order reads correct (ledger fsync run.py:282 before the state file written via write_bytes run.py:157-162), but not exercised live.",
+        "Seed pairing (a seed-7 copy) and cross-run mixing beyond R3 (frozen check).",
+        "Real learners and their determinism; all numbers are from fakes (5 Adam steps, one candidate; B and C2 checkpoints byte-identical under fakes, so no B-for-C2 swap was tested).",
+        "The --die archive:N path, two runs racing for the lock, and a kill during controls (covered by CK5, not rerun).",
+        "Edits of a record together with its ledger row (stated scope, BRIEF.md:356-357), not tested.",
+        "Concurrent-reader effects of Windows os.replace beyond the single sharing-violation incident (in the orchestrator, not the harness).",
+        "Two earlier kill attempts at save 34 were no-ops (the ladder makes 33 saves) and were rerun at 33; their JSONL rows are kept for the record."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "The claim holds in the current code. gates_sealed() is called only at run.py:622 (phase_controls) and run.py:1298 (the --phase all planning step). phase_ladder (run.py:748-890) never reads the gates record or the gates_sha256 field, so --phase ladder accepts an edited gates record. The controls record stores gates_sha256 (run.py:703), but the ladder never compares it, and the frozen block (run.py:791-793) covers alpha, N, the k set, and the controls/code/data hashes, not the gates hash. BRIEF.md:484 states that a hand edit of the gates record halts the run, so the stated guarantee is broken. Severity is High under the rule (breaks a stated guarantee), though no measured number changes because gates do not feed the ladder. The reader's proposed fix is sound. I did not reproduce E8; the code reading is conclusive without it. The report file was not written, because the agent instructions forbid report .md files, so the findings are returned here.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:1280-1320 (main dispatch, --phase all planning at 1296-1307); run.py:600-636 (prepare seal at 607, phase_controls gates checks at 618-635); run.py:748-800 (phase_ladder start: controls checks 754-790, frozen block comment 791-793, no gates reference); run.py:248-270 (gates_sealed definition at 252-256, controls_sealed); Grep of run.py for \"gates\" (hits at lines 1, 78, 252-256, 461, 595-607, 619-635, 702-703, 1199, 1298) and for gates_sealed/ladder phase references (no call from phase_ladder); BRIEF.md:354-360 (seal description, line 357 \"gates record is sealed the same way\"); BRIEF.md:482-485 (guarantee table; line 484 \"A hand edit of ... the gates record now halts the run\"). No code was executed; no scratch copy was made."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "Finding CL4 #1 holds as stated in the code. phase_ladder (run.py:748-772) checks the controls record and its seal (run.py:761 controls_sealed) but never calls gates_sealed; gates_sealed is called only at run.py:622 (controls) and run.py:1298 (--phase all). So a ladder start accepts an edited gates record. The brief states the opposite as a guarantee: BRIEF.md:484 says a hand edit of \"the gates record now halts the run\", and BRIEF.md:357-358 says the gates seal is checked \"by the controls and by --phase all\", which is narrower than §11's line. Applying the rule exactly: the finding breaks a stated guarantee and lets an unapproved change through a run without a halt, so High. Mitigating context, which does not change the rule outcome: no measured number changes (gates do not feed the ladder), the brief's own §7 text (BRIEF.md:357-358) documents the narrower scope, so the defect is partly a brief overstatement plus a missing check. The known-scope exception (BRIEF.md:350-356, record and ledger edited together) does not cover this, because the gates PASS row is left intact. The reader's proposed fix (call gates_sealed at every ladder start, or hash the gates into the frozen block) is sound. Reader's evidence E8 (ladder rc 0 with gate4_bayes edited to 0.5) was not re-run; I accept it as reported and did not reproduce it.",
+            "checked": "Opened harness\\run.py:252-256 (gates_sealed), 259-263 (controls_sealed head), 599-608 (phase_prepare gates write and PASS row), 613-640 (phase_controls, gates_sealed check at 622-624), 748-772 (phase_ladder start, controls checks, no gates check), 1280-1320 (main, --phase all logic with gates_sealed at 1298). Opened BRIEF.md:348-365 (§7 Sealed records; line 357-358 says gates checked by controls and --phase all) and BRIEF.md:482-485 (§11 change rows; line 484 claims the gates record edit \"now halts the run\"). Grep across C:\\Fidelity\\experiments\\chaos-horizon (excluding .jsonl) for gates_sealed, phase_ladder, guard_ladder, gates_{T}. Did not run any process; no process started, none to stop. No report file written (findings returned directly)."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Medium",
+            "reason": "The finding is true of the current code. harness\\run.py:839 accepts the disk file if its SHA-256 matches either of the last two ledger 'state' rows (saves[-2:]). A whole-file rollback to the previous genuine save therefore passes the check, and harness\\run.py:846-848 then prints the note 'the last state save did not complete (a crash between its ledger row and the file)'. Nothing in the code can tell a crash from a deliberate rollback, so the note misdescribes the rollback case. BRIEF.md:360-361 documents the two-save window as crash tolerance, so the window itself is stated, but BRIEF.md:356 says 'This makes an edit of one record visible', and a one-save rollback of the state file is an edit of one record that is not visible. That makes the stated guarantee overbroad, not the code wrong. Impact is limited: the rung's metrics rows are archived, not lost (per the reader's cited log), and the rung is redone from seeded, single-threaded code, so a wrong number needs a learner that is not deterministic. I did not reproduce the R1 run, so the 'identical result' part rests on the reader's log citation, not my own run. Medium is my call for the overclaimed guarantee and the misleading operator note; a wording-only fix would be Low. No report file was written, per the system note to return findings directly.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 800-880: save_state at 803-810 (ledger row written before file at 807-810); state read and frozen check 818-829; state seal comments 830-833; saves window at 836-839 (saves[-2:]); halt at 840-844; resume note at 845-848; config check 849-872. Opened C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 340-364: crash window stated at 360-361; 'an edit of one record visible' guarantee at 356; limit 'edit of a record and the ledger together is not caught' at 356-357. Did not open council\\reports, council\\pass*_workflow_result.json, the t\\R1_rollback_one_save logs, harness\\test_harness.py, or results\\ files."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Finding CL4 #2 (harness/run.py:839, 845-847) is wording or hardening under the severity rule, not Medium. (1) The two-save tolerance is a stated design choice, not a new defect: BRIEF.md:360-361 says the state on disk must match \"the last such row (or the one before it, when a crash fell between the row and the file, which then resumes with a note)\". The code at run.py:839 (saves[-2:]) implements exactly that. (2) The harm the rule asks about is absent. run.py:909-930 archives the full metrics file before dropping the unfinished rung's rows (\"the dropped rows are archived, not erased\", line 927) and logs the drop (line 929-930). The rung is then redone from the same deterministic state (seeded init, threads=1 per run.py:861). Nothing is lost, and a deterministic redo yields the same numbers, which the reporter's R1 test shows (73/73 rows and cliffs identical). (3) Only the note at run.py:847-848 misdescribes the event as a crash. That is misleading wording with no change to a measured number. The residual risk is that a non-deterministic learner could give a different redone rung. The code claims determinism, and that is not shown to fail here, so I do not count it as Medium. The reporter's proposed fix (a monotonic save counter, or a rewording of the note) is hardening; rewording the note is the minimum and is Low.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py lines 780-889 (save_state 803-810; saves/match/state_row 834-848; cfg_expected 851-863 showing threads=1 and seeded init per 857-861). Read C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md lines 330-374 (process control 333-349; sealed records 350-364, including the one-before-it tolerance at 360-361). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py for dropped/unfinished/archive: lines 909-930 (drop of unfinished rung's rows, full file archived at 927-928, log note at 929-930), 374-391 (archive function), plus the other archive call sites. Did NOT run anything. Did NOT open results\\t\\R1_rollback_one_save\\ logs, the unit tests (harness\\test_harness.py, unit_tests.log), the council reports, or any .jsonl transcript. No processes started; no report file written (none was needed); no writes to harness\\ or results\\; D: not touched."
+          }
+        }
+      ]
+    },
+    {
+      "reader": "CL5",
+      "report_path": "C:\\Fidelity\\experiments\\chaos-horizon\\council\\CL5-diff.md",
+      "findings": [
+        {
+          "n": 1,
+          "severity": "High",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "484; run.py:703, 754-800, 1298",
+          "finding": "Brief says a hand edit of the gates record now halts the run, but on --phase ladder it does not: phase_ladder never reads the gates record, and gates_sha256 written into the controls record (run.py:703) is never compared. Halts happen only in --phase controls (run.py:619-624) and planning (run.py:1298).",
+          "evidence": "grep for gates in run.py: only lines 607, 619-624, 703, 1298-1299. No number changes on the ladder path, but the stated guarantee is broken as written.",
+          "fix": "Call gates_sealed and compare controls['gates_sha256'] to sha256_file(gates) at the top of phase_ladder, or narrow BRIEF.md:484 to the phases where it halts."
+        },
+        {
+          "n": 2,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1325-1328",
+          "finding": "The new except cs.InputError halt in main has no test driving run.py into it; test_harness.py:103-109 only checks that the statistics functions raise.",
+          "evidence": "grep InputError in test_harness.py: only the shape-check unit test.",
+          "fix": "Add a _main test with a bad-shape input asserting exit 2 and the 'statistics input check failed' reason."
+        },
+        {
+          "n": 3,
+          "severity": "Medium",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "1241-1246",
+          "finding": "The new 'no usable shuffle k set' refusal (CK4 #4) has no test.",
+          "evidence": "grep usable in test_harness.py: no match.",
+          "fix": "Add a test that edits shuffle_ks in a sealed passing controls record to a non-list or empty value and asserts exit 2 with that reason."
+        },
+        {
+          "n": 4,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "188-189",
+          "finding": "New OSError branch in read_json is untested.",
+          "evidence": "No test for 'could not be read' in test_harness.py.",
+          "fix": "Add a test making the record unreadable (e.g. a directory at its path) and check the reason text."
+        },
+        {
+          "n": 5,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "about 985-991 (load_checkpoint width check); test_harness.py:641-660",
+          "finding": "The width check and the new unreadable-message text are untested. The garbage C1 seed case now fails the SHA check first, so the 'is unreadable' path is no longer exercised.",
+          "evidence": "Test expectation changed from 'is unreadable' to 'checkpoint c1_seed...' in the diff.",
+          "fix": "Add a case whose checkpoint SHA matches the state (re-seal after writing a wrong-width blob) and assert the width halt."
+        },
+        {
+          "n": 6,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "seal block in phase_ladder (saves[-2:]), about 1140-1200",
+          "finding": "The seal accepts the immediately previous sealed state, so a hand restore of an archived earlier state passes with only a stdout note (no ledger row or run record). Metrics hash still matches, so no mixed numbers were seen, but this scope is not stated in BRIEF.md:484.",
+          "evidence": "Code path reviewed; not run.",
+          "fix": "Write a ledger row when state_row is not saves[-1] and state the rollback acceptance in BRIEF.md section 7."
+        },
+        {
+          "n": 7,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md",
+          "line": "233",
+          "finding": "Brief says a row is written right after its record and that a gate record without its row stays as it is. Code now writes the state row before the state file, and an unsealed gates record under --phase all re-runs prepare (archiving controls and config). Both statements are stale.",
+          "evidence": "run.py:1298-1299; save_state ordering.",
+          "fix": "Update BRIEF.md:233 to the state-row-first order and the planning rerun."
+        },
+        {
+          "n": 8,
+          "severity": "Low",
+          "file": "C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py",
+          "line": "703",
+          "finding": "gates_sha256 in the controls record is written but never read (see finding 1).",
+          "evidence": "grep: written only.",
+          "fix": "Fold into the fix for finding 1."
+        }
+      ],
+      "holds": [
+        "write_json bytes change: the one current-code gates PASS row (results_ledger.jsonl line 42, code 95257243) carries gates_sha256 84fd258b..., which matches results\\gates_b24_s20261128.json on disk; earlier rows have other code hashes and are rejected by the seal checks.",
+        "save_state writes the ledger row before the file (run.py save_state in phase_ladder); test_harness.py:683 covers the crash case; saves[-2:] acceptance is tested.",
+        "metrics rows hash: save-time and resume-time both use metrics_rows_kept with the same next_k filter (run.py:219-236); write_row opens and closes the file per row (run.py:947-950), so rung rows are on disk before the rung-end save.",
+        "Checkpoint fingerprints on a redone rung: save_checkpoint (run.py:941-945) archives the old file and updates the sealed hash only at the rung-end save, so no stale hash is checked on resume.",
+        "gates_sealed in planning (run.py:1298-1299) writes the gates file before its row, so an unsealed record fails safe into a prepare rerun.",
+        "Versions: numpy, torch and mpmath are imported at run.py:60-62 before use; the check precedes the code check and is tested at test_harness.py:696-710.",
+        "sys.path.append(HERE) at run.py:18: under -I the script folder is not on sys.path, so appending still lets the chaos_* imports resolve and puts the folder last.",
+        "cs.InputError subclasses ValueError (chaos_stats.py); raised only in the two shape checks; the run.py catch sits after GuardError and no inner handler swallows it; test_harness.py:103-109 covers the raise.",
+        "Redo text: prepare archives DERIVED (run.py:78, 532-536), which includes gates_, controls_ and config_, so the redo message is accurate.",
+        "unit_tests.log: 59 tests OK, code hash in first line 95257243..., written after the last edits to run.py and test_harness.py."
+      ],
+      "not_checked": [
+        "Did not run unit tests, the harness or any probe; did not start a process, touch D:, or write under harness or results.",
+        "Did not recompute the code hash from the files; relied on the log header and file mtimes.",
+        "Did not read BRIEF.md sections 6, 9, 10 or 11 in full; only lines 233, 365-366, 421-423 and 484 were read.",
+        "Did not read chaos_data.py, chaos_models.py or chaos_bayes.py (no changes in the diff) or the full bodies of changed tests beyond the diff.",
+        "Line numbers for the ladder save_state, load_checkpoint and seal block are approximate (cited by function and range); save_torch internals not checked.",
+        "Ledger backfill rows (lines 1-40) checked only for code hashes and seals."
+      ],
+      "verdicts": [
+        {
+          "n": 1,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "High",
+            "reason": "The claim is true of the current code. BRIEF.md:484 says a hand edit of the gates record halts the run. The only gates checks are gates_sealed at run.py:622-624 (controls phase) and the planning branch at run.py:1298-1299, which does not halt but reruns prepare. phase_ladder (run.py:749 onward) never reads the gates record, and gates_sha256 written at run.py:703 has no reader. So --phase ladder does not halt on an edited gates record. No measured number changes, because the ladder uses the sealed controls record and the data hash. But the stated guarantee is broken as written, which the High rule covers. The reader's \"halt at planning (run.py:1298)\" is imprecise: that line does not halt. Fix options: add a gates_sealed check at the top of phase_ladder, or narrow BRIEF.md:484.",
+            "checked": "Grep run.py for \"gates\" (case-sensitive and -i): lines 1, 12, 78, 252-256, 461-608, 619-635, 702-703, 1017, 1199, 1298-1299. Read run.py:606-635 (controls gates checks), run.py:695-709 (controls result with gates_sha256 at 703), run.py:750-800 (phase_ladder start: controls, controls_sealed at 761, versions 771, code 777, data 785, frozen block 794-799), run.py:1285-1309 (plan phase, gates_sealed at 1298, phases list 1306-1307). Read BRIEF.md:476-491 (guarantee wording at line 484). Created own scratch folder C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CL5-v1 and wrote report C:\\Fidelity\\experiments\\chaos-horizon\\council\\scratch-CL5-v1\\refute_CL5_1.txt. No harness or results files written; no Python run; no process started."
+          }
+        },
+        {
+          "n": 1,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "The code fact is true: phase_ladder (run.py:748-) never reads the gates record or compares gates_sha256 (run.py:703 writes it, nothing compares it). The overclaim is in BRIEF.md:484 (and :474), which says a hand edit of the gates record \"halts the run\" with no phase qualifier. BRIEF.md:357 states the correct scope (checked by the controls and by --phase all). No measured number can change: the ladder consumes the sealed controls record, the hash-checked data file and the code hash, and gates_ is read by no chaos module. --phase all re-runs prepare when the gates seal fails (run.py:1298-1299), so results are not mixed there. Under explicit --phase ladder, the edit is ignored and results stay unmixed; the only harm is an operator wrongly believing the ladder halts, which is wording. Fix: narrow BRIEF.md:474 and :484 to the controls and --phase all, or add a gates_sealed check at the top of phase_ladder as hardening. Not High or Medium under the rule.",
+            "checked": "BRIEF.md:357, 474, 484 (read); run.py:255-256, 607, 619-635, 703, 748-800, 1236-1262, 1285-1310 (read); grep of run.py and chaos_data/stats/bayes/models/test_harness.py for gates references (no reads of gates_ in the ladder path); report written to C:\\Users\\Pierro\\AppData\\Local\\Temp\\claude\\278cd9609e2073c7\\24e516ff-aafb-492e-9f52-c95999a26d68\\scratchpad\\pass12_CL5_1_severity_refute.txt. No process started, no harness or results file written, no unit tests run."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Low",
+            "reason": "The claim is true of the current code. run.py:1325-1328 is the only place cs.InputError is handled, and no test drives main into it. The only InputError references in test_harness.py are the three shape-check assertions at lines 103-109, which call cs.auc and cs.test_vs_chance directly and never reach run.py. The _main helper (test_harness.py:447-457) is used for exit-code tests, but none of them feeds a bad-shape input. Nothing in chaos_*.py catches ValueError or InputError (grep for \"except\" in chaos_*.py returned no matches), and the run.py handlers at lines 190, 216, 243, 311, 991, 1187 are not on the phase path, so the halt branch is reachable but untested. Severity is Low, not Medium: a missing test for a halt branch that calls the same halt() as the neighbouring FloatingPointError and GuardError handlers cannot by itself change a measured number or mix results. The gap is test coverage, not a wrong result. The reader's proposed fix (a _main test that monkeypatches a stats call to raise InputError and asserts exit 2 with the \"statistics input check failed\" reason) is sound.",
+            "checked": "Opened C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:1280-1352 (halt branches at 1317-1328, main exit at 1350-1351) and run.py:1180-1193 (parse_shuffle_ks, an unrelated ValueError catch). Opened harness\\test_harness.py:1-140 (Stats class, shape-check test at 103-109, cluster and guard tests) and 440-476 (_main helper at 447-457, refusal tests at 467-475). Opened harness\\chaos_stats.py:1-90 (InputError class at 9-10, raised at 55-56 and 82-83, auc and test_vs_chance). Grep for InputError across harness\\ showed only chaos_stats.py:9,56,83, run.py:1325, test_harness.py:104,106,108. Grep for \"except\" in run.py showed handlers at 190, 216, 243, 311, 991, 1187, 1325, 1335, 1338, 1342. Grep for \"except\" in harness\\chaos_*.py returned no matches. Did not create the scratch folder or run any Python: the claim is settled by reading, and no reproduction was needed for the refutation. No report file was written; the verdict is returned here. No processes were started."
+          }
+        },
+        {
+          "n": 2,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Finding is true as stated: no test in test_harness.py drives run.py into the cs.InputError branch. Under the severity rule it is Low, not Medium. (1) It cannot change a measured number: the branch only sets the reason text and halts, and the statistics functions it wraps are unit-tested (test_harness.py:103-109). (2) It breaks no stated guarantee: BRIEF.md's \"halt ... records the reason, and exits\" (BRIEF.md:153) and exit 2 (BRIEF.md:289, 336) are not contradicted. The brief's only explicit \"tested in test_harness.py\" claim (BRIEF.md:244) covers the CH4 alpha/N/k edit check, not this branch. (3) Even if the except clause were broken, a bad shape would fall to the BaseException handler (run.py:1338-1344), which records a crash and re-raises. The run still stops with a non-zero exit and no wrong result is written. The only harm is a less precise operator message (crash instead of halt with next_step). That is a test-coverage and hardening gap, not a wrong-result path.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:1290-1349 (phase dispatch, except clauses at 1317-1344). Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\test_harness.py:85-124 (Stats class, shape-check test at 103-109). Grep \"InputError\" in C:\\Fidelity\\experiments\\chaos-horizon\\harness: chaos_stats.py:9,56,83; run.py:1325; test_harness.py:104,106,108. Grep \"statistics input check failed\" in C:\\Fidelity\\experiments\\chaos-horizon: run.py:1326, plus council\\CL5-diff.md:23 (the finding itself), council\\pass12_diff.txt:358, council\\scratch-CL4\\harness\\run.py:1326. Grep of C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md for test/halt/InputError/exit 2: lines 153, 166, 203, 244, 289, 336-337 (the search output was paginated, so not every match was read). No processes started, no files written, no D: access, no transcripts opened."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "code",
+          "verdict": {
+            "refuted": false,
+            "severity_by_rule": "Low",
+            "reason": "The claim is true of the current code. run.py:1241-1246 is the refusal branch (\"no usable shuffle k set\"). A Grep for \"usable|shuffle_ks\" across C:\\Fidelity\\experiments\\chaos-horizon\\harness finds the message only at run.py:1243 and no test asserting it. test_harness.py sets shuffle_ks only to valid lists (lines 326, 362 [8,12,16,21], 587 [8,12], 805) and never to a non-list or empty value, so no test reaches the refusal. The proposed test is valid. Severity: the refusal sits behind controls_sealed (run.py:1235-1239), which already exits 2 when the record's hash differs from the ledger's sealed hash. So a bad stored k set is reachable only if the ledger was written from such a record. The missing test is therefore defense-in-depth gap, not a path that changes a measured number or loses results. The reader's Medium is higher than the severity rule supports; Low fits. I did not run a reproduction in a scratch copy.",
+            "checked": "run.py:1215-1260 (refusal branch at 1240-1246; controls_sealed gate at 1235-1239). Grep for \"usable|shuffle_ks\" over harness\\ (run.py 613-1314, backfill_ledger.py:22, backfill_ledger2.py:18, test_harness.py:326, 362, 587, 805, 841-846). Did not open results\\, any .jsonl, or harness unit_tests.log. No process started, no scratch copy made, no file written. No report .md written: the system rule forbids report files and the answer is returned in this StructuredOutput."
+          }
+        },
+        {
+          "n": 3,
+          "lens": "severity",
+          "verdict": {
+            "refuted": true,
+            "severity_by_rule": "Low",
+            "reason": "Assuming the finding is true (no test covers the refusal at run.py:1241-1246), the rule still gives Low. The refusal is a guard that runs before the lock and before any write (run.py:1227 makedirs is before it, but the guard itself only prints and calls sys.exit(2); nothing is written or locked on that path). It cannot change a measured number: the ladder never runs on that path. If the guard were absent, tuple(stored) on None or on a non-list would raise a loud error, not a silent wrong k set, and the k set is still read from the sealed record only when the sealed-record check (run.py:1235, 1240) has passed. The brief does not state a guarantee that this refusal path is tested: BRIEF.md:486 cites the reuse tests (test_harness.py:805 covers only the success path, k_set_reused with [8,12,16,20]), and BRIEF.md:482 cites the sealed-record refusal, which is tested elsewhere (CH4). Missing test coverage for a hardening guard is a Low item by the rule. Scope note: the brief's §7 \"Sealed records\" limit (edit of a record and its ledger row together is not caught) is a known scope limit and is not involved here. Minor unverified point: a bool is a subclass of int, so [True] would pass the isinstance check; that is hardening only and does not change the reasoning.",
+            "checked": "Read C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py:1200-1280 (argument checks, the reuse-path guard at 1240-1246, the success path at 1246-1248). Grep of C:\\Fidelity\\experiments\\chaos-horizon\\harness\\test_harness.py for usable|shuffle_ks|no passing controls|exit.*2: hits at lines 326, 362, 587, 805 (k_set_reused success path), 841-846 (parse_shuffle_ks), no test for the 1242-1244 refusal. Grep of C:\\Fidelity\\experiments\\chaos-horizon\\BRIEF.md for \"Sealed records|shuffle k set|k set\": lines 244, 294, 306, 350, 411, 478, 482, 486, 490 read as stated scope and guarantees. Grep of the whole chaos-horizon folder for usable|shuffle_ks was too large to read in full; I relied on the finding's own grep claim for test_harness.py. No processes started, nothing written."
+          }
+        }
+      ]
+    }
+  ]
+}

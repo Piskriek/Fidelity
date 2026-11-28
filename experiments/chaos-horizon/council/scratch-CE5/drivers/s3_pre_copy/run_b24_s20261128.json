@@ -1,0 +1,22 @@
+{
+  "first_started_utc": "2026-11-28T09:14:33Z",
+  "pid": 35800,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe C:/Fidelity/experiments/chaos-horizon/council/scratch-CE5/drivers/drv.py --phase all",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "code_sha256_at_start": "cab78e9ff832b98bfe272769ec51eddd6f376494b2c602910636615bb7c08ba8",
+  "process_started_utc": "2026-11-28T09:17:06Z",
+  "status": "done",
+  "phase": "ladder",
+  "updated_utc": "2026-11-28T09:17:34Z",
+  "next_k": 31,
+  "cliffs": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 1,
+    "C1_regrow": 1,
+    "C2_curriculum": 5
+  }
+}

@@ -1,0 +1,30 @@
+<!-- Recovered verbatim from the session record (hand-back message at transcript line 2618, 2026-11-28T08:40:27.715Z UTC). Reader launched at line 2553 as "Code council CC4: process safety, pass 3". Written by the lead session for council CH2 #1 (P9: reports on disk). -->
+
+CC4 process, file and sandbox review (pass 3). Read-only. I did not run run.py, touch git, or write any report file.
+
+Read: harness/run.py (all 692 lines), chaos_data.py, chaos_bayes.py, chaos_models.py, chaos_stats.py, SKILL.md laws P3/P5/P9 (grep only), and results/ (ls only). Also checked results/run_b24_s20261128.json: status "ok", phase "controls", no lock_*.json, no .tmp, no .pt present.
+
+Verified OK (no finding):
+- Paths: every write goes through path() (run.py:65), rooted at RESULTS = harness/../results (run.py:39), built from __file__ with abspath at import (run.py:29). Nothing writes to D:. No cwd dependence. sys.path.insert(0, HERE) (run.py:30) is the only path added under -I.
+- files_for (run.py:72-78): the pattern "{p}{T}.*" needs a literal '.' after the tag and "{p}{T}_*" needs '_'. So seed 2026112 cannot match 20261128, and no prefix matches another seed's files. Prefixes contain no glob metacharacters.
+- --fresh guard (run.py:277-280) runs after lock acquisition (run.py:659), so it cannot race another run of the same (b, seed).
+- Lock release in finally (run.py:684-688) and the 30 s grace for an empty lock (run.py:169) behave as the comments say, for the crash cases I traced.
+- Ladder resume: unfinished-rung rows are dropped by column 3 = k (run.py:477). Learner state is persisted only at rung end (run.py:611-612), so it matches the CSV. C2 warm start reloads the previous rung's checkpoint and halts if it is missing (run.py:515-522).
+- Memory: no concern for 1.5 GB free. Largest items are split_cache 16.8 MB (chaos_data.py:103), the 400k-draw gate pool (run.py:263) and the torch import. torch threads are pinned to 1 (run.py:357, 438). No background threads or child processes; the process exits cleanly.
+
+Findings:
+
+# | severity | file:line | finding | fix
+1 | Medium | run.py:164-176 (and finally at 686) | Stale-lock TOCTOU. Two starts that both see the same stale lock can both pass the check. The slower one's os.remove (176) deletes the lock the faster one just created (154), and both then run the same (b, seed). The finally at 686 also removes whatever lock file exists, including another process's. | Rename the stale lock to a unique name before removing it, or re-read the pid after the remove and act only if it is unchanged. In finally, delete the lock only if its pid is os.getpid().
+2 | Medium | run.py:664, 290-293, 344 | Crash durability. The data npz (and the .pt checkpoints at 105-109) are written without fsync. The gates JSON (fsynced, 344) can become durable while the npz is empty after power loss. --phase all then checks only os.path.exists (664) and skips prepare. Loading fails loudly, so it is not silent, but the run is then stuck. | fsync the npz and .pt tmp files before replace. Record the data file's size and sha256 in gates_ and check them in _passed.
+3 | Medium | run.py:638-642, 441-443, 662-666 | Provenance. A controls_ or gates_ file made by an older chaos_models.py or chaos_data.py passes _passed (only all_pass and offsets are checked), and the ladder then runs on it. The config_ record is written once and never compared. | Store a sha256 of harness/*.py and of the data file in gates_ and controls_, and compare on resume.
+4 | Low | run.py:172-174 | pid reuse. pid_alive returns True for any process that now holds the pid, so a dead lock can block a start (exit 3). This is a safe failure. | Store the process start time in the lock and compare it.
+5 | Low | run.py:141-146 | ctypes OpenProcess and CloseHandle use the default c_int restype, which can truncate a 64-bit handle. ERROR_ACCESS_DENIED also reads as "dead" (False), which would remove a live lock. | Set restype = c_void_p and argtypes; treat only ERROR_INVALID_PARAMETER as dead.
+6 | Low | run.py:156 and 154-157 | json.dump runs after O_EXCL create but outside the try (acquire_lock is called before try at 659). If it fails, an empty lock is left behind and only expires after 30 s. | Write to a tmp file and os.replace, or move the lock acquire into the try.
+7 | Low | run.py:682-683 | If run_state("crashed") itself raises (e.g., a corrupt record or disk error), it masks the original exception. The run record also stays "running" after a hard kill (no handler runs), so it shows a live status for a dead process. | Wrap the write in try/except and re-raise the original. Show "running" with a dead pid as stale when reading.
+8 | Low | run.py:278-285 | --fresh deletes DERIVED files (281-285) before the data is rebuilt (289). If the build then fails (quotas not reached), the old data file stays with no gates or controls. This is safe, since gates are required to proceed. | Build to a tmp path first, then delete the derived files.
+9 | Low | run.py:78 | files_for drops *.tmp, so crash leftovers (c1_seed_*.pt.tmp, data_*.npz.tmp, metrics_*.csv.tmp) are never cleaned. | Remove *.tmp for this tag in phase_prepare, but only while the lock is held.
+10 | Low | run.py:439, 616 | --max-minutes counts from the start of the ladder phase only, not the whole --phase all run. It is checked once per rung, and one rung can take several minutes (12 + 12 fits of 4000 steps). Overshoot is up to one rung. | Document this, or check inside the rung.
+11 | Low | run.py:203-209 | The provenance checks are plain asserts, which -O removes. The run command does not use -O, so this is only a note. | Use an explicit raise if the guard must survive -O.
+
+Not checked: test_harness.py, the probe_*.py scripts, unit_tests.log, the BRIEF files; actual lock behaviour under a live race (I traced the code only, I did not run it); the Windows AV or indexer interaction with replace_retry; whether run_b24_s20261128.json's "controls ok" (08:36Z) was produced by the current code (see finding 3); and the content of SKILL.md beyond the three laws (grep only).

@@ -1,0 +1,13 @@
+2026-11-28T09:03:31Z  C:\MarbleGp\tools\python312\python.exe run.py --phase controls --shuffle-k=16  (flags: -I=1 -B=1)
+2026-11-28T09:03:31Z  controls removed 1 derived files: controls_b24_s20261128.json
+2026-11-28T09:03:46Z  C:\MarbleGp\tools\python312\python.exe run.py --phase controls --shuffle-k 4,34  (flags: -I=1 -B=1)
+2026-11-28T09:03:46Z  controls removed 1 derived files: controls_b24_s20261128.json
+2026-11-28T09:04:02Z  C:\MarbleGp\tools\python312\python.exe run.py --phase controls --shuffle-k 35  (flags: -I=1 -B=1)
+2026-11-28T09:04:02Z  controls removed 1 derived files: controls_b24_s20261128.json
+2026-11-28T09:04:29Z  C:\MarbleGp\tools\python312\python.exe run.py --phase controls --shuffle-k 16,16  (flags: -I=1 -B=1)
+2026-11-28T09:04:52Z  C:\MarbleGp\tools\python312\python.exe run.py --phase controls --shuffle-k 4,34  (flags: -I=1 -B=1)
+2026-11-28T09:04:52Z  controls removed 1 derived files: controls_b24_s20261128.json
+2026-11-28T09:05:11Z  C:\MarbleGp\tools\python312\python.exe run.py --phase controls --shuffle-k 4,34  (flags: -I=1 -B=1)
+2026-11-28T09:05:11Z  controls removed 1 derived files: controls_b24_s20261128.json
+2026-11-28T09:05:29Z  C:\MarbleGp\tools\python312\python.exe run.py --phase controls --shuffle-k 35  (flags: -I=1 -B=1)
+2026-11-28T09:05:29Z  controls removed 1 derived files: controls_b24_s20261128.json

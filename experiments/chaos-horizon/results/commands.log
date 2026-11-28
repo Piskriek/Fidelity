@@ -1,0 +1,53 @@
+2026-11-28T07:30:46Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare
+2026-11-28T07:31:11Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase controls
+2026-11-28T07:48:17Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase controls
+2026-11-28T07:54:31Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase controls
+2026-11-28T08:0xZ  (logged afterwards) probes run by the director, outputs in results/: probe_shuffle_null.py -> shuffle_null_b24.json; probe_shuffle_null2.py -> shuffle_null2_b24.json; probe_shuffle_mechanism.py -> shuffle_mechanism_b24.json; scratchpad probe_determinism.py -> determinism_probe.log
+2026-11-28T08:09:35Z  code-council pass 1 fixes applied; pre-fix records moved to results/pre_fix_1/
+2026-11-28T08:09:36Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T08:09:52Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase controls  (flags: -I=1 -B=1)
+2026-11-28T08:33:34Z  C:\MarbleGp\tools\python312\python.exe -I -B C:\Fidelity\experiments\chaos-horizon\harness\test_harness.py -v  (unit tests after code-council pass 2 fixes)
+2026-11-28T08:34:17Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T08:34:17Z  prepare removed 3 files derived from earlier data: controls_b24_s20261128.json, controls_b24_s20261128.log, gates_b24_s20261128.json
+2026-11-28T08:34:47Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T08:35:03Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase controls  (flags: -I=1 -B=1)
+2026-11-28T08:50:10Z  C:\MarbleGp\tools\python312\python.exe -I -B C:\Fidelity\experiments\chaos-horizon\harness\test_harness.py -v  (unit tests after code-council pass 3 fixes)
+2026-11-28T08:50:37Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T08:50:38Z  prepare removed 3 derived files: controls_b24_s20261128.json, controls_b24_s20261128.log, gates_b24_s20261128.json
+2026-11-28T08:50:53Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase controls  (flags: -I=1 -B=1)
+2026-11-28T09:07:11Z  correction (appended, not edited): the entry above timed "2026-11-28T08:0xZ" covers probes whose result files were written at 07:42Z (shuffle_null), 07:47Z (shuffle_null2), 07:54Z (determinism_probe, script now in harness/probe_determinism.py) and 08:03Z (shuffle_mechanism); file modification times
+2026-11-28T09:10:06Z  C:\MarbleGp\tools\python312\python.exe -I -B C:\Fidelity\experiments\chaos-horizon\harness\backfill_ledger.py ; C:\MarbleGp\tools\python312\python.exe -I -B C:\Fidelity\experiments\chaos-horizon\harness\test_harness.py -v  (code-council pass 4 fixes)
+2026-11-28T09:10:30Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T09:10:30Z  prepare archived 3 files to archive_20261128T091030Z_prepare: controls_b24_s20261128.json, controls_b24_s20261128.log, gates_b24_s20261128.json
+2026-11-28T09:10:42Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase controls  (flags: -I=1 -B=1)
+2026-11-28T09:26:51Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T09:26:51Z  prepare archiving 2 files to archive_20261128T092651148895Z_prepare_p16676: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T09:27:02Z  unit tests after code-council pass 5 fixes: see harness\unit_tests.log
+2026-11-28T09:37:03Z  note (appended): the 09:10:42Z controls line above is the pass-4 code, which took the lock and logged before checking for a k set; it then refused (exit 2) and changed nothing. Current code checks before the lock. The backfill scripts harnessackfill_ledger.py (09:1xZ) and harnessackfill_ledger2.py (09:2xZ) were run by the director and are not logged above.
+2026-11-28T09:39:15Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T09:39:15Z  prepare archiving 2 files to archive_20261128T093915307847Z_prepare_p4444: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T09:39:29Z  unit tests after code-council pass 6 fixes: see harness\unit_tests.log
+2026-11-28T09:54:47Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T09:54:47Z  prepare archiving 2 files to archive_20261128T095447466736Z_prepare_p35520: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T09:55:04Z  unit tests after code-council pass 7 fixes: see harness\unit_tests.log
+2026-11-28T10:00:27Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T10:00:27Z  prepare archiving 2 files to archive_20261128T100027899900Z_prepare_p14272: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T10:00:43Z  unit tests after the peak_mb docstring (pass-7 record check): see harness\unit_tests.log; code hash 8520831d6ada65641cc7d65ab3e6ae737fe9833697a2e7c8ff21acaba8cb981b
+2026-11-28T10:27:26Z  correction (appended, council CH1 #9): the 09:37:03Z note above shows 'harness' followed by two backspace characters; it means harness\backfill_ledger.py and harness\backfill_ledger2.py (a shell turned the backslash-b into a backspace)
+2026-11-28T10:29:10Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T10:29:10Z  prepare archiving 2 files to archive_20261128T102910258392Z_prepare_p13372: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T10:29:26Z  unit tests after code-council pass 8 fixes: see harness\unit_tests.log; code hash 1bd6693cb21147dafe28c008c84d0e587496dada411c927962f895bc8152a894
+2026-11-28T11:08:52Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T11:08:52Z  prepare archiving 2 files to archive_20261128T110852841638Z_prepare_p36544: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T11:09:08Z  unit tests after code-council pass 9 fixes: see harness\unit_tests.log; code hash 021be9850facba06e642fd35b04b1767b599a1be8d302aed55b91a662d14b2cc
+2026-11-28T11:09:08Z  C:\MarbleGp\tools\python312\python.exe -I -B C:\Fidelity\experiments\chaos-horizon\harness\probe_shuffle_sweep.py  (council CI1 #1: logistic sweep rerun on code 021be9850fac; console results\shuffle_sweep_console_20261128T110908Z.log)
+2026-11-28T11:37:58Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T11:37:58Z  prepare archiving 2 files to archive_20261128T113758591241Z_prepare_p12732: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T11:38:13Z  unit tests after code-council pass 10 fixes: see harness\unit_tests.log; code hash 0d387559d05ad3d303405ad8eb4b401c294b338c382ee64d67c1c4e507499c8e
+2026-11-28T11:41:10Z  unit tests after adding the data-hash reuse test (test file only; code hash unchanged 0d387559d05ad3d303405ad8eb4b401c294b338c382ee64d67c1c4e507499c8e)
+2026-11-28T11:46:06Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T11:46:06Z  prepare archiving 2 files to archive_20261128T114606309993Z_prepare_p34072: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T11:46:20Z  unit tests after code-council pass 10 fixes (second round, CJ4 attack findings): see harness\unit_tests.log; code hash fbb253f8175c291111442134812d00491d36eb543ba3bb649816d88a8be0c080
+2026-11-28T12:38:41Z  C:\MarbleGp\tools\python312\python.exe C:\Fidelity\experiments\chaos-horizon\harness\run.py --phase prepare  (flags: -I=1 -B=1)
+2026-11-28T12:38:41Z  prepare archiving 2 files to archive_20261128T123841711878Z_prepare_p31396: data_b24_s20261128.npz, gates_b24_s20261128.json
+2026-11-28T12:38:55Z  unit tests after code-council pass 11 fixes: see harness\unit_tests.log; code hash 95257243e36843bd18a0065d7d36a52921930a1b44843a21df4a053ee427f9c3

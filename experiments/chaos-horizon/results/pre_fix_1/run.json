@@ -1,0 +1,35 @@
+{
+  "pid": 38600,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py --phase controls",
+  "status": "ok",
+  "phase": "controls",
+  "updated_utc": "2026-11-28T07:56:34Z",
+  "started_utc": "2026-11-28T07:30:46Z",
+  "reason": "a negative control left the 3 SE band",
+  "detail": [
+    {
+      "control": "shuffle",
+      "learner": "A2_logistic",
+      "k": 1,
+      "acc": 0.60983,
+      "z": 38.76,
+      "ok": false
+    },
+    {
+      "control": "shuffle",
+      "learner": "C2_curriculum",
+      "k": 1,
+      "acc": 0.68588,
+      "z": 65.6,
+      "ok": false
+    },
+    {
+      "control": "shuffle",
+      "learner": "C1_regrow",
+      "k": 1,
+      "acc": 0.69748,
+      "z": 69.69,
+      "ok": false
+    }
+  ]
+}

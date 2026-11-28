@@ -1,0 +1,22 @@
+{
+  "first_started_utc": "2026-11-28T12:42:54Z",
+  "pid": 26260,
+  "command": "C:\\MarbleGp\\tools\\python312\\python.exe run.py --phase all --shuffle-k 8,12,16,20",
+  "flags": {
+    "isolated": 1,
+    "dont_write_bytecode": 1
+  },
+  "code_sha256_at_start": "95257243e36843bd18a0065d7d36a52921930a1b44843a21df4a053ee427f9c3",
+  "process_started_utc": "2026-11-28T12:43:30Z",
+  "status": "done",
+  "phase": "ladder",
+  "updated_utc": "2026-11-28T12:44:16Z",
+  "next_k": 31,
+  "cliffs": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 1,
+    "C1_regrow": 1,
+    "C2_curriculum": 5
+  }
+}
