@@ -1,0 +1,40 @@
+{
+  "schema": "fidelity-council-round-v1",
+  "date": "2026-11-29",
+  "slug": "jupiter-cl4-v2-pass1-set-a",
+  "target": "Referee-only Lens Set A audit of the frozen Jupiter CL4 V2 patch bundle at 8b97b127ce839eec6ec1dc09bdde22a1730f5249 against pinned source 9411d34fb03633f402d756bf81927399bbfa2532 and prior Pass #2 07354315de58d21c7ee0724588d2d4415342834d. Preserve real controls, ladder, Claude and Janus gates.",
+  "created_at": "2026-11-29T13:03:00Z",
+  "execution_context": "All five lenses were authored in this single Agent Mode context; they are not independent readers, agents, or a P10-qualified council.",
+  "voices": [
+    {
+      "id": "A1",
+      "side": "builder",
+      "lens": "Claim strength & evidence",
+      "report": "A1-claim-strength-evidence.md"
+    },
+    {
+      "id": "A2",
+      "side": "builder",
+      "lens": "End-to-end state and data-flow trace",
+      "report": "A2-end-to-end-state-data-flow.md"
+    },
+    {
+      "id": "A3",
+      "side": "builder",
+      "lens": "Cross-file constants and rule consistency",
+      "report": "A3-cross-file-rule-consistency.md"
+    },
+    {
+      "id": "A4",
+      "side": "opposer",
+      "lens": "Context and sandbox leak scan",
+      "report": "A4-context-sandbox-boundary.md"
+    },
+    {
+      "id": "A5",
+      "side": "opposer",
+      "lens": "Orchestrator and role-boundary duties",
+      "report": "A5-orchestrator-role-boundary.md"
+    }
+  ]
+}
