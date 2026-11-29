@@ -428,6 +428,106 @@ class LiveHashEnforcement(PlutoCase):                                           
         self.assertEqual(os.listdir(self.vault), [])
 
 
+class CreateLiveResetBypass(PlutoCase):                                                 # delete-then-create
+    def assert_create_refused(self, pattern: str) -> dict:
+        """``create_live`` must refuse, log one row, write no bytes, and leave the prior history untouched."""
+        history = self.rows()
+        with self.assertRaisesRegex(ArchiveError, pattern):
+            create_live(self.live, b"EVIL", self.ledger, 1, {"k": "v"})
+        self.assertFalse(os.path.lexists(self.live))                 # no EVIL bytes were published
+        self.assertEqual(sorted(os.listdir(self.dir)), ["ledger.jsonl", "vault"])   # and no orphan .tmp
+        rows = self.rows()
+        self.assertEqual(rows[:-1], history)                         # history intact, one row appended
+        last = rows[-1]
+        self.assertEqual(last["event_type"], "verification_failed")
+        self.assertEqual(last["payload"]["stage"], "create")
+        self.assertEqual(last["payload"]["new_sha256"], sha(b"EVIL"))
+        self.assertNotIn("archive_event_hash", last["payload"])     # a refusal never aborts a pending archive
+        return last
+
+    def test_delete_then_create_cannot_reset_history(self) -> None:
+        create_live(self.live, b"v1", self.ledger, 0, {"k": "v"})
+        archive_and_replace(self.live, b"v2", self.ledger, 1, {"k": "v"}, archive_dir=self.vault)
+        vault = sorted(os.listdir(self.vault))
+        os.remove(self.live)                                         # deleted outside Pluto
+        for attempt in range(2):
+            with self.subTest(attempt=attempt):
+                last = self.assert_create_refused("already committed a version")
+                self.assertEqual(last["payload"]["expected_sha256"], sha(b"v2"))
+        self.assertEqual(sorted(os.listdir(self.vault)), vault)
+        self.put_live(b"v2")                                         # the committed version is still v2
+        self.assertEqual(pa.verify_live(self.live, self.ledger).sha256, sha(b"v2"))
+        self.put_live(b"EVIL")
+        with self.assertRaisesRegex(ArchiveError, "does not match the last committed"):
+            pa.verify_live(self.live, self.ledger)
+
+    def test_other_spellings_of_a_tracked_path_are_refused(self) -> None:
+        create_live(self.live, b"v1", self.ledger, 0, {"k": "v"})
+        os.remove(self.live)
+        spellings = [os.path.join(self.vault, "..", "golf.saturn.json")]
+        if os.name == "nt":
+            spellings.append(self.live.swapcase())
+        for spelling in spellings:
+            with self.subTest(spelling=spelling):
+                with self.assertRaisesRegex(ArchiveError, "already committed a version"):
+                    create_live(spelling, b"EVIL", self.ledger, 1, {"k": "v"})
+                self.assertEqual(sorted(os.listdir(self.dir)), ["ledger.jsonl", "vault"])
+
+    def test_create_refuses_a_pending_unfinalized_archive(self) -> None:
+        create_live(self.live, b"v1", self.ledger, 0, {"k": "v"})
+        with mock.patch.object(pa, "replace_retry", side_effect=KeyboardInterrupt):   # crash mid-replace
+            with self.assertRaises(KeyboardInterrupt):
+                archive_and_replace(self.live, b"v2", self.ledger, 1, {"k": "v"}, archive_dir=self.vault)
+        pending_hash = self.rows()[-1]["event_hash"]
+        os.remove(self.live)
+        last = self.assert_create_refused("never finalized")
+        self.assertEqual(last["payload"]["unfinalized_archive_event_hash"], pending_hash)
+        self.assertEqual(last["payload"]["expected_sha256"], sha(b"v1"))
+        self.put_live(b"v1")                                         # the refusal did not finalize it
+        with self.assertRaisesRegex(ArchiveError, "never finalized"):
+            pa.verify_live(self.live, self.ledger)
+
+    def test_create_refuses_a_path_with_a_defect(self) -> None:
+        create_live(self.live, b"v1", self.ledger, 0, {"k": "v"})
+        append_event(self.ledger, "cartridge_evolved", {"live_path": pa.canonical_live_path(self.live),
+                                                        "new_sha256": sha(b"forged")}, long_count=1)
+        os.remove(self.live)
+        self.assert_create_refused("inconsistent")
+
+    def test_create_refuses_while_any_history_has_no_live_path(self) -> None:
+        append_event(self.ledger, "cartridge_created", {"new_sha256": sha(b"x")}, long_count=0)
+        self.assert_create_refused("inconsistent")
+
+    def test_second_cartridge_created_row_fails_closed(self) -> None:
+        create_live(self.live, b"v1", self.ledger, 0, {"k": "v"})
+        spellings = [pa.canonical_live_path(self.live)]
+        if os.name == "nt":
+            spellings.append(spellings[0].swapcase())
+        genuine = self.read(self.ledger)
+        for i, spelling in enumerate(spellings):
+            with self.subTest(spelling=spelling):
+                ledger = self.path(f"forged-{i}.jsonl")              # a copy of the genuine chain per case
+                with open(ledger, "wb") as fh:
+                    fh.write(genuine)
+                append_event(ledger, "cartridge_created", {"live_path": spelling, "new_sha256": sha(b"EVIL"),
+                                                           "new_size": 4, "meta": {"k": "v"}}, long_count=0)
+                self.put_live(b"EVIL")                               # matches the forged re-creation
+                with self.assertRaisesRegex(ArchiveError, "inconsistent.*second cartridge_created"):
+                    pa.verify_live(self.live, ledger)
+                with self.assertRaisesRegex(ArchiveError, "inconsistent"):
+                    archive_and_replace(self.live, b"v3", ledger, 1, {"k": "v"}, archive_dir=self.vault)
+                self.assertEqual(self.read(self.live), b"EVIL")      # refused before anything was modified
+                self.assertEqual(os.listdir(self.vault), [])
+                os.remove(self.live)
+                with self.assertRaisesRegex(ArchiveError, "inconsistent"):
+                    create_live(self.live, b"EVIL", ledger, 1, {"k": "v"})
+                self.assertFalse(os.path.lexists(self.live))
+                kinds = [json.loads(line)["event_type"] for line in self.read(ledger).split(b"\n")[:-1]]
+                self.assertEqual(kinds, ["cartridge_created", "cartridge_created", "verification_failed",
+                                         "verification_failed"])
+                os.remove(ledger)
+
+
 class BoundsAndCleanup(PlutoCase):
     def test_huge_long_count_is_refused_before_touching_disk(self) -> None:          # L1
         self.put_live(b"old")

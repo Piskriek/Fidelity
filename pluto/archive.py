@@ -17,15 +17,20 @@ Any failure after the chain verified appends a ``verification_failed`` row befor
 refused or interrupted operation is itself on the record. A crash between steps leaves a state the ledger and
 archive can diagnose (an archive without a transition, or a live hash that does not match the last transition);
 in no step are the prior bytes lost. The live file's directory is trusted: only the final path component is
-guarded against symlinks.
+guarded against symlinks. Known limit: history is keyed by path, not by file identity (no inode / file-ID
+check), so hard-link aliases inside the trusted directory are tracked as separate live paths, one per path key.
 
-Cross-version enforcement: while the chain verifies, the ledger history of every live path is replayed (keyed by
-``canonical_live_path``, compared case-insensitively where the OS is). A tracked path's live bytes must hash to its
-latest committed ``new_sha256`` (from ``cartridge_created`` or a paired transition), or ``archive_and_replace``
+Cross-version enforcement: while the chain verifies, the ledger history of every live path is replayed, keyed by
+``canonical_live_path`` after ``os.path.normcase``: case-insensitive on Windows, case-sensitive on POSIX
+(including macOS, even on a case-insensitive APFS volume). A tracked path's live bytes must hash to its latest
+committed ``new_sha256`` (from its one ``cartridge_created`` or a paired transition), or ``archive_and_replace``
 refuses and records ``verification_failed`` with the expected and observed hashes. An ``archive_created`` with
 neither its transition nor a linked ``verification_failed`` after it (a crash mid-replace) is *unfinalized*, and
-fails closed until resolved by hand. ``verify_live`` runs the same check read-only. This catches any edit outside
-Pluto, including fields the Saturn ``core_checksum`` does not cover (``pointers``, ``state_vector``).
+fails closed until resolved by hand. A second ``cartridge_created`` for a path that already has a committed
+version is an inconsistent history and fails closed (it never resets the committed hash); ``create_live`` refuses
+any path with ledger history, so deleting a live file outside Pluto cannot reset it either. ``verify_live`` runs
+the same check read-only. This catches any edit outside Pluto, including fields the Saturn ``core_checksum`` does
+not cover (``pointers``, ``state_vector``).
 """
 from __future__ import annotations
 
@@ -140,7 +145,11 @@ class _LiveTracker:
         if state.pending is not None and event != "archive_created" and event not in TRANSITION_EVENTS:
             raise ArchiveError(f"{event} while archive_created seq {state.pending['seq']} is unfinalized")
         if event == "cartridge_created":
-            _commit(state, row, require_sha256_hex(payload.get("new_sha256"), "new_sha256"))
+            new = require_sha256_hex(payload.get("new_sha256"), "new_sha256")
+            if state.committed_sha256 is not None:   # a re-creation would silently reset the committed hash
+                raise ArchiveError(f"second cartridge_created for a path already committed at seq "
+                                   f"{state.committed_seq} ({state.committed_event_type})")
+            _commit(state, row, new)
         elif event == "archive_created":
             prior = require_sha256_hex(payload.get("prior_sha256"), "prior_sha256")
             require_sha256_hex(payload.get("pending_new_sha256"), "pending_new_sha256")
@@ -192,6 +201,28 @@ def _check_live_state(tracker: _LiveTracker, live: str, observed: str, context: 
         raise ArchiveError(f"live file SHA-256 {observed} does not match the last committed {state.committed_sha256}"
                            f" (ledger seq {state.committed_seq}): it was changed outside Pluto")
     return state
+
+
+def _check_untracked_for_create(tracker: _LiveTracker, live: str, context: dict[str, Any]) -> None:
+    """Fail closed unless ``live`` has no ledger history at all: a delete-then-create must never reset it."""
+    if tracker.defect is not None:
+        raise ArchiveError(f"ledger history is inconsistent: {tracker.defect}")
+    state = tracker.states.get(_live_key(live))
+    if state is None:
+        return
+    if state.defect is not None:
+        raise ArchiveError(f"ledger history of {live} is inconsistent: {state.defect}")
+    if state.pending is not None:
+        pending = state.pending
+        context["expected_sha256"] = pending["payload"]["prior_sha256"]
+        context["unfinalized_archive_event_hash"] = pending["event_hash"]
+        raise ArchiveError(f"archive_created seq {pending['seq']} for {live} was never finalized (interrupted "
+                           "replace): refusing to create until the live file and vault are reconciled by hand")
+    if state.committed_sha256 is not None:
+        context["expected_sha256"] = state.committed_sha256
+        raise ArchiveError(f"refusing to create {live}: the ledger already committed a version of it (seq "
+                           f"{state.committed_seq}, SHA-256 {state.committed_sha256}); restore those bytes "
+                           "and use archive_and_replace")
 
 
 def verify_live(live_path: str | os.PathLike[str], ledger_path: str | os.PathLike[str], *,
@@ -348,14 +379,18 @@ def create_live(live_path: str | os.PathLike[str], new_bytes: bytes, ledger: str
     """Publish the first version of a live file and record ``cartridge_created``; refuse if the path exists.
 
     The new file appears atomically through a hard link from an fsynced temp file (``os.link`` fails rather than
-    replace an existing path), so an existing file is never overwritten here.
+    replace an existing path), so an existing file is never overwritten here. A path the ledger already has
+    history for (a committed version, an unfinalized archive, or an inconsistent history) is refused even when
+    the file is absent, so deleting a live file outside Pluto cannot reset its committed hash; the refusal is
+    recorded as ``verification_failed`` before any temp or live file is written.
     """
     data = _check_inputs(new_bytes, long_count, isnad_or_meta)
     if validate_new is not None:
         validate_new(data)
     live = canonical_live_path(live_path)
     new_sha = sha256_hex(data)
-    with open_ledger(ledger, lock_timeout=lock_timeout) as writer:
+    tracker = _LiveTracker()
+    with open_ledger(ledger, lock_timeout=lock_timeout, visit=tracker) as writer:
         context: dict[str, Any] = {"live_path": live, "new_sha256": new_sha}
         tmp: str | None = None
         try:
@@ -363,6 +398,7 @@ def create_live(live_path: str | os.PathLike[str], new_bytes: bytes, ledger: str
                 if long_count < writer.head.long_count:
                     raise ArchiveError(f"long_count {long_count} regresses below the ledger head's "
                                        f"{writer.head.long_count}")
+                _check_untracked_for_create(tracker, live, context)
                 if os.path.lexists(live):
                     raise ArchiveError(f"refusing to create {live}: it already exists (use archive_and_replace)")
                 tmp = write_temp_sibling(live, data)
