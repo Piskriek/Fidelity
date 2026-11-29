@@ -384,19 +384,112 @@ class Handoff(RoundTripCase):
                 if verdict == "HONEST_NULL":
                     self.assertEqual(out.report["kintsugi"]["core_checksum_unchanged"], True)
 
-    def test_prompt_drift_is_refused(self) -> None:
-        prep = self.prep()
-        export_bundle(prep, ka_for_handoff(), run_id="hand-drift")
+    def tamper_manifest(self, prep: gm.Prepared, edit: Any) -> dict[str, Any]:
+        """Rewrite the exported manifest through ``edit(manifest)``; returns the original for restoring."""
         manifest_path = os.path.join(prep.ws.root, gm.BUNDLE_JSON)
-        manifest = read_json(manifest_path)
-        manifest["prompt_sha256"] = "0" * 64
+        original = read_json(manifest_path)
+        manifest = json.loads(json.dumps(original))
+        edit(manifest)
+        self.write_manifest(prep, manifest)
+        return original
+
+    def write_manifest(self, prep: gm.Prepared, manifest: Mapping[str, Any]) -> None:
+        manifest_path = os.path.join(prep.ws.root, gm.BUNDLE_JSON)
         os.unlink(manifest_path)
         with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(manifest, fh)
-        out = consume_response(self.target, self.out, self.reply_file("r.txt", block(GOOD_TS)),
+
+    def assert_nothing_run(self, prep: gm.Prepared) -> None:
+        """A refused consume logs no model run, writes no report/response and leaves the cartridge untouched."""
+        self.assertEqual(self.events(), ["cartridge_created"])                   # no honest_null, no telemetry
+        self.assertEqual(os.listdir(prep.ws.reports), [])
+        self.assertEqual(os.listdir(prep.ws.responses), [])
+        log = read_verified_cartridge(prep.ws.cartridge).cartridge["commentary_log"]
+        self.assertNotIn("kintsugi_regression", [e["type"] for e in log])
+
+    def test_prompt_drift_is_refused_before_expand(self) -> None:          # Phase 2B referee Low #1
+        prep = self.prep()
+        export_bundle(prep, ka_for_handoff(), run_id="hand-drift")
+        original = self.tamper_manifest(prep, lambda m: m.update(prompt_sha256="0" * 64))
+        reply = self.reply_file("r.txt", block(LOST_API_TS))                     # would be HONEST_NULL if run
+        with self.assertRaisesRegex(BenchError, "prompt drift.*nothing was run"):
+            consume_response(self.target, self.out, reply, gate_factory=self.factory)
+        self.assert_nothing_run(prep)
+        self.assertEqual(self.gate.calls, ["typecheck", "run_tests"] * 2)        # only the two control gates ran
+        self.write_manifest(prep, original)                                      # the run id was not consumed
+        out = consume_response(self.target, self.out, self.reply_file("ok.txt", block(GOOD_TS)),
                                gate_factory=self.factory)
-        self.assertEqual((out.result.status, out.result.stage), ("HONEST_NULL", "worker"))
-        self.assertIn("prompt drift", out.result.failures[0])
+        self.assertEqual((out.result.status, out.report["run_id"]), ("PASS", "hand-drift"))
+
+    def test_run_id_path_traversal_is_refused(self) -> None:                 # Phase 2B referee Low #2
+        prep = self.prep()
+        export_bundle(prep, ka_for_handoff(), run_id="hand-ok")
+        for bad in ("../../ESCAPED", "..", ".", "a/b", "a\\b", "C:x", "", "x" * 129, "résumé", 7, None):
+            with self.subTest(run_id=bad):
+                self.tamper_manifest(prep, lambda m: m.update(run_id=bad))
+                with self.assertRaisesRegex(BenchError, "run_id"):
+                    consume_response(self.target, self.out, self.reply_file("r.txt", block(GOOD_TS)),
+                                     gate_factory=self.factory)
+                self.assert_nothing_run(prep)
+        escaped = os.path.normpath(os.path.join(prep.ws.reports, "..", "..", "ESCAPED"))
+        for ext in (".json", ".txt"):
+            self.assertFalse(os.path.lexists(escaped + ext))
+        with self.assertRaisesRegex(BenchError, "run_id"):
+            run_expand(prep, FixtureWorker(block(GOOD_TS)), ka_for_ollama(), run_id="../../ESCAPED")
+        with self.assertRaisesRegex(BenchError, "run_id"):
+            export_bundle(self.prep(self.path("bench2")), ka_for_handoff(), run_id="../x")
+        for ok in ("gm27-handoff-20261129T190704Z", "a", "x" * 128, "v1.2_rc-3"):
+            self.assertEqual(gm.check_run_id(ok), ok)
+
+    def test_tampered_manifest_ka_is_refused(self) -> None:                  # Phase 2B referee Low #3
+        prep = self.prep()
+        export_bundle(prep, ka_for_handoff(), run_id="hand-ka")
+        tampers = {
+            "max_cost raised": lambda ka: ka.update(max_cost=2.0),
+            "max_cost int not float": lambda ka: ka.update(max_cost=1),
+            "max_tokens above window": lambda ka: ka.update(max_tokens=ka["max_tokens"] + 1),
+            "timeout_s stretched": lambda ka: ka.update(timeout_s=86_400.0),
+            "unexpected key": lambda ka: ka.update(lock_timeout=5),
+            "missing key": lambda ka: ka.pop("max_cost"),
+            "bool window": lambda ka: ka.update(context_window_tokens=True, max_tokens=True),
+            "string window": lambda ka: ka.update(context_window_tokens="1048576"),
+        }
+        for name, edit in tampers.items():
+            with self.subTest(tamper=name):
+                self.tamper_manifest(prep, lambda m, edit=edit: edit(m["ka"]))
+                with self.assertRaisesRegex(BenchError, "manifest ka"):      # BenchError, never a bare TypeError
+                    consume_response(self.target, self.out, self.reply_file("r.txt", block(GOOD_TS)),
+                                     gate_factory=self.factory)
+                self.assert_nothing_run(prep)
+        self.tamper_manifest(prep, lambda m: m.update(ka=[1, 2]))
+        with self.assertRaisesRegex(BenchError, "manifest ka"):
+            consume_response(self.target, self.out, self.reply_file("r.txt", block(GOOD_TS)),
+                             gate_factory=self.factory)
+        with self.assertRaisesRegex(BenchError, "manifest ka"):                  # export refuses a non-handoff Ka
+            export_bundle(self.prep(self.path("bench2")), ka_for_ollama(), run_id="hand-ollama-ka")
+        self.assertEqual(gm.handoff_ka_from_json(gm._ka_json(ka_for_handoff(200_000, 8192))),
+                         ka_for_handoff(200_000, 8192))
+
+    def test_invariant_breakdown_separates_module_from_structural(self) -> None:   # Phase 2B referee Low #4
+        prep = self.prep()
+        classes = [gm.invariant_class(inv, self.target) for inv in prep.reduced.cartridge["core_invariants"]]
+        self.assertEqual((classes.count("module"), classes.count("structural")), (3, 2))
+        out = run_expand(prep, FixtureWorker(block(GOOD_TS)), ka_for_ollama(), run_id="fx-breakdown")
+        self.assertEqual(out.report["invariant_breakdown"],
+                         {"module": {"passed": 3, "total": 3}, "structural": {"passed": 2, "total": 2}})
+        self.assertEqual(read_json(out.report_path)["invariant_breakdown"], out.report["invariant_breakdown"])
+        line = next(ln for ln in gm._summary_lines(out) if "invariant checks" in ln)
+        self.assertIn("3/3 module invariants + 2/2 structural", line)
+        self.assertNotIn("5/5", line)                                            # never one undifferentiated count
+        lost = run_expand(prep, FixtureWorker(block(LOST_API_TS)), ka_for_ollama(), run_id="fx-breakdown-lost")
+        self.assertEqual(lost.report["invariant_breakdown"],
+                         {"module": {"passed": 2, "total": 3}, "structural": {"passed": 2, "total": 2}})
+        self.assertEqual(gm.invariant_class("no separator", self.target), "unmapped")
+        self.assertEqual(gm.invariant_class("src/other.ts :: export const X", self.target), "unmapped")
+        mixed = gm.invariant_breakdown([{"kind": "invariant", "name": "invariant:elsewhere :: x", "passed": False},
+                                        {"kind": "fravashi", "name": "purity", "passed": True}], self.target)
+        self.assertEqual(mixed["unmapped"], {"passed": 0, "total": 1})
+        self.assertEqual(mixed["module"]["total"] + mixed["structural"]["total"], 0)
 
     def test_ma_preflight_refuses_a_cramped_window(self) -> None:
         prep = self.prep()

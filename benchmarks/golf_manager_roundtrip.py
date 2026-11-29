@@ -31,7 +31,9 @@ pre-registered path in Mars, type-checked (tsc does not execute code), bundled (
 then executed by ``node`` *only* if ``output_set`` and ``purity`` pass, in-process under Node's permission model
 (no child processes, no worker threads, no file writes, file reads limited to the gate's scratch tree), with a
 scrubbed environment (no inherited secrets or ``NODE_OPTIONS``) and a timeout. The lexical purity check is a
-functional contract, not a security boundary; Node's permission model does not restrict the network.
+functional contract, not a security boundary. Node's permission model is not a hostile-code sandbox either: on
+Node 22 (``--permission``/``--experimental-permission``) it does not restrict network access at all, and there is no
+``--allow-net`` flag to pass, so none is.
 """
 from __future__ import annotations
 
@@ -72,7 +74,7 @@ __all__ = [
     "BenchTarget", "gm27_travel", "Workspace", "GateStep", "Gate", "NodeToolchain", "discover_toolchain", "NodeGate",
     "WorkerReply", "Worker", "FixtureWorker", "OllamaWorker", "HandoffWorker", "probe_ollama", "pick_model",
     "compose_worker_prompt", "parse_file_blocks", "purity_violations", "build_field", "ka_for_ollama",
-    "ka_for_handoff", "Prepared", "RunOutcome", "prepare", "run_expand", "export_bundle", "consume_response", "main",
+    "ka_for_handoff", "handoff_ka_from_json", "check_run_id", "invariant_class", "invariant_breakdown", "Prepared", "RunOutcome", "prepare", "run_expand", "export_bundle", "consume_response", "main",
 ]
 
 DEFAULT_GM_REPO: Final = r"F:\Repos\GolfManager2027"
@@ -367,6 +369,7 @@ class NodeGate:
                                                "--log-level=warning"], scratch)
             if code != 0:
                 return GateStep(False, f"esbuild exit {code}: {out.strip()[:300]}", out)
+            # fs/child-process/worker limits only: Node 22 has no --allow-net, so the network is NOT restricted.
             perm = "--permission" if self.toolchain.node_major >= 23 else "--experimental-permission"
             cmd = [self.toolchain.node, perm, f"--allow-fs-read={os.path.join(scratch, '*')}"]
             if self.target.preload:
@@ -437,6 +440,34 @@ def _sig_key(text: str) -> tuple[str, str, bool] | None:
 def _api_keys(rel: str, text: str) -> set[tuple[str, str, bool]]:
     anchors, _ = extract_js(rel, text)
     return {k for a in anchors if a.kind in ("export", "constant") for k in [_sig_key(a.text)] if k is not None}
+
+
+def invariant_class(invariant: str, target: BenchTarget) -> str:
+    """``"structural"`` (pinned-test bytes or the staged-path presence: pass by construction once ``output_set``
+    holds), ``"module"`` (checked against the rebuilt module's text/API surface) or ``"unmapped"`` (no check)."""
+    source, sep, text = invariant.partition(" :: ")
+    if not sep:
+        return "unmapped"
+    if source == target.test:
+        return "structural"
+    if source == target.module:
+        return "structural" if text == f"module {target.module}" else "module"
+    return "unmapped"
+
+
+def invariant_breakdown(checks: Sequence[Mapping[str, Any]], target: BenchTarget) -> dict[str, dict[str, int]]:
+    """``{class: {"passed", "total"}}`` over the report's invariant checks, so a summary never rolls structural
+    pass-by-construction checks into the rebuilt-module count."""
+    out = {k: {"passed": 0, "total": 0} for k in ("module", "structural", "unmapped")}
+    for c in checks:
+        if c["kind"] != "invariant":
+            continue
+        bucket = out[invariant_class(c["name"].removeprefix("invariant:"), target)]
+        bucket["total"] += 1
+        bucket["passed"] += bool(c["passed"])
+    if not out["unmapped"]["total"]:
+        del out["unmapped"]
+    return out
 
 
 def _make_invariant_check(invariant: str, target: BenchTarget,
@@ -780,6 +811,34 @@ def ka_for_handoff(context_window_tokens: int = 1_048_576, max_output_tokens: in
               max_output_tokens=max_output_tokens, max_cost=1.0, timeout_s=timeout_s)
 
 
+_KA_KEYS: Final = frozenset({"max_tokens", "context_window_tokens", "max_output_tokens", "max_cost", "timeout_s"})
+_RUN_ID_RE: Final = re.compile(r"[\w.-]{1,128}", re.ASCII)
+
+
+def handoff_ka_from_json(obj: Any) -> Ka:
+    """The manifest's ``ka`` as a ``Ka``, accepted only if it is exactly ``ka_for_handoff(window, max_output)``:
+    the five keys, no extras, the same JSON types and values (``max_tokens == window``, ``max_cost`` 1.0, the
+    default ``timeout_s``). ``max_output_tokens`` is also bound by the prompt SHA-256 (the task JSON carries it)."""
+    if not isinstance(obj, dict) or set(obj) != _KA_KEYS:
+        got = sorted(obj) if isinstance(obj, dict) else type(obj).__name__
+        raise BenchError(f"manifest ka must have exactly the keys {sorted(_KA_KEYS)}; got {got}")
+    try:
+        expected = _ka_json(ka_for_handoff(obj["context_window_tokens"], obj["max_output_tokens"]))
+    except (IntegrityError, TypeError, ValueError) as e:
+        raise BenchError(f"manifest ka is not a valid handoff Ka: {type(e).__name__}: {e}") from e
+    if json.dumps(obj, sort_keys=True) != json.dumps(expected, sort_keys=True):    # type-exact: 1 != 1.0 != true
+        raise BenchError(f"manifest ka {json.dumps(obj, sort_keys=True)} differs from ka_for_handoff's "
+                         f"{json.dumps(expected, sort_keys=True)}")
+    return ka_for_handoff(obj["context_window_tokens"], obj["max_output_tokens"])
+
+
+def check_run_id(run_id: Any) -> str:
+    """A run id is used in report/response filenames: ASCII ``[A-Za-z0-9_.-]{1,128}``, never ``.`` or ``..``."""
+    if not isinstance(run_id, str) or not _RUN_ID_RE.fullmatch(run_id) or run_id in (".", ".."):
+        raise BenchError(f"run_id {run_id!r} must match [A-Za-z0-9_.-]{{1,128}} and not be '.' or '..'")
+    return run_id
+
+
 # ===================================================================================================== pipeline
 @dataclass(frozen=True)
 class Prepared:
@@ -856,7 +915,7 @@ def _ka_json(ka: Ka) -> dict[str, Any]:
 def run_expand(prep: Prepared, worker: Worker, ka: Ka, *, run_id: str) -> RunOutcome:
     """Earth expand with ``worker`` as ``Ba``, then Kintsugi (on HONEST_NULL), Bob telemetry and the Jubilee."""
     ws, target = prep.ws, prep.target
-    report_path = os.path.join(ws.reports, f"{run_id}.json")
+    report_path = os.path.join(ws.reports, f"{check_run_id(run_id)}.json")
     if os.path.lexists(report_path):
         raise BenchError(f"{report_path} exists: run ids are single-use")
     record: dict[str, Any] = {}
@@ -897,6 +956,7 @@ def run_expand(prep: Prepared, worker: Worker, ka: Ka, *, run_id: str) -> RunOut
         "prompt_tokens_estimate": result.prompt_tokens, "free_headroom_ratio": result.free_headroom_ratio,
         "output_tokens": result.output_tokens,
         "checks": [c.as_json() for c in result.checks], "unchecked_invariants": list(result.unchecked_invariants),
+        "invariant_breakdown": invariant_breakdown([c.as_json() for c in result.checks], target),
         "artifacts_sha256": {rel: sha256_hex(data) for rel, data in sorted(result.artifacts.items())},
         "guna": reading.as_json(),
         "breaker": {"tripped": observation.decision.tripped, "reasons": list(observation.decision.reasons),
@@ -923,18 +983,25 @@ def _fence(text: str) -> str:
     return "`" * max(4, longest + 1)
 
 
+def _handoff_prompt(prep: Prepared, ka: Ka, run_id: str) -> tuple[str, Any]:
+    """``(worker prompt, Ib)``: the exact bytes ``run_expand`` will hand the worker for this run (read-only mount)."""
+    ren = Ren(run_id, prep.target.cartridge_id)
+    ib = mount_ib(ren, prep.ws.cartridge, prep.ws.ledger)
+    task_prompt = render_prompt(ren, _element(ib.cartridge), prep.spectrum, prep.spectrum.read(), TEXTURE,
+                                prep.field, ka)
+    return compose_worker_prompt(task_prompt, prep.allowed), ib
+
+
 def export_bundle(prep: Prepared, ka: Ka, *, run_id: str) -> dict[str, Any]:
     """Write the stateless prompt bundle (Markdown for a human paste + JSON manifest) after the Ma pre-flight."""
     ws, target = prep.ws, prep.target
+    check_run_id(run_id)
+    handoff_ka_from_json(_ka_json(ka))           # export only what consume will accept
     md_path, json_path = os.path.join(ws.root, BUNDLE_MD), os.path.join(ws.root, BUNDLE_JSON)
     for p in (md_path, json_path):
         if os.path.lexists(p):
             raise BenchError(f"{p} exists; export into a fresh --out-dir")
-    ren = Ren(run_id, target.cartridge_id)
-    ib = mount_ib(ren, ws.cartridge, ws.ledger)
-    task_prompt = render_prompt(ren, _element(ib.cartridge), prep.spectrum, prep.spectrum.read(), TEXTURE,
-                                prep.field, ka)
-    prompt = compose_worker_prompt(task_prompt, prep.allowed)
+    prompt, ib = _handoff_prompt(prep, ka, run_id)
     tokens = estimate_tokens(prompt)
     failures, ratio = check_ma_headroom(tokens, ka)
     if failures:
@@ -1005,9 +1072,17 @@ def consume_response(target: BenchTarget, out_dir: str | os.PathLike[str], respo
                      output_tokens: int | None = None) -> RunOutcome:
     """Ingest a saved external reply through the exact same Earth -> Bob pipeline as a local worker run."""
     manifest = load_manifest(out_dir)
-    if manifest["module"] != target.module or manifest["test"] != target.test:
+    if manifest.get("module") != target.module or manifest.get("test") != target.test:
         raise BenchError("the bundle was exported for a different target")
-    prep = prepare(target, out_dir, gate_factory=gate_factory, commit=manifest["gm27_commit"])
+    run_id = check_run_id(manifest.get("run_id"))           # before any path is built from it
+    ka = handoff_ka_from_json(manifest.get("ka"))
+    expected_sha = manifest.get("prompt_sha256")
+    if not isinstance(expected_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+        raise BenchError("manifest prompt_sha256 is not a lowercase hex SHA-256")
+    commit = manifest.get("gm27_commit")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):   # never fall back to HEAD
+        raise BenchError("manifest gm27_commit is not a full lowercase commit SHA")
+    prep = prepare(target, out_dir, gate_factory=gate_factory, commit=commit)
     if prep.field.fingerprint() != manifest["field_fingerprint"]:
         raise BenchError("the Field contract differs from the exported bundle's; refusing to judge the reply")
     if prep.reduced.cartridge["core_checksum"] != manifest["core_checksum"]:
@@ -1017,10 +1092,14 @@ def consume_response(target: BenchTarget, out_dir: str | os.PathLike[str], respo
     except UnicodeDecodeError as e:
         raise BenchError(f"{response_file} is not UTF-8") from e
     text = text.removeprefix("\ufeff")
-    ka = Ka(**manifest["ka"])
-    worker = HandoffWorker(text, manifest["prompt_sha256"], output_tokens=output_tokens,
-                           source=os.path.basename(response_file))
-    return run_expand(prep, worker, ka, run_id=manifest["run_id"])
+    # Drift is a refused input, not a model run: check it before expand logs HONEST_NULL, consumes the run id or
+    # appends a kintsugi_regression. HandoffWorker re-checks the prompt expand itself renders (defence in depth).
+    rendered = sha256_hex(_handoff_prompt(prep, ka, run_id)[0].encode("utf-8"))
+    if rendered != expected_sha:
+        raise BenchError(f"prompt drift: this workspace renders sha256 {rendered}, the exported bundle was "
+                         f"{expected_sha}; nothing was run or logged")
+    worker = HandoffWorker(text, expected_sha, output_tokens=output_tokens, source=os.path.basename(response_file))
+    return run_expand(prep, worker, ka, run_id=run_id)
 
 
 # ========================================================================================================= CLI
@@ -1037,8 +1116,13 @@ def _summary_lines(outcome: RunOutcome) -> list[str]:
              f"breaker {'TRIPPED' if r['breaker']['tripped'] else 'ok'} jubilee {r['jubilee']['status']}"]
     lines += [f"  check {'PASS' if c['passed'] else 'FAIL'} {c['name']}: {c['detail']}" for c in r["checks"]
               if c["kind"] != "invariant" or not c["passed"]]
-    inv = [c for c in r["checks"] if c["kind"] == "invariant"]
-    lines.append(f"  invariant checks: {sum(c['passed'] for c in inv)}/{len(inv)} passed")
+    b = r["invariant_breakdown"]
+    inv_line = (f"  invariant checks: {b['module']['passed']}/{b['module']['total']} module invariants + "
+                f"{b['structural']['passed']}/{b['structural']['total']} structural (pinned test bytes, staged path; "
+                f"pass by construction once output_set holds)")
+    if "unmapped" in b:
+        inv_line += f" + {b['unmapped']['passed']}/{b['unmapped']['total']} unmapped"
+    lines.append(inv_line)
     lines += [f"  failure: {f}" for f in r["failures"]]
     if r["kintsugi"]:
         lines.append(f"  kintsugi_regression appended; core_checksum unchanged ({r['cartridge']['core_checksum']})")
