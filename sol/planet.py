@@ -9,12 +9,16 @@ from ``git cat-file blob <commit>:<path>`` and a dirty working tree never leaks 
 ``planet.json``) and its targets (``cartridge_id``, ``source_files``, optional ``test_files``, optional
 ``depends_on`` naming sibling targets). ``load_planet`` fails closed on unknown or missing keys, ``bool`` where an
 ``int`` is required, invalid ids, unsafe or traversing paths, symlinks and NTFS junctions, overlapping workspace
-paths, a workspace inside the source repository, unknown or self dependencies and dependency cycles.
+paths, a source repository that equals, contains or sits inside the workspace or any write directory, unknown or
+self dependencies and dependency cycles.
 
 ``resolve_pointer_graph`` (Indra's Net) starts from a primary cartridge that passes ``pluto.archive.verify_live``
 and ``read_verified_cartridge`` on the same bytes, walks ``pointers[]`` breadth-first up to ``max_depth`` hops, and
-fails closed on a cycle, a broken or untracked target, a ``verify_live`` failure, a pointer whose ``sha256`` is not the
-target's live file SHA-256, or a target whose own ``ren.cartridge_id`` is not the pointer's ``target_cartridge``.
+fails closed on a cycle, a broken or untracked target, a ``verify_live`` failure at any hop (full-file integrity is
+re-proven for every node), a pointer whose ``sha256`` is not the target's verified ``core_checksum``, or a target whose
+own ``ren.cartridge_id`` is not the pointer's ``target_cartridge``. Pointers bind the sealed core, not the file bytes,
+so a commentary-only change to a sibling (a Jubilee prune, a Kintsugi note) never stales its dependents; the exact
+file SHA-256 of every node is still recorded (``IndraLink.live_sha256``) and is what a handoff manifest pins.
 Its ``context_block`` is a compact, deterministic, read-only JSON block holding only each linked sibling's
 ``cartridge_id``, ``core_checksum`` and ``core_invariants`` (never raw sibling sources); Sol mounts it as one Earth
 ``Spectrum`` file, so ``earth.expand``'s Ma guard (``>= 30%`` free headroom) counts it like any other input.
@@ -279,8 +283,6 @@ def validate_planet_obj(obj: object, root: str) -> dict[str, Any]:
         commit = src.get("commit")
         if commit is not None and (not isinstance(commit, str) or _COMMIT_RE.fullmatch(commit) is None):
             raise PlanetError("planet.source_repo.commit: expected a full 40-character lowercase commit SHA or null")
-        if is_inside(root, path):
-            raise PlanetError(f"the Planet workspace {root} is inside the read-only source repo {path}")
         source = SourceRepo(path, commit)
 
     ws = _exact(top["workspace_paths"], "planet.workspace_paths", _WS_KEYS)
@@ -300,6 +302,18 @@ def validate_planet_obj(obj: object, root: str) -> dict[str, Any]:
                 raise PlanetError(f"planet.workspace_paths: {ka} and {kb} overlap ({a} / {b})")
         if is_inside(resolved["ledger_path"], a):
             raise PlanetError(f"planet.workspace_paths: ledger_path is inside {ka}")
+    if source is not None:
+        # Both directions, against the root and every directory Sol writes into: the read-only source repo may
+        # neither contain (or equal) a write location nor sit inside one, or a write could land in the repo.
+        writes = [("cartridges_dir", resolved["cartridges_dir"]), ("vault_dir", resolved["vault_dir"]),
+                  ("reports_dir", resolved["reports_dir"]),
+                  ("ledger_path parent", os.path.dirname(resolved["ledger_path"])),
+                  ("the Planet workspace", root)]          # most specific first, for the clearest refusal
+        for label, w in writes:
+            if is_inside(w, source.path):
+                raise PlanetError(f"{label} {w} is inside (or is) the read-only source repo {source.path}")
+            if is_inside(source.path, w):
+                raise PlanetError(f"the read-only source repo {source.path} is inside {label} {w}")
 
     raw_targets = top["targets"]
     if not isinstance(raw_targets, list):
@@ -455,8 +469,8 @@ class IndraLink:
     source: str
     target: str
     relation: str
-    pointer_sha256: str
-    live_sha256: str
+    pointer_sha256: str                          # what the pointer holds: the target's core_checksum
+    live_sha256: str                             # the target's verify_live file SHA-256 (pinned by handoff bindings)
 
 
 @dataclass(frozen=True)
@@ -480,6 +494,7 @@ class IndraNet:
         return canonical_json_bytes(self.context_block()) + b"\n"
 
     def pointer_hashes(self) -> tuple[tuple[str, str, str], ...]:
+        """``(source, target, target file SHA-256)`` per link: the exact bytes one handoff run is bound to."""
         return tuple(sorted({(link.source, link.target, link.live_sha256) for link in self.links}))
 
 
@@ -533,18 +548,19 @@ def resolve_pointer_graph(primary_path: str | os.PathLike[str], *, ledger_path: 
                 queue.append(target)
             edges[cid].append(target)
             pending.append((cid, i, target, pointer["sha256"], pointer["relation"]))
-    # Structure first: with file-SHA pointers a genuine cycle can never carry matching hashes, so checking hashes
-    # first would always mask the cycle behind a "mismatch" message.
+    # Structure first. A core_checksum seals only core_invariants (never pointers), so two cartridges CAN point at
+    # each other with matching hashes: the hash check below would pass such a cycle. Checking the graph shape
+    # before any hash refuses every cycle as a cycle, whatever its pointers hold.
     cycle = _find_cycle(edges, list(edges))
     if cycle is not None:
         raise IndraError(f"pointer cycle: {' -> '.join(cycle)}")
     links: list[IndraLink] = []
     for cid, i, target, pointer_sha, relation in pending:
-        live_sha = nodes[target].file_sha256
-        if pointer_sha != live_sha:
-            raise IndraError(f"{cid}.pointers[{i}] -> {target}: pointer sha256 {pointer_sha} is not the live file "
-                             f"sha256 {live_sha} (sibling tampered, evolved or swapped; re-reduce {cid})")
-        links.append(IndraLink(cid, target, relation, pointer_sha, live_sha))
+        core = nodes[target].core_checksum       # from a node that already passed verify_live (full file)
+        if pointer_sha != core:
+            raise IndraError(f"{cid}.pointers[{i}] -> {target}: pointer sha256 {pointer_sha} is not the target's "
+                             f"verified core_checksum {core} (sibling core evolved or swapped; re-reduce {cid})")
+        links.append(IndraLink(cid, target, relation, pointer_sha, nodes[target].file_sha256))
     siblings = tuple(sorted((n for n in nodes.values() if n.depth > 0), key=lambda n: (n.depth, n.cartridge_id)))
     return IndraNet(root, siblings, tuple(links), max_depth, tuple(sorted(truncated - set(nodes))))
 

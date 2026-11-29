@@ -8,13 +8,18 @@ Subcommands (exit codes: ``0`` OK/PASS/EXPORTED, ``1`` refused/error, ``2`` usag
   ``neptune/``, ``reports/``). An existing ``planet.json`` is never overwritten; no external repo is written.
 * ``reduce``  — topologically order the targets by ``depends_on`` and run ``venus.reduce.reduce_to_cartridge`` for
   each, reading sources read-only (``git cat-file`` at the pinned commit, or the working files), and fill verified
-  ``pointers[]`` (``target_cartridge``, the dependency's live file SHA-256, ``relation="depends_on"``).
+  ``pointers[]`` (``target_cartridge``, the dependency's ``core_checksum`` read from a ``verify_live``-verified file,
+  ``relation="depends_on"``). Binding the sealed core keeps dependents valid across commentary-only changes (Jubilee
+  prunes, Kintsugi notes); a handoff bundle still pins every sibling's exact file SHA-256.
 * ``expand``  — resolve the target's Indra's Net, mount its read-only context block into Earth's ``Spectrum``,
   pre-register a multi-file Fravashi ``Field``, and route Mercury -> Earth (Ma guard, Mars, gate, ledger) -> Bob
-  (Guna telemetry + breaker). ``handoff-export`` writes a bundle; ``handoff-consume`` verifies the bundle's run id,
-  Ka, bindings and re-rendered prompt SHA-256 before Earth runs; ``ollama`` calls a local model.
+  (Guna telemetry + breaker); an HONEST_NULL appends a permanent ``kintsugi_regression`` note to the target through
+  Pluto's compare-and-swap (``core_checksum`` unchanged). ``handoff-export`` writes a bundle; ``handoff-consume``
+  verifies the bundle's run id, Ka, bindings and re-rendered prompt SHA-256 before Earth runs; ``ollama`` calls a
+  local model.
 * ``jubilee`` — ``bob.telemetry.run_jubilee`` over the Planet's ledger, vault and cartridges, plus Indra's Net.
-* ``status``  — a strictly read-only audit (zero disk writes; a missing ledger is reported, never created).
+* ``status``  — a strictly read-only audit (zero disk writes; a missing ledger or workspace directory is reported,
+  never created).
 """
 from __future__ import annotations
 
@@ -33,8 +38,8 @@ from typing import Any, Final
 from benchmarks.golf_manager_roundtrip import BenchError, fidelity_provenance, pick_model, probe_ollama, resolve_commit
 from bob.telemetry import observe_expand, run_jubilee
 from earth.expand import (
-    _TEXTURE_SUFFIXES, TEXTURES, Field, FravashiCheck, Ka, Ren, Spectrum, StagedOutput, expand, mount_ib,
-    render_prompt,
+    _TEXTURE_SUFFIXES, TEXTURES, ExpandResult, Field, FravashiCheck, Ka, Ren, Spectrum, StagedOutput, expand,
+    mount_ib, record_kintsugi_regression, render_prompt,
 )
 from mercury.router import (
     DEFAULT_OLLAMA_HOST, Adapter, HandoffAdapter, HandoffBinding, MercuryError, MercuryRequest, OllamaAdapter,
@@ -81,10 +86,13 @@ def _json_bytes(obj: Any) -> bytes:
     return (json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
 
 
+def _workspace_dirs(planet: Planet) -> tuple[tuple[str, str], ...]:
+    return (("cartridges_dir", planet.cartridges_dir), ("vault_dir", planet.vault_dir),
+            ("reports_dir", planet.reports_dir), ("ledger_path parent", os.path.dirname(planet.ledger_path)))
+
+
 def _require_workspace(planet: Planet) -> None:
-    for where, path in (("cartridges_dir", planet.cartridges_dir), ("vault_dir", planet.vault_dir),
-                        ("reports_dir", planet.reports_dir),
-                        ("ledger_path parent", os.path.dirname(planet.ledger_path))):
+    for where, path in _workspace_dirs(planet):
         assert_real_dir(path, where)
 
 
@@ -148,13 +156,15 @@ def _dependency_pointers(planet: Planet, target: Target) -> list[Pointer]:
     for dep in target.depends_on:
         path = planet.cartridge_path(dep)
         try:
-            cart, sha = mount_verified(path, planet.ledger_path)
+            cart, _sha = mount_verified(path, planet.ledger_path)
         except IndraError as e:
             raise SolError(f"{target.cartridge_id} depends_on {dep!r}, which is not a verified live cartridge "
                            f"(reduce it first, or use --all): {e}") from e
         if cart["ren"]["cartridge_id"] != dep:
             raise SolError(f"{path} claims cartridge_id {cart['ren']['cartridge_id']!r}, not {dep!r}")
-        pointers.append({"target_cartridge": dep, "sha256": sha, "relation": "depends_on"})
+        # mount_verified just proved the whole file (verify_live); the pointer binds its sealed core, so a
+        # commentary-only change to the dependency (Jubilee prune, Kintsugi note) never stales this dependent.
+        pointers.append({"target_cartridge": dep, "sha256": cart["core_checksum"], "relation": "depends_on"})
     return pointers
 
 
@@ -179,7 +189,7 @@ def cmd_reduce(args: argparse.Namespace) -> int:
                 git_commit=f"{planet.source_label()}; fidelity@{fid}{'+dirty' if dirty else ''}",
                 test_run_id=f"sol-reduce:{planet.planet_id}:{cid}", timestamp_utc=utc_now(),
                 verified_by="venus.reduce Barzakh validate_cartridge (shape/checksum only, not semantics); "
-                            "sol.reduce depends_on pointers bound to verify_live file SHA-256")
+                            "sol.reduce depends_on pointers bound to the verify_live-verified core_checksum")
             result = reduce_to_cartridge([os.path.join(scratch, *rel.split("/")) for rel in target.files],
                                          cartridge_path=planet.cartridge_path(cid), ledger_path=planet.ledger_path,
                                          archive_dir=planet.vault_dir, cartridge_id=cid, domain=planet.domain,
@@ -260,6 +270,8 @@ def _element(cartridge: Cartridge) -> dict[str, Any]:
 def _check_outputs(allowed: Sequence[str], texture: str) -> tuple[str, ...]:
     if texture not in TEXTURES:
         raise SolError(f"--texture must be one of {sorted(TEXTURES)}")
+    if isinstance(allowed, str) or not isinstance(allowed, (tuple, list)):
+        raise SolError("allowed output paths must be a list of relative paths, not a single string")
     paths = tuple(allowed)
     for p in paths:
         check_relpath(p, "--allow-file")
@@ -347,6 +359,7 @@ def execute_expand(plan: ExpandPlan, adapter: Adapter, ka: Ka, *, promote_dir: s
     result = expand(plan.ren, plan.cartridge_path, ka, make_ba(adapter, plan.allowed, record), plan.spectrum,
                     plan.texture, plan.field, ledger_path=planet.ledger_path, promote_dir=promote,  # type: ignore[arg-type]
                     token_counter=token_counter(plan.allowed))
+    kintsugi = _record_kintsugi(plan, result)
     observation = observe_expand(planet.ledger_path, result)
     reply_text = record.pop("reply_text", None)
     reply_path = None
@@ -376,7 +389,7 @@ def execute_expand(plan: ExpandPlan, adapter: Adapter, ka: Ka, *, promote_dir: s
         "ledger": {"path": planet.ledger_path, "expand_event_seq": result.ledger_event["seq"],
                    "expand_event_hash": result.ledger_event["event_hash"],
                    "telemetry_event_seq": observation.telemetry_event["seq"]},
-        "reply_file": reply_path, "timestamps": utc_sast_stamps(),
+        "kintsugi": kintsugi, "reply_file": reply_path, "timestamps": utc_sast_stamps(),
     }
     create_exclusive(report_path, _json_bytes(report))
     _say(f"sol expand: {result.status} ({result.stage}) run {plan.ren.run_id} target {plan.target.cartridge_id} "
@@ -387,8 +400,45 @@ def execute_expand(plan: ExpandPlan, adapter: Adapter, ka: Ka, *, promote_dir: s
          f"promoted {len(result.promoted_paths)}; Indra's Net siblings {len(plan.net.siblings)}")
     _say(f"  guna: clarity {reading.clarity:.4f} churn {reading.churn} drag {reading.drag:.1f}"
          f"{' (zero_delta)' if reading.zero_delta else ''}; breaker {'TRIPPED' if decision.tripped else 'closed'}")
+    if kintsugi is not None:
+        if kintsugi["recorded"]:
+            _say(f"  kintsugi_regression appended to {plan.target.cartridge_id}: core_checksum unchanged "
+                 f"{_short(kintsugi['core_checksum'])}; file sha256 {_short(kintsugi['file_sha256_before'])} -> "
+                 f"{_short(kintsugi['file_sha256_after'])}")
+        else:
+            _say(f"  kintsugi_regression NOT recorded: {kintsugi['error']}"[:600])
     _say(f"  report: {report_path}")
+    if kintsugi is not None and not kintsugi["recorded"]:
+        return EXIT_ERROR                        # the HONEST_NULL is logged, but its permanent note is missing
     return EXIT_OK if result.status == "PASS" else EXIT_HONEST_NULL
+
+
+def _record_kintsugi(plan: ExpandPlan, result: ExpandResult) -> dict[str, Any] | None:
+    """On HONEST_NULL, append the permanent ``kintsugi_regression`` note via Pluto's CAS; ``None`` on PASS.
+
+    ``record_kintsugi_regression`` re-verifies the live file, refuses a changed core and swaps with
+    ``expected_prior_sha256``; the result is re-mounted to prove the note is last and the core is unchanged.
+    Dependents stay valid: their pointers bind this cartridge's ``core_checksum``, which the note never changes.
+    A failure is reported in the run report (and makes the command exit 1), never swallowed.
+    """
+    if result.status != "HONEST_NULL":
+        return None
+    planet = plan.planet
+    if result.cartridge_path is None or result.core_checksum is None:
+        return {"recorded": False, "error": "the run never mounted a cartridge; nothing to annotate"}
+    try:
+        receipt = record_kintsugi_regression(result, planet.ledger_path, archive_dir=planet.vault_dir)
+        after, after_sha = mount_verified(result.cartridge_path, planet.ledger_path)
+        if after["core_checksum"] != result.core_checksum:
+            raise SolError("kintsugi changed core_checksum")
+        log = after["commentary_log"]
+        if not log or log[-1]["type"] != "kintsugi_regression":
+            raise SolError("the kintsugi_regression entry is not the last commentary entry")
+    except (IntegrityError, OSError) as e:
+        return {"recorded": False, "error": f"{type(e).__name__}: {e}"[:500]}
+    return {"recorded": True, "core_checksum": after["core_checksum"], "file_sha256_before": plan.cartridge_sha256,
+            "file_sha256_after": after_sha, "commentary_entries": len(log), "archive_path": receipt.archive_path,
+            "ledger_seq": receipt.transition_event["seq"]}
 
 
 def _consume_hint(args: argparse.Namespace, run_id: str) -> str:
@@ -507,7 +557,7 @@ def _indra_lines(planet: Planet, max_depth: int | None = None) -> tuple[list[str
                      + (f"; truncated beyond depth: {list(net.truncated)}" if net.truncated else ""))
         for link in net.links:
             lines.append(f"       {link.source} -> {link.target} ({link.relation}) pointer sha256 "
-                         f"{link.pointer_sha256} == live sha256 {link.live_sha256}")
+                         f"{link.pointer_sha256} == core_checksum; live file sha256 {link.live_sha256} verified")
     return lines, ok
 
 
@@ -557,11 +607,18 @@ class _LedgerScan:
 
 
 def cmd_status(args: argparse.Namespace) -> int:
-    """Strictly read-only: ``load_planet``, ``verify_chain``, ``verify_live`` and Saturn reads only."""
+    """Strictly read-only: ``load_planet``, ``lstat`` of the workspace dirs, ``verify_chain``, ``verify_live`` and
+    Saturn reads only. A missing, non-directory or linked ``vault_dir`` (or other workspace dir) is DEGRADED."""
     planet = load_planet(args.planet_file)
     problems: list[str] = []
     _say(f"sol status: planet {planet.planet_id} ({planet.domain}) at {planet.planet_file}")
     _say(f"  source: {planet.source_label()}")
+    for where, path in _workspace_dirs(planet):  # lstat only: a missing directory is reported, never created
+        try:
+            assert_real_dir(path, where)
+        except PlanetError as e:
+            _say(f"  workspace: [FAIL] {e}"[:600])
+            problems.append(f"{where} missing or invalid")
     scan = _LedgerScan(Counter(), {}, set())
     if not os.path.lexists(planet.ledger_path):
         _say(f"  ledger: absent ({planet.ledger_path}); nothing reduced yet (status never creates it)")

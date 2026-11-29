@@ -113,6 +113,23 @@ class MultiFileParserTest(unittest.TestCase):
             with self.subTest(allowed=allowed), self.assertRaises(MercuryError):
                 parse_file_blocks(block("a.ts"), allowed)  # type: ignore[arg-type]
 
+    def test_bare_string_allowed_is_refused_not_split(self) -> None:
+        # "a" and "ab" are made of valid one-letter relpaths, so only the str guard itself can refuse them; a
+        # caller-side tuple() would split them into ('a',) / ('a', 'b') and the reply below would parse.
+        calls = {
+            "parse_file_blocks": lambda a: parse_file_blocks(block("a"), a),
+            "compose_worker_prompt": lambda a: compose_worker_prompt("{}", a),
+            "token_counter": lambda a: token_counter(a),
+            "make_ba": lambda a: make_ba(FixtureAdapter(block("a")), a, {}),
+            "MercuryRequest": lambda a: MercuryRequest("r1", '{"task":"t"}', a, 10),
+        }
+        for name, call in calls.items():
+            for bare in ("a", "ab"):
+                with self.subTest(name, bare=bare), self.assertRaises(MercuryError) as cm:
+                    call(bare)
+                self.assertIn("not a single string", str(cm.exception))
+        self.assertEqual(parse_file_blocks(block("a"), ["a"]), {"a": b"x\n"})      # a real list still works
+
 
 # ================================================================================================= envelopes
 class EnvelopeTest(unittest.TestCase):
@@ -270,6 +287,42 @@ class HandoffTest(TempDirCase):
             with self.subTest(name), self.assertRaises(MercuryError):
                 HandoffAdapter.load_manifest(p)
 
+    def test_informational_manifest_keys_are_type_checked(self) -> None:
+        path = self.export(request(max_out=65_536))["bundle_json"]
+        with open(path, encoding="utf-8") as fh:
+            original = json.load(fh)
+        HandoffAdapter.load_manifest(path)                         # the untouched manifest loads
+        tampers: dict[str, tuple[str, Any]] = {
+            "prompt_bytes_bool": ("prompt_bytes", True), "prompt_bytes_str": ("prompt_bytes", "4564"),
+            "prompt_bytes_zero": ("prompt_bytes", 0), "prompt_bytes_float": ("prompt_bytes", 4564.0),
+            "tokens_negative": ("prompt_tokens_estimate", -1), "tokens_null": ("prompt_tokens_estimate", None),
+            "ratio_str": ("free_headroom_ratio", "0.9"), "ratio_bool": ("free_headroom_ratio", True),
+            "ratio_above_one": ("free_headroom_ratio", 1.5), "ratio_negative": ("free_headroom_ratio", -0.1),
+            "context_list": ("context", ["planet_id"]), "context_int_value": ("context", {"planet_id": 1}),
+            "context_nested": ("context", {"planet_id": {"x": "y"}}),
+            "context_mixed_list": ("context", {"s": ["a", 2]}),
+            "context_empty_key": ("context", {"": "x"}),
+            "exported_str": ("exported", "2026-11-29T00:00:00Z"), "exported_missing": ("exported", {"utc": "x"}),
+            "exported_extra": ("exported", {"utc": "x", "sast": "y", "tz": "z"}),
+            "exported_int": ("exported", {"utc": 1, "sast": "y"}),
+            "exported_empty": ("exported", {"utc": "", "sast": "y"}),
+        }
+        for name, (key, value) in tampers.items():
+            obj = json.loads(json.dumps(original))
+            obj[key] = value
+            p = self.path(f"info-{name}.json")
+            with open(p, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump(obj, fh)
+            with self.subTest(name), self.assertRaises(MercuryError) as cm:
+                HandoffAdapter.load_manifest(p)
+            self.assertIn(key, str(cm.exception))
+        for bad in ({"k": 1}, {"k": [None]}, ["k"]):               # export writes only what consume accepts
+            with self.subTest(context=bad), self.assertRaises(MercuryError):
+                HandoffAdapter.export_bundle(self.path("bad-ctx"), request("r7", max_out=65_536), ka=ka_for_handoff(),
+                                             binding=binding(), context=bad,  # type: ignore[arg-type]
+                                             kill_criteria=["k1"], consume_hint="x")
+        self.assertFalse(os.path.exists(self.path("bad-ctx", "r7.handoff.json")))
+
     def test_export_is_single_use_and_ma_guarded(self) -> None:
         self.export(request(max_out=65_536))
         with self.assertRaises(MercuryError):
@@ -308,6 +361,14 @@ class HandoffTest(TempDirCase):
 
 # =================================================================================================== ollama
 class FakeResponse(io.BytesIO):
+    def __init__(self, data: bytes = b"") -> None:
+        super().__init__(data)
+        self.read_sizes: list[int | None] = []
+
+    def read(self, size: int | None = -1) -> bytes:  # type: ignore[override]
+        self.read_sizes.append(size)
+        return super().read(size)
+
     def __enter__(self) -> FakeResponse:
         return self
 
@@ -319,13 +380,15 @@ class FakeOpener:
     def __init__(self, body: Any = None, error: BaseException | None = None) -> None:
         self.body, self.error = body, error
         self.calls: list[tuple[urllib.request.Request, float]] = []
+        self.responses: list[FakeResponse] = []
 
     def __call__(self, req: urllib.request.Request, timeout: float) -> FakeResponse:
         self.calls.append((req, timeout))
         if self.error is not None:
             raise self.error
         data = self.body if isinstance(self.body, bytes) else json.dumps(self.body).encode("utf-8")
-        return FakeResponse(data)
+        self.responses.append(FakeResponse(data))
+        return self.responses[-1]
 
 
 def ollama_body(text: str = GOOD, prompt_count: int = 900, eval_count: int = 40, **extra: Any) -> dict[str, Any]:
@@ -373,6 +436,19 @@ class OllamaAdapterTest(unittest.TestCase):
             self.adapter(FakeOpener(error=urllib.error.URLError("refused"))).respond(request())
         with self.assertRaises(AdapterUnavailable):
             self.adapter(FakeOpener(error=TimeoutError("slow"))).respond(request())
+
+    def test_valid_json_body_over_max_response_bytes_is_refused(self) -> None:
+        # A well-formed, otherwise-acceptable reply: only the byte cap can refuse it (not a JSON parse error).
+        body = json.dumps(ollama_body()).encode("utf-8")
+        over = FakeOpener(body)
+        with self.assertRaises(MercuryError) as cm:
+            self.adapter(over, max_response_bytes=len(body) - 1).respond(request())
+        self.assertIn(f"larger than the {len(body) - 1}-byte read cap", str(cm.exception))
+        self.assertEqual(over.responses[0].read_sizes, [len(body)])         # cap + 1: never an unbounded read()
+        at_cap = FakeOpener(body)
+        reply = self.adapter(at_cap, max_response_bytes=len(body)).respond(request())      # exactly at the cap
+        self.assertEqual(reply.output_tokens, 40)
+        self.assertEqual(at_cap.responses[0].read_sizes, [len(body) + 1])
 
     def test_default_opener_disables_proxies(self) -> None:
         # ProxyHandler({}) replaces urllib's env-reading default and registers no proxy_open at all, so even with

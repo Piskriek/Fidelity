@@ -12,16 +12,20 @@ import json
 import os
 import subprocess
 import sys
+import shutil
 import tempfile
 import unittest
+import unittest.mock
 from typing import Any
 
 from mercury.router import FixtureAdapter, OllamaAdapter, ka_for_handoff, ka_for_ollama
 from pluto.archive import archive_and_replace, create_live
 from schemas.primitives import sha256_hex
-from schemas.saturn_cartridge import append_commentary, parse_cartridge_bytes, read_verified_cartridge, \
-    serialize_cartridge
-from sol.cli import EXIT_DEGRADED, EXIT_ERROR, EXIT_HONEST_NULL, EXIT_OK, execute_expand, expand_plan, main
+from schemas.saturn_cartridge import append_commentary, compute_core_checksum, evolve_core, parse_cartridge_bytes, \
+    read_verified_cartridge, serialize_cartridge
+import sol.cli
+from sol.cli import EXIT_DEGRADED, EXIT_ERROR, EXIT_HONEST_NULL, EXIT_OK, SolError, execute_expand, expand_plan, main
+from bob.telemetry import DEFAULT_RETENTION_CAP
 from sol.planet import (
     IndraError, PlanetError, Target, load_planet, load_sources, resolve_pointer_graph, topological_order,
     validate_planet_obj,
@@ -159,12 +163,30 @@ class PlanetSchemaTest(TempDirCase):
                                                              "commit": "abbf4ce7"}),
             "src_repo_unknown": planet_obj(source_repo={"path": os.path.abspath(self.path("r")), "branch": "x"}),
             "ws_inside_source": planet_obj(source_repo={"path": os.path.dirname(os.path.abspath(self.dir))}),
+            "source_is_ws": planet_obj(source_repo={"path": os.path.abspath(self.dir)}),
+            "source_is_cartridges_dir": planet_obj(source_repo={"path": os.path.join(os.path.abspath(self.dir),
+                                                                                     "cartridges")}),
+            "source_inside_vault": planet_obj(source_repo={"path": os.path.join(os.path.abspath(self.dir), "pluto",
+                                                                                "vault", "repo")}),
+            "source_is_ledger_dir": planet_obj(source_repo={"path": os.path.join(os.path.abspath(self.dir),
+                                                                                 "neptune")}),
+            "source_inside_ws_root": planet_obj(source_repo={"path": os.path.join(os.path.abspath(self.dir), "src")}),
         }
+        why = {"ws_inside_source": "inside (or is) the read-only source repo",
+               "source_is_ws": "inside (or is) the read-only source repo",
+               "source_is_cartridges_dir": "inside (or is) the read-only source repo",
+               "source_inside_vault": "the read-only source repo",
+               "source_inside_ws_root": "is inside the Planet workspace"}
         for name, obj in cases.items():
             with self.subTest(name), self.assertRaises(PlanetError) as cm:
                 validate_planet_obj(obj, self.dir)
             if name == "cycle":
                 self.assertIn("a -> c -> b -> a", str(cm.exception))
+            if name in why:
+                self.assertIn(why[name], str(cm.exception))
+        sibling = os.path.join(os.path.dirname(os.path.abspath(self.dir)), "sibling-repo")   # disjoint: accepted
+        self.assertEqual(validate_planet_obj(planet_obj(source_repo={"path": sibling}), self.dir)["source_repo"].path,
+                         os.path.normpath(sibling))
 
     def test_topological_order_is_deterministic(self) -> None:
         targets = [Target("c", ("c.ts",), (), ("a", "b")), Target("a", ("a.ts",), (), ()),
@@ -215,6 +237,7 @@ class IndraNetTest(JanusCase):
         os.mkdir(self.cdir)
 
     def track(self, cid: str, pointers: list[dict[str, str]] = (), claimed: str | None = None) -> tuple[str, str]:
+        """Commit ``<cid>.saturn.json``; return ``(path, core_checksum)`` (what a dependent's pointer binds)."""
         cart = make_cartridge(ren={"cartridge_id": claimed or cid, "domain": "d", "schema_version": "1.0",
                                    "long_count": 0},
                               core_invariants=[f"{cid}: invariant one", f"{cid}: invariant two"],
@@ -222,7 +245,17 @@ class IndraNetTest(JanusCase):
         data = serialize_cartridge(cart)
         path = os.path.join(self.cdir, f"{cid}.saturn.json")
         create_live(path, data, self.ledger, 0, {"stage": "test"})
-        return path, sha256_hex(data)
+        return path, cart["core_checksum"]
+
+    def replace(self, path: str, change: Any, event: str = "commentary_appended") -> tuple[str, str]:
+        """CAS-replace a live cartridge with ``change(cartridge)``; return ``(old file sha256, new file sha256)``."""
+        vc = read_verified_cartridge(path)
+        new = change(vc.cartridge)
+        data = serialize_cartridge(new)
+        archive_and_replace(path, data, self.ledger, new["ren"]["long_count"], {"stage": "test"},
+                            archive_dir=self.vault, transition_event=event, validate_new=parse_cartridge_bytes,
+                            expected_prior_sha256=vc.file_sha256)
+        return vc.file_sha256, sha256_hex(data)
 
     @staticmethod
     def ptr(target: str, sha: str, relation: str = "depends_on") -> dict[str, str]:
@@ -232,9 +265,9 @@ class IndraNetTest(JanusCase):
         return resolve_pointer_graph(path, ledger_path=self.ledger, cartridges_dir=self.cdir, max_depth=depth)
 
     def chain(self) -> tuple[str, str, str]:
-        c, c_sha = self.track("c")
-        b, b_sha = self.track("b", [self.ptr("c", c_sha)])
-        a, _ = self.track("a", [self.ptr("b", b_sha)])
+        c, c_core = self.track("c")
+        b, b_core = self.track("b", [self.ptr("c", c_core)])
+        a, _ = self.track("a", [self.ptr("b", b_core)])
         return a, b, c
 
     def test_multi_hop_chain_resolves_and_block_is_compact(self) -> None:
@@ -242,6 +275,12 @@ class IndraNetTest(JanusCase):
         net = self.resolve(a)
         self.assertEqual([(n.cartridge_id, n.depth) for n in net.siblings], [("b", 1), ("c", 2)])
         self.assertEqual([(link.source, link.target) for link in net.links], [("a", "b"), ("b", "c")])
+        for link, node in zip(net.links, net.siblings):           # pointer == core; live == the verified file
+            self.assertEqual(link.pointer_sha256, node.core_checksum)
+            with open(node.path, "rb") as fh:
+                self.assertEqual(link.live_sha256, sha256_hex(fh.read()))
+        self.assertEqual(net.pointer_hashes(), tuple(sorted((link.source, link.target, link.live_sha256)
+                                                            for link in net.links)))
         block = json.loads(net.context_bytes())
         self.assertEqual(block["primary_cartridge_id"], "a")
         for sibling in block["siblings"]:
@@ -259,10 +298,10 @@ class IndraNetTest(JanusCase):
                 self.resolve(a, depth=bad)  # type: ignore[arg-type]
 
     def test_diamond_is_not_a_cycle(self) -> None:
-        d, d_sha = self.track("d")
-        b, b_sha = self.track("b", [self.ptr("d", d_sha)])
-        c, c_sha = self.track("c", [self.ptr("d", d_sha)])
-        a, _ = self.track("a", [self.ptr("b", b_sha), self.ptr("c", c_sha)])
+        d, d_core = self.track("d")
+        b, b_core = self.track("b", [self.ptr("d", d_core)])
+        c, c_core = self.track("c", [self.ptr("d", d_core)])
+        a, _ = self.track("a", [self.ptr("b", b_core), self.ptr("c", c_core)])
         net = self.resolve(a)
         self.assertEqual([n.cartridge_id for n in net.siblings], ["b", "c", "d"])
         self.assertEqual(len(net.links), 4)
@@ -278,6 +317,17 @@ class IndraNetTest(JanusCase):
             self.resolve(selfloop)
         self.assertIn("points at itself", str(cm.exception))
 
+    def test_cycle_with_matching_core_checksums_is_still_a_cycle(self) -> None:
+        # core_checksum seals only core_invariants, so mutual pointers CAN carry each other's true checksums.
+        invariants = {cid: [f"{cid}: invariant one", f"{cid}: invariant two"] for cid in ("x", "y")}
+        cores = {cid: compute_core_checksum(inv) for cid, inv in invariants.items()}
+        x, _ = self.track("x", [self.ptr("y", cores["y"])])
+        _, y_core = self.track("y", [self.ptr("x", cores["x"])])
+        self.assertEqual(y_core, cores["y"])                       # the hashes genuinely match
+        with self.assertRaises(IndraError) as cm:
+            self.resolve(x)
+        self.assertIn("pointer cycle: x -> y -> x", str(cm.exception))
+
     def test_tampered_sibling_is_refused(self) -> None:
         a, b, _ = self.chain()
         with open(b, "ab") as fh:
@@ -286,20 +336,29 @@ class IndraNetTest(JanusCase):
             self.resolve(a)
         self.assertIn("verify_live refused", str(cm.exception))
 
-    def test_evolved_sibling_makes_the_pointer_stale(self) -> None:
+    def test_commentary_change_keeps_the_pointer_valid(self) -> None:
         a, b, _ = self.chain()
-        vc = read_verified_cartridge(b)
-        updated = append_commentary(vc.cartridge, {"long_count": 0, "type": "audit", "note": "evolve"})
-        archive_and_replace(b, serialize_cartridge(updated), self.ledger, 0, {"stage": "test"}, archive_dir=self.vault,
-                            transition_event="commentary_appended", validate_new=parse_cartridge_bytes,
-                            expected_prior_sha256=vc.file_sha256)
+        old_sha, new_sha = self.replace(
+            b, lambda c: append_commentary(c, {"long_count": 0, "type": "audit", "note": "commentary only"}))
+        self.assertNotEqual(old_sha, new_sha)
+        net = self.resolve(a)                                      # the core is unchanged: still resolves
+        link = net.links[0]
+        self.assertEqual((link.source, link.target), ("a", "b"))
+        self.assertEqual(link.live_sha256, new_sha)                # the new file was verified (verify_live)
+        self.assertEqual(link.pointer_sha256, net.siblings[0].core_checksum)
+
+    def test_evolved_sibling_core_makes_the_pointer_stale(self) -> None:
+        a, b, _ = self.chain()
+        isnad = read_verified_cartridge(b).cartridge["isnad"]
+        self.replace(b, lambda c: evolve_core(c, [*c["core_invariants"], "b: a new invariant"], isnad),
+                     "cartridge_evolved")
         with self.assertRaises(IndraError) as cm:
             self.resolve(a)
-        self.assertIn("is not the live file sha256", str(cm.exception))
+        self.assertIn("is not the target's verified core_checksum", str(cm.exception))
 
     def test_cartridge_id_mismatch_is_refused(self) -> None:
-        b, b_sha = self.track("b", claimed="impostor")
-        a, _ = self.track("a", [self.ptr("b", b_sha)])
+        b, b_core = self.track("b", claimed="impostor")
+        a, _ = self.track("a", [self.ptr("b", b_core)])
         with self.assertRaises(IndraError) as cm:
             self.resolve(a)
         self.assertIn("claims cartridge_id 'impostor'", str(cm.exception))
@@ -439,8 +498,12 @@ class SolReduceTest(PlanetCase):
         score, score_sha = self.cart("score")
         rnd, _ = self.cart("round")
         self.assertEqual(base["pointers"], [])
-        self.assertEqual(score["pointers"], [{"target_cartridge": "base", "sha256": base_sha, "relation": "depends_on"}])
-        self.assertEqual(rnd["pointers"], [{"target_cartridge": "score", "sha256": score_sha, "relation": "depends_on"}])
+        # Pointers bind the dependency's verified core_checksum (Seam #1), never its file SHA-256.
+        self.assertEqual(score["pointers"], [{"target_cartridge": "base", "sha256": base["core_checksum"],
+                                              "relation": "depends_on"}])
+        self.assertEqual(rnd["pointers"], [{"target_cartridge": "score", "sha256": score["core_checksum"],
+                                            "relation": "depends_on"}])
+        self.assertNotIn(score["pointers"][0]["sha256"], (base_sha, score_sha))
         created = [r["payload"]["live_path"] for r in self.ledger_rows() if r["event_type"] == "cartridge_created"]
         self.assertEqual([os.path.basename(p) for p in created],
                          ["base.saturn.json", "score.saturn.json", "round.saturn.json"])
@@ -452,11 +515,17 @@ class SolReduceTest(PlanetCase):
     def test_changed_dependency_re_points_its_dependents(self) -> None:
         self.assertEqual(self.sol("reduce", "--planet-file", self.planet_file, "--all")[0], EXIT_OK)
         self.put("src/base.ts", BASE_TS + "export const MIN_PAR = 3;\n")
+        round_before = self.cart("round")
         code, out, _ = self.sol("reduce", "--planet-file", self.planet_file, "--all")
         self.assertEqual(code, EXIT_OK)
-        self.assertEqual(out.count("[evolved]"), 3)              # base changed; score and round re-point
-        _, base_sha = self.cart("base")
-        self.assertEqual(self.cart("score")[0]["pointers"][0]["sha256"], base_sha)
+        # base's core changed, so score re-points (score evolves; its own core_invariants do not change). round's
+        # pointer binds score's unchanged core_checksum, so round stays [unchanged]; Indra still verifies every hop.
+        self.assertIn("[evolved] base", out)
+        self.assertIn("[evolved] score", out)
+        self.assertIn("[unchanged] round", out)
+        base, _ = self.cart("base")
+        self.assertEqual(self.cart("score")[0]["pointers"][0]["sha256"], base["core_checksum"])
+        self.assertEqual(self.cart("round"), round_before)
         self.assertEqual(self.sol("status", "--planet-file", self.planet_file)[0], EXIT_OK)
 
     def test_single_target_needs_live_dependencies(self) -> None:
@@ -602,7 +671,10 @@ class SolLifecycleTest(PlanetCase):
         self.assertEqual(code, EXIT_HONEST_NULL, out + err)
         self.assertIn("HONEST_NULL (gate)", out)
         self.assertIn("pkg/b.py: SyntaxError", out)
-        self.assertEqual([r["event_type"] for r in self.ledger_rows()[-2:]], ["honest_null", "telemetry_recorded"])
+        self.assertIn("kintsugi_regression appended to score: core_checksum unchanged", out)
+        events = [r["event_type"] for r in self.ledger_rows()]
+        self.assertEqual(events[events.index("honest_null"):][-2:], ["commentary_appended", "telemetry_recorded"])
+        self.assertEqual(self.cart("score")[0]["commentary_log"][-1]["type"], "kintsugi_regression")
 
         # ---- jubilee + a status that now carries Bob's readings
         code, out, err = self.sol("jubilee", "--planet-file", self.planet_file)
@@ -706,6 +778,185 @@ class SolLifecycleTest(PlanetCase):
                               check=False)
         self.assertEqual(proc.returncode, EXIT_DEGRADED, proc.stderr)
         self.assertIn(b"sol status: planet demo", proc.stdout)
+
+
+# ================================================================== Seam #1: pointers bind core_checksum
+class SeamOneTest(PlanetCase):
+    """A commentary-only change to a dependency (Jubilee prune, Kintsugi note) never stales its dependents."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        code, _, err = self.sol("reduce", "--planet-file", self.planet_file, "--all")
+        self.assertEqual(code, EXIT_OK, err)
+        self.base_path = os.path.join(self.ws, "cartridges", "base.saturn.json")
+
+    def score_net(self) -> Any:
+        return resolve_pointer_graph(os.path.join(self.ws, "cartridges", "score.saturn.json"), ledger_path=self.ledger,
+                                     cartridges_dir=os.path.join(self.ws, "cartridges"))
+
+    def test_jubilee_prune_of_a_dependency_keeps_dependents_valid(self) -> None:
+        base, base_sha = self.cart("base")
+        updated = base
+        for n in range(DEFAULT_RETENTION_CAP + 1):                  # > cap entries
+            updated = append_commentary(updated, {"long_count": 0, "type": "audit", "note": f"entry {n}"})
+        archive_and_replace(self.base_path, serialize_cartridge(updated), self.ledger, 0, {"stage": "test"},
+                            archive_dir=os.path.join(self.ws, "pluto", "vault"), transition_event="commentary_appended",
+                            validate_new=parse_cartridge_bytes, expected_prior_sha256=base_sha)
+        crowded, crowded_sha = self.cart("base")
+        self.assertEqual(len(crowded["commentary_log"]), DEFAULT_RETENTION_CAP + 1)
+
+        code, out, err = self.sol("jubilee", "--planet-file", self.planet_file)
+        self.assertEqual(code, EXIT_OK, out + err)
+        self.assertIn("sol jubilee: OK", out)
+        pruned_n = DEFAULT_RETENTION_CAP + 1 - (DEFAULT_RETENTION_CAP - 1)    # one slot is Bob's own audit note
+        self.assertIn(f"commentary pruned {pruned_n}", out)
+        self.assertIn(f"pruned {pruned_n} commentary entries", out)
+        self.assertIn("pointers ok 2 flagged 0", out)
+        self.assertIn("pointer -> base (depends_on): ok via core_checksum", out)
+        self.assertIn("[ok] indra score:", out)
+        self.assertIn("verdict: OK", out)
+        pruned, pruned_sha = self.cart("base")
+        self.assertEqual(len(pruned["commentary_log"]), DEFAULT_RETENTION_CAP)
+        self.assertEqual(pruned["core_checksum"], base["core_checksum"])
+        self.assertNotEqual(pruned_sha, crowded_sha)                # the file changed; the core did not
+        jubilee = [r for r in self.ledger_rows() if r["event_type"] == "jubilee_completed"][-1]
+        self.assertEqual(jubilee["payload"]["status"], "OK")
+
+        self.assertEqual(self.sol("status", "--planet-file", self.planet_file)[0], EXIT_OK)
+        net = self.score_net()
+        self.assertEqual([(link.target, link.pointer_sha256, link.live_sha256) for link in net.links],
+                         [("base", base["core_checksum"], pruned_sha)])
+        code, _, err = self.sol(*self.expand_args("after-prune", "handoff-export"))
+        self.assertEqual(code, EXIT_OK, err)
+        with open(os.path.join(self.reports, "handoff", "after-prune.handoff.json"), encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        self.assertEqual(manifest["pointer_hashes"], [{"source": "score", "target": "base", "sha256": pruned_sha}])
+
+    def test_kintsugi_on_honest_null_keeps_dependents_valid(self) -> None:
+        base, base_sha = self.cart("base")
+        py = ("pkg/a.py", "pkg/b.py")
+        code, _, err = self.sol(*self.expand_args("k-null", "handoff-export", "python_code", py, "base"))
+        self.assertEqual(code, EXIT_OK, err)
+        code, out, err = self.sol(*self.expand_args("k-null", "handoff-consume", "python_code", py, "base"),
+                                  "--response-file", self.reply("k-null.txt", PY_BAD_REPLY))
+        self.assertEqual(code, EXIT_HONEST_NULL, out + err)
+        self.assertIn("kintsugi_regression appended to base: core_checksum unchanged", out)
+        after, after_sha = self.cart("base")
+        self.assertEqual(after["core_checksum"], base["core_checksum"])
+        self.assertNotEqual(after_sha, base_sha)
+        self.assertEqual(len(after["commentary_log"]), len(base["commentary_log"]) + 1)
+        entry = after["commentary_log"][-1]
+        self.assertEqual(entry["type"], "kintsugi_regression")
+        self.assertIn("k-null", entry["note"])
+        with open(os.path.join(self.reports, "k-null.json"), encoding="utf-8") as fh:
+            report = json.load(fh)
+        self.assertEqual((report["verdict"], report["kintsugi"]["recorded"]), ("HONEST_NULL", True))
+        self.assertEqual((report["kintsugi"]["file_sha256_before"], report["kintsugi"]["file_sha256_after"]),
+                         (base_sha, after_sha))
+        events = [r["event_type"] for r in self.ledger_rows()]
+        self.assertEqual(events[-4:], ["honest_null", "archive_created", "commentary_appended", "telemetry_recorded"])
+
+        self.assertEqual(self.sol("status", "--planet-file", self.planet_file)[0], EXIT_OK)
+        net = self.score_net()                                      # the dependent still resolves its dependency
+        self.assertEqual([(n.cartridge_id, n.core_checksum) for n in net.siblings], [("base", base["core_checksum"])])
+        self.assertEqual(net.links[0].live_sha256, after_sha)
+        self.assertEqual(self.sol("jubilee", "--planet-file", self.planet_file)[0], EXIT_OK)
+
+    def test_a_failed_kintsugi_is_reported_and_exits_1(self) -> None:
+        planet = load_planet(self.planet_file)
+        with expand_plan(planet, target_id="score", run_id="k-fail", task="t", texture="typescript_code",
+                         allowed=("out/a.ts",), spectrum_files=[], ka=ka_for_handoff()) as plan, \
+                unittest.mock.patch.object(sol.cli, "record_kintsugi_regression",
+                                           side_effect=SolError("simulated CAS conflict")):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = execute_expand(plan, FixtureAdapter("no blocks here"), ka_for_handoff())
+        self.assertEqual(code, EXIT_ERROR, out.getvalue())
+        self.assertIn("kintsugi_regression NOT recorded: SolError: simulated CAS conflict", out.getvalue())
+        with open(os.path.join(self.reports, "k-fail.json"), encoding="utf-8") as fh:
+            report = json.load(fh)
+        self.assertEqual((report["verdict"], report["kintsugi"]["recorded"]), ("HONEST_NULL", False))
+
+
+# ========================================================= #4: a change between Earth mount and Indra resolve
+class MountRaceTest(PlanetCase):
+    def test_cartridge_change_between_mount_and_indra_fails_closed(self) -> None:
+        self.assertEqual(self.sol("reduce", "--planet-file", self.planet_file, "--all")[0], EXIT_OK)
+        planet = load_planet(self.planet_file)
+        score_path = planet.cartridge_path("score")
+        real = sol.cli.resolve_pointer_graph
+        swapped: list[str] = []
+
+        def change_then_resolve(*args: Any, **kwargs: Any) -> Any:
+            # Runs after mount_ib proved the old bytes: a legitimate (verify_live-valid) new version lands, so the
+            # resolver itself succeeds and only Sol's mount-vs-Indra comparison can refuse it.
+            vc = read_verified_cartridge(score_path)
+            new = append_commentary(vc.cartridge, {"long_count": 0, "type": "audit", "note": "raced in"})
+            archive_and_replace(score_path, serialize_cartridge(new), planet.ledger_path, 0, {"stage": "test"},
+                                archive_dir=planet.vault_dir, transition_event="commentary_appended",
+                                validate_new=parse_cartridge_bytes, expected_prior_sha256=vc.file_sha256)
+            swapped.append(vc.file_sha256)
+            return real(*args, **kwargs)
+
+        rows = len(self.ledger_rows())
+        with unittest.mock.patch.object(sol.cli, "resolve_pointer_graph", side_effect=change_then_resolve), \
+                self.assertRaises(SolError) as cm:
+            with expand_plan(planet, target_id="score", run_id="race1", task="t", texture="typescript_code",
+                             allowed=("out/a.ts",), spectrum_files=None, ka=ka_for_handoff()):
+                self.fail("the plan must not be yielded")
+        self.assertEqual(len(swapped), 1)
+        self.assertIn("changed between the Earth mount and the Indra's Net resolution", str(cm.exception))
+        new_rows = self.ledger_rows()[rows:]
+        self.assertNotIn("expand_passed", [r["event_type"] for r in new_rows])
+        self.assertNotIn("honest_null", [r["event_type"] for r in new_rows])
+        self.assertFalse(os.path.exists(os.path.join(self.reports, "race1.json")))
+        with self.assertRaises(SolError):                          # #5 at the Sol layer: a bare str is refused
+            with expand_plan(planet, target_id="score", run_id="race2", task="t", texture="typescript_code",
+                             allowed="o.ts", spectrum_files=None, ka=ka_for_handoff()):  # type: ignore[arg-type]
+                pass
+
+
+# ======================================================================== #7: status checks the workspace dirs
+class StatusWorkspaceTest(PlanetCase):
+    def test_missing_or_non_directory_vault_is_degraded_and_nothing_is_written(self) -> None:
+        self.assertEqual(self.sol("reduce", "--planet-file", self.planet_file, "--all")[0], EXIT_OK)
+        self.assertEqual(self.sol("status", "--planet-file", self.planet_file)[0], EXIT_OK)
+        vault = os.path.join(self.ws, "pluto", "vault")
+        shutil.rmtree(vault)
+        before, temp_before = tree_snapshot(self.ws), sol_temp_entries()
+        code, out, _ = self.sol("status", "--planet-file", self.planet_file)
+        self.assertEqual(code, EXIT_DEGRADED, out)
+        self.assertIn("vault_dir", out)
+        self.assertIn("does not exist", out)
+        self.assertIn("vault_dir missing or invalid", out)
+        self.assertFalse(os.path.lexists(vault), "status must never create the vault")
+        self.assertEqual(tree_snapshot(self.ws), before)
+        self.assertEqual(sol_temp_entries(), temp_before)
+        with open(vault, "wb") as fh:                              # a regular file where the vault should be
+            fh.write(b"not a directory")
+        before = tree_snapshot(self.ws)
+        code, out, _ = self.sol("status", "--planet-file", self.planet_file)
+        self.assertEqual(code, EXIT_DEGRADED, out)
+        self.assertIn("is not a real directory", out)
+        self.assertEqual(tree_snapshot(self.ws), before)
+
+    @unittest.skipUnless(WINDOWS, "NTFS junctions exist only on Windows")
+    def test_junctioned_vault_is_refused_and_nothing_is_written(self) -> None:
+        self.assertEqual(self.sol("reduce", "--planet-file", self.planet_file, "--all")[0], EXIT_OK)
+        vault = os.path.join(self.ws, "pluto", "vault")
+        outside = self.path("outside-vault")
+        os.makedirs(outside)
+        shutil.rmtree(vault)
+        make_junction(vault, outside)
+        try:
+            before = tree_snapshot(self.ws)
+            code, _, err = self.sol("status", "--planet-file", self.planet_file)
+            self.assertEqual(code, EXIT_ERROR)                     # load_planet refuses a junction before status runs
+            self.assertIn("junction", err)
+            self.assertEqual(tree_snapshot(self.ws), before)
+            self.assertEqual(os.listdir(outside), [])
+        finally:
+            os.rmdir(vault)                                         # removes the junction, never its target
 
 
 if __name__ == "__main__":

@@ -143,6 +143,8 @@ def ka_json(ka: Ka) -> dict[str, Any]:
 
 
 def _check_allowed(allowed: object) -> tuple[str, ...]:
+    """Validate the pre-registered output paths. Callers pass ``allowed`` as given (never ``tuple(allowed)`` first:
+    that would split a bare ``str`` such as ``"ab"`` into ``('a', 'b')`` and slip past this guard)."""
     if isinstance(allowed, str) or not isinstance(allowed, (tuple, list)):
         raise MercuryError("allowed_paths must be a tuple of relative paths, not a single string")
     paths = tuple(allowed)
@@ -163,7 +165,7 @@ def _check_allowed(allowed: object) -> tuple[str, ...]:
 # ================================================================================================= envelopes
 def compose_worker_prompt(task_prompt: str, allowed: Sequence[str]) -> str:
     """The one prompt every adapter sends: the output protocol + Earth's canonical task JSON. Stateless."""
-    paths = _check_allowed(tuple(allowed))
+    paths = _check_allowed(allowed)
     listing = "\n".join(f"  - {p}" for p in paths)
     return (
         "You are a stateless worker routed by Sol Mercury. You have no tools, no files and no prior conversation: "
@@ -262,7 +264,7 @@ def parse_file_blocks(text: str, allowed: Sequence[str]) -> dict[str, bytes]:
     CRLF/CR become LF before parsing. Any line that starts with ``=== FILE:`` must be a well-formed header for a
     clean, allowed path; it is checked even inside an open block (a nested header is itself a breach).
     """
-    paths = _check_allowed(tuple(allowed))
+    paths = _check_allowed(allowed)
     if not isinstance(text, str):
         raise MercuryParseError("worker reply is not text")
     if len(text.encode("utf-8", "surrogatepass")) > MAX_REPLY_BYTES:
@@ -325,7 +327,7 @@ def make_ba(adapter: Adapter, allowed: Sequence[str], record: dict[str, Any]) ->
     ``record`` receives the prompt and reply hashes (and the reply text under ``reply_text``) for the run report.
     A parse failure raises inside ``Ba``, which Earth records as a ``worker_error`` HONEST_NULL.
     """
-    paths = _check_allowed(tuple(allowed))
+    paths = _check_allowed(allowed)
 
     def ba(task: BaTask) -> BaUsage:
         request = MercuryRequest(task.run_id, task.prompt, paths, task.max_output_tokens)
@@ -362,7 +364,7 @@ class _Replay:
 
 def token_counter(allowed: Sequence[str]) -> Callable[[str], int]:
     """Earth's ``token_counter``: the Ma guard counts the full worker prompt, protocol preamble included."""
-    paths = _check_allowed(tuple(allowed))
+    paths = _check_allowed(allowed)
     return lambda task_prompt: estimate_tokens(compose_worker_prompt(task_prompt, paths))
 
 
@@ -475,6 +477,13 @@ _MANIFEST_KEYS: Final = frozenset({
     "texture", "spectrum_sha256", "context", "exported",
 })
 _POINTER_HASH_KEYS: Final = frozenset({"source", "target", "sha256"})
+# Hash-bound (preflight refuses any drift): run_id, ka, allowed_paths, prompt_sha256 and the HandoffBinding keys
+# (cartridge_id, cartridge_sha256, core_checksum, pointer_hashes, field_fingerprint, texture, spectrum_sha256).
+# Informational (never compared on consume, but strictly typed so a malformed manifest is refused, not trusted):
+_INFORMATIONAL_KEYS: Final = frozenset({"prompt_bytes", "prompt_tokens_estimate", "free_headroom_ratio", "context",
+                                        "exported"})
+_EXPORTED_KEYS: Final = frozenset({"utc", "sast"})
+_MAX_CONTEXT_KEYS: Final = 64
 
 
 @dataclass(frozen=True)
@@ -510,6 +519,43 @@ class HandoffManifest:
 def _fence(text: str) -> str:
     longest = max((len(m.group(0)) for m in re.finditer(r"`+", text)), default=0)
     return "`" * max(4, longest + 1)
+
+
+def _check_context(context: object, where: str = "manifest context") -> dict[str, str | list[str]]:
+    """Informational context: an object of at most 64 keys whose values are strings or lists of strings."""
+    if not isinstance(context, Mapping):
+        raise MercuryError(f"{where} must be an object")
+    if len(context) > _MAX_CONTEXT_KEYS:
+        raise MercuryError(f"{where} has {len(context)} keys, above the {_MAX_CONTEXT_KEYS} cap")
+    out: dict[str, str | list[str]] = {}
+    for key, value in context.items():
+        if not isinstance(key, str) or not key:
+            raise MercuryError(f"{where} keys must be non-empty strings, got {key!r}")
+        if isinstance(value, str):
+            out[key] = value
+        elif isinstance(value, (list, tuple)) and all(isinstance(v, str) for v in value):
+            out[key] = list(value)
+        else:
+            raise MercuryError(f"{where}[{key!r}] must be a string or a list of strings, got {type(value).__name__}")
+    return out
+
+
+def _check_informational(obj: Mapping[str, Any]) -> None:
+    """Type-exact checks for the keys a consume never compares (see ``_INFORMATIONAL_KEYS``)."""
+    for key in ("prompt_bytes", "prompt_tokens_estimate"):
+        value = obj[key]
+        if type(value) is not int or value < 1:
+            raise MercuryError(f"manifest {key} must be a positive int (bool is not accepted), got {value!r}")
+    ratio = obj["free_headroom_ratio"]
+    if type(ratio) not in (int, float) or not 0.0 <= ratio <= 1.0:      # NaN fails the range test
+        raise MercuryError(f"manifest free_headroom_ratio must be a number in [0, 1], got {ratio!r}")
+    _check_context(obj["context"])
+    exported = obj["exported"]
+    if not isinstance(exported, dict) or set(exported) != _EXPORTED_KEYS:
+        raise MercuryError(f"manifest exported must be an object with exactly {sorted(_EXPORTED_KEYS)}")
+    for key in sorted(_EXPORTED_KEYS):
+        if not isinstance(exported[key], str) or not exported[key]:
+            raise MercuryError(f"manifest exported.{key} must be a non-empty string")
 
 
 def _manifest_binding(obj: Mapping[str, Any]) -> HandoffBinding:
@@ -600,7 +646,8 @@ class HandoffAdapter:
             "schema": MANIFEST_SCHEMA, "run_id": request.run_id, **binding.as_json(),
             "prompt_sha256": sha256_hex(prompt.encode("utf-8")), "prompt_bytes": len(prompt.encode("utf-8")),
             "prompt_tokens_estimate": tokens, "free_headroom_ratio": round(ratio, 6), "ka": ka_json(ka),
-            "allowed_paths": list(request.allowed_paths), "context": dict(context), "exported": stamps,
+            "allowed_paths": list(request.allowed_paths), "context": _check_context(context, "context"),
+            "exported": stamps,
         }
         canonical_json_bytes(manifest)           # strict JSON or refuse (NaN, non-str keys, ...)
         fence = _fence(prompt)
@@ -648,7 +695,12 @@ class HandoffAdapter:
     # ------------------------------------------------------------------------------------------ consume side
     @staticmethod
     def load_manifest(path: str | os.PathLike[str]) -> HandoffManifest:
-        """Strict manifest read: exact keys, the run-id guard, the type-exact handoff ``Ka``, digests and paths."""
+        """Strict manifest read: exact keys, the run-id guard, the type-exact handoff ``Ka``, digests and paths.
+
+        Hash-bound keys are what ``preflight`` compares (run_id, ka, allowed_paths, prompt_sha256 and the binding);
+        ``prompt_bytes``, ``prompt_tokens_estimate``, ``free_headroom_ratio``, ``context`` and ``exported`` are
+        informational only, never compared, but still type-checked so a wrong type or shape is refused.
+        """
         p = os.fspath(path)
         try:
             return HandoffAdapter._load_manifest(p)
@@ -673,11 +725,12 @@ class HandoffAdapter:
                                f"{sorted(set(obj) - _MANIFEST_KEYS)})")
         run_id = check_run_id(obj["run_id"])     # before any path is built from it
         ka = handoff_ka_from_json(obj["ka"])
+        _check_informational(obj)
         allowed = obj["allowed_paths"]
         if not isinstance(allowed, list):
             raise MercuryError("manifest allowed_paths must be a list")
         return HandoffManifest(run_id, require_sha256_hex(obj["prompt_sha256"], "manifest prompt_sha256"), ka,
-                               _check_allowed(tuple(allowed)), _manifest_binding(obj), MappingProxyType(obj), p)
+                               _check_allowed(allowed), _manifest_binding(obj), MappingProxyType(obj), p)
 
     @staticmethod
     def preflight(manifest: HandoffManifest, *, run_id: str, ka: Ka, request: MercuryRequest,
