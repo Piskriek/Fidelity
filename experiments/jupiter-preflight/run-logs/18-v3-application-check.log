@@ -1,0 +1,24 @@
+V3 patch application and byte-for-byte verification
+Pinned source commit: 9411d34fb03633f402d756bf81927399bbfa2532
+Pinned source-manifest SHA-256: e47a0643f6eb95873de139f673ac186ad04b610509a582600da7b95220a340cb
+Fresh verification copy: /tmp/fidelity-jupiter-v3-apply-TrYeOs
+Patch SHA-256: e289e7452415fbf7043ecd7f1c7af550b1196f9c34d7a4c782b74429e024948d
+Baseline run.py SHA-256: 35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b
+Baseline test_harness.py SHA-256: 6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e
+Command: git apply --check --whitespace=warn cl4-gates-seal-v3.patch
+RESULT: PASS (no whitespace warnings)
+Applied file fingerprints:
+c23be1b76ea96cb0d11138d6c15576189b85234272ba5b679670c315688508fa  /tmp/fidelity-jupiter-v3-apply-TrYeOs/experiments/chaos-horizon/harness/run.py
+e68cf40b774612cf40b1b0930ebee6dc2c8bd4a948c412aec9fb6b090ea34a01  /tmp/fidelity-jupiter-v3-apply-TrYeOs/experiments/chaos-horizon/harness/test_harness.py
+c66027f42039b18d044b326af2066da8ba29863f1dec06c9250d5bf9a0c6a717  /tmp/fidelity-jupiter-v3-apply-TrYeOs/experiments/chaos-horizon/.gitattributes
+BYTE-FOR-BYTE MATCH: experiments/chaos-horizon/harness/run.py
+BYTE-FOR-BYTE MATCH: experiments/chaos-horizon/harness/test_harness.py
+BYTE-FOR-BYTE MATCH: experiments/chaos-horizon/.gitattributes
+UNCHANGED PINNED MODULE: experiments/chaos-horizon/harness/chaos_bayes.py
+UNCHANGED PINNED MODULE: experiments/chaos-horizon/harness/chaos_data.py
+UNCHANGED PINNED MODULE: experiments/chaos-horizon/harness/chaos_models.py
+UNCHANGED PINNED MODULE: experiments/chaos-horizon/harness/chaos_stats.py
+Application status:
+ M experiments/chaos-horizon/harness/run.py
+ M experiments/chaos-horizon/harness/test_harness.py
+?? experiments/chaos-horizon/.gitattributes

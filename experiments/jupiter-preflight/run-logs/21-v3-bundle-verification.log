@@ -1,0 +1,31 @@
+V3 pre-publication bundle verification
+
+Workspace
+- Session branch: arena/7d2ade3a-fidelity
+- HEAD before V3 bundle commit: 8b97b127ce839eec6ec1dc09bdde22a1730f5249
+- Pinned source: 9411d34fb03633f402d756bf81927399bbfa2532
+- V3 patch: experiments/jupiter-preflight/cl4-gates-seal-v3.patch
+- V3 patch bytes: 93,362
+- V3 patch SHA-256: e289e7452415fbf7043ecd7f1c7af550b1196f9c34d7a4c782b74429e024948d
+
+Published-artifact preservation checks
+- V1 patch SHA-256: 213722932ea89908f0a55dd071e0ef1edb699e28618aaa16a1760116941048b7 (unchanged)
+- V1 manifest SHA-256: c85967853090f3ec95858f20da67ddfc0c4a3982a7b262c583fcbb2a569fe334 (unchanged)
+- V2 patch SHA-256: 325eecac8d89a423125f1b346c36230978e940d022bc9a3ea04e29c1e086bbc0 (unchanged)
+- V2 manifest SHA-256: 841942917a44c1713704e5c1f84b33fe3cb778e27d58411ef916c3a50c5b6817 (unchanged)
+- Pinned source manifest SHA-256: e47a0643f6eb95873de139f673ac186ad04b610509a582600da7b95220a340cb (unchanged)
+- Pinned experiment-tree manifest SHA-256: 20a594430031d07c2948cb5bc5720779fc0bf8aac9cf05459d12f0b3fa54c50c (unchanged)
+- Evidence journal before final V3 append: 39 events, previous tip 66871f1a4a136f92f56688d0bf73373b4ff25ff00894b62fdf1f77a22b7edc7a; no existing row was rewritten.
+
+Verification outcomes
+- Citation-by-citation V2 Pass #2 source reconciliation: PASS; log 17-v2-pass2-line-verification.log.
+- Fresh pinned-source V3 application with git apply --check --whitespace=warn: PASS, no whitespace warnings; applied run.py, test_harness.py and .gitattributes byte-for-byte matched V3 staging. See 18-v3-application-check.log.
+- Python 3.11.2 py_compile on the fresh applied copy: PASS. See 19-v3-pycompile.log.
+- Full synthetic unittest discovery on Linux Python 3.11.2: 86/86 PASS in 9.983 s. This is synthetic-only; no live controls sweep or production ladder was run. See 20-v3-synthetic-full-suite.log.
+- Windows Python 3.12.10 runtime execution: UNEXECUTED.
+- Independent council re-review, live controls, production ladder, and Janus: NOT RUN.
+
+Scope and staging discipline
+- V3 source scope is restricted to the four requested fix groups: F1 dynamic mismatch fixtures (retaining torch 0.0.0 coverage), F2 seal invalidation semantics/regressions, F3 verified single reads, and F4 shared NO_COPY plus bool next_k validation.
+- V2-F5 and remaining V2-F6 Low items are explicitly deferred in the V3 manifest.
+- V1/V2 source artifacts and manifests, pinned source manifests, unrelated worktree files, Claude's branch/PR, and Janus were not edited. Only experiments/jupiter-preflight/ will be staged/committed.

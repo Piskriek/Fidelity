@@ -1,0 +1,71 @@
+V2 Pass #2 citation-by-citation source reconciliation
+
+Review input
+- Referee commit: c835c23cab14e96e67e7f7fe65d3297f468394df
+- Review branch commit parent: 07354315de58d21c7ee0724588d2d4415342834d
+- Pinned source: 9411d34fb03633f402d756bf81927399bbfa2532
+- V2 patch under review: SHA-256 325eecac8d89a423125f1b346c36230978e940d022bc9a3ea04e29c1e086bbc0
+- V2-patched source copy: /tmp/fidelity-v2-pass2-audit-UBeeiA
+- Pinned source-manifest baseline fingerprints confirmed from the isolated original copy: run.py SHA-256 35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b; test_harness.py SHA-256 6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e.
+- run.py SHA-256: 52f45c307d01d71ed825fd95f11d6e99e237a7fcfd367101476d878c31dced7e
+- test_harness.py SHA-256: e306b58da192df63041f463cf175a462cb72fe18715ee8bf478c710c29346dc1
+- .gitattributes SHA-256: c66027f42039b18d044b326af2066da8ba29863f1dec06c9250d5bf9a0c6a717
+- The separate V3 staging copy's three fingerprints matched the audit copy byte-for-byte before edits.
+
+Method
+Read STEER.md and B1–B3/O1–O3 from the frozen referee commit; checked every cited run.py, test_harness.py, and .gitattributes line/range against the exact V2-applied pinned copy. Line numbers below are the reported pre-V3 locations. This is static source reconciliation; reported live probes and Windows runtime behavior were not rerun here.
+
+Citation reconciliation by report
+
+STEER.md
+- test_harness.py:428-434 (especially 431) and 1039-1044 (especially 1040): confirmed both fixtures hardcode python="3.12.10"; these match the target runtime on Windows 3.12.10.
+- run.py:272-287 (especially 280-286): confirmed last_ledger treats any later archive/halt in the relevant phase set as invalidating; the predicate does not distinguish non-destructive halts.
+- run.py:618-634 and 758-762: confirmed guard_ladder refuses prepare/controls before archive and wrong-shuffle-k refuses before archive; both use ordinary halt calls and explicitly preserve/resume the existing ladder.
+- run.py:978-996: confirmed ladder state is read with read_json at 978 and re-opened/re-hashed with sha256_or_halt at 996.
+- run.py:1524-1525: confirmed the under-lock controls check calls controls_sealed (which hashes) and separately read_json for shuffle_ks.
+- run.py:734-735, 824-825, and 943-944: confirmed the three cited recovery messages omit the shared no-copy stop/escalate text; 820-825 is the mid-controls gate-change branch.
+- run.py:410-416: confirmed halt appends a plain HALTED row without an invalidation marker.
+- run.py:709-715, 820-845: confirmed the requested post-archive/failing-artifact candidates are the gate-failure halt (709), mid-controls gate-change halt (822), and failed-controls-artifact halt (839); successful seals follow at 714 and 844.
+- run.py:1348-1355 and 1531-1537: confirmed final gate/control re-reads and the --phase all _passed checks described by the report.
+- run.py:1041-1045 and 1192-1208: confirmed isinstance(next_k, int) admits bool and checkpoint verification hashes then separately torch.load-opens the path.
+
+B1-pass1-second-reader-refutation.md
+- test_harness.py:428-434, 1027-1044, 431, and 1040: confirmed the cited tests and hardcoded Python fixtures.
+- run.py:272-287, 280-286, 618-634, 758-762: confirmed the invalidation predicate, pre-archive guard refusal, and wrong-k refusal.
+- run.py:978, 996, and 978-996: confirmed the ladder-state read/hash split; the report's additional main:1524-1525 pointer is confirmed under STEER above.
+- run.py:824-825, 734-735, and 943-944: confirmed the no-copy omissions.
+- run.py:211-228, 820-825, and 1348-1355: confirmed read_verified_json's one-open byte/digest behavior and the mid-controls/final ladder checks.
+- run.py:123-146, 183, 239-263, 290-308, 345, 494-522, 897-934, 1010-1059, and 1372; .gitattributes:1-2: inspected the cited regular-file, JSON, ledger, memory, gate-seal, checkpoint/metrics, and line-ending sections; locations and quoted code are consistent with V2. No Windows runtime inference is made from this inspection.
+
+B2-spec-alignment-sq-v96-compliance.md
+- test_harness.py:431, 1040 and run.py:272-287, 618-634, 758-762, 978, 996, 1524-1525: all line references confirmed as described above. Manifest line references are to the V2 manifest, not harness source.
+
+B3-anti-test-gaming-five-failures.md
+- test_harness.py:431, 1040, 1042, 574, 912, and 957-965: confirmed the cited fixtures/assertions/mock location.
+- run.py:743 and 925: confirmed the runtime-version checks; 891-892 the controls seal wording; 214 and 217 the verified-read implementation and missing-record diagnostic.
+- The report's failure-log line references are log citations, not source-code citations; not treated as source lines.
+
+O1-f1-f2-f3-toctou-payload-attack.md
+- run.py:977-996, 978, 1349-1356, 259, 418, 734-735, 824-825, 893-894, 902-903, 897-934, 707, 837, 845, 1356, and 1359: checked the cited state read/hash, ladder end checks, ledger-safe recovery wording, ledger failures, and exact in-memory write digests; locations and described control flow match V2.
+- test_harness.py:462-475: confirmed sealed-gates cases and assertions.
+
+O2-f4-windows-binary-f5-ledger-attack.md
+- run.py:123-146, 272-287, 618-634, 758-762, 709, 822, 839, and 345-360: confirmed regular-file/O_BINARY checks, false-invalidation predicate and refusals, the three invalidation candidates, and append implementation.
+- test_harness.py:1144-1158 and 1156-1158: confirmed the wrong-k refusal test manually appends a later controls PASS, so it does not cover preservation of the original paused-ladder seal.
+- Windows O_BINARY/CRT claims remain static report claims; Windows execution is UNEXECUTED.
+
+O3-f6-f11-boundary-crossversion-probe.md
+- test_harness.py:428-434, 1039-1044, and 295-298: confirmed cited test and memory-test locations.
+- run.py:703, 743, 925, 929, 824-825, 1403-1407, 1531-1537, 1042, 1197, 1208, 183, 239-263, 290-308, 345, 494-522, 1010-1059, and 1019: confirmed version checks, no-copy omission, _passed flow, bool/checkpoint observations, JSON/ledger/metrics/memory/checkpoint code locations.
+- .gitattributes:1-2: confirmed results/** -text rule.
+
+Disposition of the cited V2 findings (before V3 edits)
+- V2-F1: confirmed; two hardcoded Python mismatch fixtures.
+- V2-F2: confirmed; ordinary guard/wrong-k halts can invalidate seals despite no archive.
+- V2-F3: confirmed; state and controls are read/hash split as reported.
+- V2-F4: confirmed; three specified next-step messages omit no-copy guidance.
+- V2-F5: the cited --phase all omissions and pre-cliffs unused/recheck observations are present; report classifies these as Low/fail-closed. Deferred per V3 scope.
+- V2-F6: bool is accepted by isinstance(next_k, int); checkpoint double-open and Windows-specific execution are as reported. Only the bool edge is in V3 scope; remaining items are deferred/UNEXECUTED.
+
+Conclusion
+All source-code line citations in the fetched STEER.md and B1–B3/O1–O3 resolve to the exact V2-patched pinned source and match the cited locations/behaviors. No source citation drift was found. This reconciliation does not execute live controls, the production ladder, Windows Python 3.12.10, or council checks.

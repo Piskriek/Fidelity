@@ -1,0 +1,25 @@
+V3 full source-diff review
+
+Disposition: PASS — complete manual review of the V3 source and test diffs found no additional code changes required. This is a local code review, not an independent council re-audit or approval.
+
+Review basis
+- Pinned source: 9411d34fb03633f402d756bf81927399bbfa2532.
+- V2 Pass #2 source baseline: experiments/chaos-horizon/harness/run.py SHA-256 52f45c307d01d71ed825fd95f11d6e99e237a7fcfd367101476d878c31dced7e; test_harness.py SHA-256 e306b58da192df63041f463cf175a462cb72fe18715ee8bf478c710c29346dc1.
+- V3 patch: experiments/jupiter-preflight/cl4-gates-seal-v3.patch, SHA-256 e289e7452415fbf7043ecd7f1c7af550b1196f9c34d7a4c782b74429e024948d.
+- Reviewed complete V2-to-V3 diffs: run.py (27 hunks; SHA-256 59abd57a85a8f75495a2867976bd09ec5efc927f1edaefab19d16cf2e1c2060c) and test_harness.py (6 hunks; SHA-256 0853781798be9566481c35b6dd1f54582db18e18537f5a5e04ff3373dd5730cc).
+- Patch payload changes exactly three upstream paths: experiments/chaos-horizon/.gitattributes, harness/run.py, and harness/test_harness.py. The applied-copy and staging hashes match byte-for-byte (application log 18).
+
+Code review findings
+- V2-F1: both Python-version mismatch fixtures now choose a version different from the active interpreter; the torch=0.0.0 controls-record mismatch check is retained. The fixtures remain cross-version rather than targeting only this Linux runtime.
+- V2-F2: a later archive in an invalidating phase invalidates a seal; a later halt invalidates only when invalidates_seal is exactly true. The flag is limited to the reviewed failed-gate, mid-controls gate-change, and failed-controls-artifact halt paths. Guard refusals, wrong-k refusals, and unrelated read/error halts do not set it. Added regressions cover paused-ladder resumability, refusal seal preservation, explicit invalidation, and the real post-archive failure paths.
+- V2-F3: ladder state is parsed and fingerprinted from one verified byte read, with no second state-file hash open. The under-lock reused-k controls check now compares one verified record/digest to the latest controls PASS seal and requested k set.
+- V2-F4: NO_COPY is a shared module constant; the three cited controls/data recovery messages now include the stop-and-escalate instruction. Existing ladder guidance uses the same text.
+- V2-F6: the boolean next_k subfinding is fixed by rejecting bool before accepting int, with true-int and boolean regressions. This is a partial fix only; the checkpoint hash-then-torch.load double-open and Windows-specific checks remain deferred/unexecuted, as the V3 manifest records.
+- V2-F5 and all other deferred Low items were not expanded into this patch. No test assertion was weakened to make a production invariant pass. No V1/V2 artifact, unrelated file, upstream tree, live control run, production ladder, or Janus work was changed/run.
+
+Log clarification
+- run-logs/21-v3-bundle-verification.log's scope bullet grouped the bool next_k guard under “F4”; that label is incorrect. The bool guard is the explicitly documented V2-F6 subfinding, while V2-F4 is the NO_COPY guidance. The V3 manifest's finding dispositions are correct. This log records the correction without rewriting the earlier evidence artifact.
+
+Validation boundary
+- The exact fresh pinned-source copy with V3 applied passed py_compile and the full 86-test Linux Python 3.11.2 synthetic suite; see logs 18-20.
+- Windows Python 3.12.10 execution: UNEXECUTED. Independent council reviews, real controls, production ladder, upstream application, and Janus: NOT RUN. No convergence or production-safety claim is made.

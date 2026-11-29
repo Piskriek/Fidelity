@@ -1,0 +1,190 @@
+{
+  "revision": 3,
+  "session_branch": "arena/7d2ade3a-fidelity",
+  "checkout_head": "8b97b127ce839eec6ec1dc09bdde22a1730f5249",
+  "pinned_source_commit": "9411d34fb03633f402d756bf81927399bbfa2532",
+  "pinned_source_manifest": {
+    "path": "experiments/jupiter-preflight/source-manifest.json",
+    "sha256": "e47a0643f6eb95873de139f673ac186ad04b610509a582600da7b95220a340cb"
+  },
+  "pinned_experiment_tree_manifest": {
+    "path": "experiments/jupiter-preflight/experiment-tree-manifest.json",
+    "sha256": "20a594430031d07c2948cb5bc5720779fc0bf8aac9cf05459d12f0b3fa54c50c",
+    "verified_files": 579
+  },
+  "preservation": {
+    "v1": {
+      "patch_path": "experiments/jupiter-preflight/cl4-gates-seal.patch",
+      "patch_sha256": "213722932ea89908f0a55dd071e0ef1edb699e28618aaa16a1760116941048b7",
+      "manifest_path": "experiments/jupiter-preflight/cl4-patch-manifest.json",
+      "manifest_sha256": "c85967853090f3ec95858f20da67ddfc0c4a3982a7b262c583fcbb2a569fe334",
+      "preserved_unchanged": true
+    },
+    "v2": {
+      "patch_path": "experiments/jupiter-preflight/cl4-gates-seal-v2.patch",
+      "patch_sha256": "325eecac8d89a423125f1b346c36230978e940d022bc9a3ea04e29c1e086bbc0",
+      "manifest_path": "experiments/jupiter-preflight/cl4-patch-manifest-v2.json",
+      "manifest_sha256": "841942917a44c1713704e5c1f84b33fe3cb778e27d58411ef916c3a50c5b6817",
+      "preserved_unchanged": true
+    }
+  },
+  "v2_pass2_review": {
+    "commit": "c835c23cab14e96e67e7f7fe65d3297f468394df",
+    "report_directory": "docs/council/2026-11-29-jupiter-cl4-v2-pass2-set-b/",
+    "findings": {
+      "high": 2,
+      "medium": 1,
+      "low": 3,
+      "ids": ["V2-F1", "V2-F2", "V2-F3", "V2-F4", "V2-F5", "V2-F6"]
+    },
+    "citation_reconciliation": {
+      "result": "PASS",
+      "log": "experiments/jupiter-preflight/run-logs/17-v2-pass2-line-verification.log",
+      "log_sha256": "7b1b952ed3f3fe33ba23e71df2ddd40671b3cc8adf6b57d64627e640b24d0e17",
+      "source_copy": "/tmp/fidelity-v2-pass2-audit-UBeeiA",
+      "run_py_sha256": "52f45c307d01d71ed825fd95f11d6e99e237a7fcfd367101476d878c31dced7e",
+      "test_harness_py_sha256": "e306b58da192df63041f463cf175a462cb72fe18715ee8bf478c710c29346dc1",
+      "gitattributes_sha256": "c66027f42039b18d044b326af2066da8ba29863f1dec06c9250d5bf9a0c6a717",
+      "conclusion": "Every source-code citation in STEER.md and B1-B3/O1-O3 resolves to and matches the exact V2-patched pinned source; no line drift found. Static reconciliation only."
+    }
+  },
+  "patch": {
+    "path": "experiments/jupiter-preflight/cl4-gates-seal-v3.patch",
+    "bytes": 93362,
+    "sha256": "e289e7452415fbf7043ecd7f1c7af550b1196f9c34d7a4c782b74429e024948d",
+    "application_check": {
+      "result": "PASS",
+      "log": "experiments/jupiter-preflight/run-logs/18-v3-application-check.log",
+      "log_sha256": "71ba39939d729affecec45867da26347243b1060160dcaf71fbbd730d304ccb2",
+      "method": "git apply --check --whitespace=warn and git apply against a fresh copy of pinned source 9411d34; no warnings; patched files compared byte-for-byte with the V3 staging tree; four untouched harness modules matched the pinned copy"
+    },
+    "files_changed": [
+      {
+        "path": "experiments/chaos-horizon/harness/run.py",
+        "original_bytes": 81999,
+        "original_git_blob_sha1": "01543db166e328a185380f45e90410fd08c5a60b",
+        "original_sha256": "35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b",
+        "patched_bytes": 94941,
+        "patched_git_blob_sha1": "d7a044cd68179af321fd3e08806597c71d6f4df6",
+        "patched_sha256": "c23be1b76ea96cb0d11138d6c15576189b85234272ba5b679670c315688508fa"
+      },
+      {
+        "path": "experiments/chaos-horizon/harness/test_harness.py",
+        "original_bytes": 46334,
+        "original_git_blob_sha1": "ed3be7a67ac9926ccf30ee4dd69098b042be3299",
+        "original_sha256": "6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e",
+        "patched_bytes": 76209,
+        "patched_git_blob_sha1": "315434c4e9d1008bf179e962cdd526781539d27e",
+        "patched_sha256": "e68cf40b774612cf40b1b0930ebee6dc2c8bd4a948c412aec9fb6b090ea34a01"
+      },
+      {
+        "path": "experiments/chaos-horizon/.gitattributes",
+        "status": "added",
+        "original_bytes": 0,
+        "original_git_blob_sha1": null,
+        "original_sha256": null,
+        "patched_bytes": 99,
+        "patched_git_blob_sha1": "f8112a419911bcee008fff423cd1fbbe753ded9e",
+        "patched_sha256": "c66027f42039b18d044b326af2066da8ba29863f1dec06c9250d5bf9a0c6a717",
+        "rule": "results/** -text"
+      }
+    ]
+  },
+  "v2_finding_dispositions": {
+    "V2-F1": {
+      "status": "FIXED",
+      "change": "Both cited Python-version mismatch fixtures use the requested runtime-dependent other_py expression. The torch=0.0.0 mismatch coverage is retained."
+    },
+    "V2-F2": {
+      "status": "FIXED",
+      "change": "A PASS is invalidated only by an archive in an invalidating phase or a later halt with invalidates_seal is exactly true. The flag is set only at the post-archive/failing-artifact gate failure, mid-controls gate-change, and failed-controls-artifact halts. Guard_ladder refusals, wrong-shuffle-k refusals, and read-error halts do not set it.",
+      "regressions": [
+        "Paused ladder resumes after accidental controls and prepare guard refusals.",
+        "Wrong-shuffle-k refusal preserves gate and controls seals.",
+        "Explicit halt-marker semantics and real mid-controls/failing-controls halt paths are covered."
+      ]
+    },
+    "V2-F3": {
+      "status": "FIXED",
+      "change": "Ladder state is loaded with one read_verified_json result reused for its digest; the redundant sha256_or_halt re-open is removed. The under-lock reused-k controls check uses one verified record/digest and the corresponding ledger seal.",
+      "regressions": [
+        "Ladder state is verified once with no second sha256_or_halt read.",
+        "The under-lock controls check performs one read_verified_json call."
+      ]
+    },
+    "V2-F4": {
+      "status": "FIXED",
+      "change": "The local no-copy text is extracted as module-level NO_COPY and appended to the three specified controls/data recovery messages (V2 run.py:734-735, 824-825, 943-944).",
+      "regression": "Synthetic mid-controls gate-change halt checks the no-copy stop-and-escalate text."
+    },
+    "V2-F5": {
+      "status": "DEFERRED",
+      "scope_note": "The optional --phase all _passed version/gate-fingerprint checks and pre-cliffs data recheck/unused verified values were not changed; the report classifies these as Low/fail-closed. No scope expansion."
+    },
+    "V2-F6": {
+      "status": "PARTIALLY FIXED; REMAINDER DEFERRED",
+      "fixed": "verify_finished_metrics rejects bool for next_k while accepting ordinary int values; synthetic finished-ladder regression covers both.",
+      "deferred": [
+        "load_checkpoint still hashes and separately torch.load-opens checkpoint paths (Low residual).",
+        "Live Windows Python 3.12.10 checks for O_BINARY/CRT file handling and Win32 peak_mb remain UNEXECUTED."
+      ]
+    }
+  },
+  "verification": {
+    "environment": {
+      "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+      "python": "3.11.2",
+      "numpy": "2.1.3",
+      "torch": "2.5.1+cu124",
+      "mpmath": "1.3.0",
+      "cuda_available": false,
+      "launch_flags": "-I -B"
+    },
+    "py_compile": {
+      "result": "PASS",
+      "log": "experiments/jupiter-preflight/run-logs/19-v3-pycompile.log",
+      "log_sha256": "49c22387abb5a4554b4ba7bc8e726aa23fd2212667e39d9e89c7c770c1b3405e",
+      "files": [
+        "experiments/chaos-horizon/harness/run.py",
+        "experiments/chaos-horizon/harness/test_harness.py"
+      ]
+    },
+    "synthetic_unittest_suite": {
+      "result": "PASS",
+      "tests": 86,
+      "failures": 0,
+      "seconds": 9.983,
+      "log": "experiments/jupiter-preflight/run-logs/20-v3-synthetic-full-suite.log",
+      "log_sha256": "ad8c25e273be4763c1c24278921c3179d7c729294eff3dd79c58c6ee91588a81",
+      "scope": "Full unittest discovery on the exact fresh V3 patch-applied pinned-source copy; synthetic-only, not a production controls sweep or ladder."
+    },
+    "windows_python_3_12_10_runtime": {
+      "result": "UNEXECUTED",
+      "reason": "Windows runtime is not available in this environment; Linux results are not extrapolated."
+    }
+  },
+  "evidence_journal_before_v3_append": {
+    "path": "experiments/jupiter-preflight/evidence.jsonl",
+    "event_count": 39,
+    "tip": "66871f1a4a136f92f56688d0bf73373b4ff25ff00894b62fdf1f77a22b7edc7a",
+    "append_only": true
+  },
+  "not_checked": [
+    "Windows Python 3.12.10 runtime execution, including O_BINARY/CRT append behavior, st_dev/st_ino checks, Win32 peak_mb, and the Windows unittest suite (UNEXECUTED).",
+    "Independent V3 council Set A/Set B reviews and the council health check.",
+    "Live controls, production b=24 ladder, upstream application, and Janus."
+  ],
+  "scope_and_gate": {
+    "applied_to_claude_branch_or_pr": false,
+    "applied_to_upstream_tree": false,
+    "independent_council_reviews_after_v3": 0,
+    "real_controls_run": false,
+    "production_ladder_run": false,
+    "janus_work_run": false,
+    "status": "V3 patch applies cleanly and its 86-test Linux synthetic suite passes. Windows Python 3.12.10 and independent council verification remain pending. V2-F5 and remaining V2-F6 Low items are deferred as specified; do not run live controls, the production ladder, or Janus before the independent review and Windows gates clear."
+  },
+  "bundle_audit_log": {
+    "path": "experiments/jupiter-preflight/run-logs/21-v3-bundle-verification.log",
+    "sha256": "43777d29f0fd63d3f1db5e477ebbaba19c1d5f804d0919dbc48d7d508d7e954b"
+  }
+}

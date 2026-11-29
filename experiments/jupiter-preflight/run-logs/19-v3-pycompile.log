@@ -1,0 +1,7 @@
+V3 py_compile on the fresh patch-applied pinned-source copy
+Verification copy: /tmp/fidelity-jupiter-v3-apply-TrYeOs
+Python: Python 3.11.2
+Command: python -I -B -m py_compile experiments/chaos-horizon/harness/run.py experiments/chaos-horizon/harness/test_harness.py
+RESULT: PASS
+c23be1b76ea96cb0d11138d6c15576189b85234272ba5b679670c315688508fa  experiments/chaos-horizon/harness/run.py
+e68cf40b774612cf40b1b0930ebee6dc2c8bd4a948c412aec9fb6b090ea34a01  experiments/chaos-horizon/harness/test_harness.py
