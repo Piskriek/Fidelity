@@ -1,0 +1,40 @@
+V2 patch application and regression evidence
+============================================
+
+Pinned source: claude/chaos-horizon @ 9411d34fb03633f402d756bf81927399bbfa2532
+Published preflight baseline: arena/7d2ade3a-fidelity @ a1482bbfe604a796bc008201af15fcae95c1edc3
+
+Patch artifact
+--------------
+Path: experiments/jupiter-preflight/cl4-gates-seal-v2.patch
+Bytes: 71317
+SHA-256: 325eecac8d89a423125f1b346c36230978e940d022bc9a3ea04e29c1e086bbc0
+Files: experiments/chaos-horizon/.gitattributes (added), harness/run.py, harness/test_harness.py
+
+Application verification
+------------------------
+`git apply --check` against a fresh minimal Git copy of the pinned source: PASS.
+`git apply` against that copy: PASS.
+The applied run.py, test_harness.py, and .gitattributes matched the isolated V2 staging files byte-for-byte.
+The four unchanged harness modules (chaos_bayes.py, chaos_data.py, chaos_models.py, chaos_stats.py) matched the pinned source byte-for-byte.
+`git check-attr text -- experiments/chaos-horizon/results/results_ledger.jsonl` reported `text: unset`.
+
+Source/patched file fingerprints
+--------------------------------
+run.py original: 81999 bytes; SHA-256 35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b; Git blob 01543db166e328a185380f45e90410fd08c5a60b
+run.py V2: 94685 bytes; SHA-256 52f45c307d01d71ed825fd95f11d6e99e237a7fcfd367101476d878c31dced7e; Git blob 19d14b78ab051f95fb03ce99d88730e30428f093
+test_harness.py original: 46334 bytes; SHA-256 6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e; Git blob ed3be7a67ac9926ccf30ee4dd69098b042be3299
+test_harness.py V2: 64224 bytes; SHA-256 e306b58da192df63041f463cf175a462cb72fe18715ee8bf478c710c29346dc1; Git blob b6d2f0d4fe0ad08f8b71d3b31772843a491eac3b
+.gitattributes V2: 99 bytes; SHA-256 c66027f42039b18d044b326af2066da8ba29863f1dec06c9250d5bf9a0c6a717; Git blob f8112a419911bcee008fff423cd1fbbe753ded9e
+
+Applied-artifact test run
+-------------------------
+Command: /tmp/fidelity-jupiter-venv/bin/python -I -B -m unittest discover -s <fresh-applied-copy>/experiments/chaos-horizon/harness -v
+Environment: Python 3.11.2; NumPy 2.1.3; PyTorch 2.5.1+cu124; mpmath 1.3.0; Linux x86_64; CUDA unavailable; PyTorch CPU threads 1.
+Result: PASS, 81 tests in 9.306 seconds; see run-logs/15-v2-applied-full-suite.log (SHA-256 f52bd93874b5f1290cc9f49a3431a9726a5f4818e179488b3de2b5d7626c957a).
+
+Development history: the first 81-test V2 run failed five assertions/setups; the full log is preserved at run-logs/14-v2-initial-full-suite.log (SHA-256 be330abcd83d100ec695d2afd7fdaffd9d2a7b3573e3c0785d4d8d25f67a9ca4). The boundary fixtures and assertions were corrected, then the final suite was rerun against the exact patch-applied copy and passed.
+
+Scope gate
+----------
+All ladder/control fixtures in this evidence are synthetic unit-test data. No real controls sweep, production b=24 ladder, upstream application, Janus work, or independent council pass was run or claimed. V2 remains a preflight patch artifact; the V1 patch and manifest are preserved unchanged.

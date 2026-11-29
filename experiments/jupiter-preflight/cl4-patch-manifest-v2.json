@@ -1,0 +1,120 @@
+{
+  "revision": 2,
+  "session_branch": "arena/7d2ade3a-fidelity",
+  "checkout_head": "a1482bbfe604a796bc008201af15fcae95c1edc3",
+  "pinned_source_commit": "9411d34fb03633f402d756bf81927399bbfa2532",
+  "pinned_source_manifest": {
+    "path": "experiments/jupiter-preflight/source-manifest.json",
+    "sha256": "e47a0643f6eb95873de139f673ac186ad04b610509a582600da7b95220a340cb"
+  },
+  "pinned_experiment_tree_manifest": {
+    "path": "experiments/jupiter-preflight/experiment-tree-manifest.json",
+    "sha256": "20a594430031d07c2948cb5bc5720779fc0bf8aac9cf05459d12f0b3fa54c50c",
+    "verified_files": 579
+  },
+  "supersedes": {
+    "revision": 1,
+    "published_baseline_commit": "a1482bbfe604a796bc008201af15fcae95c1edc3",
+    "patch_path": "experiments/jupiter-preflight/cl4-gates-seal.patch",
+    "patch_sha256": "213722932ea89908f0a55dd071e0ef1edb699e28618aaa16a1760116941048b7",
+    "manifest_path": "experiments/jupiter-preflight/cl4-patch-manifest.json",
+    "manifest_sha256": "c85967853090f3ec95858f20da67ddfc0c4a3982a7b262c583fcbb2a569fe334",
+    "preserved_unchanged": true
+  },
+  "pass2_audit": {
+    "commit": "07354315de58d21c7ee0724588d2d4415342834d",
+    "report_directory": "docs/council/2026-11-29-jupiter-cl4-pass2-set-b/",
+    "disposition": {
+      "high": 0,
+      "medium": 5,
+      "low": 6,
+      "findings_in_scope": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11"]
+    },
+    "implementation_status": "F1-F11 remediation changes are implemented and covered by synthetic regressions; independent council re-audit has not been performed"
+  },
+  "patch": {
+    "path": "experiments/jupiter-preflight/cl4-gates-seal-v2.patch",
+    "bytes": 71317,
+    "sha256": "325eecac8d89a423125f1b346c36230978e940d022bc9a3ea04e29c1e086bbc0",
+    "application_check": {
+      "result": "PASS",
+      "log": "experiments/jupiter-preflight/run-logs/16-v2-application-check.log",
+      "log_sha256": "a418a0f6528a3b6def8d181f722e95c08b261c800a5ddd60581ac9a8e56d7346",
+      "method": "git apply --check and git apply against a fresh minimal copy of the pinned source; changed files matched the isolated V2 staging tree byte-for-byte; four unchanged harness modules matched pinned source"
+    },
+    "files_changed": [
+      {
+        "path": "experiments/chaos-horizon/harness/run.py",
+        "original_bytes": 81999,
+        "original_git_blob_sha1": "01543db166e328a185380f45e90410fd08c5a60b",
+        "original_sha256": "35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b",
+        "patched_bytes": 94685,
+        "patched_git_blob_sha1": "19d14b78ab051f95fb03ce99d88730e30428f093",
+        "patched_sha256": "52f45c307d01d71ed825fd95f11d6e99e237a7fcfd367101476d878c31dced7e"
+      },
+      {
+        "path": "experiments/chaos-horizon/harness/test_harness.py",
+        "original_bytes": 46334,
+        "original_git_blob_sha1": "ed3be7a67ac9926ccf30ee4dd69098b042be3299",
+        "original_sha256": "6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e",
+        "patched_bytes": 64224,
+        "patched_git_blob_sha1": "b6d2f0d4fe0ad08f8b71d3b31772843a491eac3b",
+        "patched_sha256": "e306b58da192df63041f463cf175a462cb72fe18715ee8bf478c710c29346dc1"
+      },
+      {
+        "path": "experiments/chaos-horizon/.gitattributes",
+        "status": "added",
+        "original_bytes": 0,
+        "original_git_blob_sha1": null,
+        "original_sha256": null,
+        "patched_bytes": 99,
+        "patched_git_blob_sha1": "f8112a419911bcee008fff423cd1fbbe753ded9e",
+        "patched_sha256": "c66027f42039b18d044b326af2066da8ba29863f1dec06c9250d5bf9a0c6a717",
+        "rule": "results/** -text"
+      }
+    ]
+  },
+  "tests": {
+    "environment": {
+      "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+      "python": "3.11.2",
+      "numpy": "2.1.3",
+      "torch": "2.5.1+cu124",
+      "mpmath": "1.3.0",
+      "cuda_available": false,
+      "cpu_threads": 1,
+      "launch_flags": "-I -B"
+    },
+    "initial_v2_run": {
+      "log": "experiments/jupiter-preflight/run-logs/14-v2-initial-full-suite.log",
+      "log_sha256": "be330abcd83d100ec695d2afd7fdaffd9d2a7b3573e3c0785d4d8d25f67a9ca4",
+      "summary": {
+        "result": "FAIL",
+        "tests": 81,
+        "failures": 5,
+        "seconds": 361.72,
+        "note": "Initial fixture/message expectation run; corrected boundary fixtures and assertions are covered by the final applied-artifact run."
+      }
+    },
+    "final_v2_applied_full_suite": {
+      "log": "experiments/jupiter-preflight/run-logs/15-v2-applied-full-suite.log",
+      "log_sha256": "f52bd93874b5f1290cc9f49a3431a9726a5f4818e179488b3de2b5d7626c957a",
+      "summary": {
+        "result": "OK",
+        "tests": 81,
+        "seconds": 9.306,
+        "scope": "synthetic unit/regression tests on the exact patch-applied copy; not a real controls sweep or production ladder"
+      }
+    }
+  },
+  "scope_and_gate": {
+    "applied_to_claude_branch_or_pr": false,
+    "applied_to_upstream_tree": false,
+    "independent_council_passes": 0,
+    "pass1_status": "absent; prior Honest Null remains",
+    "real_controls_run": false,
+    "real_ladder_run": false,
+    "janus_work_run": false,
+    "status": "V2 patch applies cleanly and its 81-test synthetic suite passes. This is not an independent council re-audit or convergence claim. Keep real controls, the production b=24 ladder, upstream application, and Janus gated until the required independent reviews are published and clear. V1 patch and manifest remain preserved unchanged."
+  }
+}
