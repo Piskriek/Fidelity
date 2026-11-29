@@ -26,11 +26,14 @@ from __future__ import annotations
 import argparse
 import csv
 import ctypes
+import errno
 import glob
 import hashlib
+import io
 import json
 import os
 import platform
+import stat
 import sys
 import time
 from datetime import datetime, timezone
@@ -81,6 +84,8 @@ PROCESS_STARTED_UTC = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 CURRENT = {"phase": "start", "b": None, "seed": None, "code": None, "locked": False}
 NO_GOALPOST = ("Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is "
                "recorded in results/results_ledger.jsonl.")
+NO_COPY = ("; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the "
+           "owner (a DONE ledger row, when present, holds the full cliffs record)")
 # Control-1 history: v3 had k = 1; moved to b - 8 after the first controls run halted (2026-11-28); the owner then chose
 # the k set 8, 12, 16, 20 (ledger row "owner_decision"). There is no default. Recorded in every controls file.
 CONTROL1_DEVIATION = {
@@ -117,9 +122,36 @@ def files_for(prefixes, b: int, seed: int, include_tmp: bool = False) -> list:
     return sorted(set(f for f in out if include_tmp or not f.endswith(".tmp")))
 
 
+def _open_regular_binary(p: str, *, append: bool = False):
+    """Open only a regular file, rejecting links and special files without blocking on a FIFO."""
+    try:
+        before = os.lstat(p)
+    except FileNotFoundError:
+        if not append:
+            raise
+        before = None
+    if before is not None and not stat.S_ISREG(before.st_mode):
+        raise OSError(errno.EINVAL, "refusing a symlink or non-regular file", p)
+    flags = (os.O_RDWR | os.O_APPEND | os.O_CREAT) if append else os.O_RDONLY
+    flags |= getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0)
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(p, flags, 0o666) if append else os.open(p, flags)
+    try:
+        opened = os.fstat(fd)
+        if not stat.S_ISREG(opened.st_mode):
+            raise OSError(errno.EINVAL, "refusing a symlink or non-regular file", p)
+        if before is not None and (before.st_dev, before.st_ino) != (opened.st_dev, opened.st_ino):
+            raise OSError(getattr(errno, "ESTALE", errno.EIO), "file changed while it was being opened", p)
+        return os.fdopen(fd, "a+b" if append else "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+
+
 def sha256_file(p: str) -> str:
     h = hashlib.sha256()
-    with open(p, "rb") as fh:
+    with _open_regular_binary(p) as fh:
         for block in iter(lambda: fh.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
@@ -151,7 +183,8 @@ def replace_retry(src: str, dst: str) -> None:
 
 
 def json_bytes(obj) -> bytes:
-    return json.dumps(obj, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)).encode("utf-8")
+    return json.dumps(obj, indent=2, allow_nan=False,
+                      default=lambda o: o.item() if hasattr(o, "item") else str(o)).encode("utf-8")
 
 
 def write_bytes(name: str, data: bytes) -> None:
@@ -177,65 +210,105 @@ def runtime_versions() -> dict:
             "mpmath": mpmath.__version__}
 
 
-def read_json(name: str):
-    """A torn or hand-broken record ends the run cleanly (exit 2), never a traceback or a silent restart (CH4 #3).
-    Before the lock nothing is written; under the lock the halt is recorded."""
+def read_verified_json(name: str, phase: str):
+    """Read a regular record once, then parse and fingerprint those exact bytes."""
     try:
-        with open(path(name), encoding="utf-8") as fh:
-            obj = json.load(fh)
-    except FileNotFoundError:                             # moved by another process between a check and the read
+        with _open_regular_binary(path(name)) as fh:
+            data = fh.read()
+    except FileNotFoundError:
         reason = f"record {name} disappeared while it was being read"
-    except OSError as e:                                  # e.g. a scanner holding the file on Windows (council CK4 #6)
-        reason = f"record {name} could not be read ({type(e).__name__}: {e}); try the same command again"
-    except (ValueError, UnicodeDecodeError) as e:        # json.JSONDecodeError is a ValueError
-        reason = f"record {name} is unreadable (torn or edited): {type(e).__name__}: {e}"
+    except OSError as e:
+        reason = f"record {name} could not be read ({type(e).__name__}: {e})"
     else:
-        if isinstance(obj, dict):
-            return obj
-        reason = f"record {name} is not a JSON object (found {type(obj).__name__}; edited?)"   # council CI5 #4
+        try:
+            obj = json.loads(data.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError) as e:
+            reason = f"record {name} is unreadable (torn or edited): {type(e).__name__}: {e}"
+        else:
+            if isinstance(obj, dict):
+                return obj, hashlib.sha256(data).hexdigest()
+            reason = f"record {name} is not a JSON object (found {type(obj).__name__}; edited?)"
     step = ("put back the copy from the newest results/archive_* folder that holds it, or start over with "
             "--phase all --fresh --shuffle-k <k set> (old files are archived)")
-    if not CURRENT.get("locked"):
-        print(f"{reason}; {step}; nothing was changed", flush=True)
-        sys.exit(2)
-    halt(CURRENT["phase"], reason, name, next_step=step)
+    _io_failure(phase, reason, name, step)
+
+
+def read_json(name: str):
+    """Read a JSON object from a regular file; malformed records halt cleanly rather than restarting silently."""
+    return read_verified_json(name, CURRENT.get("phase", "plan"))[0]
 
 
 def ledger_rows(count_unreadable: bool = False):
-    """Every readable ledger row. A line torn by a crash is skipped, never rewritten; ledger_append starts the next
-    row on a new line, so a torn line cannot swallow it (council CI2 #2, CI4 #1, CI6 #1)."""
+    """Read every valid JSONL row without rewriting or silently repairing the append-only ledger."""
     p = path("results_ledger.jsonl")
     out, bad = [], 0
-    if os.path.exists(p):
-        with open(p, "rb") as fh:
-            for raw in fh:
-                if not raw.strip():
-                    continue
-                try:                        # strict decoding: a line with broken bytes is counted, not repaired
-                    row = json.loads(raw.decode("utf-8"))
-                except ValueError:          # UnicodeDecodeError and JSONDecodeError are both ValueErrors (CJ5 #5)
-                    bad += 1
-                    continue
-                if isinstance(row, dict):
-                    out.append(row)
-                else:
-                    bad += 1
+    if os.path.lexists(p):
+        try:
+            with _open_regular_binary(p) as fh:
+                for raw in fh:
+                    if not raw.strip():
+                        continue
+                    try:
+                        row = json.loads(raw.decode("utf-8"))
+                    except ValueError:          # UnicodeDecodeError and JSONDecodeError are both ValueErrors
+                        bad += 1
+                        continue
+                    if isinstance(row, dict):
+                        out.append(row)
+                    else:
+                        bad += 1
+        except OSError as e:
+            step = ("check ledger permissions and disk state without replacing results_ledger.jsonl; restore only "
+                    "the affected result record or rerun the phase chain")
+            _io_failure(CURRENT.get("phase", "plan"),
+                        f"results ledger could not be read ({type(e).__name__}: {e})", p, step)
     return (out, bad) if count_unreadable else out
 
 
+def ledger_unreadable_note() -> str:
+    count = ledger_rows(count_unreadable=True)[1]
+    return (f"; the ledger also has {count} unreadable line(s), so a PASS row may have been torn by a crash"
+            if count else "")
+
+
 def last_ledger(b: int, seed: int, event: str, verdict: str):
-    rows = [r for r in ledger_rows() if r.get("b") == b and r.get("seed") == seed and r.get("event") == event
-            and r.get("verdict") == verdict]
-    return rows[-1] if rows else None
+    """Return the latest seal unless a matching archive or explicitly invalidating halt superseded it."""
+    rows = ledger_rows()
+    matches = [(i, r) for i, r in enumerate(rows)
+               if r.get("b") == b and r.get("seed") == seed and r.get("event") == event
+               and r.get("verdict") == verdict]
+    if not matches:
+        return None
+    index, latest = matches[-1]
+    invalidating_phases = {"gates": {"prepare"}, "controls": {"prepare", "controls"}}.get(event, set())
+    invalidated = any(
+        i > index and r.get("b") == b and r.get("seed") == seed
+        and r.get("phase") in invalidating_phases
+        and (r.get("event") == "archive"
+             or (r.get("event") == "halt" and r.get("invalidates_seal") is True))
+        for i, r in enumerate(rows)
+    )
+    return None if invalidated else latest
 
 
 def metrics_rows_kept(csv_path: str, next_k: int):
-    """(all rows, header + rows of the completed rungs k < next_k) of a metrics file, read the same way at save time
-    and at resume, so their fingerprints compare like with like. A torn or short line is not kept."""
-    if not os.path.exists(csv_path):
+    """Read strict UTF-8 CSV; return all rows and the header plus completed rungs k < next_k."""
+    if not os.path.lexists(csv_path):
         return [], []
-    with open(csv_path, newline="", encoding="utf-8") as fh:
-        rows = list(csv.reader(fh))
+    try:
+        with io.TextIOWrapper(_open_regular_binary(csv_path), encoding="utf-8", newline="") as fh:
+            reader = csv.reader(fh)
+            rows = []
+            for row in reader:
+                if any("\x00" in field for field in row):
+                    raise csv.Error("metrics CSV contains a NUL byte")
+                rows.append(row)
+    except (OSError, UnicodeDecodeError, csv.Error) as e:
+        step = ("put back the metrics file from the newest results/archive_* folder that holds it, or start over with "
+                "--phase all --fresh --shuffle-k <same k set>")
+        _io_failure(CURRENT.get("phase", "ladder"),
+                    f"metrics file {os.path.basename(csv_path)} is unreadable or corrupt "
+                    f"({type(e).__name__}: {e})", csv_path, step)
 
     def rung(r):
         try:
@@ -250,34 +323,41 @@ def rows_sha(rows: list) -> str:
 
 
 def gates_sealed(b: int, seed: int) -> bool:
-    """True if the gates record on disk is the one whose SHA-256 the last gates PASS row recorded (council CK4 #1)."""
+    """True when the current gates bytes match the latest non-invalidated gates PASS row."""
     name = path(f"gates_{tag(b, seed)}.json")
     row = last_ledger(b, seed, "gates", "PASS")
-    return bool(row) and os.path.exists(name) and row.get("gates_sha256") == sha256_file(name)
+    if not row or not os.path.lexists(name):
+        return False
+    digest = sha256_or_halt(name, CURRENT.get("phase", "plan"), "gates record could not be read",
+                            "restore only the matching gates record or rerun the phase chain")
+    return row.get("gates_sha256") == digest
 
 
 def controls_sealed(b: int, seed: int) -> bool:
-    """True if the controls record on disk is byte-identical to the one whose SHA-256 the ledger recorded when it
-    passed (council CH4 #2: an edited k set must not reach the ladder). Tamper-evident for an edit of the record
-    alone, not for a matching edit of the record and the ledger together."""
+    """True when the current controls bytes match the latest non-invalidated controls PASS row."""
     name = path(f"controls_{tag(b, seed)}.json")
     row = last_ledger(b, seed, "controls", "PASS")
-    return bool(row) and os.path.exists(name) and row.get("controls_sha256") == sha256_file(name)
+    if not row or not os.path.lexists(name):
+        return False
+    digest = sha256_or_halt(name, CURRENT.get("phase", "plan"), "controls record could not be read",
+                            "restore only the matching controls record or rerun the phase chain")
+    return row.get("controls_sha256") == digest
 
 
 def ledger_append(event: str, phase: str, verdict: str, **fields) -> None:
     """Append-only record of every gate, control and ladder outcome, including halts (never rewritten)."""
     row = {"utc": utc_now(), "experiment": "chaos-horizon", "b": CURRENT["b"], "seed": CURRENT["seed"],
            "code_sha256": CURRENT["code"], "event": event, "phase": phase, "verdict": verdict, **fields}
+    line = (json.dumps(row, allow_nan=False,
+                       default=lambda o: o.item() if hasattr(o, "item") else str(o)) + "\n").encode("utf-8")
     p = path("results_ledger.jsonl")
-    lead = ""
-    if os.path.exists(p) and os.path.getsize(p) > 0:
-        with open(p, "rb") as fh:
+    with _open_regular_binary(p, append=True) as fh:
+        lead = b""
+        if fh.seek(0, os.SEEK_END) > 0:
             fh.seek(-1, os.SEEK_END)
             if fh.read(1) != b"\n":
-                lead = "\n"          # a line torn by a crash keeps its own line; this row starts on a new one
-    with open(p, "a", encoding="utf-8") as fh:
-        fh.write(lead + json.dumps(row, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + "\n")
+                lead = b"\n"       # a torn line stays intact; this append starts on a new line
+        fh.write(lead + line)
         fh.flush()
         os.fsync(fh.fileno())
 
@@ -331,14 +411,39 @@ def run_state(status: str, phase: str, *, clear=(), **extra) -> None:
     write_json(name, state)
 
 
-def halt(phase: str, reason: str, detail, *, next_step: str = "") -> None:
-    run_state("halted", phase, reason=reason, detail=detail, next_step=next_step or NO_GOALPOST)
-    ledger_append("halt", phase, "HALTED", reason=reason)
+def halt(phase: str, reason: str, detail, *, next_step: str = "", invalidates_seal: bool = False) -> None:
+    try:
+        run_state("halted", phase, reason=reason, detail=detail, next_step=next_step or NO_GOALPOST)
+    except OSError as e:
+        print(f"could not write the halted run record ({type(e).__name__}: {e})", flush=True)
+    try:
+        fields = {"reason": reason}
+        if invalidates_seal:
+            fields["invalidates_seal"] = True
+        ledger_append("halt", phase, "HALTED", **fields)
+    except OSError as e:
+        print(f"could not append the halt to results_ledger.jsonl ({type(e).__name__}: {e}); ledger left untouched",
+              flush=True)
     print(f"HALTED in {phase}: {reason}", flush=True)
     if next_step:
         print(f"next step: {next_step}", flush=True)
     print(NO_GOALPOST, flush=True)
     sys.exit(2)
+
+
+def _io_failure(phase: str, reason: str, detail, next_step: str) -> None:
+    """Fail with exit 2; before the lock, do not write any run or ledger records."""
+    if not CURRENT.get("locked"):
+        print(f"{reason}; {next_step}; nothing was changed", flush=True)
+        sys.exit(2)
+    halt(phase, reason, detail, next_step=next_step)
+
+
+def sha256_or_halt(p: str, phase: str, reason: str, next_step: str) -> str:
+    try:
+        return sha256_file(p)
+    except OSError as e:
+        _io_failure(phase, f"{reason} ({type(e).__name__}: {e})", p, next_step)
 
 
 def acquire_lock(b: int, seed: int):
@@ -394,25 +499,32 @@ def archive(files: list, phase: str) -> str | None:
 
 
 def peak_mb() -> float:
-    """Peak working set of the whole process so far, in MB (it includes torch and the data load and only rises), not
-    the memory of one learner (council CG4 #3, CG5 #5). NaN off Windows or if the call fails."""
-    if platform.system() != "Windows":
+    """Peak process working set in MB; use Windows API or POSIX getrusage, NaN only on genuine failure."""
+    if platform.system() == "Windows":
+        class PMC(ctypes.Structure):
+            _fields_ = [("cb", ctypes.c_ulong), ("PageFaultCount", ctypes.c_ulong),
+                        ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                        ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+        try:
+            k32, psapi = ctypes.windll.kernel32, ctypes.windll.psapi
+            k32.GetCurrentProcess.restype = ctypes.c_void_p
+            psapi.GetProcessMemoryInfo.argtypes = [ctypes.c_void_p, ctypes.POINTER(PMC), ctypes.c_ulong]
+            psapi.GetProcessMemoryInfo.restype = ctypes.c_int
+            pmc = PMC()
+            pmc.cb = ctypes.sizeof(PMC)
+            ok = psapi.GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(pmc), pmc.cb)
+            return pmc.PeakWorkingSetSize / 2 ** 20 if ok else float("nan")
+        except (AttributeError, OSError):
+            return float("nan")
+    try:
+        import resource
+        peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    except (ImportError, AttributeError, OSError, ValueError):
         return float("nan")
-
-    class PMC(ctypes.Structure):
-        _fields_ = [("cb", ctypes.c_ulong), ("PageFaultCount", ctypes.c_ulong),
-                    ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
-                    ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
-                    ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
-                    ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
-    k32, psapi = ctypes.windll.kernel32, ctypes.windll.psapi
-    k32.GetCurrentProcess.restype = ctypes.c_void_p          # untyped, the pseudo-handle is truncated (council CF4)
-    psapi.GetProcessMemoryInfo.argtypes = [ctypes.c_void_p, ctypes.POINTER(PMC), ctypes.c_ulong]
-    psapi.GetProcessMemoryInfo.restype = ctypes.c_int
-    pmc = PMC()
-    pmc.cb = ctypes.sizeof(PMC)
-    ok = psapi.GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(pmc), pmc.cb)
-    return pmc.PeakWorkingSetSize / 2 ** 20 if ok else float("nan")
+    # Linux and the common BSDs report KiB; macOS reports bytes.
+    return peak / (2 ** 20) if platform.system() == "Darwin" else peak / 1024.0
 
 
 def log_cmd(line: str) -> None:
@@ -592,8 +704,10 @@ def phase_prepare(b: int, seed: int, fresh: bool) -> None:
            "z": round((bacc_z - 0.5) / se_va, 2), "pass": bool(abs(bacc_z - 0.5) <= 3 * se_va)}
     print("gate 4:", json.dumps(g4), "\ngate 4b:", json.dumps(g4b), flush=True)
 
+    data_sha = sha256_or_halt(path(data_name), "prepare", "prepared data file could not be read",
+                              "restore the data file from the matching archive or rerun --phase all --fresh")
     gates = {"b": b, "seed": seed, "code_sha256": code_unchanged("prepare"),
-             "data_sha256": sha256_file(path(data_name)), "data": data_info, "gate1_labels": g1,
+             "data_sha256": data_sha, "versions": runtime_versions(), "data": data_info, "gate1_labels": g1,
              "gate1b_rounding": g1b, "gate2_base_rate": g2, "gate3_disjoint": g3, "gate4_bayes": g4,
              "gate4b_bayes_at_chance": g4b, "all_pass": all(g["pass"] for g in (g1, g1b, g2, g3, g4, g4b)),
              "finished_utc": utc_now()}
@@ -603,7 +717,7 @@ def phase_prepare(b: int, seed: int, fresh: bool) -> None:
              {"gate1": g1, "gate1b": g1b, "gate2_failing_rows": [r for r in g2_rows if not r["ok"]], "gate3": g3,
               "gate4": g4, "gate4b": g4b},
              next_step="find the cause in the gate record before any change; a failed gate means the data or the "
-                       "label code is wrong")
+                       "label code is wrong", invalidates_seal=True)
     ledger_append("gates", "prepare", "PASS", data_sha256=gates["data_sha256"], gates_sha256=gates_sha,   # the seal
                   gate1_mismatches=g1["mismatches"], gate4_bayes=bacc, gate4b_bayes=bacc_z)
     run_state("ok", "prepare")
@@ -616,22 +730,33 @@ def phase_controls(b: int, seed: int, shuffle_ks: tuple, fresh: bool) -> None:
     import chaos_models as cm
     torch.set_num_threads(1)  # repeatable with seeded weights, 4 or 1 threads and across processes (results/determinism_probe2.log)
     T = tag(b, seed)
-    gates = require_json(f"gates_{T}.json", "controls")
+    gates_name = f"gates_{T}.json"
+    gates, gates_sha = read_verified_json(gates_name, "controls")
     redo = ("rerun --phase prepare (it archives the gates, controls and config records, so the controls run again "
-            "after it; with --fresh if a ladder exists)")                    # council CK3 #8
-    if not gates_sealed(b, seed):                                  # council CK4 #1: the gates are sealed too
-        halt("controls", "the gates record does not match the SHA-256 the ledger recorded when it passed (edited, or "
-             "prepare stopped before sealing it)", f"gates_{T}.json", next_step=redo)
-    if gates.get("b") != b or gates.get("seed") != seed:          # council CH4 #8: a record of another run
+            "after it; with --fresh if a ladder exists)")
+    gates_pass = last_ledger(b, seed, "gates", "PASS")
+    if not gates_pass or gates_pass.get("gates_sha256") != gates_sha:
+        halt("controls", "the gates record does not match the latest non-invalidated SHA-256 in the ledger"
+             + ledger_unreadable_note(), gates_name,
+             next_step="restore only the gates record whose bytes match the ledger; never replace the append-only "
+             "results_ledger.jsonl, or " + redo + NO_COPY)
+    if gates.get("b") != b or gates.get("seed") != seed:
         halt("controls", "the gates record is for another b or seed", [gates.get("b"), gates.get("seed")],
              next_step=redo)
-    if gates.get("all_pass") is not True:                         # council CJ4 D2: a missing key halts, not crashes
+    if gates.get("all_pass") is not True:
         halt("controls", "gates did not pass", None, next_step="find the gate's cause first, then " + redo)
-    if not os.path.exists(path(f"data_{T}.npz")):
-        halt("controls", "the data file is missing", f"data_{T}.npz", next_step=redo)
     if gates.get("code_sha256") != CURRENT["code"]:
         halt("controls", "the gates were produced by different harness code", None, next_step=redo)
-    if gates.get("data_sha256") != sha256_file(path(f"data_{T}.npz")):
+    if gates.get("versions") != runtime_versions():
+        halt("controls", "the interpreter or library versions differ from those recorded by prepare's gates",
+             {"gates": gates.get("versions"), "now": runtime_versions()},
+             next_step="run prepare and controls with the same interpreter and libraries; if the change is intended, "
+                       "rerun --phase all --fresh --shuffle-k <same k set>")
+    data_name = f"data_{T}.npz"
+    if not os.path.exists(path(data_name)):
+        halt("controls", "the data file is missing", data_name, next_step=redo)
+    data_sha = sha256_or_halt(path(data_name), "controls", "the data file could not be read", redo)
+    if gates.get("data_sha256") != data_sha:
         halt("controls", "the data file does not match the one the gates checked", None, next_step=redo)
     progress = guard_ladder(b, seed, fresh, "controls")
     old_ctl = path(f"controls_{T}.json")
@@ -699,8 +824,14 @@ def phase_controls(b: int, seed: int, shuffle_ks: tuple, fresh: bool) -> None:
     record("selftest", "planted_copy5pct", kb, cm.Lookup(b, seed).fit(x_leak, y_leak).predict(xva)[0], planted=True)
 
     n_checks = sum(1 for r in rows if not r["planted_leak"])
+    gates_now, gates_sha_now = read_verified_json(gates_name, "controls")
+    if gates_sha_now != gates_sha:
+        halt("controls", "the gates record changed while controls were running; refusing to seal a mixed run",
+             {"verified_gates_sha256": gates_sha, "current_gates_sha256": gates_sha_now},
+             next_step="restore the matching gates record and rerun controls with the same --shuffle-k; do not replace "
+             "results_ledger.jsonl" + NO_COPY, invalidates_seal=True)
     result = {"b": b, "seed": seed, "code_sha256": code_unchanged("controls"), "data_sha256": gates["data_sha256"],
-              "gates_sha256": sha256_file(path(f"gates_{T}.json")), "versions": runtime_versions(),
+              "gates_sha256": gates_sha, "versions": runtime_versions(),
               "split": "val", "se": se, "band": f"0.5 +- 3 SE = +-{band:.5f}",
               "shuffle_ks": list(shuffle_ks), "control_checks": n_checks,
               "deviations": {"control1_k": CONTROL1_DEVIATION},
@@ -710,15 +841,16 @@ def phase_controls(b: int, seed: int, shuffle_ks: tuple, fresh: bool) -> None:
                            "note": "fixed learner settings, not tuned on validation; the shuffle k set itself was "
                                    "chosen after seeing validation shuffle outcomes (see deviations)"},
               "rows": rows, "all_pass": all(r["ok"] for r in rows), "finished_utc": utc_now()}
-    write_json(f"controls_{T}.json", result)
+    controls_sha = write_json(f"controls_{T}.json", result)
     if not result["all_pass"]:
         halt("controls", "a negative control left the band, or a planted leak was not caught",
              [r for r in rows if not r["ok"]],
              next_step="a failed check: it may be a real leak or a clean false alarm (roughly 7 % per run across 26 "
-                       "checks, inference); find and record the cause from the failing rows before changing anything")
+                       "checks, inference); find and record the cause from the failing rows before changing anything",
+             invalidates_seal=True)
     max_z = max(abs(r["z"]) for r in rows if not r["planted_leak"])
     ledger_append("controls", "controls", "PASS", shuffle_ks=list(shuffle_ks), control_checks=n_checks,
-                  max_abs_z=max_z, controls_sha256=sha256_file(path(f"controls_{T}.json")))   # the seal (CH4 #2)
+                  max_abs_z=max_z, controls_sha256=controls_sha)   # seal the exact bytes returned by write_json
     run_state("ok", "controls")
     print(f"controls: ALL PASS ({n_checks} checks, k set {list(shuffle_ks)}, max |z| {max_z:.2f}); record "
           f"results/controls_{T}.json, sealed in the ledger", flush=True)
@@ -751,40 +883,74 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
     torch.set_num_threads(1)  # repeatable with seeded weights, 4 or 1 threads and across processes (results/determinism_probe2.log)
     t_start = time.perf_counter()
     T = tag(b, seed)
-    controls = require_json(f"controls_{T}.json", "ladder")
-    if controls.get("b") != b or controls.get("seed") != seed:      # council CH4 #8: a record of another run
+    same_set = "<same k set>"
+    controls_name = f"controls_{T}.json"
+    controls, controls_sha = read_verified_json(controls_name, "ladder")
+    if controls.get("b") != b or controls.get("seed") != seed:
         halt("ladder", "the controls record is for another b or seed", [controls.get("b"), controls.get("seed")],
-             next_step="rerun --phase all --fresh --shuffle-k <k set>")
-    if controls.get("all_pass") is not True:                   # council CJ4 D4: a missing key halts, not crashes
+             next_step="rerun --phase all --fresh --shuffle-k <same k set>" + NO_COPY)
+    if controls.get("all_pass") is not True:
         halt("ladder", "controls did not pass (or the record has no all_pass field)", None,
              next_step="resolve the controls first")
-    if not controls_sealed(b, seed):
-        unreadable = ledger_rows(count_unreadable=True)[1]
-        halt("ladder", "the controls record does not match the SHA-256 the ledger recorded when it passed (edited, "
-             "or the process stopped before sealing it"
-             + (f"; the ledger also has {unreadable} unreadable line(s), so the PASS row may be one torn by a crash"
-                if unreadable else "") + ")", f"controls_{T}.json",
-             next_step="the controls record on disk is not the sealed one: if a controls run stopped before sealing "
-                       "it, run the controls again with the same --shuffle-k (the unsealed record is archived); if it "
-                       "was edited, put back the record that passed from the newest results/archive_* folder; a "
-                       "different k set needs the owner's word")                  # council CK2 #5
-    if controls.get("versions") != runtime_versions():                 # council CK5 #3
+    controls_pass = last_ledger(b, seed, "controls", "PASS")
+    if not controls_pass or controls_pass.get("controls_sha256") != controls_sha:
+        halt("ladder", "the controls record does not match the SHA-256 the ledger recorded in its latest "
+             "non-invalidated PASS row" + ledger_unreadable_note(), controls_name,
+             next_step="restore only the matching controls record from an archive, or rerun --phase controls "
+             f"--shuffle-k {same_set}; never replace results_ledger.jsonl" + NO_COPY)
+
+    gates_name = f"gates_{T}.json"
+    gates, gates_sha = read_verified_json(gates_name, "ladder")
+    gates_pass = last_ledger(b, seed, "gates", "PASS")
+    if not gates_pass or gates_pass.get("gates_sha256") != gates_sha:
+        halt("ladder", "the gates record does not match the latest non-invalidated gates PASS seal in the ledger"
+             + ledger_unreadable_note(), gates_name,
+             next_step="restore only the matching gates record from an archive, or rerun --phase all --fresh "
+             f"--shuffle-k {same_set}; never replace results_ledger.jsonl" + NO_COPY)
+    if controls.get("gates_sha256") != gates_sha:
+        halt("ladder", "the gates record SHA-256 does not match the fingerprint in the sealed controls record",
+             {"gates_sha256": gates_sha, "controls_gates_sha256": controls.get("gates_sha256")},
+             next_step="restore the matching sealed gates and controls records or rerun --phase all --fresh "
+             f"--shuffle-k {same_set}" + NO_COPY)
+    if gates.get("b") != b or gates.get("seed") != seed:
+        halt("ladder", "the gates record is for another b or seed", [gates.get("b"), gates.get("seed")],
+             next_step="restore the matching sealed gates and controls records or rerun --phase all --fresh "
+             f"--shuffle-k {same_set}" + NO_COPY)
+    if gates.get("all_pass") is not True:
+        halt("ladder", "gates did not pass", None,
+             next_step="find the gates' cause first; if no matching archive copy exists, stop and tell the owner, or "
+             f"rerun --phase all --fresh --shuffle-k {same_set}")
+    if gates.get("code_sha256") != CURRENT["code"]:
+        halt("ladder", "the gates were produced by different harness code", None,
+             next_step="rerun --phase all --fresh --shuffle-k <same k set>" + NO_COPY)
+    if gates.get("data_sha256") != controls.get("data_sha256"):
+        halt("ladder", "the gates data fingerprint differs from the sealed controls record",
+             {"gates_data_sha256": gates.get("data_sha256"), "controls_data_sha256": controls.get("data_sha256")},
+             next_step="restore the matching sealed gates and controls records or rerun --phase all --fresh "
+             f"--shuffle-k {same_set}" + NO_COPY)
+    if controls.get("versions") != runtime_versions():
         halt("ladder", "the interpreter or library versions differ from the ones the controls ran with",
              {"controls": controls.get("versions"), "now": runtime_versions()},
-             next_step="run with the same interpreter and libraries (C:\\MarbleGp\\tools\\python312); if the change "
-                       "is intended, run the controls again with the same --shuffle-k (with --fresh if a ladder "
-                       "exists); results from two library versions are never mixed")
+             next_step="run with the same interpreter and libraries; if the change is intended, rerun --phase all "
+             f"--fresh --shuffle-k {same_set}")
+    if gates.get("versions") != controls.get("versions"):
+        halt("ladder", "the interpreter or library versions differ between the sealed gates and controls records",
+             {"gates": gates.get("versions"), "controls": controls.get("versions")},
+             next_step="rerun prepare and controls with the same interpreter and libraries, using "
+             f"--shuffle-k {same_set}")
     if controls.get("code_sha256") != CURRENT["code"]:
         halt("ladder", "the harness code changed since the controls ran", None,
-             next_step="if not intended, put the original harness files back and rerun the same command; otherwise "
-                       "rerun --phase all --fresh --shuffle-k <same k set> (the old ladder, if any, is archived)")
-    if not os.path.exists(path(f"data_{T}.npz")):                   # council CJ3 #3: a halt, not a traceback
-        halt("ladder", "the data file is missing", f"data_{T}.npz",
-             next_step="put it back from the newest results/archive_* folder that holds it (its SHA-256 must match "
-                       "the controls record), or start over with --phase all --fresh --shuffle-k <k set>")
-    if controls.get("data_sha256") != sha256_file(path(f"data_{T}.npz")):
+             next_step="rerun --phase all --fresh --shuffle-k <same k set>" + NO_COPY)
+    data_name = f"data_{T}.npz"
+    if not os.path.exists(path(data_name)):
+        halt("ladder", "the data file is missing", data_name,
+             next_step="put it back from the matching archive or rerun --phase all --fresh "
+             f"--shuffle-k {same_set}" + NO_COPY)
+    data_sha = sha256_or_halt(path(data_name), "ladder", "the data file could not be read",
+                              f"rerun --phase all --fresh --shuffle-k {same_set}" + NO_COPY)
+    if controls.get("data_sha256") != data_sha:
         halt("ladder", "the data file does not match the one the controls used", None,
-             next_step="rerun --phase all --fresh --shuffle-k <k set>")
+             next_step=f"rerun --phase all --fresh --shuffle-k {same_set}" + NO_COPY)
     kmax = b + 10
     if kmax > min(280, cb.MAX_BAYES_K, cd.MAX_LABEL_K):
         halt("ladder", "b too large for this harness (needs b + 10 <= 44)", b)
@@ -793,7 +959,7 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
     # the cliffs file recorded, so a hand edit of alpha, N or the k set in any one file halts the run (CH4 #1, CI5 #2).
     n_tests = (len(LEARNERS) + 1) * (kmax + 1) + int(controls["control_checks"])       # learners + Bayes, + controls
     frozen = {"n_tests": n_tests, "alpha": min(1e-4, 0.02 / n_tests), "control_checks": controls["control_checks"],
-              "shuffle_ks": controls["shuffle_ks"], "controls_sha256": sha256_file(path(f"controls_{T}.json")),
+              "shuffle_ks": controls["shuffle_ks"], "controls_sha256": controls_sha,
               "code_sha256": controls["code_sha256"], "data_sha256": controls["data_sha256"]}
     frozen_sha = hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()
     alpha = frozen["alpha"]                                    # fixed when the ladder started; checked below
@@ -811,13 +977,12 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
 
     done_rows = [r for r in ledger_rows() if r.get("b") == b and r.get("seed") == seed and r.get("event") == "ladder"
                  and r.get("verdict") == "DONE" and r.get("frozen_sha256") == frozen_sha]
-    no_copy = ("; if no archive folder holds a copy, do not rebuild or edit files by hand: stop and tell the owner "
-               "(the DONE ledger row, if there is one, holds the full cliffs record)")
     # The ladder state and the config are checked on EVERY start, finished or not, before anything else uses them
     # (council CJ5 #1 and CJ4 A8/A9: a hand edit of any one file halts the run, also after the finish).
     state = None
+    disk = None
     if os.path.exists(path(state_name)):
-        state = read_json(state_name)
+        state, disk = read_verified_json(state_name, "ladder")
         fz = state.get("frozen") if isinstance(state.get("frozen"), dict) else {}
         found = {k: fz.get(k) for k in frozen}
         top = {k: state.get(k) for k in ("n_tests", "alpha", "control_checks", "shuffle_ks")}
@@ -826,7 +991,7 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
                  "the sealed controls record", {"state_frozen": found, "state_top_level": top, "expected": frozen},
                  next_step="put back the ladder state that this ladder wrote (newest results/archive_* folder), or "
                            "start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); "
-                           "never edit alpha or the k set by hand" + no_copy)
+                           "never edit alpha or the k set by hand" + NO_COPY)
     # The state's own seal (council CK4 #2, CK5 #1): every save writes a ledger row with the SHA-256 of the exact bytes
     # first, then the file, so the file on disk must match the last row (or the one before it, when a crash fell
     # between the row and the file). This covers the result fields (cliffs, counts, first quiet rungs, the C1 seed
@@ -835,17 +1000,67 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
     if state is not None:
         saves = [r for r in ledger_rows() if r.get("b") == b and r.get("seed") == seed and r.get("event") == "state"
                  and r.get("frozen_sha256") == frozen_sha]
-        disk = sha256_file(path(state_name))
         match = [r for r in saves[-2:] if r.get("state_sha256") == disk]
         if not match:
             halt("ladder", "the ladder state does not match the SHA-256 the ledger recorded when this ladder last "
                  "saved it (edited by hand?)", state_name,
                  next_step="put back the ladder state this ladder wrote (newest results/archive_* folder), or start "
-                           "over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived)" + no_copy)
+                           "over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived)" + NO_COPY)
         state_row = match[-1]
         if state_row is not saves[-1]:
             print("note: the last state save did not complete (a crash between its ledger row and the file); resuming "
                   "from the save before it", flush=True)
+
+    def verify_checkpoint_hashes():
+        if state is None:
+            return
+        checkpoints = state.get("checkpoints")
+        if not isinstance(checkpoints, dict):
+            halt("ladder", "the sealed ladder state has no valid checkpoint map", state_name,
+                 next_step="restore the ladder state from the matching archive or rerun --phase all --fresh "
+                 f"--shuffle-k {same_set}" + NO_COPY)
+        for name, want in checkpoints.items():
+            if (not isinstance(name, str) or name != os.path.basename(name) or "/" in name or "\\" in name
+                    or not isinstance(want, str) or len(want) != 64
+                    or any(ch not in "0123456789abcdef" for ch in want)):
+                halt("ladder", "the sealed ladder state contains an invalid checkpoint entry", name,
+                     next_step="restore the ladder state from the matching archive or rerun --phase all --fresh "
+                     f"--shuffle-k {same_set}" + NO_COPY)
+            try:
+                actual = sha256_file(path(name))
+            except OSError as e:
+                halt("ladder", f"checkpoint {name} could not be read ({type(e).__name__}: {e})", name,
+                     next_step="put it back from the newest results/archive_* folder that holds it, or rerun "
+                     f"--phase all --fresh --shuffle-k {same_set}" + NO_COPY)
+            if actual != want:
+                halt("ladder", f"checkpoint {name} does not match the SHA-256 recorded in the sealed ladder state",
+                     name, next_step="put it back from the newest results/archive_* folder that holds it, or rerun "
+                     f"--phase all --fresh --shuffle-k {same_set}" + NO_COPY)
+
+    def verify_finished_metrics():
+        if state is None or state_row is None:
+            halt("ladder", "the finished ladder is missing its sealed state/metrics fingerprint", state_name,
+                 next_step="restore the ladder state and metrics from the matching archive; if none exists, stop and "
+                 "tell the owner" + NO_COPY)
+        next_k = state.get("next_k")
+        if isinstance(next_k, bool) or not isinstance(next_k, int) or next_k < 1 or not os.path.lexists(csv_file):
+            halt("ladder", "the finished ladder is missing a valid resume point or metrics file", csv_file,
+                 next_step="restore the metrics file and ladder state from the matching archive, or stop and tell "
+                 "the owner" + NO_COPY)
+        rows, keep = metrics_rows_kept(csv_file, next_k)
+        if not rows or rows[0] != CSV_COLUMNS:
+            halt("ladder", "the finished ladder metrics file is empty or has an unexpected header", csv_file,
+                 next_step="restore the metrics file from the matching archive, or stop and tell the owner" + NO_COPY)
+        if rows != keep or rows_sha(keep) != state_row.get("metrics_rows_sha256"):
+            halt("ladder", "the finished ladder metrics rows differ from the last sealed state", csv_file,
+                 next_step="restore the metrics file from the matching archive, or stop and tell the owner" + NO_COPY)
+        keys = [(r[0], int(r[3])) for r in keep[1:]]
+        bayes_ks = sorted(k for model, k in keys if model == "Bayes")
+        if len(keys) != len(set(keys)) or bayes_ks != list(range(next_k)):
+            halt("ladder", "the finished metrics file does not match the sealed ladder state (duplicate rows or "
+                 "missing Bayes rungs)", csv_file,
+                 next_step="restore the metrics file and ladder state from the matching archive, or stop and tell "
+                 "the owner" + NO_COPY)
     # the whole config record (every field but its write time) must be what this code and these sealed controls would
     # write, so any hand edit or a change of library version halts (council CI5 #2, CJ4 B1)
     cfg_expected = json.loads(json_bytes({
@@ -869,16 +1084,18 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
             halt("ladder", "the config record's settings do not match the sealed controls record and this code "
                  f"(fields: {', '.join(differ)})", cfg_name,
                  next_step="put back the config this ladder wrote (newest results/archive_* folder), or start over "
-                           "with --phase all --fresh --shuffle-k <k set>" + no_copy)
+                           "with --phase all --fresh --shuffle-k <k set>" + NO_COPY)
+    verify_checkpoint_hashes()
     if os.path.exists(path(cliffs_name)):
-        finish_late(b, seed, cliffs_name, state, frozen, frozen_sha, kmax, done_rows, no_copy)
+        verify_finished_metrics()
+        finish_late(b, seed, cliffs_name, state, frozen, frozen_sha, kmax, done_rows)
         print(f"ladder already finished: results/{cliffs_name} exists; nothing to do", flush=True)
         return
     if done_rows:                                              # council CI5 #3: never rebuild a finished ladder
         halt("ladder", f"this ladder finished (ledger DONE row at {done_rows[-1].get('utc')}) but its cliffs file is "
              "missing", cliffs_name,
              next_step="put the cliffs file back from the newest results/archive_* folder that holds it; the finish "
-                       "is not run a second time" + no_copy)
+                       "is not run a second time" + NO_COPY)
     leftovers = files_for(("metrics_", "c1_seed_", "c2_", "b_mlp_"), b, seed, include_tmp=True)
     if state is None and (leftovers or os.path.exists(path(cfg_name))):
         halt("ladder", "ladder files exist but the ladder state is missing, so the resume point is unknown",
@@ -914,14 +1131,14 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
             halt("ladder", "the metrics rows of the completed rungs differ from the ones recorded at the last state "
                  "save (a row edited, added or removed by hand?)", csv_file,
                  next_step="put back the metrics file from the newest results/archive_* folder, or start over with "
-                           "--phase all --fresh --shuffle-k <k set>" + no_copy)
+                           "--phase all --fresh --shuffle-k <k set>" + NO_COPY)
         keys = [(r[0], int(r[3])) for r in keep[1:]]
         bayes_ks = sorted(k for m, k in keys if m == "Bayes")
         if len(keys) != len(set(keys)) or bayes_ks != list(range(state["next_k"])):    # council CJ4 B12, B16
             halt("ladder", "the metrics file does not match the ladder state (a duplicated row, or the completed rungs "
                  f"0 .. {state['next_k'] - 1} do not each have exactly one Bayes row)", csv_file,
                  next_step="put back the metrics file and ladder state from the newest results/archive_* folder, or "
-                           "start over with --phase all --fresh --shuffle-k <k set>" + no_copy)
+                           "start over with --phase all --fresh --shuffle-k <k set>" + NO_COPY)
         if len(keep) != len(rows):
             import shutil
             shutil.copy2(csv_file, csv_file + ".before_resume.tmp")   # the dropped rows are archived, not erased
@@ -942,7 +1159,9 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
         if os.path.exists(path(name)):        # a checkpoint of a rung being redone: archived, not overwritten
             archive([path(name)], "redo")
         save_torch(obj, name)
-        state["checkpoints"][name] = sha256_file(path(name))   # sealed with the state at the end of the rung
+        state["checkpoints"][name] = sha256_or_halt(
+            path(name), "ladder", f"checkpoint {name} could not be read",
+            f"rerun --phase all --fresh --shuffle-k {same_set}" + NO_COPY)   # sealed with the rung state
 
     def write_row(model, k, n, acc, score, p, se_kind, bacc_bayes, steps_rung, steps_cum, wall, settings, tags):
         edge = (acc - 0.5) / (bacc_bayes - 0.5) if bacc_bayes - 0.5 > 1e-9 else float("nan")
@@ -965,7 +1184,9 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
         state["c1"] = {"width": sel["width"], "lr": sel["lr"], "val_rmse": sel["val_rmse"],
                        "fit_s": round(time.perf_counter() - t0, 1), "candidates": sel["candidates"],
                        "adam_steps": sel["candidates"] * cm.STEPS}
-        state["checkpoints"][c1_file] = sha256_file(path(c1_file))
+        state["checkpoints"][c1_file] = sha256_or_halt(
+            path(c1_file), "ladder", f"checkpoint {c1_file} could not be read",
+            f"rerun --phase all --fresh --shuffle-k {same_set}" + NO_COPY)
         save_state(state, "C1 seed chosen")
         print("C1 seed:", json.dumps(state["c1"]), flush=True)
     if not os.path.exists(path(c1_file)):
@@ -976,11 +1197,17 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
         """Only the checkpoint whose SHA-256 the sealed state recorded is loaded (council CK2 #1, CK4 #3); an unreadable
         one halts instead of crashing (CJ4 B14)."""
         want = (state.get("checkpoints") or {}).get(name)
-        if want is None or sha256_file(path(name)) != want:
+        try:
+            actual = sha256_file(path(name))
+        except OSError as e:
+            halt("ladder", f"checkpoint {name} could not be read ({type(e).__name__}: {e})", name,
+                 next_step="put it back from the newest results/archive_* folder that holds it, or rerun "
+                 f"--phase all --fresh --shuffle-k {same_set}" + NO_COPY)
+        if want is None or actual != want:
             halt("ladder", f"checkpoint {name} does not match the SHA-256 recorded in the sealed ladder state "
                  "(swapped or edited?)", name,
-                 next_step="put it back from the newest results/archive_* folder that holds it, or start over with "
-                           "--phase all --fresh --shuffle-k <k set>" + no_copy)
+                 next_step="put it back from the newest results/archive_* folder that holds it, or rerun "
+                 f"--phase all --fresh --shuffle-k {same_set}" + NO_COPY)
         try:
             blob = torch.load(path(name), weights_only=True)
             if blob["width"] != width:
@@ -991,7 +1218,7 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
         except Exception as e:                         # torch raises several types for a broken file
             halt("ladder", f"checkpoint {name} is unreadable: {type(e).__name__}: {e}", name,
                  next_step="put it back from the newest results/archive_* folder that holds it, or start over with "
-                           "--phase all --fresh --shuffle-k <k set>" + no_copy)
+                           "--phase all --fresh --shuffle-k <k set>" + NO_COPY)
 
     c1_model = load_checkpoint(c1_file, torch.float64, state["c1"]["width"])
     c1_model.eval()
@@ -1122,31 +1349,37 @@ def phase_ladder(b: int, seed: int, max_minutes: float) -> None:
                    "counts tests, it does not cover the data-dependent stopping",
            "tag": "learners: measured on held-out test data, single seed; Bayes: float64 interval ceiling scored on "
                   "the same test labels", "code_sha256": controls["code_sha256"], "finished_utc": utc_now()}
-    code_unchanged("ladder")                   # the brief says the hash is re-checked before the cliffs record (CJ3 #6)
-    write_json(f"cliffs_{T}.json", out)
+    code_unchanged("ladder")                   # re-check the harness before the cliffs record
+    controls_now, controls_sha_now = read_verified_json(controls_name, "ladder")
+    gates_now, gates_sha_now = read_verified_json(gates_name, "ladder")
+    if controls_sha_now != controls_sha or gates_sha_now != gates_sha:
+        halt("ladder", "the sealed gates or controls record changed during the ladder",
+             {"controls_sha256": [controls_sha, controls_sha_now], "gates_sha256": [gates_sha, gates_sha_now]},
+             next_step="restore the matching sealed gates and controls records or rerun --phase all --fresh "
+             f"--shuffle-k {same_set}" + NO_COPY)
+    cliffs_sha = write_json(f"cliffs_{T}.json", out)
     ledger_append("ladder", "ladder", "DONE", cliffs=cliffs, bayes_cliff=bc, verdicts_vs_B=v, alpha=alpha,
                   n_tests=n_tests, shuffle_ks=controls["shuffle_ks"], frozen_sha256=frozen_sha,
-                  cliffs_sha256=sha256_file(path(f"cliffs_{T}.json")),
+                  cliffs_sha256=cliffs_sha,
                   cliffs_record=out)           # the full record, so a lost cliffs file is never a dead end (CJ3 #2)
     run_state("done", "ladder", cliffs=cliffs)
     print("cliffs:", json.dumps(out["cliffs"]), "bayes:", bc, "verdicts:", json.dumps(v), flush=True)
 
 
 def finish_late(b: int, seed: int, cliffs_name: str, state, frozen: dict, frozen_sha: str, kmax: int,
-                done_rows: list, no_copy: str) -> None:
+                done_rows: list) -> None:
     """The cliffs file exists. If this ladder's DONE ledger row exists, the file must be the one it recorded (council
     CI2 #1: an edited cliffs file is never accepted). If there is no DONE row (the process stopped between writing the
     file and the row, CH3 F7), the file must agree with this ladder's state, which the caller has already checked
     against the frozen settings (CJ5 #1); then the row is added, marked as logged afterwards. Either way the run record
     is set to done if it is not."""
-    sha = sha256_file(path(cliffs_name))
-    out = read_json(cliffs_name)
+    out, sha = read_verified_json(cliffs_name, "ladder")
     if done_rows:
         if done_rows[-1].get("cliffs_sha256") != sha:
             halt("ladder", "the cliffs file differs from the one the ledger recorded when this ladder finished "
                  "(edited, or a file of another ladder)", cliffs_name,
                  next_step="put back the cliffs file from the newest results/archive_* folder that holds it; the "
-                           "DONE ledger row holds the full cliffs record as it was" + no_copy)
+                           "DONE ledger row holds the full cliffs record as it was" + NO_COPY)
     else:
         state = state if isinstance(state, dict) else {}
         cl = state.get("cliff") if isinstance(state.get("cliff"), dict) else None
@@ -1160,7 +1393,7 @@ def finish_late(b: int, seed: int, cliffs_name: str, state, frozen: dict, frozen
                  "ladder's state and frozen settings", cliffs_name,
                  next_step="find out where the file came from; put back this ladder's own files from the newest "
                            "results/archive_* folder, or start over with --phase all --fresh --shuffle-k <k set>"
-                           + no_copy)
+                           + NO_COPY)
         ledger_append("ladder", "ladder", "DONE", logged_afterwards=True, cliffs=out.get("cliffs"),
                       bayes_cliff=out.get("bayes_cliff"), verdicts_vs_B=out.get("verdicts_vs_B"),
                       alpha=out.get("alpha"), frozen_sha256=frozen_sha, cliffs_sha256=sha, cliffs_record=out,
@@ -1230,7 +1463,9 @@ def main() -> None:
     data = path(f"data_{T}.npz")
     reused_k = False
     if a.phase in ("controls", "all") and shuffle_ks is None:     # read-only checks; nothing is written here
-        data_hash = sha256_file(data) if os.path.exists(data) else None
+        data_hash = (sha256_or_halt(data, "plan", "data file could not be read",
+                                     "check file permissions and disk state; nothing was changed")
+                     if os.path.exists(data) else None)
         ctl_name = f"controls_{T}.json"
         if a.phase == "all" and _passed(ctl_name) and not controls_sealed(a.b, a.seed):
             print("the controls record does not match the SHA-256 the ledger recorded when it passed (edited, or its "
@@ -1285,11 +1520,15 @@ def main() -> None:
         if unreadable:                                                          # council CJ4 D8: never silent
             print(f"note: the ledger has {unreadable} unreadable line(s) (torn by a crash, or edited); they are kept as "
                   "they are and skipped by every check", flush=True)
-        data_hash = sha256_file(data) if os.path.exists(data) else None      # re-read under the lock
+        data_hash = (sha256_or_halt(data, "plan", "data file could not be read",
+                                     "restore only the data file or rerun --phase all --fresh")
+                     if os.path.exists(data) else None)      # re-read under the lock
         if reused_k:                     # re-checked under the lock before it is logged (council CI2 #6, CI4 #7)
             ctl_now = f"controls_{T}.json"
-            if not (os.path.exists(path(ctl_now)) and controls_sealed(a.b, a.seed)
-                    and read_json(ctl_now).get("shuffle_ks") == list(shuffle_ks)):
+            ctl_record, ctl_digest = read_verified_json(ctl_now, "plan")
+            ctl_seal = last_ledger(a.b, a.seed, "controls", "PASS")
+            if not (ctl_seal and ctl_seal.get("controls_sha256") == ctl_digest
+                    and ctl_record.get("shuffle_ks") == list(shuffle_ks)):
                 halt("plan", "the controls record changed while this command was starting", ctl_now,
                      next_step="rerun the same command")
             ledger_append("k_set_reused", "all", "REUSED", shuffle_ks=list(shuffle_ks))

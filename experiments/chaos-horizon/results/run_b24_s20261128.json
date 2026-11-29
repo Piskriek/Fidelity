@@ -1,14 +1,22 @@
 {
   "first_started_utc": "2026-11-28T08:09:36Z",
-  "pid": 31396,
-  "command": "C:\\MarbleGp\\tools\\python312\\python.exe C:\\Fidelity\\experiments\\chaos-horizon\\harness\\run.py --phase prepare",
+  "pid": 25504,
+  "command": "E:\\fidelity-jupiter-run\\.venv-py312\\Scripts\\python.exe E:\\fidelity-jupiter-run\\experiments\\chaos-horizon\\harness\\run.py --phase ladder",
   "flags": {
     "isolated": 1,
     "dont_write_bytecode": 1
   },
-  "process_started_utc": "2026-11-28T12:38:41Z",
-  "status": "ok",
-  "phase": "prepare",
-  "updated_utc": "2026-11-28T12:38:54Z",
-  "code_sha256_at_start": "95257243e36843bd18a0065d7d36a52921930a1b44843a21df4a053ee427f9c3"
+  "process_started_utc": "2026-11-29T16:42:49Z",
+  "status": "done",
+  "phase": "ladder",
+  "updated_utc": "2026-11-29T16:45:40Z",
+  "code_sha256_at_start": "b179f587303bc14b8c10ba3e7865cdf25168cfbd5757282e536807609aea3b0c",
+  "next_k": 31,
+  "cliffs": {
+    "A1_lookup": 21,
+    "A2_logistic": 3,
+    "B_mlp": 5,
+    "C1_regrow": 14,
+    "C2_curriculum": 7
+  }
 }

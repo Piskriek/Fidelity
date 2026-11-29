@@ -1,0 +1,2 @@
+# Result files are sealed by their raw bytes; prevent Git text/EOL normalization.
+results/** -text
