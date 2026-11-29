@@ -47,11 +47,15 @@ __all__ = [
     "compute_event_hash", "encode_row", "verify_chain_bytes", "verify_chain", "open_ledger", "append_event",
 ]
 
+# Phase 2A added the last four (Earth/Bob observations). They are additive and never tracked by Pluto's live-path
+# replay (``pluto.archive._TRACKED_EVENTS`` is unchanged), so they cannot alter a committed cartridge version.
 EventType = Literal["honest_null", "cartridge_created", "cartridge_evolved", "commentary_appended",
-                    "archive_created", "verification_failed"]
+                    "archive_created", "verification_failed", "expand_passed", "telemetry_recorded",
+                    "circuit_breaker_tripped", "jubilee_completed"]
 EVENT_TYPES: Final[frozenset[str]] = frozenset({"honest_null", "cartridge_created", "cartridge_evolved",
                                                 "commentary_appended", "archive_created",
-                                                "verification_failed"})
+                                                "verification_failed", "expand_passed", "telemetry_recorded",
+                                                "circuit_breaker_tripped", "jubilee_completed"})
 GENESIS: Final = "GENESIS"
 DEFAULT_LEDGER_PATH: Final = Path(__file__).resolve().parent / "ledger.jsonl"
 MAX_LEDGER_BYTES: Final = 1 << 30                # 1 GiB; also keeps the Windows lock byte beyond any data
