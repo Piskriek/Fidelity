@@ -1,0 +1,523 @@
+"""Sol evolve: localized Skill Cartridges, the structural router and the Kintsugi anti-regression loop (Phase 4).
+
+why= learn locally, prove no regression, promote.
+
+**Skill Cartridges** are ordinary Saturn cartridges (``schemas.saturn_cartridge``) created and replaced only through
+Pluto (``create_live`` / ``archive_and_replace`` with a compare-and-swap) on the workspace's Neptune ledger. One
+cartridge per explicit ``SkillKey(contract_family, workflow_id)``: its ``core_invariants`` start with three routing
+lines (``route:contract_family=``, ``route:workflow_id=``, ``route:preconditions=``) followed by distilled, falsifiable
+procedural rules (``rule: ...``). There is no global prompt blob: a rule lives in exactly one cartridge.
+
+**Structural router** (``route_skill_cartridge``): a single index cartridge (``sol.skill-index``) holds one pointer per
+skill, ``relation == "skill:<family>/<workflow>"``, whose ``sha256`` is the skill's ``core_checksum``.
+``sol.planet.resolve_pointer_graph`` verifies the whole net (``verify_live`` on every node, pointer == verified core
+checksum, id match, no cycle); the router then requires exactly one pointer with the exact relation, the exact
+target id, a re-mount on the same file bytes and routing lines that name the same key. Anything else raises
+``RouteError``: routing is never by surface similarity, so two contracts with overlapping vocabulary cannot collide.
+Only that cartridge's rules and its last ``MAX_SCARS_MOUNTED`` Kintsugi scars are mounted (``MountedSkill.memory``).
+
+**Closed loop** (``train_step`` / ``evolve_from_failure``): the caller supplies three callables (so the loop never runs
+model output itself): ``trial(task, memory) -> Attempt`` (Mars: a blind worker + an executable verifier, Ma guard
+included), ``distill(task, rules, failed_attempt) -> [rule, ...]`` (bounded: sees only the task's own contract, the
+current rules and the failing verifier output) and ``referee(ReviewContext) -> VoiceVerdict`` (Chorus Voice B).
+
+1. PASS with the mounted memory: a ``task_outcome`` is recorded (Bob ``observe``); the cartridge is untouched.
+2. HONEST_NULL: the failure is recorded (``honest_null`` kind ``task_failed``); the distiller proposes 1-3 minimal
+   rules (one per convention category at most) for THIS cartridge only.
+3. Mars re-verifies the candidate on the failed task, then on every registered sentinel of the same cartridge
+   (sentinels are derived from verified ``task_outcome`` PASS rows; a sentinel mounted from another cartridge sees
+   byte-identical memory and is reported as structurally isolated, not re-run).
+4. Promotion only if the target flips FAIL -> PASS, sentinel regressions == 0 and the Chorus approves: ``evolve_core``
+   plus one Kintsugi scar, ``archive_and_replace`` with ``expected_prior_sha256`` of the mounted bytes, then the index
+   pointer is re-bound. Otherwise ``HONEST_NULL``: the live cartridge keeps its core, gains one permanent
+   ``kintsugi_regression`` scar, and every refusal (``sentinel_regression`` / ``chorus_dissent`` /
+   ``candidate_failed_target``) is on the ledger.
+
+Earned Mana (``sol.mana``) sets the number of candidates per failure; a tier drop is recorded as ``mana_demotion``.
+"""
+from __future__ import annotations
+
+import copy
+import os
+import re
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
+from typing import Any, Final, Protocol
+
+from bob.telemetry import observe
+from neptune.ledger import DEFAULT_LOCK_TIMEOUT_S, LedgerRow, open_ledger, verify_chain
+from pluto.archive import archive_and_replace, create_live
+from schemas.primitives import IntegrityError, require_text, utc_now
+from schemas.saturn_cartridge import (
+    Cartridge, CommentaryEntry, Isnad, Pointer, create_cartridge, evolve_core, parse_cartridge_bytes,
+    serialize_cartridge, validate_cartridge,
+)
+from sol.council import ReviewContext, VoiceVerdict, run_chorus_review
+from sol.mana import Mana, capabilities, evaluate_mana, record_demotion
+from sol.planet import IndraError, cartridge_file_name, mount_verified, resolve_pointer_graph
+
+__all__ = [
+    "SKILL_DOMAIN", "INDEX_ID", "MAX_RULES", "MAX_RULE_CHARS", "MAX_NEW_RULES", "MAX_SCARS_MOUNTED",
+    "EvolveError", "RouteError", "SkillKey", "TaskLike", "Attempt", "MountedSkill", "SkillWorkspace", "StepResult",
+    "route_header", "parse_route_header", "validate_rules", "route_skill_cartridge", "ensure_skill",
+    "registered_sentinels", "record_outcome", "evolve_from_failure", "train_step",
+]
+
+SKILL_DOMAIN: Final = "sol.skill"
+INDEX_ID: Final = "sol.skill-index"
+MAX_RULES: Final = 12
+MAX_RULE_CHARS: Final = 400
+MAX_NEW_RULES: Final = 3
+MAX_SCARS_MOUNTED: Final = 2
+MAX_SCAR_CHARS: Final = 360
+_KEY_RE: Final = re.compile(r"[a-z][a-z0-9_]{0,47}", re.ASCII)
+_ROUTE_KEYS: Final = ("contract_family", "workflow_id", "preconditions")
+STAGE: Final = "sol.evolve"
+
+
+class EvolveError(IntegrityError):
+    """An evolution input or step was refused."""
+
+
+class RouteError(EvolveError):
+    """The structural router could not resolve exactly one verified Skill Cartridge (fail-closed)."""
+
+
+# ================================================================================================ the key
+@dataclass(frozen=True)
+class SkillKey:
+    contract_family: str
+    workflow_id: str
+
+    def __post_init__(self) -> None:
+        for name in ("contract_family", "workflow_id"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or _KEY_RE.fullmatch(value) is None:
+                raise EvolveError(f"{name} must match [a-z][a-z0-9_]{{0,47}}, got {value!r}")
+
+    @property
+    def cartridge_id(self) -> str:
+        return f"skill.{self.contract_family}.{self.workflow_id}"
+
+    @property
+    def relation(self) -> str:
+        return f"skill:{self.contract_family}/{self.workflow_id}"
+
+    def label(self) -> str:
+        return f"{self.contract_family}/{self.workflow_id}"
+
+
+class TaskLike(Protocol):
+    task_id: str
+    contract_family: str
+    workflow_id: str
+
+
+def task_key(task: TaskLike) -> SkillKey:
+    return SkillKey(task.contract_family, task.workflow_id)
+
+
+@dataclass(frozen=True)
+class Attempt:
+    """One Mars trial: a blind worker reply judged by an executable verifier."""
+    passed: bool
+    checks_passed: int
+    checks_total: int
+    failures: tuple[Mapping[str, Any], ...] = ()
+    solution: str = ""
+    tokens: int = 0
+    stage: str = "verifier"                      # "verifier", "ma_guard", "worker", "protocol"
+    detail: str = ""
+    cached: bool = False
+
+    @property
+    def clarity(self) -> float:
+        return 0.0 if self.checks_total == 0 else self.checks_passed / self.checks_total
+
+    def summary(self) -> str:
+        return f"{self.checks_passed}/{self.checks_total} hidden checks passed ({self.stage})"
+
+
+Trial = Callable[[TaskLike, tuple[str, ...]], Attempt]
+Distill = Callable[[TaskLike, tuple[str, ...], Attempt], Sequence[str]]
+Referee = Callable[[ReviewContext], VoiceVerdict]
+
+
+# ======================================================================================== routing lines
+def route_header(key: SkillKey, preconditions: str) -> list[str]:
+    try:
+        pre = require_text(preconditions, "preconditions")
+    except IntegrityError as e:
+        raise EvolveError(str(e)) from e
+    if "\n" in pre:
+        raise EvolveError("preconditions must be one line")
+    return [f"route:contract_family={key.contract_family}", f"route:workflow_id={key.workflow_id}",
+            f"route:preconditions={pre}"]
+
+
+def parse_route_header(invariants: Sequence[str]) -> dict[str, str]:
+    """The three routing lines, which must be the first three invariants, exactly once each."""
+    if len(invariants) < 3:
+        raise RouteError("skill cartridge has no complete routing header")
+    out: dict[str, str] = {}
+    for i, name in enumerate(_ROUTE_KEYS):
+        prefix = f"route:{name}="
+        if not invariants[i].startswith(prefix):
+            raise RouteError(f"core_invariants[{i}] must start with {prefix!r}")
+        out[name] = invariants[i][len(prefix):]
+    if any(inv.startswith("route:") for inv in invariants[3:]):
+        raise RouteError("a routing line appears after the header (ambiguous routing metadata)")
+    return out
+
+
+def validate_rules(rules: object, existing: Sequence[str] = ()) -> list[str]:
+    """1..MAX_NEW_RULES (3) new one-line rules, each <= MAX_RULE_CHARS, no duplicate of an existing rule."""
+    if isinstance(rules, str) or not isinstance(rules, (list, tuple)):
+        raise EvolveError("distilled rules must be a list of strings")
+    out: list[str] = []
+    seen = {r.strip().casefold() for r in existing}
+    for i, rule in enumerate(rules):
+        if not isinstance(rule, str):
+            raise EvolveError(f"rule {i} is not text")
+        text = " ".join(rule.split())
+        if not text:
+            continue
+        if len(text) > MAX_RULE_CHARS:
+            raise EvolveError(f"rule {i} has {len(text)} chars, above the {MAX_RULE_CHARS} cap (bloat)")
+        if text.casefold() in seen or text.lower().startswith("route:"):
+            continue
+        seen.add(text.casefold())
+        out.append(text)
+    if not out:
+        raise EvolveError("the distiller proposed no new rule")
+    if len(out) > MAX_NEW_RULES:
+        raise EvolveError(f"{len(out)} new rules proposed, above the {MAX_NEW_RULES} cap (not minimal)")
+    if len(existing) + len(out) > MAX_RULES:
+        raise EvolveError(f"the cartridge would hold {len(existing) + len(out)} rules, above the {MAX_RULES} cap")
+    return out
+
+
+# ============================================================================================= workspace
+@dataclass(frozen=True)
+class SkillWorkspace:
+    root: str
+    git_commit: str = "0" * 40
+    origin_model: str = "claude-cli:sonnet"
+    run_id: str = "sol-phase4"
+    lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S
+
+    @property
+    def cartridges_dir(self) -> str:
+        return os.path.join(self.root, "cartridges")
+
+    @property
+    def ledger_path(self) -> str:
+        return os.path.join(self.root, "neptune", "ledger.jsonl")
+
+    @property
+    def vault_dir(self) -> str:
+        return os.path.join(self.root, "pluto", "vault")
+
+    def path_for(self, cartridge_id: str) -> str:
+        return os.path.join(self.cartridges_dir, cartridge_file_name(cartridge_id))
+
+    @property
+    def index_path(self) -> str:
+        return self.path_for(INDEX_ID)
+
+    def isnad(self, verified_by: str) -> Isnad:
+        return {"origin_model": self.origin_model, "git_commit": self.git_commit, "timestamp_utc": utc_now(),
+                "test_run_id": self.run_id, "verified_by": verified_by}
+
+    def long_count(self, floor: int = 0) -> int:
+        return max(floor, verify_chain(self.ledger_path, lock_timeout=self.lock_timeout).long_count)
+
+    def init(self) -> None:
+        """Create the directories and the empty skill index (idempotent: an existing index is left alone)."""
+        for d in (self.cartridges_dir, os.path.dirname(self.ledger_path), self.vault_dir):
+            os.makedirs(d, exist_ok=True)
+        if os.path.lexists(self.index_path):
+            mount_verified(self.index_path, self.ledger_path, lock_timeout=self.lock_timeout)
+            return
+        index = create_cartridge(
+            ren={"cartridge_id": INDEX_ID, "domain": SKILL_DOMAIN, "schema_version": "1.0", "long_count": 0},
+            isnad=self.isnad("sol.evolve.init"),
+            core_invariants=["route:index=sol.skill-index",
+                             "a skill is mounted only by its exact (contract_family, workflow_id) pointer relation"],
+            state_vector={"flags_8bit": 0, "unknown_slots": []})
+        create_live(self.index_path, serialize_cartridge(index), self.ledger_path, self.long_count(),
+                    {"stage": "sol.evolve.init", "cartridge_id": INDEX_ID}, validate_new=parse_cartridge_bytes,
+                    lock_timeout=self.lock_timeout)
+
+    def append_event(self, kind: str, payload: Mapping[str, Any]) -> LedgerRow:
+        with open_ledger(self.ledger_path, lock_timeout=self.lock_timeout) as writer:
+            return writer.append("honest_null", {"stage": STAGE, "kind": kind, "status": "HONEST_NULL", **payload},
+                                 long_count=writer.head.long_count)
+
+
+# =============================================================================================== router
+@dataclass(frozen=True)
+class MountedSkill:
+    key: SkillKey
+    cartridge: Cartridge
+    file_sha256: str
+    path: str
+    index_sha256: str
+
+    @property
+    def rules(self) -> tuple[str, ...]:
+        return tuple(inv[len("rule:"):].strip() for inv in self.cartridge["core_invariants"] if inv.startswith("rule:"))
+
+    @property
+    def scars(self) -> tuple[str, ...]:
+        notes = [e["note"] for e in self.cartridge["commentary_log"] if e["type"] == "kintsugi_regression"]
+        return tuple(n[:MAX_SCAR_CHARS] for n in notes[-MAX_SCARS_MOUNTED:])
+
+    def memory(self, rules: Sequence[str] | None = None) -> tuple[str, ...]:
+        """The only memory a worker sees for this key: the cartridge's rules and its bounded scars."""
+        use = self.rules if rules is None else tuple(rules)
+        return tuple([f"RULE: {r}" for r in use] + [f"SCAR: {s}" for s in self.scars])
+
+
+def _rebind_index(ws: SkillWorkspace, key: SkillKey, core_checksum: str) -> None:
+    index, sha = mount_verified(ws.index_path, ws.ledger_path, lock_timeout=ws.lock_timeout)
+    pointers: list[Pointer] = [dict(p) for p in index["pointers"] if p["relation"] != key.relation]  # type: ignore[misc]
+    pointers.append({"target_cartridge": key.cartridge_id, "sha256": core_checksum, "relation": key.relation})
+    pointers.sort(key=lambda p: p["relation"])
+    updated = copy.deepcopy(index)
+    updated["pointers"] = pointers
+    updated["ren"]["long_count"] = index["ren"]["long_count"] + 1
+    updated["commentary_log"].append({"long_count": updated["ren"]["long_count"], "type": "audit",
+                                      "note": f"index: {key.relation} -> {key.cartridge_id} core {core_checksum}"})
+    validate_cartridge(updated)
+    archive_and_replace(ws.index_path, serialize_cartridge(updated), ws.ledger_path, ws.long_count(),
+                        {"stage": "sol.evolve.index", "relation": key.relation, "core_checksum": core_checksum},
+                        archive_dir=ws.vault_dir, transition_event="cartridge_evolved",
+                        validate_new=parse_cartridge_bytes, lock_timeout=ws.lock_timeout, expected_prior_sha256=sha)
+
+
+def ensure_skill(ws: SkillWorkspace, key: SkillKey, preconditions: str) -> None:
+    """Create the seed Skill Cartridge for ``key`` (routing header only) and bind it in the index, if absent."""
+    path = ws.path_for(key.cartridge_id)
+    if os.path.lexists(path):
+        return
+    seed = create_cartridge(
+        ren={"cartridge_id": key.cartridge_id, "domain": SKILL_DOMAIN, "schema_version": "1.0", "long_count": 0},
+        isnad=ws.isnad("sol.evolve.seed"), core_invariants=route_header(key, preconditions),
+        state_vector={"flags_8bit": 0, "unknown_slots": ["rules: none distilled yet"]})
+    create_live(path, serialize_cartridge(seed), ws.ledger_path, ws.long_count(),
+                {"stage": "sol.evolve.seed", "cartridge_id": key.cartridge_id, "relation": key.relation},
+                validate_new=parse_cartridge_bytes, lock_timeout=ws.lock_timeout)
+    _rebind_index(ws, key, seed["core_checksum"])
+
+
+def route_skill_cartridge(ws: SkillWorkspace, key: SkillKey) -> MountedSkill:
+    """Resolve exactly one verified Skill Cartridge for ``key`` through core_checksum-bound Indra pointers."""
+    try:
+        net = resolve_pointer_graph(ws.index_path, ledger_path=ws.ledger_path, cartridges_dir=ws.cartridges_dir,
+                                    max_depth=1, lock_timeout=ws.lock_timeout)
+    except (IndraError, IntegrityError, OSError) as e:
+        raise RouteError(f"skill index failed verification: {type(e).__name__}: {e}") from e
+    if net.primary.cartridge_id != INDEX_ID:
+        raise RouteError(f"the index cartridge claims id {net.primary.cartridge_id!r}")
+    links = [link for link in net.links if link.source == INDEX_ID and link.relation == key.relation]
+    if len(links) != 1:
+        raise RouteError(f"{len(links)} index pointers carry relation {key.relation!r} (need exactly one)")
+    link = links[0]
+    if link.target != key.cartridge_id:
+        raise RouteError(f"relation {key.relation!r} points at {link.target!r}, not {key.cartridge_id!r} (collision)")
+    try:
+        cart, sha = mount_verified(ws.path_for(key.cartridge_id), ws.ledger_path, lock_timeout=ws.lock_timeout)
+    except IndraError as e:
+        raise RouteError(str(e)) from e
+    if sha != link.live_sha256 or cart["core_checksum"] != link.pointer_sha256:
+        raise RouteError(f"{key.cartridge_id} changed between the index walk and the mount")
+    header = parse_route_header(cart["core_invariants"])
+    if header["contract_family"] != key.contract_family or header["workflow_id"] != key.workflow_id:
+        raise RouteError(f"{key.cartridge_id} routing header names {header['contract_family']}/"
+                         f"{header['workflow_id']}, not {key.label()}")
+    return MountedSkill(key, cart, sha, ws.path_for(key.cartridge_id), net.primary.file_sha256)
+
+
+# ===================================================================================== ledger + sentinels
+def record_outcome(ws: SkillWorkspace, task: TaskLike, attempt: Attempt, *, phase: str,
+                   sentinel_regressions: int = 0, extra: Mapping[str, Any] | None = None) -> None:
+    """Bob ``observe`` one live-memory outcome (subject ``sol.task:<id>``: churn counts earlier attempts)."""
+    observe(ws.ledger_path, subject=f"sol.task:{task.task_id}", run_id=f"{ws.run_id}.{task.task_id}.{phase}",
+            status="PASS" if attempt.passed else "HONEST_NULL", clarity=float(attempt.clarity),
+            cost=float(attempt.tokens), verified_deltas=1 if attempt.passed else 0, lock_timeout=ws.lock_timeout,
+            extra={"sol_phase4": "task_outcome", "task_id": task.task_id, "contract_family": task.contract_family,
+                   "workflow_id": task.workflow_id, "phase": phase, "sentinel_regressions": sentinel_regressions,
+                   "summary": attempt.summary(), **dict(extra or {})})
+
+
+def registered_sentinels(ws: SkillWorkspace) -> tuple[tuple[str, str, str], ...]:
+    """``(task_id, contract_family, workflow_id)`` of every task with a verified PASS outcome, in first-pass order."""
+    seen: dict[str, tuple[str, str, str]] = {}
+
+    def visit(row: LedgerRow) -> None:
+        payload = row["payload"]
+        extra = payload.get("extra")
+        if (row["event_type"] == "telemetry_recorded" and payload.get("status") == "PASS"
+                and isinstance(extra, dict) and extra.get("sol_phase4") == "task_outcome"):
+            tid, fam, wf = extra.get("task_id"), extra.get("contract_family"), extra.get("workflow_id")
+            if isinstance(tid, str) and isinstance(fam, str) and isinstance(wf, str):
+                seen.setdefault(tid, (tid, fam, wf))
+
+    verify_chain(ws.ledger_path, lock_timeout=ws.lock_timeout, visit=visit)
+    return tuple(seen.values())
+
+
+def _scar_note(task: TaskLike, attempt: Attempt, candidate: Sequence[str], outcome: str) -> str:
+    rules = "; ".join(candidate) if candidate else "(none)"
+    return (f"kintsugi: {task.task_id} failed {attempt.checks_total - attempt.checks_passed}/{attempt.checks_total} "
+            f"hidden checks; candidate rule(s) [{rules}] -> {outcome}")[:MAX_SCAR_CHARS * 2]
+
+
+def _append_scar(ws: SkillWorkspace, mounted: MountedSkill, note: str) -> None:
+    cart = copy.deepcopy(mounted.cartridge)
+    entry: CommentaryEntry = {"long_count": cart["ren"]["long_count"], "type": "kintsugi_regression", "note": note}
+    cart["commentary_log"].append(entry)
+    validate_cartridge(cart)
+    archive_and_replace(mounted.path, serialize_cartridge(cart), ws.ledger_path, ws.long_count(),
+                        {"stage": "sol.evolve.kintsugi", "cartridge_id": mounted.key.cartridge_id},
+                        archive_dir=ws.vault_dir, transition_event="commentary_appended",
+                        validate_new=parse_cartridge_bytes, lock_timeout=ws.lock_timeout,
+                        expected_prior_sha256=mounted.file_sha256)
+
+
+# ======================================================================================== the loop
+@dataclass
+class StepResult:
+    task_id: str
+    status: str                                  # "PASS", "PROMOTED", "HONEST_NULL"
+    first: Attempt
+    final_passed: bool
+    candidates: list[dict[str, Any]] = field(default_factory=list)
+    mana_before: Mana | None = None
+    mana_after: Mana | None = None
+    promoted_rules: tuple[str, ...] = ()
+
+    def as_json(self) -> dict[str, Any]:
+        return {"task_id": self.task_id, "status": self.status, "first_passed": self.first.passed,
+                "first_summary": self.first.summary(), "final_passed": self.final_passed,
+                "candidates": self.candidates, "promoted_rules": list(self.promoted_rules),
+                "mana_before": self.mana_before.as_json() if self.mana_before else None,
+                "mana_after": self.mana_after.as_json() if self.mana_after else None}
+
+
+def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, trial: Trial, distill: Distill,
+                        referee: Referee, task_lookup: Callable[[str], TaskLike], mana: Mana,
+                        voice_c: Referee | None = None, sibling_keys: Sequence[str] = ()) -> StepResult:
+    """Steps 3-5 of the loop for one HONEST_NULL. Never edits another cartridge's core (localized by key)."""
+    key = task_key(task)
+    mounted = route_skill_cartridge(ws, key)
+    caps = capabilities(mana.tier)
+    result = StepResult(task.task_id, "HONEST_NULL", failed, False, mana_before=mana)
+    rejected: list[str] = []
+    last_candidate: list[str] = []
+    for n in range(caps["candidates_per_failure"]):
+        record: dict[str, Any] = {"n": n + 1}
+        result.candidates.append(record)
+        try:
+            proposed = distill(task, mounted.rules, failed)
+            candidate = validate_rules(proposed, mounted.rules)
+        except EvolveError as e:
+            record.update(outcome="distill_refused", detail=str(e)[:300])
+            ws.append_event("promotion_refused", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
+                                                  "summary": f"distiller output refused: {e}"[:500]})
+            continue
+        last_candidate = candidate
+        record["rules"] = candidate
+        memory = mounted.memory([*mounted.rules, *candidate])
+        target = trial(task, memory)
+        record["target"] = target.summary()
+        if not target.passed:
+            record["outcome"] = "candidate_failed_target"
+            rejected.append("target did not flip")
+            ws.append_event("candidate_failed_target", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
+                                                        "rules": candidate, "summary": target.summary()})
+            continue
+        regressions: list[str] = []
+        rerun: list[str] = []
+        isolated: list[str] = []
+        for sid, fam, wf in registered_sentinels(ws):
+            if sid == task.task_id:
+                continue
+            if (fam, wf) != (key.contract_family, key.workflow_id):
+                isolated.append(sid)             # its mounted memory is byte-identical: structurally unaffected
+                continue
+            sentinel = task_lookup(sid)
+            if task_key(sentinel) != key:
+                raise EvolveError(f"sentinel {sid} is registered under {fam}/{wf} but the task names "
+                                  f"{task_key(sentinel).label()}")
+            rerun.append(sid)
+            check = trial(sentinel, memory)
+            if not check.passed:
+                regressions.append(f"{sid}: {check.summary()}")
+        record.update(sentinels_rerun=rerun, sentinel_regressions=regressions, sentinels_isolated=isolated)
+        if regressions:
+            record["outcome"] = "sentinel_regression"
+            rejected.append("sentinel regression")
+            ws.append_event("sentinel_regression", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
+                                                    "rules": candidate, "regressions": regressions,
+                                                    "summary": f"candidate broke {len(regressions)} sentinel(s): "
+                                                               + "; ".join(regressions)[:400]})
+            continue
+        context = ReviewContext(task_id=task.task_id, contract_family=key.contract_family,
+                                workflow_id=key.workflow_id, current_rules=mounted.rules, candidate_rules=tuple(candidate),
+                                failure_summary=tuple(failed.failures), sibling_workflows=tuple(sibling_keys))
+        chorus = run_chorus_review(context, mars_passed=True, sentinel_regressions=0, referee=referee,
+                                   voice_c=voice_c, ledger_path=ws.ledger_path, lock_timeout=ws.lock_timeout)
+        record["chorus"] = chorus.as_json()
+        if not chorus.approved:
+            record["outcome"] = "chorus_dissent"
+            rejected.append("chorus dissent")
+            continue
+        note = _scar_note(task, failed, candidate, f"healed and promoted (target flipped, 0 sentinel regressions, "
+                                                   f"Chorus approved)")
+        evolved = evolve_core(mounted.cartridge, [*mounted.cartridge["core_invariants"],
+                                                  *[f"rule: {r}" for r in candidate]],
+                              ws.isnad("mars+sentinels+chorus"))
+        evolved["commentary_log"].append({"long_count": evolved["ren"]["long_count"], "type": "kintsugi_regression",
+                                          "note": note})
+        validate_cartridge(evolved)
+        archive_and_replace(mounted.path, serialize_cartridge(evolved), ws.ledger_path, ws.long_count(),
+                            {"stage": "sol.evolve.promote", "cartridge_id": key.cartridge_id, "rules": candidate,
+                             "task_id": task.task_id, "chorus": chorus.as_json()},
+                            archive_dir=ws.vault_dir, transition_event="cartridge_evolved",
+                            validate_new=parse_cartridge_bytes, lock_timeout=ws.lock_timeout,
+                            expected_prior_sha256=mounted.file_sha256)
+        _rebind_index(ws, key, evolved["core_checksum"])
+        record["outcome"] = "promoted"
+        record_outcome(ws, task, target, phase="healed")
+        result.status, result.final_passed, result.promoted_rules = "PROMOTED", True, tuple(candidate)
+        result.mana_after = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+        return result
+    _append_scar(ws, mounted, _scar_note(task, failed, last_candidate,
+                                         "HONEST_NULL (" + (", ".join(rejected) or "no valid candidate") + ")"))
+    result.mana_after = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+    return result
+
+
+def train_step(ws: SkillWorkspace, task: TaskLike, *, preconditions: str, trial: Trial, distill: Distill,
+               referee: Referee, task_lookup: Callable[[str], TaskLike], voice_c: Referee | None = None,
+               sibling_keys: Sequence[str] = ()) -> StepResult:
+    """Mount by key, run Mars with the live memory, record the outcome, and evolve on HONEST_NULL."""
+    key = task_key(task)
+    ensure_skill(ws, key, preconditions)
+    mana = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+    mounted = route_skill_cartridge(ws, key)
+    first = trial(task, mounted.memory())
+    record_outcome(ws, task, first, phase="live")
+    if first.passed:
+        after = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+        record_demotion(ws.ledger_path, mana, after, context=f"{task.task_id} live PASS")
+        return StepResult(task.task_id, "PASS", first, True, mana_before=mana, mana_after=after)
+    ws.append_event("task_failed", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
+                                    "summary": first.summary(), "failures": [dict(f) for f in first.failures[:3]]})
+    result = evolve_from_failure(ws, task, first, trial=trial, distill=distill, referee=referee,
+                                 task_lookup=task_lookup, mana=mana, voice_c=voice_c, sibling_keys=sibling_keys)
+    if result.mana_after is not None:
+        record_demotion(ws.ledger_path, mana, result.mana_after, context=f"{task.task_id} {result.status}")
+    return result
