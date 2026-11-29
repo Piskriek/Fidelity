@@ -1,0 +1,94 @@
+Janus Phase 1 (Modules 1 & 2) unittest evidence
+started_utc:  2026-11-29T17:08:36Z
+started_sast: 2026-11-29T19:08:36 (UTC+2)
+worktree:     E:\fidelity-janus-mvp  branch claude/janus-mvp-tier2  base HEAD 4c5730e5cc9e3b6c60c8e3d0e83a3ac7930d1e31 (uncommitted changes on top)
+interpreter:  3.12.10 Windows-11-10.0.26200-SP0
+env:          TEMP=TMP=TMPDIR=E:\ClaudeTemp
+cwd:          E:\fidelity-janus-mvp
+command:      & 'C:\Users\RAMPAGE\AppData\Local\Programs\Python\Python312\python.exe' -X utf8 -Werror::ResourceWarning -m unittest discover -s tests -t . -p "test_*.py" -v
+exit_code:    0
+---- output ----
+test_bad_event_payload_and_long_count (tests.test_neptune_ledger.AppendRefusals.test_bad_event_payload_and_long_count) ... ok
+test_concurrent_writers_never_fork_the_chain (tests.test_neptune_ledger.AppendRefusals.test_concurrent_writers_never_fork_the_chain) ... ok
+test_lock_excludes_a_second_writer (tests.test_neptune_ledger.AppendRefusals.test_lock_excludes_a_second_writer) ... ok
+test_never_appends_to_a_broken_chain (tests.test_neptune_ledger.AppendRefusals.test_never_appends_to_a_broken_chain) ... ok
+test_symlink_appearing_between_lstat_and_create_is_refused (tests.test_neptune_ledger.AppendRefusals.test_symlink_appearing_between_lstat_and_create_is_refused) ... ok
+test_symlinked_ledger_is_refused (tests.test_neptune_ledger.AppendRefusals.test_symlinked_ledger_is_refused) ... ok
+test_append_and_verify_round_trip (tests.test_neptune_ledger.Nominal.test_append_and_verify_round_trip) ... ok
+test_default_timestamp_is_utc (tests.test_neptune_ledger.Nominal.test_default_timestamp_is_utc) ... ok
+test_empty_and_missing_ledger (tests.test_neptune_ledger.Nominal.test_empty_and_missing_ledger) ... ok
+test_row_shape_and_canonical_hash (tests.test_neptune_ledger.Nominal.test_row_shape_and_canonical_hash) ... ok
+test_writer_session_appends_several_rows_atomically (tests.test_neptune_ledger.Nominal.test_writer_session_appends_several_rows_atomically) ... ok
+test_blank_line (tests.test_neptune_ledger.TamperDetection.test_blank_line) ... ok
+test_crlf (tests.test_neptune_ledger.TamperDetection.test_crlf) ... ok
+test_edit_with_recomputed_hash_breaks_the_next_link (tests.test_neptune_ledger.TamperDetection.test_edit_with_recomputed_hash_breaks_the_next_link) ... ok
+test_long_count_regression_even_with_valid_hashes (tests.test_neptune_ledger.TamperDetection.test_long_count_regression_even_with_valid_hashes) ... ok
+test_nan_duplicate_keys_and_non_utf8 (tests.test_neptune_ledger.TamperDetection.test_nan_duplicate_keys_and_non_utf8) ... ok
+test_payload_edit (tests.test_neptune_ledger.TamperDetection.test_payload_edit) ... ok
+test_reformatted_but_semantically_identical_line (tests.test_neptune_ledger.TamperDetection.test_reformatted_but_semantically_identical_line) ... ok
+test_sequence_gap_and_reorder (tests.test_neptune_ledger.TamperDetection.test_sequence_gap_and_reorder) ... ok
+test_shape_and_type_traps (tests.test_neptune_ledger.TamperDetection.test_shape_and_type_traps) ... ok
+test_size_cap (tests.test_neptune_ledger.TamperDetection.test_size_cap) ... ok
+test_torn_final_line (tests.test_neptune_ledger.TamperDetection.test_torn_final_line) ... ok
+test_torn_line_followed_by_more_rows (tests.test_neptune_ledger.TamperDetection.test_torn_line_followed_by_more_rows) ... ok
+test_whole_row_truncation_needs_an_anchor (tests.test_neptune_ledger.TamperDetection.test_whole_row_truncation_needs_an_anchor) ... ok
+test_create_refuses_a_dangling_symlink (tests.test_pluto_archive.CreateLive.test_create_refuses_a_dangling_symlink) ... ok
+test_create_refuses_an_existing_live_file (tests.test_pluto_archive.CreateLive.test_create_refuses_an_existing_live_file) ... ok
+test_create_then_replace_round_trip (tests.test_pluto_archive.CreateLive.test_create_then_replace_round_trip) ... ok
+test_archive_is_read_only (tests.test_pluto_archive.Nominal.test_archive_is_read_only) ... ok
+test_archive_name_is_timestamped_and_content_addressed (tests.test_pluto_archive.Nominal.test_archive_name_is_timestamped_and_content_addressed) ... ok
+test_full_saturn_lifecycle (tests.test_pluto_archive.Nominal.test_full_saturn_lifecycle) ... ok
+test_no_temp_files_are_left_behind (tests.test_pluto_archive.Nominal.test_no_temp_files_are_left_behind) ... ok
+test_raw_bytes_are_preserved_exactly (tests.test_pluto_archive.Nominal.test_raw_bytes_are_preserved_exactly) ... ok
+test_archive_verification_failure_keeps_live_and_is_recorded (tests.test_pluto_archive.Refusals.test_archive_verification_failure_keeps_live_and_is_recorded) ... ok
+test_broken_ledger_blocks_everything (tests.test_pluto_archive.Refusals.test_broken_ledger_blocks_everything) ... ok
+test_identical_bytes_are_refused (tests.test_pluto_archive.Refusals.test_identical_bytes_are_refused) ... ok
+test_input_type_traps (tests.test_pluto_archive.Refusals.test_input_type_traps) ... ok
+test_live_changed_after_archiving_is_not_replaced (tests.test_pluto_archive.Refusals.test_live_changed_after_archiving_is_not_replaced) ... ok
+test_long_count_regression_is_refused_and_recorded (tests.test_pluto_archive.Refusals.test_long_count_regression_is_refused_and_recorded) ... ok
+test_missing_live_file (tests.test_pluto_archive.Refusals.test_missing_live_file) ... ok
+test_refuses_to_overwrite_an_existing_archive (tests.test_pluto_archive.Refusals.test_refuses_to_overwrite_an_existing_archive) ... ok
+test_symlinked_archive_dir_is_refused (tests.test_pluto_archive.Refusals.test_symlinked_archive_dir_is_refused) ... ok
+test_symlinked_live_file_is_refused_untouched (tests.test_pluto_archive.Refusals.test_symlinked_live_file_is_refused_untouched) ... ok
+test_validator_rejection_touches_nothing (tests.test_pluto_archive.Refusals.test_validator_rejection_touches_nothing) ... ok
+test_bool_is_not_an_int (tests.test_saturn_cartridge.BarzakhTypeTraps.test_bool_is_not_an_int) ... ok
+test_core_invariant_rules (tests.test_saturn_cartridge.BarzakhTypeTraps.test_core_invariant_rules) ... ok
+test_flags_8bit_range (tests.test_saturn_cartridge.BarzakhTypeTraps.test_flags_8bit_range) ... ok
+test_isnad_rules (tests.test_saturn_cartridge.BarzakhTypeTraps.test_isnad_rules) ... ok
+test_long_count_floor_and_type (tests.test_saturn_cartridge.BarzakhTypeTraps.test_long_count_floor_and_type) ... ok
+test_nan_and_infinity_in_memory (tests.test_saturn_cartridge.BarzakhTypeTraps.test_nan_and_infinity_in_memory) ... ok
+test_not_an_object (tests.test_saturn_cartridge.BarzakhTypeTraps.test_not_an_object) ... ok
+test_pointer_rules (tests.test_saturn_cartridge.BarzakhTypeTraps.test_pointer_rules) ... ok
+test_ren_rules (tests.test_saturn_cartridge.BarzakhTypeTraps.test_ren_rules) ... ok
+test_state_vector_unknown_slots (tests.test_saturn_cartridge.BarzakhTypeTraps.test_state_vector_unknown_slots) ... ok
+test_unknown_and_missing_keys_at_every_level (tests.test_saturn_cartridge.BarzakhTypeTraps.test_unknown_and_missing_keys_at_every_level) ... ok
+test_checksum_is_order_sensitive_and_non_ascii_safe (tests.test_saturn_cartridge.ChecksumAndRoundTrip.test_checksum_is_order_sensitive_and_non_ascii_safe) ... ok
+test_checksum_is_sha256_of_canonical_invariants (tests.test_saturn_cartridge.ChecksumAndRoundTrip.test_checksum_is_sha256_of_canonical_invariants) ... ok
+test_checksum_tamper_in_file_is_rejected (tests.test_saturn_cartridge.ChecksumAndRoundTrip.test_checksum_tamper_in_file_is_rejected) ... ok
+test_core_checksum_tamper_is_rejected (tests.test_saturn_cartridge.ChecksumAndRoundTrip.test_core_checksum_tamper_is_rejected) ... ok
+test_malformed_checksum_is_rejected (tests.test_saturn_cartridge.ChecksumAndRoundTrip.test_malformed_checksum_is_rejected) ... ok
+test_nominal_file_round_trip (tests.test_saturn_cartridge.ChecksumAndRoundTrip.test_nominal_file_round_trip) ... ok
+test_append_commentary_enforces_order_and_epoch (tests.test_saturn_cartridge.Helpers.test_append_commentary_enforces_order_and_epoch) ... ok
+test_append_commentary_keeps_core_checksum_and_does_not_mutate (tests.test_saturn_cartridge.Helpers.test_append_commentary_keeps_core_checksum_and_does_not_mutate) ... ok
+test_evolve_core_increments_long_count_and_rechecksums (tests.test_saturn_cartridge.Helpers.test_evolve_core_increments_long_count_and_rechecksums) ... ok
+test_evolve_core_validates_new_core_and_isnad (tests.test_saturn_cartridge.Helpers.test_evolve_core_validates_new_core_and_isnad) ... ok
+test_helpers_reject_an_invalid_input_cartridge (tests.test_saturn_cartridge.Helpers.test_helpers_reject_an_invalid_input_cartridge) ... ok
+test_dangling_symlink_is_rejected (tests.test_saturn_cartridge.RegularFileGuard.test_dangling_symlink_is_rejected) ... ok
+test_directory_and_missing_file (tests.test_saturn_cartridge.RegularFileGuard.test_directory_and_missing_file) ... ok
+test_fifo_is_rejected_without_blocking (tests.test_saturn_cartridge.RegularFileGuard.test_fifo_is_rejected_without_blocking) ... skipped 'POSIX FIFO'
+test_identity_swap_during_open_is_rejected (tests.test_saturn_cartridge.RegularFileGuard.test_identity_swap_during_open_is_rejected) ... ok
+test_o_binary_flag_is_passed_on_windows (tests.test_saturn_cartridge.RegularFileGuard.test_o_binary_flag_is_passed_on_windows) ... ok
+test_raw_bytes_are_invariant_through_the_guard (tests.test_saturn_cartridge.RegularFileGuard.test_raw_bytes_are_invariant_through_the_guard) ... ok
+test_symlink_to_valid_cartridge_is_rejected (tests.test_saturn_cartridge.RegularFileGuard.test_symlink_to_valid_cartridge_is_rejected) ... ok
+test_windows_nul_device_is_rejected (tests.test_saturn_cartridge.RegularFileGuard.test_windows_nul_device_is_rejected) ... ok
+test_bom_and_bad_utf8_are_rejected (tests.test_saturn_cartridge.StrictJsonParsing.test_bom_and_bad_utf8_are_rejected) ... ok
+test_crlf_file_is_still_the_same_cartridge_but_different_bytes (tests.test_saturn_cartridge.StrictJsonParsing.test_crlf_file_is_still_the_same_cartridge_but_different_bytes) ... ok
+test_duplicate_keys_are_rejected (tests.test_saturn_cartridge.StrictJsonParsing.test_duplicate_keys_are_rejected) ... ok
+test_nan_and_infinity_literals_are_rejected (tests.test_saturn_cartridge.StrictJsonParsing.test_nan_and_infinity_literals_are_rejected) ... ok
+test_size_cap (tests.test_saturn_cartridge.StrictJsonParsing.test_size_cap) ... ok
+test_truncated_file_is_rejected (tests.test_saturn_cartridge.StrictJsonParsing.test_truncated_file_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 1.015s
+
+OK (skipped=1)
