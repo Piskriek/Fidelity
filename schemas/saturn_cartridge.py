@@ -26,7 +26,7 @@ from collections.abc import Iterable, Mapping
 from typing import Final, Literal, NamedTuple, TypedDict, cast
 
 from schemas.primitives import (
-    IntegrityError, canonical_json_bytes, ensure_json_value, read_regular_bytes, require_int,
+    MAX_LONG_COUNT, IntegrityError, canonical_json_bytes, ensure_json_value, read_regular_bytes, require_int,
     require_sha256_hex, require_text, require_utc_timestamp, sha256_hex, strict_json_loads,
 )
 
@@ -127,7 +127,7 @@ def _check_ren(value: object) -> int:
     require_text(ren["domain"], "ren.domain")
     if not isinstance(ren["schema_version"], str) or ren["schema_version"] != SCHEMA_VERSION:
         raise BarzakhError(f"ren.schema_version: expected {SCHEMA_VERSION!r}, got {ren['schema_version']!r}")
-    return require_int(ren["long_count"], "ren.long_count", minimum=0)
+    return require_int(ren["long_count"], "ren.long_count", minimum=0, maximum=MAX_LONG_COUNT)
 
 
 def _check_isnad(value: object) -> None:
@@ -167,7 +167,7 @@ def _check_pointers(value: object) -> None:
 
 def _check_commentary_entry(value: object, where: str, *, floor: int, ceiling: int) -> int:
     entry = _require_exact_object(value, where, _COMMENTARY_KEYS)
-    long_count = require_int(entry["long_count"], f"{where}.long_count", minimum=0)
+    long_count = require_int(entry["long_count"], f"{where}.long_count", minimum=0, maximum=MAX_LONG_COUNT)
     if long_count < floor:
         raise BarzakhError(f"{where}.long_count: {long_count} regresses below the previous entry's {floor} "
                            "(commentary is append-only and non-decreasing)")

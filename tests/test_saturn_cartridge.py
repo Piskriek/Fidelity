@@ -157,6 +157,18 @@ class BarzakhTypeTraps(unittest.TestCase):
             with self.subTest(bad=bad):
                 self.rejects(lambda c, b=bad: c["ren"].update(long_count=b))
 
+    def test_long_count_ceiling(self) -> None:                                         # L1
+        top = (1 << 63) - 1
+        validate_cartridge(tampered(self.cartridge, lambda c: c["ren"].update(long_count=top)))
+        for bad in (top + 1, 10**5000):
+            with self.subTest(bits=bad.bit_length()):
+                self.rejects(lambda c, b=bad: c["ren"].update(long_count=b), "above the maximum")
+                self.rejects(lambda c, b=bad: (c["ren"].update(long_count=b), c["commentary_log"].append(
+                    {"long_count": b, "type": "audit", "note": "x"})), "above the maximum")
+        at_top = tampered(self.cartridge, lambda c: c["ren"].update(long_count=top))
+        with self.assertRaisesRegex(BarzakhError, "above the maximum"):
+            evolve_core(at_top, ["x"], ISNAD)                    # cannot evolve past the 64-bit ceiling
+
     def test_nan_and_infinity_in_memory(self) -> None:
         for bad in (float("nan"), float("inf"), float("-inf")):
             with self.subTest(bad=bad):

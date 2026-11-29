@@ -26,13 +26,13 @@ import copy
 import errno
 import os
 import time
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final, Literal, TypedDict, cast
 
 from schemas.primitives import (
-    IntegrityError, canonical_json_bytes, ensure_json_value, open_regular_fd, read_fd_all, require_int,
+    MAX_LONG_COUNT, IntegrityError, canonical_json_bytes, ensure_json_value, open_regular_fd, read_fd_all, require_int,
     require_sha256_hex, require_utc_timestamp, sha256_hex, strict_json_loads, utc_now, write_all,
 )
 
@@ -43,7 +43,7 @@ else:
 
 __all__ = [
     "EVENT_TYPES", "GENESIS", "DEFAULT_LEDGER_PATH", "MAX_LEDGER_BYTES", "MAX_ROW_BYTES",
-    "LedgerError", "LedgerLockTimeout", "LedgerRow", "ChainHead", "ChainAnchor", "LedgerWriter",
+    "LedgerError", "LedgerLockTimeout", "LedgerRow", "ChainHead", "ChainAnchor", "LedgerWriter", "RowVisitor",
     "compute_event_hash", "encode_row", "verify_chain_bytes", "verify_chain", "open_ledger", "append_event",
 ]
 
@@ -120,7 +120,7 @@ def _check_row(row: object, line_no: int, prev: ChainHead) -> LedgerRow:
         raise LedgerError(f"{where}: missing keys {sorted(missing)}, unknown keys {sorted(unknown)}")
     try:
         seq = require_int(row["seq"], f"{where}.seq")
-        long_count = require_int(row["long_count"], f"{where}.long_count", minimum=0)
+        long_count = require_int(row["long_count"], f"{where}.long_count", minimum=0, maximum=MAX_LONG_COUNT)
         require_utc_timestamp(row["timestamp_utc"], f"{where}.timestamp_utc")
         claimed = require_sha256_hex(row["event_hash"], f"{where}.event_hash")
     except LedgerError:
@@ -142,8 +142,16 @@ def _check_row(row: object, line_no: int, prev: ChainHead) -> LedgerRow:
     return cast(LedgerRow, row)
 
 
-def verify_chain_bytes(data: bytes, *, anchor: ChainAnchor | None = None) -> ChainHead:
-    """Verify complete ledger bytes and return the head; raise ``LedgerError`` on the first defect."""
+RowVisitor = Callable[[LedgerRow], None]
+
+
+def verify_chain_bytes(data: bytes, *, anchor: ChainAnchor | None = None,
+                       visit: RowVisitor | None = None) -> ChainHead:
+    """Verify complete ledger bytes and return the head; raise ``LedgerError`` on the first defect.
+
+    ``visit`` (if given) is called with each row once that row has fully verified, in chain order; a caller
+    must discard whatever it gathered if this function then raises. It must not mutate the row.
+    """
     if len(data) > MAX_LEDGER_BYTES:
         raise LedgerError(f"ledger is larger than the {MAX_LEDGER_BYTES}-byte cap")
     head = _EMPTY
@@ -171,6 +179,8 @@ def verify_chain_bytes(data: bytes, *, anchor: ChainAnchor | None = None) -> Cha
             if anchor is not None and row["seq"] == anchor.seq:
                 anchored_hash = row["event_hash"]
             head = ChainHead(seq=row["seq"], event_hash=row["event_hash"], long_count=row["long_count"])
+            if visit is not None:
+                visit(row)
     if anchor is not None and (anchored_hash is None or anchored_hash != anchor.event_hash):
         raise LedgerError(f"ledger no longer contains anchor seq {anchor.seq} ({anchor.event_hash}): "
                           f"truncated, replaced or forked (chain has {head.seq} rows)")
@@ -206,15 +216,15 @@ def _unlock(fd: int) -> None:
 
 # ------------------------------------------------------------------------------------------------- read/write
 def verify_chain(path: str | os.PathLike[str] = DEFAULT_LEDGER_PATH, *, anchor: ChainAnchor | None = None,
-                 lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S) -> ChainHead:
+                 lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S, visit: RowVisitor | None = None) -> ChainHead:
     """Verify the ledger at ``path`` (under the lock, so a concurrent append is never seen half-written).
 
-    A missing ledger is an empty chain, unless an ``anchor`` says rows existed.
+    A missing ledger is an empty chain, unless an ``anchor`` says rows existed. Nothing is ever written.
     """
     try:
         fd = open_regular_fd(path)
     except FileNotFoundError:
-        return verify_chain_bytes(b"", anchor=anchor)
+        return verify_chain_bytes(b"", anchor=anchor, visit=visit)
     try:
         _lock(fd, lock_timeout)
         try:
@@ -225,16 +235,22 @@ def verify_chain(path: str | os.PathLike[str] = DEFAULT_LEDGER_PATH, *, anchor: 
         raise LedgerError(str(e)) from e
     finally:
         os.close(fd)
-    return verify_chain_bytes(data, anchor=anchor)
+    return verify_chain_bytes(data, anchor=anchor, visit=visit)
 
 
 class LedgerWriter:
-    """Appends to a verified, locked ledger. Obtain one only through ``open_ledger``."""
+    """Appends to a verified, locked ledger. Obtain one only through ``open_ledger``.
+
+    A write or fsync that fails (or is interrupted) may have left a partial or unsynced row on disk, so the
+    in-memory head no longer describes the file: the writer is then *poisoned* and refuses every later append.
+    The fd and lock are still released normally by ``open_ledger``; re-open the ledger to re-verify the chain.
+    """
 
     def __init__(self, fd: int, head: ChainHead, size: int) -> None:
         self._fd: int | None = fd
         self._head = head
         self._size = size
+        self._poisoned = False
 
     @property
     def head(self) -> ChainHead:
@@ -245,6 +261,9 @@ class LedgerWriter:
         """Append one row, fsync it, and return a copy of the row written."""
         if self._fd is None:
             raise LedgerError("ledger writer is closed")
+        if self._poisoned:
+            raise LedgerError("ledger writer is poisoned: an earlier write or fsync failed, so the file may hold a "
+                              "partial or unsynced row; close it and re-open the ledger to re-verify the chain")
         if not isinstance(event_type, str) or event_type not in EVENT_TYPES:
             raise LedgerError(f"unknown event_type {event_type!r}; expected one of {sorted(EVENT_TYPES)}")
         if not isinstance(payload, dict):
@@ -252,25 +271,33 @@ class LedgerWriter:
         stamp = utc_now() if timestamp_utc is None else timestamp_utc
         try:
             ensure_json_value(payload, "payload")
-            require_int(long_count, "long_count", minimum=0)
+            require_int(long_count, "long_count", minimum=0, maximum=MAX_LONG_COUNT)
             require_utc_timestamp(stamp, "timestamp_utc")
+            if long_count < self._head.long_count:
+                raise LedgerError(f"long_count {long_count} would regress below the ledger head's "
+                                  f"{self._head.long_count}")
+            body: dict[str, Any] = {
+                "seq": self._head.seq + 1, "long_count": long_count, "timestamp_utc": stamp,
+                "event_type": event_type, "payload": copy.deepcopy(payload), "prev_hash": self._head.event_hash,
+            }
+            # The row adds one nesting level above the payload, so these can still fail (e.g. depth): keep them
+            # inside the try so every refusal surfaces as LedgerError.
+            body["event_hash"] = compute_event_hash(body)
+            line = encode_row(body)
+        except LedgerError:
+            raise
         except IntegrityError as e:
             raise LedgerError(str(e)) from e
-        if long_count < self._head.long_count:
-            raise LedgerError(f"long_count {long_count} would regress below the ledger head's "
-                              f"{self._head.long_count}")
-        body: dict[str, Any] = {
-            "seq": self._head.seq + 1, "long_count": long_count, "timestamp_utc": stamp,
-            "event_type": event_type, "payload": copy.deepcopy(payload), "prev_hash": self._head.event_hash,
-        }
-        body["event_hash"] = compute_event_hash(body)
-        line = encode_row(body)
         if len(line) > MAX_ROW_BYTES:
             raise LedgerError(f"row is {len(line)} bytes, above the {MAX_ROW_BYTES}-byte cap")
         if self._size + len(line) > MAX_LEDGER_BYTES:
             raise LedgerError(f"append would grow the ledger past the {MAX_LEDGER_BYTES}-byte cap")
-        write_all(self._fd, line)                # O_APPEND | O_BINARY: exactly these bytes land at the end
-        os.fsync(self._fd)
+        try:
+            write_all(self._fd, line)            # O_APPEND | O_BINARY: exactly these bytes land at the end
+            os.fsync(self._fd)
+        except BaseException:
+            self._poisoned = True                # keep self._fd: open_ledger still unlocks and closes it
+            raise
         row = cast(LedgerRow, body)
         self._size += len(line)
         self._head = ChainHead(seq=row["seq"], event_hash=row["event_hash"], long_count=long_count)
@@ -282,10 +309,12 @@ class LedgerWriter:
 
 @contextlib.contextmanager
 def open_ledger(path: str | os.PathLike[str] = DEFAULT_LEDGER_PATH, *, anchor: ChainAnchor | None = None,
-                lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S) -> Iterator[LedgerWriter]:
+                lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S,
+                visit: RowVisitor | None = None) -> Iterator[LedgerWriter]:
     """Lock the ledger (creating an empty one if absent), verify the full chain, and yield a writer.
 
-    The parent directory must already exist. Nothing is written unless the existing chain verifies.
+    The parent directory must already exist. Nothing is written unless the existing chain verifies. ``visit``
+    sees every verified row (see ``verify_chain_bytes``) before the writer is yielded, under the same lock.
     """
     fd = open_regular_fd(path, append=True)
     try:
@@ -295,7 +324,7 @@ def open_ledger(path: str | os.PathLike[str] = DEFAULT_LEDGER_PATH, *, anchor: C
                 data = read_fd_all(fd, max_bytes=MAX_LEDGER_BYTES, where=os.fspath(path))
             except IntegrityError as e:
                 raise LedgerError(str(e)) from e
-            writer = LedgerWriter(fd, verify_chain_bytes(data, anchor=anchor), len(data))
+            writer = LedgerWriter(fd, verify_chain_bytes(data, anchor=anchor, visit=visit), len(data))
             try:
                 yield writer
             finally:
@@ -310,5 +339,9 @@ def append_event(path: str | os.PathLike[str], event_type: EventType, payload: M
                  long_count: int, timestamp_utc: str | None = None, anchor: ChainAnchor | None = None,
                  lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S) -> LedgerRow:
     """Verify the chain, append one event, fsync, and return the row written."""
+    try:                                         # refuse an out-of-range long_count before the ledger is created
+        require_int(long_count, "long_count", minimum=0, maximum=MAX_LONG_COUNT)
+    except IntegrityError as e:
+        raise LedgerError(str(e)) from e
     with open_ledger(path, anchor=anchor, lock_timeout=lock_timeout) as writer:
         return writer.append(event_type, payload, long_count=long_count, timestamp_utc=timestamp_utc)

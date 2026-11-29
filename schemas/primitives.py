@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from typing import Any, Final
 
 __all__ = [
-    "IntegrityError", "UnsafeFileError", "CANONICAL_JSON_KWARGS", "MAX_JSON_DEPTH",
+    "IntegrityError", "UnsafeFileError", "CANONICAL_JSON_KWARGS", "MAX_JSON_DEPTH", "MAX_LONG_COUNT",
     "require_int", "require_text", "require_sha256_hex", "require_utc_timestamp", "utc_now",
     "ensure_json_value", "canonical_json_bytes", "sha256_hex", "strict_json_loads",
     "open_regular_fd", "read_fd_all", "read_regular_bytes", "write_all", "create_exclusive",
@@ -45,6 +45,7 @@ CANONICAL_JSON_KWARGS: Final[dict[str, Any]] = {
     "sort_keys": True, "separators": (",", ":"), "ensure_ascii": False, "allow_nan": False,
 }
 MAX_JSON_DEPTH: Final = 64
+MAX_LONG_COUNT: Final = (1 << 63) - 1            # every long_count fits a signed 64-bit integer
 
 # re.ASCII plus explicit [0-9] so that non-ASCII Unicode digits are never accepted as digits.
 _SHA256_HEX_RE: Final = re.compile(r"[0-9a-f]{64}", re.ASCII)
@@ -59,14 +60,19 @@ _CREATE_FLAGS: Final = (os.O_WRONLY | os.O_CREAT | os.O_EXCL
 
 
 # ----------------------------------------------------------------------------------------------- scalar checks
+def _int_text(value: int) -> str:
+    """A safe rendering: ``str()`` of a huge int raises ValueError (Python's 4300-digit conversion limit)."""
+    return str(value) if value.bit_length() <= 128 else f"<{value.bit_length()}-bit int>"
+
+
 def require_int(value: object, where: str, *, minimum: int | None = None, maximum: int | None = None) -> int:
     """Return ``value`` if it is a genuine ``int`` (``bool`` is rejected) within the optional inclusive bounds."""
     if type(value) is not int:
         raise IntegrityError(f"{where}: expected an int (bool is not accepted), got {type(value).__name__}")
     if minimum is not None and value < minimum:
-        raise IntegrityError(f"{where}: {value} is below the minimum {minimum}")
+        raise IntegrityError(f"{where}: {_int_text(value)} is below the minimum {minimum}")
     if maximum is not None and value > maximum:
-        raise IntegrityError(f"{where}: {value} is above the maximum {maximum}")
+        raise IntegrityError(f"{where}: {_int_text(value)} is above the maximum {maximum}")
     return value
 
 

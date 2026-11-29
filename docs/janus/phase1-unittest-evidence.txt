@@ -1,15 +1,20 @@
-Janus Phase 1 (Modules 1 & 2) unittest evidence
-started_utc:  2026-11-29T17:08:36Z
-started_sast: 2026-11-29T19:08:36 (UTC+2)
-worktree:     E:\fidelity-janus-mvp  branch claude/janus-mvp-tier2  base HEAD 4c5730e5cc9e3b6c60c8e3d0e83a3ac7930d1e31 (uncommitted changes on top)
+Janus Phase 1 unittest evidence (post-fix: M1, M2, L1, L2, L4, L6; L8 = this file regenerated)
+started_utc:  2026-11-29T17:30:59Z
+started_sast: 2026-11-29T19:30:59 (UTC+2)
+worktree:     E:\fidelity-janus-mvp  branch claude/janus-mvp-tier2  parent 12e0c9dc08ec30540cc11596f6564772f11ce765
+              (run on the exact working tree committed as the Phase 1 surgical fix; a file cannot name the SHA
+              of the commit that contains it, so the commit report carries that SHA)
 interpreter:  3.12.10 Windows-11-10.0.26200-SP0
-env:          TEMP=TMP=TMPDIR=E:\ClaudeTemp
+env:          TEMP=TMP=TMPDIR=E:\ClaudeTemp  PYTHONDONTWRITEBYTECODE=1 (keeps __pycache__ out of the worktree)
 cwd:          E:\fidelity-janus-mvp
-command:      & 'C:\Users\RAMPAGE\AppData\Local\Programs\Python\Python312\python.exe' -X utf8 -Werror::ResourceWarning -m unittest discover -s tests -t . -p "test_*.py" -v
+command:      C:\Users\RAMPAGE\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -Werror::ResourceWarning -m unittest discover -s tests -t . -p test_*.py -v
 exit_code:    0
+wall_s:       1.48
 ---- output ----
 test_bad_event_payload_and_long_count (tests.test_neptune_ledger.AppendRefusals.test_bad_event_payload_and_long_count) ... ok
 test_concurrent_writers_never_fork_the_chain (tests.test_neptune_ledger.AppendRefusals.test_concurrent_writers_never_fork_the_chain) ... ok
+test_deeply_nested_payload_raises_ledger_error (tests.test_neptune_ledger.AppendRefusals.test_deeply_nested_payload_raises_ledger_error) ... ok
+test_huge_long_count_is_refused_before_touching_disk (tests.test_neptune_ledger.AppendRefusals.test_huge_long_count_is_refused_before_touching_disk) ... ok
 test_lock_excludes_a_second_writer (tests.test_neptune_ledger.AppendRefusals.test_lock_excludes_a_second_writer) ... ok
 test_never_appends_to_a_broken_chain (tests.test_neptune_ledger.AppendRefusals.test_never_appends_to_a_broken_chain) ... ok
 test_symlink_appearing_between_lstat_and_create_is_refused (tests.test_neptune_ledger.AppendRefusals.test_symlink_appearing_between_lstat_and_create_is_refused) ... ok
@@ -32,9 +37,22 @@ test_size_cap (tests.test_neptune_ledger.TamperDetection.test_size_cap) ... ok
 test_torn_final_line (tests.test_neptune_ledger.TamperDetection.test_torn_final_line) ... ok
 test_torn_line_followed_by_more_rows (tests.test_neptune_ledger.TamperDetection.test_torn_line_followed_by_more_rows) ... ok
 test_whole_row_truncation_needs_an_anchor (tests.test_neptune_ledger.TamperDetection.test_whole_row_truncation_needs_an_anchor) ... ok
+test_fsync_failure_poisons_the_writer (tests.test_neptune_ledger.WriterPoisoning.test_fsync_failure_poisons_the_writer) ... ok
+test_interrupt_during_write_poisons_the_writer (tests.test_neptune_ledger.WriterPoisoning.test_interrupt_during_write_poisons_the_writer) ... ok
+test_partial_write_poisons_the_writer (tests.test_neptune_ledger.WriterPoisoning.test_partial_write_poisons_the_writer) ... ok
+test_failed_replace_still_logs_and_cleans_up (tests.test_pluto_archive.BoundsAndCleanup.test_failed_replace_still_logs_and_cleans_up) ... ok
+test_huge_long_count_is_refused_before_touching_disk (tests.test_pluto_archive.BoundsAndCleanup.test_huge_long_count_is_refused_before_touching_disk) ... ok
+test_interrupted_create_leaves_no_temp_file (tests.test_pluto_archive.BoundsAndCleanup.test_interrupted_create_leaves_no_temp_file) ... ok
 test_create_refuses_a_dangling_symlink (tests.test_pluto_archive.CreateLive.test_create_refuses_a_dangling_symlink) ... ok
 test_create_refuses_an_existing_live_file (tests.test_pluto_archive.CreateLive.test_create_refuses_an_existing_live_file) ... ok
 test_create_then_replace_round_trip (tests.test_pluto_archive.CreateLive.test_create_then_replace_round_trip) ... ok
+test_inconsistent_history_fails_closed (tests.test_pluto_archive.LiveHashEnforcement.test_inconsistent_history_fails_closed) ... ok
+test_path_spelling_does_not_bypass_the_check (tests.test_pluto_archive.LiveHashEnforcement.test_path_spelling_does_not_bypass_the_check) ... ok
+test_recorded_replace_failure_reverts_to_the_committed_version (tests.test_pluto_archive.LiveHashEnforcement.test_recorded_replace_failure_reverts_to_the_committed_version) ... ok
+test_silent_out_of_band_edits_are_caught (tests.test_pluto_archive.LiveHashEnforcement.test_silent_out_of_band_edits_are_caught) ... ok
+test_unfinalized_archive_fails_closed (tests.test_pluto_archive.LiveHashEnforcement.test_unfinalized_archive_fails_closed) ... ok
+test_untracked_and_missing_ledger_fail_closed_for_verify_live (tests.test_pluto_archive.LiveHashEnforcement.test_untracked_and_missing_ledger_fail_closed_for_verify_live) ... ok
+test_valid_chained_evolutions_verify_cleanly (tests.test_pluto_archive.LiveHashEnforcement.test_valid_chained_evolutions_verify_cleanly) ... ok
 test_archive_is_read_only (tests.test_pluto_archive.Nominal.test_archive_is_read_only) ... ok
 test_archive_name_is_timestamped_and_content_addressed (tests.test_pluto_archive.Nominal.test_archive_name_is_timestamped_and_content_addressed) ... ok
 test_full_saturn_lifecycle (tests.test_pluto_archive.Nominal.test_full_saturn_lifecycle) ... ok
@@ -55,6 +73,7 @@ test_bool_is_not_an_int (tests.test_saturn_cartridge.BarzakhTypeTraps.test_bool_
 test_core_invariant_rules (tests.test_saturn_cartridge.BarzakhTypeTraps.test_core_invariant_rules) ... ok
 test_flags_8bit_range (tests.test_saturn_cartridge.BarzakhTypeTraps.test_flags_8bit_range) ... ok
 test_isnad_rules (tests.test_saturn_cartridge.BarzakhTypeTraps.test_isnad_rules) ... ok
+test_long_count_ceiling (tests.test_saturn_cartridge.BarzakhTypeTraps.test_long_count_ceiling) ... ok
 test_long_count_floor_and_type (tests.test_saturn_cartridge.BarzakhTypeTraps.test_long_count_floor_and_type) ... ok
 test_nan_and_infinity_in_memory (tests.test_saturn_cartridge.BarzakhTypeTraps.test_nan_and_infinity_in_memory) ... ok
 test_not_an_object (tests.test_saturn_cartridge.BarzakhTypeTraps.test_not_an_object) ... ok
@@ -89,6 +108,6 @@ test_size_cap (tests.test_saturn_cartridge.StrictJsonParsing.test_size_cap) ... 
 test_truncated_file_is_rejected (tests.test_saturn_cartridge.StrictJsonParsing.test_truncated_file_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 79 tests in 1.015s
+Ran 95 tests in 1.269s
 
 OK (skipped=1)

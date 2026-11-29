@@ -275,5 +275,190 @@ class CreateLive(PlutoCase):
         self.assertEqual(sorted(os.listdir(self.dir)), ["golf.saturn.json", "ledger.jsonl", "vault"])
 
 
+CLEAN_DIR = ["golf.saturn.json", "ledger.jsonl", "vault"]
+
+
+class LiveHashEnforcement(PlutoCase):                                                   # M2
+    def create_v0(self) -> bytes:
+        b0 = serialize_cartridge(make_cartridge())
+        create_live(self.live, b0, self.ledger, 0, ISNAD, validate_new=parse_cartridge_bytes)
+        return b0
+
+    def assert_verify_live_is_read_only(self) -> pa.LiveVerification:
+        before = (self.read(self.ledger), sorted(os.listdir(self.dir)), sorted(os.listdir(self.vault)))
+        result = pa.verify_live(self.live, self.ledger)
+        self.assertEqual((self.read(self.ledger), sorted(os.listdir(self.dir)), sorted(os.listdir(self.vault))),
+                         before)
+        return result
+
+    def test_silent_out_of_band_edits_are_caught(self) -> None:
+        b0 = self.create_v0()
+        v1 = serialize_cartridge(evolve_core(make_cartridge(), ["counter_value <= 100"], ISNAD))
+        edits = {
+            "pointers": lambda c: c["pointers"][0].update(relation="parent"),
+            "flags_8bit": lambda c: c["state_vector"].update(flags_8bit=6),
+        }
+        for label, mutate in edits.items():
+            with self.subTest(field=label):
+                self.put_live(b0)
+                cartridge = make_cartridge()
+                mutate(cartridge)
+                tampered = serialize_cartridge(cartridge)
+                self.put_live(tampered)
+                checked = read_verified_cartridge(self.live)          # the Saturn checksum alone cannot see it
+                self.assertEqual(checked.cartridge["core_checksum"], make_cartridge()["core_checksum"])
+
+                ledger_before = self.read(self.ledger)
+                with self.assertRaisesRegex(ArchiveError, "does not match the last committed"):
+                    pa.verify_live(self.live, self.ledger)
+                self.assertEqual(self.read(self.ledger), ledger_before)   # verify_live never writes
+
+                with self.assertRaisesRegex(ArchiveError, "does not match the last committed"):
+                    archive_and_replace(self.live, v1, self.ledger, 1, ISNAD, archive_dir=self.vault,
+                                        validate_new=parse_cartridge_bytes)
+                self.assertEqual(self.read(self.live), tampered)      # refused before anything was modified
+                self.assertEqual(os.listdir(self.vault), [])
+                self.assertEqual(sorted(os.listdir(self.dir)), CLEAN_DIR)
+                last = self.rows()[-1]
+                self.assertEqual(last["event_type"], "verification_failed")
+                self.assertEqual(last["payload"]["stage"], "archive")
+                self.assertEqual(last["payload"]["expected_sha256"], sha(b0))
+                self.assertEqual(last["payload"]["observed_sha256"], sha(tampered))
+                self.assertNotIn("archive_event_hash", last["payload"])
+        self.assertEqual([r["event_type"] for r in self.rows()],
+                         ["cartridge_created", "verification_failed", "verification_failed"])
+
+    def test_path_spelling_does_not_bypass_the_check(self) -> None:
+        self.create_v0()
+        self.put_live(b"edited outside Pluto")
+        spellings = [os.path.join(self.vault, "..", "golf.saturn.json")]
+        if os.name == "nt":
+            spellings.append(self.live.swapcase())
+        for spelling in spellings:
+            with self.subTest(spelling=spelling):
+                with self.assertRaisesRegex(ArchiveError, "does not match"):
+                    pa.verify_live(spelling, self.ledger)
+                with self.assertRaisesRegex(ArchiveError, "does not match"):
+                    archive_and_replace(spelling, b"new", self.ledger, 0, {"k": "v"}, archive_dir=self.vault)
+        self.assertEqual(os.listdir(self.vault), [])
+
+    def test_valid_chained_evolutions_verify_cleanly(self) -> None:
+        b0 = self.create_v0()
+        first = self.assert_verify_live_is_read_only()
+        self.assertEqual((first.sha256, first.size, first.committed_event_type, first.committed_seq),
+                         (sha(b0), len(b0), "cartridge_created", 1))
+        self.assertEqual(first.live_path, pa.canonical_live_path(self.live))
+
+        v1 = evolve_core(make_cartridge(), ["counter_value >= 0", "counter_value <= 100"], ISNAD)
+        b1 = serialize_cartridge(v1)
+        r1 = archive_and_replace(self.live, b1, self.ledger, 1, ISNAD, archive_dir=self.vault,
+                                 validate_new=parse_cartridge_bytes)
+        second = self.assert_verify_live_is_read_only()
+        self.assertEqual((second.sha256, second.committed_event_hash), (sha(b1), r1.transition_event["event_hash"]))
+
+        b2 = serialize_cartridge(append_commentary(v1, {"long_count": 1, "type": "audit", "note": "referee"}))
+        r2 = archive_and_replace(self.live, b2, self.ledger, 1, {"reason": "commentary"}, archive_dir=self.vault,
+                                 transition_event="commentary_appended")
+        third = self.assert_verify_live_is_read_only()
+        self.assertEqual((third.sha256, third.committed_event_type, third.committed_seq), (sha(b2),
+                                                                                           "commentary_appended", 5))
+        self.assertEqual((third.ledger_head_seq, third.ledger_head_hash), (5, r2.transition_event["event_hash"]))
+        self.assertEqual(sorted(os.listdir(self.dir)), CLEAN_DIR)
+
+    def test_unfinalized_archive_fails_closed(self) -> None:
+        b0 = self.create_v0()
+        with mock.patch.object(pa, "replace_retry", side_effect=KeyboardInterrupt):   # crash mid-replace
+            with self.assertRaises(KeyboardInterrupt):
+                archive_and_replace(self.live, b"v1", self.ledger, 0, {"k": "v"}, archive_dir=self.vault)
+        self.assertEqual(sorted(os.listdir(self.dir)), CLEAN_DIR)    # L2: no orphan .tmp after BaseException
+        self.assertEqual(self.read(self.live), b0)
+        self.assertEqual([r["event_type"] for r in self.rows()], ["cartridge_created", "archive_created"])
+        pending_hash = self.rows()[1]["event_hash"]
+        vault = sorted(os.listdir(self.vault))
+        self.assertEqual(len(vault), 1)
+
+        for attempt in range(2):                                      # a refusal does not finalize it either
+            with self.subTest(attempt=attempt):
+                ledger_before = self.read(self.ledger)
+                with self.assertRaisesRegex(ArchiveError, "never finalized"):
+                    pa.verify_live(self.live, self.ledger)
+                self.assertEqual(self.read(self.ledger), ledger_before)
+                with self.assertRaisesRegex(ArchiveError, "never finalized"):
+                    archive_and_replace(self.live, b"v1", self.ledger, 0, {"k": "v"}, archive_dir=self.vault)
+                last = self.rows()[-1]
+                self.assertEqual(last["event_type"], "verification_failed")
+                self.assertEqual(last["payload"]["unfinalized_archive_event_hash"], pending_hash)
+                self.assertEqual(last["payload"]["expected_sha256"], sha(b0))
+                self.assertEqual(last["payload"]["observed_sha256"], sha(b0))
+        self.assertEqual(sorted(os.listdir(self.vault)), vault)
+        self.assertEqual(self.read(self.live), b0)
+
+    def test_recorded_replace_failure_reverts_to_the_committed_version(self) -> None:
+        b0 = self.create_v0()
+        with mock.patch.object(pa, "replace_retry", side_effect=PermissionError("sharing violation")):
+            with self.assertRaises(PermissionError):
+                archive_and_replace(self.live, b"v1", self.ledger, 0, {"k": "v"}, archive_dir=self.vault)
+        rows = self.rows()
+        self.assertEqual([r["event_type"] for r in rows],
+                         ["cartridge_created", "archive_created", "verification_failed"])
+        self.assertEqual(rows[2]["payload"]["archive_event_hash"], rows[1]["event_hash"])   # the explicit abort
+        self.assertEqual(self.assert_verify_live_is_read_only().sha256, sha(b0))
+        archive_and_replace(self.live, b"v1", self.ledger, 0, {"k": "v"}, archive_dir=self.vault)
+        self.assertEqual(self.assert_verify_live_is_read_only().sha256, sha(b"v1"))
+        self.assertEqual(sorted(os.listdir(self.dir)), CLEAN_DIR)
+
+    def test_untracked_and_missing_ledger_fail_closed_for_verify_live(self) -> None:
+        self.put_live(b"never recorded")
+        with self.assertRaisesRegex(ArchiveError, "untracked"):
+            pa.verify_live(self.live, self.ledger)
+        self.assertFalse(os.path.exists(self.ledger))                # read-only: no ledger is created
+        append_event(self.ledger, "honest_null", {}, long_count=0)
+        with self.assertRaisesRegex(ArchiveError, "untracked"):
+            pa.verify_live(self.live, self.ledger)
+
+    def test_inconsistent_history_fails_closed(self) -> None:
+        self.create_v0()
+        append_event(self.ledger, "cartridge_evolved", {"live_path": pa.canonical_live_path(self.live),
+                                                        "new_sha256": sha(b"forged")}, long_count=0)
+        with self.assertRaisesRegex(ArchiveError, "inconsistent"):
+            pa.verify_live(self.live, self.ledger)
+        with self.assertRaisesRegex(ArchiveError, "inconsistent"):
+            archive_and_replace(self.live, b"new", self.ledger, 0, {"k": "v"}, archive_dir=self.vault)
+        self.assertEqual(self.rows()[-1]["event_type"], "verification_failed")
+        self.assertEqual(os.listdir(self.vault), [])
+
+
+class BoundsAndCleanup(PlutoCase):
+    def test_huge_long_count_is_refused_before_touching_disk(self) -> None:          # L1
+        self.put_live(b"old")
+        for bad in (10**5000, 1 << 63):
+            with self.subTest(bits=bad.bit_length()):
+                with self.assertRaisesRegex(ArchiveError, "above the maximum"):
+                    archive_and_replace(self.live, b"new", self.ledger, bad, {"k": "v"}, archive_dir=self.vault)
+                with self.assertRaisesRegex(ArchiveError, "above the maximum"):
+                    create_live(self.path("other.json"), b"new", self.ledger, bad, {"k": "v"})
+        self.assertFalse(os.path.exists(self.ledger))
+        self.assertEqual(os.listdir(self.vault), [])
+        self.assertEqual(sorted(os.listdir(self.dir)), ["golf.saturn.json", "vault"])
+        self.assertEqual(self.read(self.live), b"old")
+
+    def test_interrupted_create_leaves_no_temp_file(self) -> None:                     # L2
+        with mock.patch.object(pa.os, "link", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                create_live(self.live, b"v0", self.ledger, 0, {"k": "v"})
+        self.assertEqual(sorted(os.listdir(self.dir)), ["ledger.jsonl", "vault"])
+        self.assertEqual(self.read(self.ledger), b"")                # BaseException is not logged as a refusal
+
+    def test_failed_replace_still_logs_and_cleans_up(self) -> None:                    # L2: Exception path kept
+        self.put_live(b"old")
+        with mock.patch.object(pa, "replace_retry", side_effect=OSError("disk gone")):
+            with self.assertRaises(OSError):
+                archive_and_replace(self.live, b"new", self.ledger, 0, {"k": "v"}, archive_dir=self.vault)
+        self.assertEqual(sorted(os.listdir(self.dir)), CLEAN_DIR)
+        self.assertEqual(self.read(self.live), b"old")
+        self.assertEqual([r["event_type"] for r in self.rows()], ["archive_created", "verification_failed"])
+        self.assertEqual(self.rows()[1]["payload"]["stage"], "replace")
+
+
 if __name__ == "__main__":
     unittest.main()

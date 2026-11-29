@@ -1,6 +1,7 @@
 """Neptune hash-chained ledger tests."""
 from __future__ import annotations
 
+import errno
 import json
 import os
 import threading
@@ -115,9 +116,37 @@ class AppendRefusals(LedgerCase):
         self.seed(2)
         torn = self.raw()[:-5]
         self.put(torn)
-        with self.assertRaisesRegex(LedgerError, "torn"):
+        with self.assertRaisesRegex(LedgerError, "does not end with LF"):
             append_event(self.ledger, "honest_null", {}, long_count=5)
         self.assertEqual(self.raw(), torn)
+
+    def test_huge_long_count_is_refused_before_touching_disk(self) -> None:          # L1
+        for bad in (10**5000, (1 << 63)):
+            with self.subTest(bits=bad.bit_length()), self.assertRaisesRegex(LedgerError, "above the maximum"):
+                append_event(self.ledger, "honest_null", {}, long_count=bad)
+        self.assertFalse(os.path.exists(self.ledger))            # refused before the ledger was even created
+        self.seed(1)
+        before = self.raw()
+        with open_ledger(self.ledger) as writer, self.assertRaisesRegex(LedgerError, "above the maximum"):
+            writer.append("honest_null", {}, long_count=10**5000)
+        self.assertEqual(self.raw(), before)
+        row = append_event(self.ledger, "honest_null", {}, long_count=(1 << 63) - 1)  # the bound is inclusive
+        self.assertEqual(verify_chain(self.ledger).long_count, row["long_count"])
+
+    def test_deeply_nested_payload_raises_ledger_error(self) -> None:                 # L4
+        payload: dict = {}
+        for _ in range(primitives.MAX_JSON_DEPTH):               # passes the payload check, one level too deep
+            payload = {"a": payload}                              # once it is nested inside the row
+        primitives.ensure_json_value(payload, "payload")
+        self.seed(1)
+        before = self.raw()
+        with open_ledger(self.ledger) as writer:
+            with self.assertRaises(LedgerError) as ctx:
+                writer.append("honest_null", payload, long_count=0)
+            self.assertIn("deeper than", str(ctx.exception))
+            writer.append("honest_null", {"after": "refusal"}, long_count=0)   # a refusal does not poison
+        self.assertEqual(self.raw()[:len(before)], before)
+        self.assertEqual(verify_chain(self.ledger).seq, 2)
 
     def test_symlinked_ledger_is_refused(self) -> None:
         self.seed(1)
@@ -176,6 +205,73 @@ class AppendRefusals(LedgerCase):
         self.assertEqual(verify_chain(self.ledger).seq, 40)
 
 
+class WriterPoisoning(LedgerCase):                                                      # M1
+    def assert_released(self, fd: int) -> None:
+        with self.assertRaises(OSError) as ctx:                  # the OS fd was closed by open_ledger
+            os.fstat(fd)
+        self.assertEqual(ctx.exception.errno, errno.EBADF)
+        try:                                                     # the lock can be taken again at once
+            verify_chain(self.ledger, lock_timeout=1)
+        except LedgerLockTimeout:
+            self.fail("the ledger lock was not released")
+        except LedgerError:
+            pass                                                 # a torn tail is expected after a partial write
+
+    def test_partial_write_poisons_the_writer(self) -> None:
+        self.seed(2)
+        before = self.raw()
+        real_write_all = nl.write_all
+
+        def half_then_enospc(fd: int, data: bytes) -> None:
+            real_write_all(fd, data[: len(data) // 2])
+            raise OSError(errno.ENOSPC, "No space left on device (simulated)")
+
+        with open_ledger(self.ledger) as writer:
+            fd = writer._fd
+            head = writer.head
+            with mock.patch.object(nl, "write_all", side_effect=half_then_enospc):
+                with self.assertRaises(OSError):
+                    writer.append("honest_null", {"try": 1}, long_count=1, timestamp_utc=T)
+            torn = self.raw()
+            self.assertGreater(len(torn), len(before))
+            self.assertEqual(writer.head, head)                  # the head was never advanced
+            with self.assertRaisesRegex(LedgerError, "poisoned"):
+                writer.append("honest_null", {"try": 2}, long_count=1, timestamp_utc=T)
+            self.assertEqual(self.raw(), torn)                   # the retry wrote nothing
+        self.assert_released(fd)
+        with self.assertRaisesRegex(LedgerError, "does not end with LF"):   # the torn tail is diagnosable
+            verify_chain(self.ledger)
+
+    def test_fsync_failure_poisons_the_writer(self) -> None:
+        self.seed(2)
+        before = self.raw()
+        with open_ledger(self.ledger) as writer:
+            fd = writer._fd
+            with mock.patch.object(nl.os, "fsync", side_effect=OSError(errno.EIO, "I/O error (simulated)")):
+                with self.assertRaises(OSError):
+                    writer.append("honest_null", {"try": 1}, long_count=1, timestamp_utc=T)
+            after_failure = self.raw()
+            self.assertEqual(after_failure.count(b"\n"), before.count(b"\n") + 1)   # unsynced row may be there
+            with self.assertRaisesRegex(LedgerError, "poisoned"):
+                writer.append("honest_null", {"try": 2}, long_count=1, timestamp_utc=T)
+            self.assertEqual(self.raw(), after_failure)          # no second row
+        self.assert_released(fd)
+        self.assertEqual(verify_chain(self.ledger).seq, 3)
+        append_event(self.ledger, "honest_null", {"fresh": "writer"}, long_count=1)  # a re-open works again
+        self.assertEqual(verify_chain(self.ledger).seq, 4)
+
+    def test_interrupt_during_write_poisons_the_writer(self) -> None:
+        self.seed(1)
+        with open_ledger(self.ledger) as writer:
+            fd = writer._fd
+            with mock.patch.object(nl, "write_all", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    writer.append("honest_null", {}, long_count=0)
+            with self.assertRaisesRegex(LedgerError, "poisoned"):
+                writer.append("honest_null", {}, long_count=0)
+        self.assert_released(fd)
+
+
 class TamperDetection(LedgerCase):
     def assert_broken(self, data: bytes, pattern: str) -> None:
         self.put(data)
@@ -212,8 +308,8 @@ class TamperDetection(LedgerCase):
     def test_torn_final_line(self) -> None:
         self.seed(3)
         data = self.raw()
-        self.assert_broken(data[:-1], "torn")                    # only the final LF lost
-        self.assert_broken(data[:-20], "torn")                   # half a JSON object
+        self.assert_broken(data[:-1], "does not end with LF")    # only the final LF lost
+        self.assert_broken(data[:-20], "does not end with LF")   # half a JSON object
 
     def test_torn_line_followed_by_more_rows(self) -> None:
         self.seed(3)
