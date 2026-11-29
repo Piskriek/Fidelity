@@ -24,7 +24,8 @@ the history and appends its rows under one ledger lock, so two observers cannot 
 ``read_verified_cartridge``), checks each cartridge's ``pointers`` against the tracked cartridges on disk (Ark
 cold-start pairs; a ``cartridge_id`` claimed by more than one tracked path is ``ambiguous`` and makes the run
 ``DEGRADED``; a pointer to a tracked cartridge that failed verification is ``invalid_target`` and is never resolved
-through the raw ``pointer_dir`` fallback), prunes ``commentary_log`` entries beyond a retention cap through
+through the raw ``pointer_dir`` fallback; a ``pointer_dir`` file whose own ``ren.cartridge_id`` is not the
+pointer's target is ``id_mismatch``, whatever its SHA-256), prunes ``commentary_log`` entries beyond a retention cap through
 ``archive_and_replace`` with a compare-and-swap on the verified bytes (the full prior bytes go to the Pluto vault;
 the archive is re-read to prove the pruned entries are in it; ``core_checksum`` is asserted byte-identical), and logs
 one ``jubilee_completed`` summary.
@@ -263,7 +264,7 @@ def observe_expand(ledger_path: str | os.PathLike[str], result: Any, *, subject:
 class PointerCheck:
     target_cartridge: str
     relation: str
-    status: Literal["ok", "missing", "drifted", "invalid_target", "ambiguous"]
+    status: Literal["ok", "missing", "drifted", "invalid_target", "ambiguous", "id_mismatch"]
     match: Literal["file_sha256", "core_checksum", "none"]
     detail: str
 
@@ -339,13 +340,21 @@ def _check_pointers(cartridge: Cartridge, by_id: Mapping[str, tuple[str, str, st
             try:
                 data = read_regular_bytes(candidate, max_bytes=MAX_CARTRIDGE_BYTES)
                 parsed = parse_cartridge_bytes(data)
-                found = (candidate, sha256_hex(data), parsed["core_checksum"])
             except FileNotFoundError:
-                found = None
+                parsed = None
             except (IntegrityError, OSError) as e:
                 out.append(PointerCheck(target, relation, "invalid_target", "none",
                                         f"{type(e).__name__}: {e}"[:300]))
                 continue
+            if parsed is not None:
+                # The file name is only a lookup hint: the bytes must name the target themselves, or a renamed
+                # (or swapped-in) cartridge would satisfy the pointer just by matching its SHA-256.
+                claimed = parsed["ren"]["cartridge_id"]
+                if claimed != target:
+                    out.append(PointerCheck(target, relation, "id_mismatch", "none",
+                                            f"{candidate} claims cartridge_id {claimed!r}, not {target!r}"[:300]))
+                    continue
+                found = (candidate, sha256_hex(data), parsed["core_checksum"])
         if found is None:
             out.append(PointerCheck(target, relation, "missing", "none", "no tracked or on-disk cartridge has this id"))
             continue

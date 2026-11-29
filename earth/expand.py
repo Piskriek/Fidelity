@@ -63,7 +63,7 @@ __all__ = [
     "TEXTURES", "MIN_FREE_HEADROOM_RATIO", "MAX_SPECTRUM_FILES", "MAX_SPECTRUM_BYTES", "MAX_STAGED_FILES",
     "MAX_STAGED_BYTES", "EarthError", "MountRefused", "Ren", "Ib", "Ka", "BaTask", "BaUsage", "Spectrum",
     "StagedOutput", "CheckResult", "FravashiCheck", "Field", "ExpandResult", "estimate_tokens", "mount_ib",
-    "check_ma_headroom", "expand", "record_kintsugi_regression",
+    "check_ma_headroom", "render_prompt", "expand", "record_kintsugi_regression",
 ]
 
 Texture = Literal["python_code", "typescript_code", "unit_tests", "markdown_spec", "json_scene"]
@@ -409,6 +409,13 @@ def _render_prompt(ren: Ren, element: Mapping[str, Any], spectrum: Spectrum, fil
         "instructions": "Write only the requested artifact files into the staging directory.",
     }
     return canonical_json_bytes(body).decode("utf-8")
+
+
+def render_prompt(ren: Ren, element: Mapping[str, Any], spectrum: Spectrum, files: Mapping[str, str],
+                  texture: str, fld: Field, ka: Ka) -> str:
+    """The exact prompt ``expand`` hands to ``Ba`` (canonical JSON). Public so an out-of-process worker bundle can
+    carry the same bytes; a consumer must still compare SHA-256 against the prompt ``expand`` renders itself."""
+    return _render_prompt(ren, element, spectrum, files, texture, fld, ka)
 
 
 def _call_ba(ba: Ba, task: BaTask, timeout_s: float) -> tuple[BaUsage | None, str | None]:
