@@ -1,0 +1,28 @@
+# B1 — Verbatim Spec & User-Word Alignment (`P1`, `P2`)
+
+**Timestamp:** `2026-11-29 12:12 UTC` / `2026-11-29 14:12 SAST (UTC+2)`
+**Frozen inputs:** `arena/7d2ade3a-fidelity` @ `a1482bbfe604a796bc008201af15fcae95c1edc3` (`cl4-gates-seal.patch` SHA-256 `213722932ea89908f0a55dd071e0ef1edb699e28618aaa16a1760116941048b7`, `evidence.jsonl` 36-event tip `bb903bf9c183fa960bb263e51c72a34e857d59ce11239509b48441f7f4b071bb`); `claude/chaos-horizon` @ `9411d34fb03633f402d756bf81927399bbfa2532`.
+
+## Thesis
+
+Against Sol Fractal AI Blueprint Sec 6.1–6.2, Creative Intuition Skill Sec 5 Entries 002–003, Pass 12 `CL4.md`/`disposition.md`, and `BRIEF.md` §11, `cl4-gates-seal.patch` genuinely closes the core single-file tamper hole of Pass 12 `CL4 #1` (`controls["gates_sha256"]` is now verified against disk and the `gates PASS` ledger seal on every ladder start, resume, and post-completion rerun), and the pre-flight bundle properly stays out of `claude/chaos-horizon` and Janus (Sec 6.1 gates #1–#4, Entry 002 Coherence-Before-Bandwidth, Entry 003 bounded Mars sandbox). However, the patch introduces an explicit spec violation inside its `OSError` operator recovery string (`cl4-gates-seal.patch:13-14`, patched `run.py:777-778`) that tells the operator to restore an older `results_ledger.jsonl`, directly contradicting `run.py:269` (`never rewritten`), `BRIEF.md:234`, and Blueprint Sec 6.2 (`No Silent Erasures`). It also points to non-existent archive copies without `no_copy` (`run.py:814-815`) and leaves `gates_{T}.json` unparsed compared to `phase_controls` (`run.py:619-635`).
+
+## Findings
+
+| ID | Severity | `file:line` | Verbatim Evidence & Defect | Concrete Check / Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| B1-1 | **BLOCKER (Gate)** | Blueprint Sec 6.1 (`102075..102556`); `evidence.jsonl` seq 36 | Blueprint Sec 6.1 mandates: `"Execute two clean council passes with zero new defects."` `evidence.jsonl` seq 36 records `council_reviews: BLOCKED`, and Pass #1 (`codex/jupiter-cl4-council-pass-1` @ `<PASS1_COMMIT_SHA>`) does not exist in `origin`, PRs, local disk, or Drive. | Keep Sec 6.1 gates #2–#4 closed (`no controls/ladder/Janus`) until Pass #1 is published, refuted (`P11`), and two consecutive Set A/B passes yield 0 High / 0 Medium. |
+| B1-2 | **Medium** | `cl4-gates-seal.patch:12-14` (patched `run.py:776-778`); `run.py:269,374-393`; Blueprint Sec 6.2 | Patch writes `next_step="put back the gates record and results ledger from the same passing prepare run, or rerun --phase all --fresh --shuffle-k <same k set>"`. `archive()` (`run.py:374-393`) never archives `results_ledger.jsonl`, and restoring an older ledger violates `run.py:269` (`Append-only record ... never rewritten`) and Blueprint Sec 6.2 (`No Silent Erasures`), erasing post-prepare controls, owner decisions, halts, and saves. | Replace `next_step` with non-destructive guidance: inspect permissions/disk state without replacing `results_ledger.jsonl`, restore only the missing/damaged `gates` file if an archive copy matches the ledger seal, or rerun `--phase all --fresh --shuffle-k <same k set>`. |
+| B1-3 | **Medium** | `cl4-gates-seal.patch:7-25` (patched `run.py:771-789`); `cl4-gates-seal.patch:165-177` (patched `test_harness.py:825-835`); `run.py:619-635` | Pass 12 `CL4 #1` asks for `phase_ladder` to re-check the gates seal; `phase_controls` (`run.py:619-635`) enforces `gates_sealed`, `b/seed`, `all_pass is True`, `code_sha256`, and `data_sha256`. Patch only hashes `gates_{T}.json` without parsing it; patched `test_harness.py:825-834` proves a sealed `gates` missing `all_pass` passes all 3 new ladder checks when `controls["gates_sha256"]` points to it. | Read `gates_{T}.json` bytes once, compute SHA-256, `json.loads`, and verify `all_pass is True`, `b`, `seed`, `code_sha256`, and `data_sha256` alongside the two SHA-256 seal checks. |
+| B1-4 | **Low** | `cl4-gates-seal.patch:18-19,24-25` (patched `run.py:782-783,788-789`); `run.py:536,600,814-815` | Both `next_step` messages say `"put back the gates record that passed from the newest results/archive_* folder"` without `no_copy` (`run.py:814-815`). `phase_prepare:536,600` archives only *prior* files before writing the current passing `gates` file, so no archive copy of the current passing record exists unless a later run archived it (echoes Pass 12 `CL3 #1`). | Append the `no_copy` guardrail (`run.py:814-815`) or state clearly that if no archive holds the sealed copy, do not hand-edit and rerun `--phase all --fresh --shuffle-k <same k set>`. |
+| B1-5 | **Info (Verified)** | `cl4-gates-seal.patch:7-25`; Blueprint Sec 6.1–6.2; Entry 002–003 | Core Pass 12 `CL4 #1` single-file edit/delete/unreadable/unsealed/resealed/missing-fingerprint/post-completion checks all fail closed (exit 2), leaving evidence intact on disk and respecting bounded pre-flight isolation (`cl4-patch-manifest.json` `applied_to_claude_branch_or_pr: false`, `real_controls_run: false`). | Keep pre-flight boundary intact until Pass #1 + Pass #2 close cleanly. |
+
+## Not Checked
+
+- Live execution of `test_harness.py` (67 tests) in this sandbox (`numpy`, `torch`, `mpmath` are not installed; verified via `git apply --check`, `py_compile`, and SHA-256 log verification only).
+- Pass #1 (`codex/jupiter-cl4-council-pass-1` @ `<PASS1_COMMIT_SHA>`) verbatim claims (`BLOCKED / Honest Null`).
+- Upstream Windows Python `3.12.10` + RTX 3080 execution of `controls` or `ladder`.
+
+## SQ distortion log
+
+`P1` (verbatim spec & patch quotes verified), `P2` (distinguished spec-violating recovery text from core hash check), `P4` (UTC + SAST stamped), `P10` (Referee-only; no edits to `claude/chaos-horizon` or `arena/7d2ade3a-fidelity`), `P14` (Pass #1 absence recorded as Honest Null).
