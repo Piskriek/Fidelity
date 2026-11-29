@@ -1,0 +1,8 @@
+# Windows Microsoft Windows [Version 10.0.26200.9457] | 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+EXPECTED-CHANGE experiments/chaos-horizon/harness/run.py 01543db166e328a185380f45e90410fd08c5a60b -> d7a044cd68179af321fd3e08806597c71d6f4df6
+EXPECTED-CHANGE experiments/chaos-horizon/harness/test_harness.py ed3be7a67ac9926ccf30ee4dd69098b042be3299 -> 315434c4e9d1008bf179e962cdd526781539d27e
+pinned entries 711: identical 709, patched-as-expected 2, bad 0
+py_compile PASS experiments/chaos-horizon/harness/run.py
+py_compile PASS experiments/chaos-horizon/harness/test_harness.py
+RESULT PASS
+exit=0

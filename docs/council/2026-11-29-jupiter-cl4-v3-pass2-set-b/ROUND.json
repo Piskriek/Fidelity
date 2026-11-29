@@ -1,0 +1,21 @@
+{
+  "schema": "fidelity-council-round-v1",
+  "date": "2026-11-29",
+  "slug": "jupiter-cl4-v3-pass2-set-b",
+  "target": "Referee-only V3 Pass #2 (Lens Set B, adversarial) of frozen cl4-gates-seal-v3.patch's four surgical changes (V2-F1..F4 + V2-F6 bool next_k) on the Sol Windows host, with P11 adjudication",
+  "created_at": "2026-11-29T15:57:28.601Z",
+  "voices": [
+    {
+      "id": "B1",
+      "side": "builder",
+      "lens": "p11-adjudication-of-set-b",
+      "report": "B1-p11-adjudication-of-set-b.md"
+    },
+    {
+      "id": "O1",
+      "side": "opposer",
+      "lens": "adversarial-v3-surgical-attack",
+      "report": "O1-adversarial-v3-surgical-attack.md"
+    }
+  ]
+}

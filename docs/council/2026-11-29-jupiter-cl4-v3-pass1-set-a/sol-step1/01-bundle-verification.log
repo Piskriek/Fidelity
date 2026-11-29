@@ -1,0 +1,20 @@
+# host: Microsoft Windows [Version 10.0.26200.9457] | python 3.12.10 | export: git -c core.autocrlf=false archive 8387149
+PASS sha256 experiments/jupiter-preflight/cl4-gates-seal-v3.patch = e289e7452415fbf7043ecd7f1c7af550b1196f9c34d7a4c782b74429e024948d
+PASS sha256 experiments/jupiter-preflight/cl4-gates-seal-v2.patch = 325eecac8d89a423125f1b346c36230978e940d022bc9a3ea04e29c1e086bbc0
+PASS sha256 experiments/jupiter-preflight/cl4-gates-seal.patch = 213722932ea89908f0a55dd071e0ef1edb699e28618aaa16a1760116941048b7
+PASS evidence.jsonl ends with newline
+PASS evidence.jsonl has no CR bytes
+PASS event count = 41
+PASS chain tip = 1efc1ba035739a28abf6237a8090b311e6883282a75746c82a943dcd6eaaac0b
+PASS latest-recorded in-bundle artifact hashes match tree (32 paths) []
+UNCHECKABLE (absolute sandbox paths, not in bundle): [(33, '/tmp/fidelity-jupiter-stage-DflpUGhw/patched/experiments/chaos-horizon/harness/run.py'), (33, '/tmp/fidelity-jupiter-stage-DflpUGhw/patched/experiments/chaos-horizon/harness/test_harness.py')]
+INFO artifact records checked (all events): 50; historical mismatches (superseded): []
+PASS manifest-v3 preservation v1 patch hash
+PASS manifest-v3 preservation v1 manifest hash
+PASS manifest-v3 preservation v2 patch hash
+PASS manifest-v3 preservation v2 manifest hash
+PASS manifest-v3 patch.sha256 equals pinned V3 hash
+PASS manifest-v3 pinned_source_commit
+PASS source-manifest.json hash
+RESULT PASS (0 failures)
+exit=0

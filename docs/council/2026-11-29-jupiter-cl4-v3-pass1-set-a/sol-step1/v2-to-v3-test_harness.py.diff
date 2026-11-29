@@ -1,0 +1,284 @@
+diff --git a/C:/Users/RAMPAGE/AppData/Local/Temp/claude/d7d386f6373fd0cf/fef898f3-1d9c-4ec2-bd0d-1023eb11180d/scratchpad/v2-temp/experiments/chaos-horizon/harness/test_harness.py b/C:/Users/RAMPAGE/AppData/Local/Temp/claude/d7d386f6373fd0cf/fef898f3-1d9c-4ec2-bd0d-1023eb11180d/scratchpad/v3-temp/experiments/chaos-horizon/harness/test_harness.py
+index b6d2f0d..315434c 100644
+--- a/C:/Users/RAMPAGE/AppData/Local/Temp/claude/d7d386f6373fd0cf/fef898f3-1d9c-4ec2-bd0d-1023eb11180d/scratchpad/v2-temp/experiments/chaos-horizon/harness/test_harness.py
++++ b/C:/Users/RAMPAGE/AppData/Local/Temp/claude/d7d386f6373fd0cf/fef898f3-1d9c-4ec2-bd0d-1023eb11180d/scratchpad/v3-temp/experiments/chaos-horizon/harness/test_harness.py
+@@ -415,22 +415,148 @@ class RunControl(unittest.TestCase):
+         self.assertTrue(self.R.gates_sealed(24, seed))
+         self.assertIsNone(self.R.last_ledger(24, seed, "controls", "PASS"))
+         self._seal("controls", f"controls_b24_s{seed}.json", seed)
+         self.assertTrue(self.R.controls_sealed(24, seed))
+ 
++    def test_last_ledger_ignores_refusal_halts_but_accepts_explicit_invalidation(self):
++        seed = self._small_world()
++        self._append_ledger_row({"b": 24, "seed": seed, "event": "halt", "phase": "controls",
++                                 "verdict": "HALTED", "reason": "non-destructive guard refusal"})
++        self._append_ledger_row({"b": 24, "seed": seed, "event": "halt", "phase": "prepare",
++                                 "verdict": "HALTED", "reason": "non-destructive guard refusal"})
++        self.assertTrue(self.R.gates_sealed(24, seed))
++        self.assertTrue(self.R.controls_sealed(24, seed))
++        self._append_ledger_row({"b": 24, "seed": seed, "event": "halt", "phase": "prepare",
++                                 "verdict": "HALTED", "reason": "post-archive failing artifact",
++                                 "invalidates_seal": True})
++        self.assertIsNone(self.R.last_ledger(24, seed, "gates", "PASS"))
++        self.assertIsNone(self.R.last_ledger(24, seed, "controls", "PASS"))
++
++    def test_paused_ladder_resumes_after_prepare_and_controls_guard_refusals(self):
++        seed = self._small_world(47)
++        restore = self._fake_learners()
++        state_path = os.path.join(self.tmp, f"ladder_state_b24_s{seed}.json")
++        try:
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
++            paused_state = Path(state_path).read_bytes()
++            self.assertEqual(self._main("--phase", "controls", "--shuffle-k", "8,12,16,20",
++                                        "--seed", str(seed)), 2)
++            self.assertIn("a ladder (in progress or finished) exists", self._run_record(seed)["reason"])
++            self.assertFalse(self._ledger()[-1].get("invalidates_seal", False))
++            self.assertEqual(self._main("--phase", "prepare", "--seed", str(seed)), 2)
++            self.assertIn("a ladder (in progress or finished) exists", self._run_record(seed)["reason"])
++            self.assertFalse(self._ledger()[-1].get("invalidates_seal", False))
++            self.assertEqual(Path(state_path).read_bytes(), paused_state)
++            self.assertTrue(self.R.gates_sealed(24, seed))
++            self.assertTrue(self.R.controls_sealed(24, seed))
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
++            self.assertEqual(self._run_record(seed)["status"], "paused")
++            self.assertTrue(any(r.get("event") == "state" for r in self._ledger()))
++        finally:
++            restore()
++
+     def test_gates_seal_halt_reports_unreadable_ledger_lines(self):
+         seed = self._small_world()
+         self._edit_json(f"gates_b24_s{seed}.json", lambda r: r.update(note="synthetic edit"))
+         with open(os.path.join(self.tmp, "results_ledger.jsonl"), "ab") as fh:
+             fh.write(b"{torn\n")
+         self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
+         self.assertIn("1 unreadable line(s)", self._run_record(seed)["reason"])
+ 
++    def test_controls_midrun_gate_change_halt_has_no_copy_and_invalidates_seal(self):
++        import hashlib
++        from unittest.mock import patch
++        class FastLogistic:
++            def fit(self, x, y):
++                return self
++
++            def predict(self, x):
++                return np.zeros(x.size, dtype=np.int8), np.zeros(x.size, dtype=np.float64)
++
++        seed = self._small_world(48)
++        T = f"b24_s{seed}"
++        gate_name = f"gates_{T}.json"
++        gate_path = os.path.join(self.tmp, gate_name)
++        controls_name = f"controls_{T}.json"
++        controls_path = os.path.join(self.tmp, controls_name)
++        old_controls = Path(controls_path).read_bytes()
++        original_gate = Path(gate_path).read_bytes()
++        read_verified = self.R.read_verified_json
++        gate_reads = {"count": 0}
++
++        def change_gate_on_second_read(name, phase):
++            if name == gate_name:
++                gate_reads["count"] += 1
++                if gate_reads["count"] == 2:
++                    # Model a new PASS seal after the controls archive, so only the explicit halt marker can invalidate it.
++                    Path(controls_path).write_bytes(old_controls)
++                    self._append_ledger_row({"b": 24, "seed": seed, "event": "controls", "phase": "controls",
++                                             "verdict": "PASS",
++                                             "controls_sha256": hashlib.sha256(old_controls).hexdigest()})
++                    with open(gate_path, "ab") as fh:
++                        fh.write(b" ")
++            return read_verified(name, phase)
++
++        import chaos_models as _cm
++        restore_models = (_cm.train_mlp, _cm.mlp_predict, _cm.c1_predict, _cm.Logistic)
++        _cm.train_mlp = lambda model, *args, **kwargs: model
++        _cm.mlp_predict = lambda model, x: (np.zeros(x.size, dtype=np.int8), np.zeros(x.size))
++        _cm.c1_predict = lambda model, x, k: (np.zeros(x.size, dtype=np.int8), np.zeros(x.size))
++        _cm.Logistic = FastLogistic
++        saved_current = dict(self.R.CURRENT)
++        self.R.CURRENT.update(phase="controls", b=24, seed=seed, code=self.R.START_CODE_HASH, locked=True)
++        try:
++            with patch.object(self.R, "read_verified_json", side_effect=change_gate_on_second_read):
++                with self.assertRaises(SystemExit) as cm_exit:
++                    self.R.phase_controls(24, seed, (), fresh=True)
++            self.assertEqual(cm_exit.exception.code, 2)
++            self.assertEqual(gate_reads["count"], 2)
++            self.assertIn("gates record changed while controls were running",
++                          self._run_record(seed)["reason"])
++            self.assertIn("if no archive folder holds the exact copy", self._run_record(seed)["next_step"])
++            self.assertIn("do not replace results_ledger.jsonl", self._run_record(seed)["next_step"])
++            self.assertTrue(self._ledger()[-1].get("invalidates_seal") is True)
++            self.assertIsNone(self.R.last_ledger(24, seed, "controls", "PASS"))
++
++            # Exercise the other real post-archive failing-artifact halt at :839.
++            Path(gate_path).write_bytes(original_gate)
++            real_archive = self.R.archive
++            real_write_json = self.R.write_json
++
++            def archive_then_reseal(files, phase):
++                archived = real_archive(files, phase)
++                if phase == "controls":
++                    Path(controls_path).write_bytes(old_controls)
++                    self._append_ledger_row({"b": 24, "seed": seed, "event": "controls", "phase": "controls",
++                                             "verdict": "PASS",
++                                             "controls_sha256": hashlib.sha256(old_controls).hexdigest()})
++                return archived
++
++            def write_failing_controls(name, obj):
++                if name == controls_name:
++                    obj["all_pass"] = False
++                return real_write_json(name, obj)
++
++            with patch.object(self.R, "archive", side_effect=archive_then_reseal), \
++                    patch.object(self.R, "write_json", side_effect=write_failing_controls):
++                with self.assertRaises(SystemExit) as cm_exit:
++                    self.R.phase_controls(24, seed, (), fresh=True)
++            self.assertEqual(cm_exit.exception.code, 2)
++            self.assertIn("a negative control left the band", self._run_record(seed)["reason"])
++            self.assertTrue(self._ledger()[-1].get("invalidates_seal") is True)
++            self.assertIsNone(self.R.last_ledger(24, seed, "controls", "PASS"))
++            self.assertFalse(self.R.read_json(controls_name)["all_pass"])
++        finally:
++            self.R.CURRENT.clear()
++            self.R.CURRENT.update(saved_current)
++            (_cm.train_mlp, _cm.mlp_predict, _cm.c1_predict, _cm.Logistic) = restore_models
++
+     def test_prepare_gate_python_version_mismatch_halts_controls(self):
+         seed = self._small_world()
+         gate_name = f"gates_b24_s{seed}.json"
+-        self._edit_json(gate_name, lambda r: r["versions"].update(python="3.12.10"))
++        other_py = "3.11.2" if self.R.runtime_versions()["python"] == "3.12.10" else "3.12.10"
++        self._edit_json(gate_name, lambda r: r["versions"].update(python=other_py))
+         self._seal("gates", gate_name, seed)
+         self.assertEqual(self._main("--phase", "controls", "--shuffle-k", "8,12,16,20", "--seed", str(seed)), 2)
+         self.assertIn("versions differ", self._run_record(seed)["reason"])
+ 
+     def test_ladder_rejects_zero_byte_gates(self):
+@@ -479,12 +605,32 @@ class RunControl(unittest.TestCase):
+         restore = self._fake_learners()
+         T = f"b24_s{seed}"
+         metrics_path = os.path.join(self.tmp, f"metrics_{T}.csv")
+         bmlp_path = os.path.join(self.tmp, f"b_mlp_{T}_k0.pt")
+         try:
++            import hashlib
++            import json
+             self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 0)
+             original_metrics = Path(metrics_path).read_bytes()
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 0)  # a real int resume point is valid
++            state_path = os.path.join(self.tmp, f"ladder_state_{T}.json")
++            original_state_bytes = Path(state_path).read_bytes()
++            state = json.loads(original_state_bytes)
++            original_next_k = state["next_k"]
++            state["next_k"] = True
++            bool_state_bytes = self.R.json_bytes(state)
++            Path(state_path).write_bytes(bool_state_bytes)
++            latest_state = [r for r in self._ledger()
++                            if r.get("event") == "state" and r.get("frozen_sha256") == state["frozen_sha256"]][-1]
++            self._append_ledger_row({**latest_state, "next_k": True,
++                                     "state_sha256": hashlib.sha256(bool_state_bytes).hexdigest()})
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
++            self.assertIn("missing a valid resume point", self._run_record(seed)["reason"])
++            Path(state_path).write_bytes(original_state_bytes)
++            self._append_ledger_row({**latest_state, "next_k": original_next_k,
++                                     "state_sha256": hashlib.sha256(original_state_bytes).hexdigest()})
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 0)
+             with open(metrics_path, "ab") as fh:
+                 fh.write(b"damaged,row\n")
+             self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
+             self.assertIn("finished ladder metrics rows differ", self._run_record(seed)["reason"])
+             Path(metrics_path).write_bytes(original_metrics)
+@@ -1035,12 +1181,20 @@ class RunControl(unittest.TestCase):
+         self.assertEqual(self._main("--phase", "controls", "--shuffle-k", "8,12,16,20", "--seed", str(seed)), 2)
+         self.assertIn("gates did not pass", self._run_record(seed)["reason"])
+         self._edit_json(g, lambda r: r.update(all_pass=True))
+         self._seal("gates", g, seed)
+         c = f"controls_b24_s{seed}.json"
+-        self._edit_json(c, lambda r: r.update(versions={**r["versions"], "python": "3.12.10"},
+-                                               gates_sha256=self.R.sha256_file(os.path.join(self.tmp, g))))
++        gate_sha = self.R.sha256_file(os.path.join(self.tmp, g))
++        self._edit_json(c, lambda r: r.update(versions={**self.R.runtime_versions(), "torch": "0.0.0"},
++                                               gates_sha256=gate_sha))
++        self._seal("controls", c, seed)
++        self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
++        self.assertIn("library versions differ", self._run_record(seed)["reason"])
++
++        other_py = "3.11.2" if self.R.runtime_versions()["python"] == "3.12.10" else "3.12.10"
++        self._edit_json(c, lambda r: r.update(versions={**self.R.runtime_versions(), "python": other_py},
++                                               gates_sha256=gate_sha))
+         self._seal("controls", c, seed)
+         self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
+         self.assertIn("library versions differ", self._run_record(seed)["reason"])
+ 
+     def test_ledger_line_with_broken_bytes_is_counted_not_read(self):  # council CJ5 #5, CK6 #5
+@@ -1124,10 +1278,59 @@ class RunControl(unittest.TestCase):
+         with open(os.path.join(self.tmp, "results_ledger.jsonl"), encoding="utf-8") as fh:
+             events = [json.loads(line)["event"] for line in fh]
+         self.assertIn("crash", events)
+         self.assertIn("archive", events)
+ 
++    def test_ladder_state_is_read_and_fingerprinted_once(self):
++        from unittest.mock import patch
++        seed = self._small_world(49)
++        restore = self._fake_learners()
++        state_name = f"ladder_state_b24_s{seed}.json"
++        state_path = os.path.join(self.tmp, state_name)
++        try:
++            self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
++            read_verified = self.R.read_verified_json
++            sha_or_halt = self.R.sha256_or_halt
++            verified_reads, state_rehashes = [], []
++
++            def count_verified(name, phase):
++                if name == state_name:
++                    verified_reads.append((name, phase))
++                return read_verified(name, phase)
++
++            def count_sha(p, *args, **kwargs):
++                if os.path.basename(p) == state_name:
++                    state_rehashes.append(p)
++                return sha_or_halt(p, *args, **kwargs)
++
++            with patch.object(self.R, "read_verified_json", side_effect=count_verified), \
++                    patch.object(self.R, "sha256_or_halt", side_effect=count_sha):
++                self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
++            self.assertEqual(verified_reads, [(state_name, "ladder")])
++            self.assertEqual(state_rehashes, [])
++            self.assertTrue(os.path.exists(state_path))
++        finally:
++            restore()
++
++    def test_all_reuses_controls_with_one_verified_under_lock_read(self):
++        from unittest.mock import patch
++        seed = self._small_world(50)
++        read_verified = self.R.read_verified_json
++        control_reads = []
++
++        def count_verified(name, phase):
++            if name == f"controls_b24_s{seed}.json":
++                control_reads.append((name, phase))
++            return read_verified(name, phase)
++
++        with patch.object(self.R, "read_verified_json", side_effect=count_verified), \
++                patch.object(self.R, "phase_ladder", return_value=None), \
++                patch.object(self.R, "_passed", return_value=True):
++            self.assertEqual(self._main("--phase", "all", "--seed", str(seed)), 0)
++        plan_reads = [call for call in control_reads if call[1] == "plan"]
++        self.assertEqual(plan_reads, [(f"controls_b24_s{seed}.json", "plan")])
++
+     def test_all_reuses_k_set_and_skips_passed_phases(self):
+         import json
+         seed = self._small_world()
+         restore = self._fake_learners()
+         try:
+@@ -1143,10 +1346,13 @@ class RunControl(unittest.TestCase):
+ 
+     def test_k_set_change_needs_fresh_and_code_change_is_named(self):
+         import json
+         seed = self._small_world()
+         self.assertEqual(self._main("--phase", "controls", "--shuffle-k", "16", "--seed", str(seed)), 2)
++        self.assertTrue(self.R.gates_sealed(24, seed))
++        self.assertTrue(self.R.controls_sealed(24, seed))
++        self.assertFalse(self._ledger()[-1].get("invalidates_seal", False))
+         with open(os.path.join(self.tmp, f"run_b24_s{seed}.json"), encoding="utf-8") as fh:
+             self.assertIn("different shuffle k set", json.load(fh)["reason"])
+         ctl = os.path.join(self.tmp, f"controls_b24_s{seed}.json")
+         with open(ctl, encoding="utf-8") as fh:
+             rec = json.load(fh)

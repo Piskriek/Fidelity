@@ -1,0 +1,590 @@
+.................using the shuffle k set of the passing controls record: [8, 12, 16, 20]
+.using the shuffle k set of the passing controls record: [8, 12, 16, 20]
+C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=1s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+..record controls_b24_s5.json is unreadable (torn or edited): JSONDecodeError: Expecting value: line 1 column 14 (char 13); put back the copy from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <k set> (old files are archived); nothing was changed
+record controls_b24_s5.json is not a JSON object (found list; edited?); put back the copy from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <k set> (old files are archived); nothing was changed
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+HALTED in ladder: the config record's settings do not match the sealed controls record and this code (fields: alpha)
+next step: put back the config this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the controls record is for another b or seed
+next step: rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.control beyond    A1_lookup        k=44  acc=0.5150 z=+0.95 ok
+control beyond    A2_logistic      k=44  acc=0.4920 z=-0.50 ok
+control beyond    B_mlp            k=44  acc=0.4920 z=-0.50 ok
+control beyond    C2_curriculum    k=44  acc=0.4920 z=-0.50 ok
+control beyond    C1_regrow        k=44  acc=0.4920 z=-0.50 ok
+control selftest  planted_label    k=44  acc=1.0000 z=+31.56 caught
+control memoriser memoriser        k=10  acc=0.4910 z=-0.57 ok
+control selftest  planted_copy5pct k=44  acc=0.5420 z=+2.65 NOT CAUGHT
+HALTED in controls: the gates record changed while controls were running; refusing to seal a mixed run
+next step: restore the matching gates record and rerun controls with the same --shuffle-k; do not replace results_ledger.jsonl
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+FC1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+note: the last state save did not complete (a crash between its ledger row and the file); resuming from the save before it
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+.the controls record does not match the SHA-256 the ledger recorded when it passed (edited, or its run stopped before sealing it); put back the record that passed, or run the controls again with --shuffle-k <same k set>; nothing was changed
+HALTED in ladder: the controls record does not match the SHA-256 the ledger recorded in its latest non-invalidated PASS row
+next step: restore only the matching controls record from an archive, or rerun --phase controls --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+HALTED in ladder: the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record
+next step: put back the ladder state that this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); never edit alpha or the k set by hand; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record
+next step: put back the ladder state that this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); never edit alpha or the k set by hand; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+HALTED in ladder: the cliffs file differs from the one the ledger recorded when this ladder finished (edited, or a file of another ladder)
+next step: put back the cliffs file from the newest results/archive_* folder that holds it; the DONE ledger row holds the full cliffs record as it was; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ladder already finished: results/cliffs_b24_s5.json exists; nothing to do
+HALTED in ladder: this ladder finished (ledger DONE row at 2026-11-29T16:18:43Z) but its cliffs file is missing
+next step: put the cliffs file back from the newest results/archive_* folder that holds it; the finish is not run a second time; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+..C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.5025 bayes=1.0000 p=8.41e-01 quiet wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.5025 bayes=1.0000 p=8.41e-01 quiet wall=0s
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.2875 bayes=1.0000 p=2.16e-80 signal wall=0s
+k=1   B_mlp          acc=0.4895 bayes=1.0000 p=3.59e-01 quiet wall=0s
+k=1   C1_regrow      acc=0.4895 bayes=1.0000 p=3.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.4895 bayes=1.0000 p=3.59e-01 quiet wall=0s
+k=2   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.5285 bayes=1.0000 p=1.15e-02 quiet wall=0s
+k=2   C1_regrow      acc=0.5025 bayes=1.0000 p=8.41e-01 quiet wall=0s
+k=3   A1_lookup      acc=0.9935 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   A2_logistic    acc=0.5005 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9830 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=5   A1_lookup      acc=0.9450 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9405 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.8940 bayes=1.0000 p=1.66e-271 signal wall=0s
+k=8   A1_lookup      acc=0.8455 bayes=1.0000 p=2.87e-209 signal wall=0s
+k=9   A1_lookup      acc=0.7740 bayes=1.0000 p=2.25e-132 signal wall=0s
+k=10  A1_lookup      acc=0.6835 bayes=0.9995 p=2.03e-60 signal wall=0s
+k=11  A1_lookup      acc=0.6400 bayes=1.0000 p=6.63e-36 signal wall=0s
+k=12  A1_lookup      acc=0.5465 bayes=1.0000 p=3.48e-05 signal wall=0s
+k=13  A1_lookup      acc=0.5085 bayes=0.9995 p=4.61e-01 quiet wall=0s
+k=14  A1_lookup      acc=0.5020 bayes=0.9990 p=8.76e-01 quiet wall=0s
+cliffs: {"A1_lookup": 13, "A2_logistic": 2, "B_mlp": 0, "C1_regrow": 1, "C2_curriculum": 0} bayes: 27 verdicts: {"C1_regrow": {"verdict": "INCONCLUSIVE", "margin_rungs": 1, "candidate": 1, "baseline_B": 0, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 0, "baseline_B": 0, "tag": "single seed"}}
+ladder already finished: results/cliffs_b24_s45.json exists; nothing to do
+HALTED in ladder: the finished ladder is missing a valid resume point or metrics file
+next step: restore the metrics file and ladder state from the matching archive, or stop and tell the owner; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ladder already finished: results/cliffs_b24_s45.json exists; nothing to do
+HALTED in ladder: the finished ladder metrics rows differ from the last sealed state
+next step: restore the metrics file from the matching archive, or stop and tell the owner; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: checkpoint b_mlp_b24_s45_k0.pt could not be read (FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\Users\\RAMPAGE\\AppData\\Local\\Temp\\chaos_runctl_uk1wjzg8\\b_mlp_b24_s45_k0.pt')
+next step: put it back from the newest results/archive_* folder that holds it, or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+HALTED in ladder: the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record
+next step: put back the ladder state that this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); never edit alpha or the k set by hand; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the ladder state's frozen settings (alpha, N, k set, controls, code or data) do not match the sealed controls record
+next step: put back the ladder state that this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); never edit alpha or the k set by hand; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: the gates record does not match the latest non-invalidated gates PASS seal in the ledger
+next step: restore only the matching gates record from an archive, or rerun --phase all --fresh --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.note: the ledger has 1 unreadable line(s) (torn by a crash, or edited); they are kept as they are and skipped by every check
+HALTED in ladder: the gates record does not match the latest non-invalidated gates PASS seal in the ledger; the ledger also has 1 unreadable line(s), so a PASS row may have been torn by a crash
+next step: restore only the matching gates record from an archive, or rerun --phase all --fresh --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in controls: the gates record does not match the latest non-invalidated SHA-256 in the ledger
+next step: restore only the gates record whose bytes match the ledger; never replace the append-only results_ledger.jsonl, or rerun --phase prepare (it archives the gates, controls and config records, so the controls run again after it; with --fresh if a ladder exists); if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in controls: gates did not pass
+next step: find the gate's cause first, then rerun --phase prepare (it archives the gates, controls and config records, so the controls run again after it; with --fresh if a ladder exists)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the interpreter or library versions differ from the ones the controls ran with
+next step: run with the same interpreter and libraries; if the change is intended, rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the interpreter or library versions differ from the ones the controls ran with
+next step: run with the same interpreter and libraries; if the change is intended, rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: input guard failed: planted guard failure
+next step: find which array broke the guard before anything else; this is the leak check, so nothing is rerun or changed until the cause is recorded
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+..HALTED in controls: a passing controls record exists with a different shuffle k set ([8, 12, 16, 20] vs [16])
+next step: changing the k set after a passing run needs the owner's word; record it, then rerun with --fresh (the old record is archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+the harness code changed since the controls ran (k set [8, 12, 16, 20]), so this ladder cannot simply resume; if that was not intended, put the original files back and rerun; to start over: --phase all --fresh --shuffle-k <k set> (old files are archived); nothing was changed
+.the data file changed since the controls ran (k set [8, 12, 16, 20]), so this ladder cannot simply resume; if that was not intended, put the original files back and rerun; to start over: --phase all --fresh --shuffle-k <k set> (old files are archived); nothing was changed
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+note: the earlier run (pid 999999, phase ladder) ended without recording why (killed or the machine stopped); logged in the ledger as KILLED
+ladder already finished: results/cliffs_b24_s5.json exists; nothing to do
+ladder already finished: results/cliffs_b24_s5.json exists; nothing to do
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+HALTED in ladder: the gates record does not match the latest non-invalidated gates PASS seal in the ledger
+next step: restore only the matching gates record from an archive, or rerun --phase all --fresh --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+HALTED in ladder: the sealed gates or controls record changed during the ladder
+next step: restore the matching sealed gates and controls records or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: the gates record SHA-256 does not match the fingerprint in the sealed controls record
+next step: restore the matching sealed gates and controls records or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+HALTED in ladder: the gates record does not match the latest non-invalidated gates PASS seal in the ledger
+next step: restore only the matching gates record from an archive, or rerun --phase all --fresh --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+paused after rung 1 (budget 1e-09 min); rerun the same command to continue
+.HALTED in ladder: the gates record does not match the latest non-invalidated gates PASS seal in the ledger
+next step: restore only the matching gates record from an archive, or rerun --phase all --fresh --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: record gates_b24_s5.json disappeared while it was being read
+next step: put back the copy from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <k set> (old files are archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: the gates record SHA-256 does not match the fingerprint in the sealed controls record
+next step: restore the matching sealed gates and controls records or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: record gates_b24_s5.json could not be read (PermissionError: synthetic gate read failure)
+next step: put back the copy from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <k set> (old files are archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: the gates record does not match the latest non-invalidated gates PASS seal in the ledger
+next step: restore only the matching gates record from an archive, or rerun --phase all --fresh --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: the gates record does not match the latest non-invalidated gates PASS seal in the ledger
+next step: restore only the matching gates record from an archive, or rerun --phase all --fresh --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: the gates record SHA-256 does not match the fingerprint in the sealed controls record
+next step: restore the matching sealed gates and controls records or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the gates record SHA-256 does not match the fingerprint in the sealed controls record
+next step: restore the matching sealed gates and controls records or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: gates did not pass
+next step: find the gates' cause first; if no matching archive copy exists, stop and tell the owner, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: gates did not pass
+next step: find the gates' cause first; if no matching archive copy exists, stop and tell the owner, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.HALTED in ladder: record gates_b24_s5.json is unreadable (torn or edited): JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+next step: put back the copy from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <k set> (old files are archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.6925 bayes=1.0000 p=2.63e-66 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.6925 bayes=1.0000 p=2.63e-66 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+k=1   A1_lookup      acc=0.9980 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4895 bayes=1.0000 p=3.59e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6715 bayes=1.0000 p=5.28e-53 signal wall=0s
+k=1   C1_regrow      acc=0.5105 bayes=1.0000 p=3.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6715 bayes=1.0000 p=5.28e-53 signal wall=0s
+paused after rung 1 (budget 1e-09 min); rerun the same command to continue
+....results ledger could not be read (PermissionError: synthetic ledger read failure); check ledger permissions and disk state without replacing results_ledger.jsonl; restore only the affected result record or rerun the phase chain; nothing was changed
+.a passing controls record exists (k set [8, 12, 16, 20]); to run the controls again pass --shuffle-k <k set> (a different k set also needs --fresh and the owner's word); nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '0'; nothing was changed
+--fresh has no effect with --phase ladder; use --phase all --fresh to start over (old files are archived); nothing was changed
+--b 16: only b = 24 is defined in this pass (quotas, brief section 7); nothing was changed
+--shuffle-k is used only by --phase controls and --phase all; --phase ladder would ignore it; the ladder always uses the k set of the sealed controls record; nothing was changed
+.metrics file metrics.csv is unreadable or corrupt (UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 7: invalid start byte); put back the metrics file from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <same k set>; nothing was changed
+metrics file metrics.csv is unreadable or corrupt (Error: metrics CSV contains a NUL byte); put back the metrics file from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <same k set>; nothing was changed
+.record controls_b24_s404.json disappeared while it was being read; put back the copy from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <k set> (old files are archived); nothing was changed
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+HALTED in ladder: non-finite or undefined model output: MLP produced non-finite scores
+next step: look at the learner's settings and the record; do not change a setting to make it pass without the owner's word
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.another run holds C:\Users\RAMPAGE\AppData\Local\Temp\chaos_runctl_5rzvvyap\lock_b24_s1.lck; refusing to start
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+HALTED in ladder: the config record's settings do not match the sealed controls record and this code (fields: widths)
+next step: put back the config this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the metrics rows of the completed rungs differ from the ones recorded at the last state save (a row edited, added or removed by hand?)
+next step: put back the metrics file from the newest results/archive_* folder, or start over with --phase all --fresh --shuffle-k <k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the metrics rows of the completed rungs differ from the ones recorded at the last state save (a row edited, added or removed by hand?)
+next step: put back the metrics file from the newest results/archive_* folder, or start over with --phase all --fresh --shuffle-k <k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: checkpoint c1_seed_b24_s5.pt does not match the SHA-256 recorded in the sealed ladder state
+next step: put it back from the newest results/archive_* folder that holds it, or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: checkpoint c2_b24_s5_k0.pt does not match the SHA-256 recorded in the sealed ladder state
+next step: put it back from the newest results/archive_* folder that holds it, or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: checkpoint b_mlp_b24_s5_k0.pt could not be read (FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\Users\\RAMPAGE\\AppData\\Local\\Temp\\chaos_runctl__0lx6av9\\b_mlp_b24_s5_k0.pt')
+next step: put it back from the newest results/archive_* folder that holds it, or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the ladder state does not match the SHA-256 the ledger recorded when this ladder last saved it (edited by hand?)
+next step: put back the ladder state this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the ladder state does not match the SHA-256 the ledger recorded when this ladder last saved it (edited by hand?)
+next step: put back the ladder state this ladder wrote (newest results/archive_* folder), or start over with --phase all --fresh --shuffle-k <k set> (the old ladder is archived); if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the data file is missing
+next step: put it back from the matching archive or rerun --phase all --fresh --shuffle-k <same k set>; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.6730 bayes=1.0000 p=5.90e-54 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.6730 bayes=1.0000 p=5.90e-54 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+HALTED in controls: a ladder (in progress or finished) exists for this b and seed
+next step: to resume it unchanged: --phase ladder (or --phase all with the same code, data and k set); to start over: --phase all --fresh --shuffle-k <k set> (the old ladder moves to results/archive_*/, nothing is deleted)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in prepare: a ladder (in progress or finished) exists for this b and seed
+next step: to resume it unchanged: --phase ladder (or --phase all with the same code, data and k set); to start over: --phase all --fresh --shuffle-k <k set> (the old ladder moves to results/archive_*/, nothing is deleted)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+k=1   A1_lookup      acc=0.9985 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4955 bayes=1.0000 p=7.04e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6860 bayes=1.0000 p=4.37e-62 signal wall=0s
+k=1   C1_regrow      acc=0.5045 bayes=1.0000 p=7.04e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6860 bayes=1.0000 p=4.37e-62 signal wall=0s
+paused after rung 1 (budget 1e-09 min); rerun the same command to continue
+..HALTED in controls: the interpreter or library versions differ from those recorded by prepare's gates
+next step: run prepare and controls with the same interpreter and libraries; if the change is intended, rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.s--shuffle-k must be comma-separated whole numbers, got ''; nothing was changed
+--shuffle-k must be comma-separated whole numbers, got '1,,2'; nothing was changed
+--shuffle-k must be comma-separated whole numbers, got 'abc'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '0'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '35'; nothing was changed
+--shuffle-k values must lie in 1 .. 34, got '8,40'; nothing was changed
+...note: the ledger has 1 unreadable line(s) (torn by a crash, or edited); they are kept as they are and skipped by every check
+HALTED in ladder: the controls record does not match the SHA-256 the ledger recorded in its latest non-invalidated PASS row; the ledger also has 1 unreadable line(s), so a PASS row may have been torn by a crash
+next step: restore only the matching controls record from an archive, or rerun --phase controls --shuffle-k <same k set>; never replace results_ledger.jsonl; if no archive folder holds the exact copy, do not rebuild or edit files by hand: stop and tell the owner (a DONE ledger row, when present, holds the full cliffs record)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+.C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+HALTED in ladder: record ladder_state_b24_s5.json is unreadable (torn or edited): JSONDecodeError: Unterminated string starting at: line 51 column 5 (char 864)
+next step: put back the copy from the newest results/archive_* folder that holds it, or start over with --phase all --fresh --shuffle-k <k set> (old files are archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: ladder files exist but the ladder state is missing, so the resume point is unknown
+next step: put back ladder_state from the newest results/archive_* folder that holds it and rerun, or start over with --phase all --fresh --shuffle-k <same k set> (old files are archived)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+..............
+======================================================================
+FAIL: test_controls_midrun_gate_change_halt_has_no_copy_and_invalidates_seal (test_harness.RunControl.test_controls_midrun_gate_change_halt_has_no_copy_and_invalidates_seal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RAMPAGE\AppData\Local\Temp\claude\d7d386f6373fd0cf\fef898f3-1d9c-4ec2-bd0d-1023eb11180d\scratchpad\probes\ADJ\base\experiments\chaos-horizon\harness\test_harness.py", line 515, in test_controls_midrun_gate_change_halt_has_no_copy_and_invalidates_seal
+    self.assertIn("if no archive folder holds the exact copy", self._run_record(seed)["next_step"])
+AssertionError: 'if no archive folder holds the exact copy' not found in 'restore the matching gates record and rerun controls with the same --shuffle-k; do not replace results_ledger.jsonl'
+
+----------------------------------------------------------------------
+Ran 86 tests in 13.196s
+
+FAILED (failures=1, skipped=1)
