@@ -8,7 +8,8 @@ Stages (each is a pure function except Stage 4, which persists through Pluto/Nep
    ``tokenize`` modules (public module/class/function signatures, UPPER_CASE constants, ``assert`` statements,
    docstring lines, and comments that carry an explicit ``invariant``/``why=`` marker). TypeScript/JavaScript files
    (``.ts .tsx .js .mjs``) are read with a small comment/string-blanking scanner plus regexes (exported functions,
-   classes, interfaces, types, exported or UPPER_CASE top-level constants, and ``invariant``/``why=`` comments).
+   including an anonymous ``export default function``, classes, interfaces, types, enums, ``export { ... }``
+   re-exports, exported or UPPER_CASE top-level constants, and ``invariant``/``why=`` comments).
    An optional unified diff yields changed paths; an optional test log yields pass/fail/skip counts.
 2. **Albedo** (``albedo_strip``) — the subtractive *neti-neti* pass. It removes blank, duplicate and redundant
    anchors, docstring/comment prose with no falsifiable marker (``decorative_prose``), prose that asserts proof or
@@ -298,7 +299,9 @@ def blank_js_comments_and_strings(text: str) -> tuple[str, list[tuple[int, str]]
                 if text[k] != "\n":
                     out[k] = " "
             line += text.count("\n", i + 1, j)
-            i = j + 1
+            # A string closed by its quote resumes after the quote; one broken by a newline (e.g. a regex literal
+            # holding a quote) resumes *at* the newline, so the main loop still counts that line.
+            i = j if text[j] == "\n" else j + 1
             continue
         i += 1
     return "".join(out), comments, True
@@ -307,11 +310,19 @@ def blank_js_comments_and_strings(text: str) -> tuple[str, list[tuple[int, str]]
 _JS_PATTERNS: Final = (
     ("function", re.compile(r"^[ \t]*export[ \t]+(?:default[ \t]+)?(?:async[ \t]+)?function\b[ \t]*\*?[ \t]*"
                             r"[A-Za-z_$][\w$]*", re.M)),
+    ("function", re.compile(r"^[ \t]*export[ \t]+default[ \t]+(?:async[ \t]+)?function\b[ \t]*\*?[ \t]*(?=\()",
+                            re.M)),     # anonymous default export
     ("class", re.compile(r"^[ \t]*export[ \t]+(?:default[ \t]+)?(?:abstract[ \t]+)?class[ \t]+[A-Za-z_$][\w$]*",
                          re.M)),
     ("interface", re.compile(r"^[ \t]*export[ \t]+(?:declare[ \t]+)?interface[ \t]+[A-Za-z_$][\w$]*", re.M)),
     ("type", re.compile(r"^[ \t]*export[ \t]+(?:declare[ \t]+)?type[ \t]+[A-Za-z_$][\w$]*", re.M)),
-    ("const", re.compile(r"^export[ \t]+(?:declare[ \t]+)?(?:const|let)[ \t]+[A-Za-z_$][\w$]*", re.M)),
+    ("enum", re.compile(r"^[ \t]*export[ \t]+(?:declare[ \t]+)?(?:const[ \t]+)?enum[ \t]+[A-Za-z_$][\w$]*", re.M)),
+    # ``export { a, b as c }`` / ``export type { T } from "./m"``: matched on the blanked text (quotes survive,
+    # their contents are blanked). The braces are taken from the blanked text (comments dropped), the module
+    # specifier from the original.
+    ("reexport", re.compile(r"(?P<head>^[ \t]*export[ \t]+(?:type[ \t]+)?\{[^}]*\})"
+                            r"(?:[ \t]*from[ \t]*(['\"])[^'\"\n]*\2)?", re.M)),
+    ("const", re.compile(r"^export[ \t]+(?:declare[ \t]+)?(?:const|let)[ \t]+(?!enum\b)[A-Za-z_$][\w$]*", re.M)),
     ("const", re.compile(r"^(?:const|let)[ \t]+[A-Z][A-Z0-9_]*\b", re.M)),
 )
 
@@ -347,8 +358,10 @@ def extract_js(source: str, text: str) -> tuple[list[Anchor], list[str]]:
             start = m.start() + (len(m.group(0)) - len(m.group(0).lstrip()))
             if kind == "function":
                 sig = _span(blanked, text, start, "{;")
-            elif kind in ("class", "interface"):
+            elif kind in ("class", "interface", "enum"):
                 sig = _span(blanked, text, start, "{")
+            elif kind == "reexport":
+                sig = _norm_space(blanked[start:m.end("head")] + text[m.end("head"):m.end()])
             elif kind == "type":
                 sig = _span(blanked, text, start, ";\n")
             else:                                # constant: name and annotation only, never the initializer
@@ -720,7 +733,7 @@ def reduce_to_cartridge(paths: Sequence[str | os.PathLike[str]], *, cartridge_pa
     long_count = _ledger_long_count(ledger_path, cartridge, lock_timeout)
     receipt = archive_and_replace(live_path, data, ledger_path, long_count, meta, archive_dir=archive_dir,
                                   transition_event="cartridge_evolved", validate_new=parse_cartridge_bytes,
-                                  lock_timeout=lock_timeout)
+                                  lock_timeout=lock_timeout, expected_prior_sha256=before.sha256)
     live = verify_live(live_path, ledger_path, lock_timeout=lock_timeout)
     return ReduceResult("evolved", cartridge, live_path, live.sha256, live, long_count, intake, albedo,
                         receipt=receipt)

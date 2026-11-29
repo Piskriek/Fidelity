@@ -27,7 +27,9 @@ is promoted, ``honest_null`` is logged with the exact failures, and ``record_kin
 Stated limits: token counts use a conservative byte estimate unless a counter is supplied; ``Ba``'s reported
 usage is trusted as reported (it cannot be metered from here); the timeout stops *waiting* for ``Ba`` (a Python
 thread cannot be killed), and a late result is discarded. The Mars directory is a scratch directory, not an OS
-security sandbox: ``Ba`` runs with this process's permissions. The TypeScript texture check is lexical only.
+security sandbox: ``Ba`` runs with this process's permissions. Staging, gathering and promotion never follow a
+symlink or a Windows NTFS junction (a staged entry that is one is refused, never read, hashed or promoted). The
+TypeScript texture check is lexical only.
 """
 from __future__ import annotations
 
@@ -439,22 +441,47 @@ def _call_ba(ba: Ba, task: BaTask, timeout_s: float) -> tuple[BaUsage | None, st
     return BaUsage(tokens, float(cost)), None
 
 
+def _is_link_or_junction(path: str | os.PathLike[str]) -> bool:
+    """True for a symlink or a Windows NTFS junction (``os.path.islink`` is False for junctions)."""
+    return os.path.islink(path) or getattr(os.path, "isjunction", lambda _p: False)(path)
+
+
 def _collect_staged(staging: str) -> tuple[dict[str, bytes], list[str]]:
+    """Gather the regular files under ``staging``; never follows (or reads through) a symlink or junction."""
     files: dict[str, bytes] = {}
     failures: list[str] = []
     total = 0
-    for folder, dirs, names in os.walk(staging, followlinks=False):
+    try:
+        root_st = os.lstat(staging)
+    except OSError as e:
+        return files, [_clip(f"staging_unsafe: staging root is unreadable: {type(e).__name__}: {e}")]
+    if _is_link_or_junction(staging) or not stat.S_ISDIR(root_st.st_mode):
+        return files, ["staging_unsafe: the staging root was replaced by a symlink, junction or non-directory"]
+
+    def walk_error(e: OSError) -> None:
+        failures.append(_clip(f"staging_unsafe: cannot list {e.filename}: {type(e).__name__}"))
+
+    for folder, dirs, names in os.walk(staging, onerror=walk_error, followlinks=False):
         for d in list(dirs):
-            if os.path.islink(os.path.join(folder, d)):
-                failures.append(f"staging_unsafe: {d} is a symlinked directory")
+            full_d = os.path.join(folder, d)
+            if _is_link_or_junction(full_d):
+                rel_d = os.path.relpath(full_d, staging).replace(os.sep, "/")
+                failures.append(f"staging_unsafe: {rel_d} is a symlinked directory or junction (never followed)")
                 dirs.remove(d)
         dirs.sort()
         for name in sorted(names):
             full = os.path.join(folder, name)
             rel = os.path.relpath(full, staging).replace(os.sep, "/")
-            st = os.lstat(full)
+            try:
+                st = os.lstat(full)
+            except OSError as e:
+                failures.append(_clip(f"staging_unsafe: {rel}: {type(e).__name__}: {e}"))
+                continue
             if not stat.S_ISREG(st.st_mode):
                 failures.append(f"staging_unsafe: {rel} is not a regular file")
+                continue
+            if _is_link_or_junction(full):
+                failures.append(f"staging_unsafe: {rel} is a symlink or junction")
                 continue
             if len(files) >= MAX_STAGED_FILES:
                 failures.append(f"staging_over_cap: more than {MAX_STAGED_FILES} files")
@@ -530,14 +557,19 @@ def _run_check(name: str, fn: CheckFn, staged: StagedOutput, kind: Literal["frav
 
 def _promote(files: Mapping[str, bytes], promote_dir: str) -> list[str]:
     root = os.path.normpath(os.path.abspath(promote_dir))
-    if not os.path.isdir(root) or os.path.islink(root):
-        raise EarthError(f"promote_dir {root} is not a real directory")
+    if not os.path.isdir(root) or _is_link_or_junction(root):
+        raise EarthError(f"promote_dir {root} is not a real directory (symlinks and junctions are refused)")
     created: list[str] = []
     try:
         for rel, data in sorted(files.items()):
-            dest = os.path.normpath(os.path.join(root, *rel.split("/")))
+            parts = rel.split("/")
+            dest = os.path.normpath(os.path.join(root, *parts))
             if os.path.commonpath([root, dest]) != root:
                 raise EarthError(f"artifact {rel!r} escapes promote_dir")
+            for depth in range(1, len(parts)):       # never write through a linked subdirectory
+                sub = os.path.join(root, *parts[:depth])
+                if _is_link_or_junction(sub):
+                    raise EarthError(f"artifact {rel!r}: {sub} is a symlink or junction inside promote_dir")
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             create_exclusive(dest, data)             # never overwrites an existing file
             created.append(dest)
@@ -560,7 +592,8 @@ def expand(ren: Ren, cartridge_path: str | os.PathLike[str], ka: Ka, ba: Ba, spe
     """Mount, guard, run ``Ba`` in Mars, gate, and log. Returns PASS or HONEST_NULL; raises only on refusal.
 
     Raised (not logged as a run): invalid arguments (``EarthError``) and pre-mount refusal (``MountRefused``,
-    which is also logged as ``honest_null`` with ``stage="pre_mount"`` when the ledger itself is intact).
+    which is also logged as ``honest_null`` with ``stage="pre_mount"`` when the ledger exists and is intact; a
+    missing ledger is never created just to record the refusal).
     """
     if not isinstance(ren, Ren) or not isinstance(ka, Ka) or not isinstance(spectrum, Spectrum) \
             or not isinstance(fld, Field):
@@ -579,11 +612,14 @@ def expand(ren: Ren, cartridge_path: str | os.PathLike[str], ka: Ka, ba: Ba, spe
     try:
         ib = mount_ib(ren, cartridge_path, ledger_path, lock_timeout=lock_timeout)
     except MountRefused as refusal:
+        if not os.path.lexists(ledger_path):     # never create an orphan ledger just to record a refusal
+            refusal.add_note(f"honest_null not recorded: ledger {os.fspath(ledger_path)} does not exist")
+            raise
         try:
             _log(ledger_path, "honest_null", {**base_payload, "status": "HONEST_NULL", "end_stage": "pre_mount",
                                               "cartridge_path": canonical_live_path(cartridge_path),
                                               "failures": [_clip(str(refusal))]}, 0, lock_timeout)
-        except BaseException as log_error:
+        except Exception as log_error:           # KeyboardInterrupt/SystemExit propagate, never masked
             refusal.add_note(f"honest_null could not be recorded: {type(log_error).__name__}: {log_error}")
         raise
 
@@ -662,10 +698,12 @@ def expand(ren: Ren, cartridge_path: str | os.PathLike[str], ka: Ka, ba: Ba, spe
         if elapsed > ka.timeout_s:
             budget.append(f"budget_exceeded: elapsed {elapsed:.3f} s > timeout_s {ka.timeout_s}")
         staged, staging_failures = _collect_staged(staging)
-        frozen = StagedOutput(texture, MappingProxyType(dict(staged)), MappingProxyType(_deep_copy_json(element)))
+
+        def fresh() -> StagedOutput:             # each check gets its own deep copy: no cross-check leakage
+            return StagedOutput(texture, MappingProxyType(dict(staged)), MappingProxyType(_deep_copy_json(element)))
         checks: list[CheckResult] = [_texture_check(texture, staged)]
-        checks += [_run_check(c.name, c.fn, frozen, "fravashi") for c in fld.checks]
-        checks += [_run_check(f"invariant:{inv}", fn, frozen, "invariant") for inv, fn in fld.invariant_checks]
+        checks += [_run_check(c.name, c.fn, fresh(), "fravashi") for c in fld.checks]
+        checks += [_run_check(f"invariant:{inv}", fn, fresh(), "invariant") for inv, fn in fld.invariant_checks]
         gate = budget + staging_failures + [f"check_failed: {c.name}: {c.detail}" for c in checks if not c.passed]
         if gate:
             return finish("HONEST_NULL", "gate", gate, checks, unchecked, usage, ratio)
@@ -686,7 +724,20 @@ def expand(ren: Ren, cartridge_path: str | os.PathLike[str], ka: Ka, ba: Ba, spe
                     pass
             raise
     finally:
-        shutil.rmtree(staging, ignore_errors=True)
+        _discard_staging(staging)
+
+
+def _discard_staging(staging: str) -> None:
+    """Remove Mars. A root that ``Ba`` swapped for a link/junction is unlinked itself, never its target."""
+    if _is_link_or_junction(staging):
+        for remove in (os.unlink, os.rmdir):
+            try:
+                remove(staging)
+                return
+            except OSError:
+                continue
+        return
+    shutil.rmtree(staging, ignore_errors=True)   # does not descend into inner symlinks or junctions
 
 
 def _deep_copy_json(value: Mapping[str, Any]) -> dict[str, Any]:
@@ -730,4 +781,5 @@ def record_kintsugi_regression(result: ExpandResult, ledger_path: str | os.PathL
                                {"stage": "earth.kintsugi", "run_id": result.ren.run_id,
                                 "honest_null_event_hash": result.ledger_event["event_hash"]},
                                archive_dir=archive_dir, transition_event="commentary_appended",
-                               validate_new=parse_cartridge_bytes, lock_timeout=lock_timeout)
+                               validate_new=parse_cartridge_bytes, lock_timeout=lock_timeout,
+                               expected_prior_sha256=verified.file_sha256)

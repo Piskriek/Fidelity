@@ -294,17 +294,29 @@ def archive_and_replace(live_path: str | os.PathLike[str], new_bytes: bytes, led
                         archive_dir: str | os.PathLike[str] = DEFAULT_ARCHIVE_DIR,
                         transition_event: TransitionEvent = "cartridge_evolved",
                         validate_new: Callable[[bytes], object] | None = None,
-                        lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S) -> ArchiveReceipt:
+                        lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S,
+                        expected_prior_sha256: str | None = None) -> ArchiveReceipt:
     """Archive the current bytes of ``live_path`` in Pluto, then atomically replace them with ``new_bytes``.
 
     ``validate_new`` (for example ``schemas.saturn_cartridge.parse_cartridge_bytes``) runs before anything is
     touched. A missing live file raises ``FileNotFoundError``: use ``create_live`` for the first version. If the
     ledger already tracks ``live_path``, its current bytes must be the latest committed version (see the module
     docstring); a path with no committed version yet is archived as found.
+
+    ``expected_prior_sha256`` is an optional compare-and-swap: the SHA-256 of the bytes the caller read and built
+    ``new_bytes`` from. If the live bytes found under the ledger lock differ (a concurrent writer committed in
+    between), the call is refused before the vault or the live file is touched, ``verification_failed`` records
+    ``expected_prior_sha256`` and ``observed_prior_sha256``, and ``ArchiveError`` is raised.
     """
     data = _check_inputs(new_bytes, long_count, isnad_or_meta)
     if not isinstance(transition_event, str) or transition_event not in TRANSITION_EVENTS:
         raise ArchiveError(f"transition_event must be one of {sorted(TRANSITION_EVENTS)}")
+    expected_prior: str | None = None
+    if expected_prior_sha256 is not None:
+        try:
+            expected_prior = require_sha256_hex(expected_prior_sha256, "expected_prior_sha256")
+        except IntegrityError as e:
+            raise ArchiveError(str(e)) from e
     folder = require_real_dir(archive_dir, "archive_dir")
     if validate_new is not None:
         validate_new(data)
@@ -315,6 +327,8 @@ def archive_and_replace(live_path: str | os.PathLike[str], new_bytes: bytes, led
 
     with open_ledger(ledger, lock_timeout=lock_timeout, visit=tracker) as writer:
         context: dict[str, Any] = {"live_path": live, "new_sha256": new_sha}
+        if expected_prior is not None:
+            context["expected_prior_sha256"] = expected_prior
         try:
             if long_count < writer.head.long_count:
                 raise ArchiveError(f"long_count {long_count} regresses below the ledger head's "
@@ -323,6 +337,11 @@ def archive_and_replace(live_path: str | os.PathLike[str], new_bytes: bytes, led
             prior_sha = sha256_hex(prior)
             context["prior_sha256"] = prior_sha
             _check_live_state(tracker, live, prior_sha, context, allow_untracked=True)
+            if expected_prior is not None and prior_sha != expected_prior:
+                context["observed_prior_sha256"] = prior_sha
+                raise ArchiveError(f"compare-and-swap refused: {live} is now {prior_sha}, not the "
+                                   f"{expected_prior} the caller read (a concurrent writer committed in between); "
+                                   "nothing was archived or replaced")
             if prior_sha == new_sha:
                 raise ArchiveError("new bytes are identical to the live file; nothing to archive or replace")
             name = archive_file_name(_archive_stamp(), prior_sha, os.path.basename(live))

@@ -22,9 +22,12 @@ the history and appends its rows under one ledger lock, so two observers cannot 
 
 **Jubilee** (``run_jubilee``) verifies the ledger chain and every live path the ledger tracks (``verify_live`` +
 ``read_verified_cartridge``), checks each cartridge's ``pointers`` against the tracked cartridges on disk (Ark
-cold-start pairs), prunes ``commentary_log`` entries beyond a retention cap through ``archive_and_replace`` (the full
-prior bytes go to the Pluto vault; the archive is re-read to prove the pruned entries are in it; ``core_checksum`` is
-asserted byte-identical), and logs one ``jubilee_completed`` summary.
+cold-start pairs; a ``cartridge_id`` claimed by more than one tracked path is ``ambiguous`` and makes the run
+``DEGRADED``; a pointer to a tracked cartridge that failed verification is ``invalid_target`` and is never resolved
+through the raw ``pointer_dir`` fallback), prunes ``commentary_log`` entries beyond a retention cap through
+``archive_and_replace`` with a compare-and-swap on the verified bytes (the full prior bytes go to the Pluto vault;
+the archive is re-read to prove the pruned entries are in it; ``core_checksum`` is asserted byte-identical), and logs
+one ``jubilee_completed`` summary.
 
 Bob's rows (``telemetry_recorded``, ``circuit_breaker_tripped``, ``jubilee_completed``) are not tracked by Pluto's
 live-path replay, so recording them can never alter a committed cartridge version.
@@ -34,7 +37,7 @@ from __future__ import annotations
 import math
 import os
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Final, Literal
 
 from neptune.ledger import DEFAULT_LOCK_TIMEOUT_S, LedgerRow, open_ledger, verify_chain
@@ -260,7 +263,7 @@ def observe_expand(ledger_path: str | os.PathLike[str], result: Any, *, subject:
 class PointerCheck:
     target_cartridge: str
     relation: str
-    status: Literal["ok", "missing", "drifted", "invalid_target"]
+    status: Literal["ok", "missing", "drifted", "invalid_target", "ambiguous"]
     match: Literal["file_sha256", "core_checksum", "none"]
     detail: str
 
@@ -291,13 +294,36 @@ class JubileeReport:
     ledger_head_seq_before: int
     cartridges: tuple[CartridgeCheck, ...]
     event: LedgerRow
+    duplicate_cartridge_ids: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+
+
+def _claimed_cartridge_id(path: str) -> str | None:
+    """The ``cartridge_id`` an unverified tracked file claims: used only to refuse pointers to it, never to trust."""
+    try:
+        return parse_cartridge_bytes(read_regular_bytes(path, max_bytes=MAX_CARTRIDGE_BYTES))["ren"]["cartridge_id"]
+    except (IntegrityError, OSError, ValueError, KeyError, TypeError):
+        return None
 
 
 def _check_pointers(cartridge: Cartridge, by_id: Mapping[str, tuple[str, str, str]],
-                    pointer_dir: str | None) -> list[PointerCheck]:
+                    pointer_dir: str | None, *, ambiguous: Mapping[str, tuple[str, ...]] | None = None,
+                    failed_ids: frozenset[str] = frozenset(),
+                    untrusted_keys: frozenset[str] = frozenset()) -> list[PointerCheck]:
+    """``ambiguous``: ids claimed by several tracked paths; ``failed_ids`` / ``untrusted_keys``: ids and
+    normcased paths of tracked cartridges that failed ``verify_live`` (never resolved through ``pointer_dir``)."""
     out: list[PointerCheck] = []
     for p in cartridge["pointers"]:
         target, relation, expected = p["target_cartridge"], p["relation"], p["sha256"]
+        if ambiguous and target in ambiguous:
+            out.append(PointerCheck(target, relation, "ambiguous", "none",
+                                    f"cartridge_id is claimed by {len(ambiguous[target])} tracked paths: "
+                                    + ", ".join(ambiguous[target])[:300]))
+            continue
+        if target in failed_ids:
+            out.append(PointerCheck(target, relation, "invalid_target", "none",
+                                    "the tracked cartridge with this id failed verify_live; the pointer_dir fallback "
+                                    "is not used"))
+            continue
         found = by_id.get(target)
         if found is None and pointer_dir is not None:
             if any(sep in target for sep in ("/", "\\")) or target.startswith(".") or os.path.splitdrive(target)[0]:
@@ -305,6 +331,11 @@ def _check_pointers(cartridge: Cartridge, by_id: Mapping[str, tuple[str, str, st
                                         "target id is not a plain file stem"))
                 continue
             candidate = os.path.join(pointer_dir, f"{target}.saturn.json")
+            if os.path.normcase(canonical_live_path(candidate)) in untrusted_keys:
+                out.append(PointerCheck(target, relation, "invalid_target", "none",
+                                        f"{candidate} is a tracked live path that failed verify_live; the raw "
+                                        "pointer_dir fallback is not used"))
+                continue
             try:
                 data = read_regular_bytes(candidate, max_bytes=MAX_CARTRIDGE_BYTES)
                 parsed = parse_cartridge_bytes(data)
@@ -369,6 +400,8 @@ def run_jubilee(ledger_path: str | os.PathLike[str], *, archive_dir: str | os.Pa
     head = verify_chain(ledger_path, visit=visit, lock_timeout=lock_timeout)
     verified: dict[str, tuple[Cartridge, str]] = {}
     checks: dict[str, CartridgeCheck] = {}
+    failed_paths_by_id: dict[str, list[str]] = {}
+    untrusted_keys: set[str] = set()             # tracked paths that are missing or failed verification
     for key in sorted(live_paths):
         live = live_paths[key]
         try:
@@ -378,14 +411,30 @@ def run_jubilee(ledger_path: str | os.PathLike[str], *, archive_dir: str | os.Pa
                 raise BobError("file changed between verification and read")
             verified[live] = (vc.cartridge, vc.file_sha256)
         except FileNotFoundError:
+            untrusted_keys.add(key)
             checks[live] = CartridgeCheck(live, "missing", "tracked live file is missing", None, (), 0, None)
         except (IntegrityError, OSError) as e:
+            untrusted_keys.add(key)
             checks[live] = CartridgeCheck(live, "failed", f"{type(e).__name__}: {e}"[:500], None, (), 0, None)
+            claimed = _claimed_cartridge_id(live)
+            if claimed is not None:
+                failed_paths_by_id.setdefault(claimed, []).append(live)
 
-    by_id = {c["ren"]["cartridge_id"]: (path, sha, c["core_checksum"]) for path, (c, sha) in verified.items()}
+    paths_by_id: dict[str, list[str]] = {}
+    for path, (c, _) in verified.items():
+        paths_by_id.setdefault(c["ren"]["cartridge_id"], []).append(path)
+    for cid, paths in failed_paths_by_id.items():
+        paths_by_id.setdefault(cid, []).extend(paths)
+    duplicates = {cid: tuple(sorted(paths, key=os.path.normcase))
+                  for cid, paths in sorted(paths_by_id.items()) if len(paths) > 1}
+    by_id = {c["ren"]["cartridge_id"]: (path, sha, c["core_checksum"]) for path, (c, sha) in verified.items()
+             if c["ren"]["cartridge_id"] not in duplicates}   # never silently last-wins
+    failed_ids = frozenset(failed_paths_by_id)
+    untrusted = frozenset(untrusted_keys)
     folder = None if pointer_dir is None else os.fspath(pointer_dir)
     for live, (cartridge, sha) in verified.items():
-        pointers = tuple(_check_pointers(cartridge, by_id, folder))
+        pointers = tuple(_check_pointers(cartridge, by_id, folder, ambiguous=duplicates, failed_ids=failed_ids,
+                                         untrusted_keys=untrusted))
         pruned_n, archive_path, status, detail = 0, None, "verified", "ok"
         if len(cartridge["commentary_log"]) > retention_cap:
             try:
@@ -396,7 +445,7 @@ def run_jubilee(ledger_path: str | os.PathLike[str], *, archive_dir: str | os.Pa
                     live, serialize_cartridge(updated), ledger_path, long_count,
                     {"stage": "bob.jubilee", "pruned_count": len(pruned), "retention_cap": retention_cap,
                      "prior_sha256": sha}, archive_dir=archive_dir, transition_event="commentary_appended",
-                    validate_new=parse_cartridge_bytes, lock_timeout=lock_timeout)
+                    validate_new=parse_cartridge_bytes, lock_timeout=lock_timeout, expected_prior_sha256=sha)
                 archived = parse_cartridge_bytes(read_regular_bytes(receipt.archive_path,
                                                                     max_bytes=MAX_CARTRIDGE_BYTES))
                 if archived["commentary_log"][:len(pruned)] != pruned:
@@ -411,13 +460,15 @@ def run_jubilee(ledger_path: str | os.PathLike[str], *, archive_dir: str | os.Pa
         checks[live] = CartridgeCheck(live, status, detail, sha, pointers, pruned_n, archive_path)
 
     ordered = tuple(checks[p] for p in sorted(checks, key=os.path.normcase))
-    degraded = any(c.status != "verified" for c in ordered) or any(
+    degraded = bool(duplicates) or any(c.status != "verified" for c in ordered) or any(
         p.status != "ok" for c in ordered for p in c.pointers)
     summary = {
         "stage": "bob.jubilee", "status": "DEGRADED" if degraded else "OK", "ledger_head_seq_before": head.seq,
         "ledger_head_hash_before": head.event_hash, "retention_cap": retention_cap,
         "cartridges": [c.as_json() for c in ordered],
+        "duplicate_cartridge_ids": {cid: list(paths) for cid, paths in duplicates.items()},
         "counts": {
+            "duplicate_cartridge_ids": len(duplicates),
             "tracked": len(ordered), "verified": sum(c.status == "verified" for c in ordered),
             "missing": sum(c.status == "missing" for c in ordered),
             "failed": sum(c.status == "failed" for c in ordered),
@@ -429,4 +480,4 @@ def run_jubilee(ledger_path: str | os.PathLike[str], *, archive_dir: str | os.Pa
     with open_ledger(ledger_path, lock_timeout=lock_timeout) as writer:
         floor = max((c["ren"]["long_count"] for c, _ in verified.values()), default=0)
         row = writer.append("jubilee_completed", summary, long_count=max(floor, writer.head.long_count))
-    return JubileeReport("DEGRADED" if degraded else "OK", head.seq, ordered, row)
+    return JubileeReport("DEGRADED" if degraded else "OK", head.seq, ordered, row, duplicates)
