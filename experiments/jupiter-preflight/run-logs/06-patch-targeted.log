@@ -1,0 +1,80 @@
+test_ladder_refuses_edited_gates_on_resume (__main__.RunControl.test_ladder_refuses_edited_gates_on_resume) ... C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=2s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+paused after rung 0 (budget 1e-09 min); rerun the same command to continue
+HALTED in ladder: the gates record does not match the SHA-256 its ledger PASS row recorded (missing, edited, or prepare stopped before sealing it)
+next step: put back the gates record that passed from the newest results/archive_* folder, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+paused after rung 1 (budget 1e-09 min); rerun the same command to continue
+ok
+test_ladder_refuses_missing_gates_before_start (__main__.RunControl.test_ladder_refuses_missing_gates_before_start) ... HALTED in ladder: the gates record or its ledger seal could not be read (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chaos_runctl_qtmdjxf1/gates_b24_s5.json')
+next step: put back the gates record and results ledger from the same passing prepare run, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+test_ladder_refuses_unreadable_gates (__main__.RunControl.test_ladder_refuses_unreadable_gates) ... HALTED in ladder: the gates record or its ledger seal could not be read (PermissionError: synthetic gate read failure)
+next step: put back the gates record and results ledger from the same passing prepare run, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+test_ladder_refuses_resealed_gates_not_used_by_controls (__main__.RunControl.test_ladder_refuses_resealed_gates_not_used_by_controls) ... HALTED in ladder: the gates record SHA-256 does not match the fingerprint in the sealed controls record (the gates used by controls are not the gates on disk)
+next step: put back the matching sealed gates and controls records from the same passing run, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+test_ladder_refuses_unsealed_gates_even_if_controls_match (__main__.RunControl.test_ladder_refuses_unsealed_gates_even_if_controls_match) ... HALTED in ladder: the gates record does not match the SHA-256 its ledger PASS row recorded (missing, edited, or prepare stopped before sealing it)
+next step: put back the gates record that passed from the newest results/archive_* folder, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+test_ladder_refuses_controls_without_gate_fingerprint (__main__.RunControl.test_ladder_refuses_controls_without_gate_fingerprint) ... HALTED in ladder: the gates record SHA-256 does not match the fingerprint in the sealed controls record (the gates used by controls are not the gates on disk)
+next step: put back the matching sealed gates and controls records from the same passing run, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+test_ladder_rechecks_gates_after_completion (__main__.RunControl.test_ladder_rechecks_gates_after_completion) ... C1 seed: {"width": 16, "lr": 0.001, "val_rmse": 0.1, "fit_s": 0.0, "candidates": 1, "adam_steps": 4000}
+k=0   A1_lookup      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   A2_logistic    acc=0.9995 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   B_mlp          acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=0   C1_regrow      acc=1.0000 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=0   C2_curriculum  acc=0.8835 bayes=1.0000 p=7.51e-258 signal wall=0s
+k=1   A1_lookup      acc=0.9970 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=1   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=1   B_mlp          acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=1   C1_regrow      acc=0.5160 bayes=1.0000 p=1.59e-01 quiet wall=0s
+k=1   C2_curriculum  acc=0.6195 bayes=1.0000 p=1.15e-26 signal wall=0s
+k=2   A1_lookup      acc=0.9930 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=2   A2_logistic    acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   B_mlp          acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=2   C1_regrow      acc=0.4845 bayes=1.0000 p=1.73e-01 quiet wall=0s
+k=2   C2_curriculum  acc=0.3810 bayes=1.0000 p=1.87e-26 signal wall=0s
+k=3   A1_lookup      acc=0.9950 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=3   B_mlp          acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=3   C2_curriculum  acc=0.5075 bayes=1.0000 p=5.17e-01 quiet wall=0s
+k=4   A1_lookup      acc=0.9910 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=4   B_mlp          acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=4   C2_curriculum  acc=0.4995 bayes=1.0000 p=9.82e-01 quiet wall=0s
+k=5   A1_lookup      acc=0.9475 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=6   A1_lookup      acc=0.9315 bayes=1.0000 p=0.00e+00 signal wall=0s
+k=7   A1_lookup      acc=0.9030 bayes=1.0000 p=1.63e-284 signal wall=0s
+k=8   A1_lookup      acc=0.8540 bayes=1.0000 p=5.07e-220 signal wall=0s
+k=9   A1_lookup      acc=0.7745 bayes=1.0000 p=4.11e-133 signal wall=0s
+k=10  A1_lookup      acc=0.6860 bayes=1.0000 p=3.80e-62 signal wall=0s
+k=11  A1_lookup      acc=0.6455 bayes=1.0000 p=1.02e-38 signal wall=0s
+k=12  A1_lookup      acc=0.5680 bayes=1.0000 p=1.29e-09 signal wall=0s
+k=13  A1_lookup      acc=0.5455 bayes=0.9995 p=5.12e-05 signal wall=0s
+k=14  A1_lookup      acc=0.5105 bayes=0.9990 p=3.59e-01 quiet wall=0s
+k=15  A1_lookup      acc=0.5055 bayes=0.9995 p=6.39e-01 quiet wall=0s
+cliffs: {"A1_lookup": 14, "A2_logistic": 1, "B_mlp": 3, "C1_regrow": 1, "C2_curriculum": 3} bayes: 26 verdicts: {"C1_regrow": {"verdict": "PRUNE", "margin_rungs": -2, "candidate": 1, "baseline_B": 3, "tag": "single seed"}, "C2_curriculum": {"verdict": "PRUNE", "margin_rungs": 0, "candidate": 3, "baseline_B": 3, "tag": "single seed"}}
+HALTED in ladder: the gates record does not match the SHA-256 its ledger PASS row recorded (missing, edited, or prepare stopped before sealing it)
+next step: put back the gates record that passed from the newest results/archive_* folder, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.863s
+
+OK

@@ -1,0 +1,3480 @@
+{
+  "files": [
+    {
+      "bytes": 63663,
+      "git_blob_sha1": "9ccc4d091ec9703e28eea82f91c72504e32bf5d8",
+      "path": "experiments/chaos-horizon/BRIEF.md",
+      "sha256": "b8d0a7fb8f664d080d803040e049d67c0acce45bfd014913f78de1a87aaf1a50"
+    },
+    {
+      "bytes": 11379,
+      "git_blob_sha1": "b639961a300e6762b0bfdb061c4ee221e0c02b3b",
+      "path": "experiments/chaos-horizon/BRIEF.v1.md",
+      "sha256": "239796134dcef197394e2e67d82d2a23c04f6682a8d46c0e73087fcb003eb5b4"
+    },
+    {
+      "bytes": 3620,
+      "git_blob_sha1": "124ef5cc8b2456ac5554d014a88010a62f90508f",
+      "path": "experiments/chaos-horizon/RESUME.md",
+      "sha256": "eefca572d787912c21cbe81792f2488be7db1799da0782659909c37738383653"
+    },
+    {
+      "bytes": 5234,
+      "git_blob_sha1": "01dcef4668b4c72e6bcdf65b9ed9552cc9596330",
+      "path": "experiments/chaos-horizon/council/A1-claim-strength.md",
+      "sha256": "f628ed263ba73eef5514a980340bf6eb03860c99687a4dfa7f3101df59ae49fe"
+    },
+    {
+      "bytes": 4171,
+      "git_blob_sha1": "c8c8dfb372b82328418d7ac9edb308183210cb27",
+      "path": "experiments/chaos-horizon/council/A2-data-flow.md",
+      "sha256": "aa1c2669063b9422bd793105e5367e123aeed60cfa4eac33bda81f7a730da9ab"
+    },
+    {
+      "bytes": 5636,
+      "git_blob_sha1": "8b7f874692506c2ba7204ec5e4dd895306c1146a",
+      "path": "experiments/chaos-horizon/council/A3-cross-file.md",
+      "sha256": "6cac826f6618e175c82f98e2649c5a2be54c48bd2a3823479c731dab3abba8cc"
+    },
+    {
+      "bytes": 6048,
+      "git_blob_sha1": "460c126dd86d09b0a56b760585dbd13e55c7acd9",
+      "path": "experiments/chaos-horizon/council/A4-math-break.md",
+      "sha256": "34338ebcf497038821df81038c78fa8b0a8d892d76c196cf97fa7cabba4e60b8"
+    },
+    {
+      "bytes": 6348,
+      "git_blob_sha1": "042b454dc6f06154898ee4969d3ea6023935d91a",
+      "path": "experiments/chaos-horizon/council/A5-roles.md",
+      "sha256": "d94601d61a40cbbccf336e0ad6909f5f2ec11f2a5cb3434541ebf8b0e6bdfdaa"
+    },
+    {
+      "bytes": 5160,
+      "git_blob_sha1": "f3193f17a92d7f256f23c9065374d8c47b72d6d9",
+      "path": "experiments/chaos-horizon/council/B1-owner-words.md",
+      "sha256": "d9d6fcba48d95e45a1661a1b502fc8695c79f784c8e75357f494fb68b03e359c"
+    },
+    {
+      "bytes": 6717,
+      "git_blob_sha1": "33557baef9de74403ef8a6e2fc72f8ffeb466387",
+      "path": "experiments/chaos-horizon/council/B2-skill.md",
+      "sha256": "93175fe6ea26a60482e9158e065c88217f5623b5ab663732f9cfaff172e6b33e"
+    },
+    {
+      "bytes": 6469,
+      "git_blob_sha1": "5854bbe177850ff380cc0891fc502a732df4da83",
+      "path": "experiments/chaos-horizon/council/B3-implementer.md",
+      "sha256": "750c0ca5fbbe7d3806d50bf6afc08df15e90371ce6eff0fbf1c43335ced7399e"
+    },
+    {
+      "bytes": 5403,
+      "git_blob_sha1": "dca2497160a45169d87d67bdef586cf93192d24e",
+      "path": "experiments/chaos-horizon/council/B4-break-v2.md",
+      "sha256": "e71c4dadf504d8f60897ab8c85bbd0fa50eff9b6c8511f524d3dd77d86a1e95b"
+    },
+    {
+      "bytes": 6321,
+      "git_blob_sha1": "282719ff8d4620740578bc29d7682187a33af60e",
+      "path": "experiments/chaos-horizon/council/CA1-claims.md",
+      "sha256": "d7517bb60fa6aa12a0597dbe8fdaa2a58214aee258dd97eb0261aeeda0a5feb2"
+    },
+    {
+      "bytes": 2119,
+      "git_blob_sha1": "e45b34c304d15ff7f9008ddbed7e5ff82cb48ccb",
+      "path": "experiments/chaos-horizon/council/CA2-dataflow.md",
+      "sha256": "7b3d0b626ca35156d937d3fd5de038d4b85125b58f1dc5f254af0d05cd565401"
+    },
+    {
+      "bytes": 6952,
+      "git_blob_sha1": "3e960f4009c6344abef76500c8c130c350260d6a",
+      "path": "experiments/chaos-horizon/council/CA3-consistency.md",
+      "sha256": "35291ea3884fb45340ec1563df95a58f6b2feb6511b7dc565793a1280f4bc264"
+    },
+    {
+      "bytes": 7129,
+      "git_blob_sha1": "dbe3d9840ef47c5b46f242c8820e221e03c96156",
+      "path": "experiments/chaos-horizon/council/CA4-process.md",
+      "sha256": "7602d597966e9a262039915ebb46c195591a0cdff31e32c0c6bd8f4ef07c753c"
+    },
+    {
+      "bytes": 5903,
+      "git_blob_sha1": "ebd6c0663fd0e3e9ba70e41b6a6c7060c3af250b",
+      "path": "experiments/chaos-horizon/council/CA5-break.md",
+      "sha256": "4a6394770efbf4b74b3cf96089934763471394659231481b07e6f71c26b5a048"
+    },
+    {
+      "bytes": 6685,
+      "git_blob_sha1": "f2e03e5373448fa8cc69ebff0a4960b0e3b1f875",
+      "path": "experiments/chaos-horizon/council/CB1-goalposts.md",
+      "sha256": "95d95301243e21bee048d21211ad96f11cdfceced3f60ed29f6c2c3427d29bc4"
+    },
+    {
+      "bytes": 2467,
+      "git_blob_sha1": "946a5044a68b6e3b4f9e209442764886c08e36c3",
+      "path": "experiments/chaos-horizon/council/CB2-skill-code.md",
+      "sha256": "0723a643dc8b84886c4200ddb5790d4b1109b6845e186ffb5079f295bbbf3355"
+    },
+    {
+      "bytes": 8352,
+      "git_blob_sha1": "5082b644e5e6eb9efb608647581c9d06df48370f",
+      "path": "experiments/chaos-horizon/council/CB3-operator.md",
+      "sha256": "25a778a82ed99f983cf322d80535da7a636e8e4f710e0c62e68aa3196242c1ec"
+    },
+    {
+      "bytes": 6296,
+      "git_blob_sha1": "cb29f846c3e13f3bfee3401a26e622808e03b6a2",
+      "path": "experiments/chaos-horizon/council/CB4-runtime.md",
+      "sha256": "4a9011ad20f456e430bd7a91cde3a140e93a346c6cd85689d32ec7b7dee63ccf"
+    },
+    {
+      "bytes": 6023,
+      "git_blob_sha1": "75efe2057c7898db5a951dc8b887a3a1d3cdb30d",
+      "path": "experiments/chaos-horizon/council/CC1-claims.md",
+      "sha256": "98d45cdd074715d01386548592250ca5fef6976b3289e9653880139796ca8eca"
+    },
+    {
+      "bytes": 5926,
+      "git_blob_sha1": "79ad58191351b823b883b9c29e0df2528e4b8c25",
+      "path": "experiments/chaos-horizon/council/CD1-goalposts.md",
+      "sha256": "5c5a854743de991bac9c24b6480cd4b5e29e0a9bda26e9fca7eac7e2294efbed"
+    },
+    {
+      "bytes": 6127,
+      "git_blob_sha1": "96dd4b691a2f7dff3422c0656fdfcf7bd03ba697",
+      "path": "experiments/chaos-horizon/council/CD2-skill.md",
+      "sha256": "733dcee4c26f5bf4e710cf33b70083be31cf0267d74e451dedce708bf3192210"
+    },
+    {
+      "bytes": 6309,
+      "git_blob_sha1": "dcf2b8a5d88f91e346821a12bda43e648c29857d",
+      "path": "experiments/chaos-horizon/council/CH1-owner-words.md",
+      "sha256": "09e0b09387e9fb259f0fb1a0558748827af8791754e47ba7bc3d9cfbd6b15731"
+    },
+    {
+      "bytes": 8488,
+      "git_blob_sha1": "9346eb24e539cc1413d5bd42abf1a96760d1859b",
+      "path": "experiments/chaos-horizon/council/CH2-skill.md",
+      "sha256": "9571e73957735d6fb9f60c569c053d494d1a87e402a4e1be2ac58c84995a6206"
+    },
+    {
+      "bytes": 7862,
+      "git_blob_sha1": "0c590eb19cf113e2c9ee726d6b4777170b249582",
+      "path": "experiments/chaos-horizon/council/CH3-operator.md",
+      "sha256": "38c6cc8575290f137a4b7c607df8a115c1869f12ed4ff8086b4a485334062111"
+    },
+    {
+      "bytes": 7850,
+      "git_blob_sha1": "531e8be0a96cdd24e521f3f1be39fa14a3ef768b",
+      "path": "experiments/chaos-horizon/council/CH4-live.md",
+      "sha256": "520b44ae834eb76aa0ff82b039e7673fe8715611ab30f4c6c58d7b3b3b219a99"
+    },
+    {
+      "bytes": 6203,
+      "git_blob_sha1": "e96321243398bef3135aaa56ad24ea9df1994b39",
+      "path": "experiments/chaos-horizon/council/CI1-claims.md",
+      "sha256": "81d93f1df3c78cadf03f7803d85786af91c2162d698934a014dd21a53af2156d"
+    },
+    {
+      "bytes": 9655,
+      "git_blob_sha1": "22c7b741cb78c91e8958558e63ab573f7c8c69a8",
+      "path": "experiments/chaos-horizon/council/CI2-dataflow.md",
+      "sha256": "f7c67f107ec511503bed6931f777b26de93a69d925dc782e8b41d3dafc23b0cd"
+    },
+    {
+      "bytes": 7996,
+      "git_blob_sha1": "7efa6da0acb80ef71754e679ede4acad57816ed2",
+      "path": "experiments/chaos-horizon/council/CI3-consistency.md",
+      "sha256": "23752db1d34731490977b7298eb4be61d7bfd9436f9f30dc6942584f196fc68f"
+    },
+    {
+      "bytes": 7465,
+      "git_blob_sha1": "cf828be503f11201c3557b405e2a56c329bc24d1",
+      "path": "experiments/chaos-horizon/council/CI4-process.md",
+      "sha256": "3cd132f286c39b7d17868b56866fe55cc635ecc897d098a9be179ead4c1b7f79"
+    },
+    {
+      "bytes": 6363,
+      "git_blob_sha1": "853b62cbfe4b34540980379224c29997287c7339",
+      "path": "experiments/chaos-horizon/council/CI5-live.md",
+      "sha256": "c8620a991bf8d37f313d2cbc4cc6a5175c2b69e80f88621764e13c37b769d0b1"
+    },
+    {
+      "bytes": 7243,
+      "git_blob_sha1": "734f100534a72b711df55c85b09d9304c3a06c94",
+      "path": "experiments/chaos-horizon/council/CI6-diff.md",
+      "sha256": "36f4105ca05033a6e10ed9ef9ed4ad2ae3db555b9e22d3674e7ad24c1558d254"
+    },
+    {
+      "bytes": 6301,
+      "git_blob_sha1": "163f3b9e32414e903f318d47c30997c0917b9877",
+      "path": "experiments/chaos-horizon/council/CJ1-owner-words.md",
+      "sha256": "e534ea6e9095ecb30542d8f9c470b0e75893a95c1adbf993d7bbd2f0efca8f03"
+    },
+    {
+      "bytes": 6331,
+      "git_blob_sha1": "9d21c9bd021196ea91cfef5fa98132ec8a38ee81",
+      "path": "experiments/chaos-horizon/council/CJ2-skill.md",
+      "sha256": "2a64d894fb813180b259be71bcc5ba0160274edc165f7bdd68d56b9e4230510b"
+    },
+    {
+      "bytes": 7002,
+      "git_blob_sha1": "1c26ce1a917302647a16b3adb81e582cf58d0102",
+      "path": "experiments/chaos-horizon/council/CJ3-operator.md",
+      "sha256": "908c7393071e347353a6d35f169c43d7c7355a104a4efc109ff458f0800c9446"
+    },
+    {
+      "bytes": 63097,
+      "git_blob_sha1": "c5b39062a3d43d2a891e3ccb539938a84fb5c0d1",
+      "path": "experiments/chaos-horizon/council/CJ4-attack_summary.jsonl",
+      "sha256": "1b5b76b611f3788cf42b6ca5f0210a2fe62dcaa5f6686205f40bb1cae1f1c1d8"
+    },
+    {
+      "bytes": 9766,
+      "git_blob_sha1": "27fc3c3de74ebf9bfa6e2b2665d1b6d9ec69dfdb",
+      "path": "experiments/chaos-horizon/council/CJ4-live.md",
+      "sha256": "37ccce3793683a12904f6a62c44f06545a52838474153a11774c5c35291522b7"
+    },
+    {
+      "bytes": 6450,
+      "git_blob_sha1": "3dc2fe98d8153e06ca4e88720b68772d19574170",
+      "path": "experiments/chaos-horizon/council/CJ5-diff.md",
+      "sha256": "74a09bc8efe4e8914a465c596025579877486b297541aab4280d6d2e0f985ba0"
+    },
+    {
+      "bytes": 9033,
+      "git_blob_sha1": "c3c95ee133342cb7f9023e09f0cf3fdd71c39e82",
+      "path": "experiments/chaos-horizon/council/CK1-claims.md",
+      "sha256": "6ac9dd67745429767b5a40dbcadbd8109ed2e028caa126f15c93bd1829e22fa8"
+    },
+    {
+      "bytes": 7452,
+      "git_blob_sha1": "b0396572ffab83105ec8ce1c567f31401b6c1aa3",
+      "path": "experiments/chaos-horizon/council/CK2-dataflow.md",
+      "sha256": "13fc1422dba8a5ed9ac958932425a0e83379313e2e73811bef96195f10a99a16"
+    },
+    {
+      "bytes": 9446,
+      "git_blob_sha1": "26dbd3fd5ab82b60276d936b8fe962ae226fa1ab",
+      "path": "experiments/chaos-horizon/council/CK3-consistency.md",
+      "sha256": "0638d6d30c32b0aebf0cb0b652b8725745a7ddf65ee38633dafaaf5f7c19d268"
+    },
+    {
+      "bytes": 8246,
+      "git_blob_sha1": "7b973f07ac48ad47208fb95eae76a3abb192ceb4",
+      "path": "experiments/chaos-horizon/council/CK4-process.md",
+      "sha256": "7e6c3b05ada25bdf69c931e0a93da3194f2b45c1b68aa3bea342cf7d1beeef63"
+    },
+    {
+      "bytes": 6141,
+      "git_blob_sha1": "3d48cdf568ff6f7e7b9454bea881b256a9a983b3",
+      "path": "experiments/chaos-horizon/council/CK5-live.md",
+      "sha256": "8d124a9033f443bd3f3b94771f172d5d0d0ab2ebfeb725544a5d03b1743a7ff4"
+    },
+    {
+      "bytes": 6506,
+      "git_blob_sha1": "a2e135aa167030cbd2ca27a3637c3ce73ad8b7dc",
+      "path": "experiments/chaos-horizon/council/CK6-diff.md",
+      "sha256": "5bf8b7315194cf5d2e7e9ed3567ccc80539d2d9aa3e4aa6c463fbf542726a8c2"
+    },
+    {
+      "bytes": 7696,
+      "git_blob_sha1": "17d79d41756ee905e64c9925905899d9c60e139b",
+      "path": "experiments/chaos-horizon/council/CL2-skill.md",
+      "sha256": "d9178507a66f0310cb20d1219424d4b67168fe5c2e16ea3e66cbae4334a6f307"
+    },
+    {
+      "bytes": 7613,
+      "git_blob_sha1": "dbab18c7e1b4621831dc63e127c9fa11690bb42b",
+      "path": "experiments/chaos-horizon/council/CL3-operator.md",
+      "sha256": "9491c042a79558af355d550d60876191f97ae807ea9b502e0f4bec5a131c4e25"
+    },
+    {
+      "bytes": 6008,
+      "git_blob_sha1": "eaf185d9a12fe85c412b59b0edd1ea97daea052a",
+      "path": "experiments/chaos-horizon/council/CL4-live.md",
+      "sha256": "8ebd27b0fb3d0fd0b3c4685e50a678c29b413281330219200bdf2be6c134a679"
+    },
+    {
+      "bytes": 7211,
+      "git_blob_sha1": "69d0088d636d915dc4ffa15d89fea2d34dead017",
+      "path": "experiments/chaos-horizon/council/CL5-diff.md",
+      "sha256": "6e3f1c7e9878d85ead1298cd8eaa788637023954a00070485486bad827a06a1a"
+    },
+    {
+      "bytes": 7692,
+      "git_blob_sha1": "add0034dad10e9b54ec2e89caf099575df5df672",
+      "path": "experiments/chaos-horizon/council/T1-engine-seam.md",
+      "sha256": "ef86f2bbf35556417151573d7eacd4d2b5d0dee025a43da16218330574f41de3"
+    },
+    {
+      "bytes": 8864,
+      "git_blob_sha1": "8c3a13b08dc6671b542a46c695ada97012e64fc9",
+      "path": "experiments/chaos-horizon/council/T2-producer-seam.md",
+      "sha256": "0ef0646aed956c214e6a2f341051df013bbb7415a93a026508de367afeca10ec"
+    },
+    {
+      "bytes": 44468,
+      "git_blob_sha1": "1e4783c2fe3c5f12d828b6dc2b74eb16778271c0",
+      "path": "experiments/chaos-horizon/council/disposition.md",
+      "sha256": "4bc06fa5ae577eef2d456d6dfafe0acd88fa278f5c309ac33f5902c809ba7655"
+    },
+    {
+      "bytes": 10815,
+      "git_blob_sha1": "1561b380748f83d9db06d15f6cb999672740b5b3",
+      "path": "experiments/chaos-horizon/council/owner_words_pass8.md",
+      "sha256": "85a08e1cec5c9ec3cdc21c8b3f5ec4ac8f2fc71d27074caa51f8a2179f265c9e"
+    },
+    {
+      "bytes": 51762,
+      "git_blob_sha1": "a59d795abc53e7ed728e88c9c4ee0ac8c35396e7",
+      "path": "experiments/chaos-horizon/council/owner_words_v2.md",
+      "sha256": "fed9c8065a0328699a2981b418d25731caad7116e0f2969f903b20651d71cdec"
+    },
+    {
+      "bytes": 27229,
+      "git_blob_sha1": "f00943f8d91dfb34836e55b516dce92f152f5da5",
+      "path": "experiments/chaos-horizon/council/pass10_diff.txt",
+      "sha256": "3e2ce1ac31d00d404b619430b8c9ae0910bbd2a7f59bee1f47a5b9cfd0fa6b85"
+    },
+    {
+      "bytes": 66126,
+      "git_blob_sha1": "cb2001a4af5ff5730ed4109aacca61ea8e9cac5e",
+      "path": "experiments/chaos-horizon/council/pass10_workflow_result.json",
+      "sha256": "533bb3a4069f9d7a32c03e5b403bc005f72a2b4f8c23ffb2d455faf6faee7b9f"
+    },
+    {
+      "bytes": 35437,
+      "git_blob_sha1": "97036b7ec2db8668b056ce46122ae8da5ee6ded8",
+      "path": "experiments/chaos-horizon/council/pass11_diff.txt",
+      "sha256": "edace12bd80d0e4d0e65be36260ac2189b1ec8482f954e50b7596ab3029bda0a"
+    },
+    {
+      "bytes": 86074,
+      "git_blob_sha1": "9a2abd67009374a8eb0dc093070efb3cb80a5a89",
+      "path": "experiments/chaos-horizon/council/pass11_workflow_result.json",
+      "sha256": "f0434a001136ebd0a2c4ee98e73ad767fc1073fe416ce556b37f21949c22026f"
+    },
+    {
+      "bytes": 35056,
+      "git_blob_sha1": "12995f7baaeffd0f76325badc8c7cb0429b42a77",
+      "path": "experiments/chaos-horizon/council/pass12_diff.txt",
+      "sha256": "eb1f5752a0ba65bf4298629c9c31067dee6f2ae29a25583256a6104455c8fc5e"
+    },
+    {
+      "bytes": 69190,
+      "git_blob_sha1": "4eb915dcde5616157dd3651538ab5327da805497",
+      "path": "experiments/chaos-horizon/council/pass12_workflow_result.json",
+      "sha256": "3f6656cb5f534653dcac287fcf4bb7245546d0db3c377a821a9db1dfbf6dc44e"
+    },
+    {
+      "bytes": 35724,
+      "git_blob_sha1": "8fef1461dba98490ae2d112111ed919de5f8768f",
+      "path": "experiments/chaos-horizon/council/pass9_diff.txt",
+      "sha256": "d3b7bf83f91c37e9f71ed22b7960285b1b5495d49f66cc140a16afc6f86ca18b"
+    },
+    {
+      "bytes": 111552,
+      "git_blob_sha1": "85a532cb71ccf0c5e393a7eaabc923722e71f833",
+      "path": "experiments/chaos-horizon/council/pass9_workflow_result.json",
+      "sha256": "0e84f1e3a3c7ae2b6460cddde4a8f4fed863c6a6454294a1b3ed0eef1b9d7a87"
+    },
+    {
+      "bytes": 4179,
+      "git_blob_sha1": "77a3c412e11ffa723d83db2115dfb0b04c0306ce",
+      "path": "experiments/chaos-horizon/council/reports/A1.md",
+      "sha256": "7a43233ddd782f2b0394462480cfb869aed65595bc49960362ef206e19f63b34"
+    },
+    {
+      "bytes": 4586,
+      "git_blob_sha1": "d0758f6007a98558e471098a49cba56b855c8edc",
+      "path": "experiments/chaos-horizon/council/reports/A2.md",
+      "sha256": "3f897b8837ed03adf96351eb3447f407736f92ed8d4784be5edcf11d7bf0b5dc"
+    },
+    {
+      "bytes": 5127,
+      "git_blob_sha1": "dce5b33ff34e3577c876c8d46f2e591ea0ce4130",
+      "path": "experiments/chaos-horizon/council/reports/A3.md",
+      "sha256": "8b40a467cc9f9e5dd6439f91ee1ac1855583b85aa597501ecb6f604e082d791a"
+    },
+    {
+      "bytes": 6267,
+      "git_blob_sha1": "2ae0fd04e433d3eb30b237b0c16be5c109f002df",
+      "path": "experiments/chaos-horizon/council/reports/A4.md",
+      "sha256": "65aac3a6524e2314be5d513c4940ca83073bb1a77e3e4ecf57b58630103c6f44"
+    },
+    {
+      "bytes": 2616,
+      "git_blob_sha1": "eaf8ed8c0ae4c0635444a3c90e9b5805d64a2dc0",
+      "path": "experiments/chaos-horizon/council/reports/A5.md",
+      "sha256": "53e44f2ef1e281b12e59827889573a49fffe284382a5d8b11a47da9b9525da63"
+    },
+    {
+      "bytes": 4474,
+      "git_blob_sha1": "268d450b46c4f5a56ab1bd0e313f5c2b1ff93645",
+      "path": "experiments/chaos-horizon/council/reports/B1.md",
+      "sha256": "c60f462f40c281ab073079f7a7bbd16d80ad2b028b5379d68d25076df25e038d"
+    },
+    {
+      "bytes": 4895,
+      "git_blob_sha1": "d7238c0891f3bbe9e32f98294c3955b17895a5be",
+      "path": "experiments/chaos-horizon/council/reports/B2.md",
+      "sha256": "afd4012d2a18009a45896592e494c7a9e972b7d97953dd7a32a702cd7ade83d4"
+    },
+    {
+      "bytes": 6828,
+      "git_blob_sha1": "cc1bda96a1e7aed62633862bf11021c0ee0d75bc",
+      "path": "experiments/chaos-horizon/council/reports/B3.md",
+      "sha256": "5baa23e83b3c2947d7f832971493b18c49717d5e4e5c1170cd69c352de3fa978"
+    },
+    {
+      "bytes": 5095,
+      "git_blob_sha1": "57125d50013eb8a1c0dc5bfadfda7b0ffbc9ac61",
+      "path": "experiments/chaos-horizon/council/reports/B4.md",
+      "sha256": "482de1652b43a4b7d961aaf71a396ae746c36489d241b890d63e588c50b482f4"
+    },
+    {
+      "bytes": 6261,
+      "git_blob_sha1": "27c6ebfcdf01ba0a7c5e5d100e3c848525d46d23",
+      "path": "experiments/chaos-horizon/council/reports/CA1.md",
+      "sha256": "976602aea0f3457dc5c06830962367debbff36416f992dfd593c68bb7939f298"
+    },
+    {
+      "bytes": 6125,
+      "git_blob_sha1": "3ced06fe7a724df368d20004680e083b81334334",
+      "path": "experiments/chaos-horizon/council/reports/CA2.md",
+      "sha256": "454cf4c8dc43fefda717fe2dce221887347d06fb39c2fae692f308e806d515d1"
+    },
+    {
+      "bytes": 3758,
+      "git_blob_sha1": "9196e9984560fed8efa1d3f430078e6138b68d36",
+      "path": "experiments/chaos-horizon/council/reports/CA3.md",
+      "sha256": "2d8815c5f3e1078403090d6b4881a9c395b28b9e6cacb628a241452495e2e980"
+    },
+    {
+      "bytes": 5981,
+      "git_blob_sha1": "fef1c943d889f967ba52004d5af114e964d65028",
+      "path": "experiments/chaos-horizon/council/reports/CA4.md",
+      "sha256": "6914a7984bbc9a5ae8228fd51053fa06cf89b1193935ad9de9436f470e7f58bd"
+    },
+    {
+      "bytes": 5790,
+      "git_blob_sha1": "d78789b07d7e46bf2fc13f8c85d94a7d7f1527be",
+      "path": "experiments/chaos-horizon/council/reports/CA5.md",
+      "sha256": "64beadda970818be3bee32900a86d437d529171a03418a1337f8c1f68b38fcd6"
+    },
+    {
+      "bytes": 4886,
+      "git_blob_sha1": "a96f14669e162b10ebfe3f82ee16323602cced1e",
+      "path": "experiments/chaos-horizon/council/reports/CB1.md",
+      "sha256": "d31e7041361ba7d89d4fd4a763665a4d6eb80f8cefc1334c8b4d645c05cc94a2"
+    },
+    {
+      "bytes": 5807,
+      "git_blob_sha1": "b4dc690e4bbd2b5f73155bda3394cef6ffd7d32a",
+      "path": "experiments/chaos-horizon/council/reports/CB2.md",
+      "sha256": "d30a1b9e3a662e4c144c792754c9fe922ff9fbe1978429cdcc493ff562af4470"
+    },
+    {
+      "bytes": 2561,
+      "git_blob_sha1": "998fed66a0f23ab35803bad32f0b9a2c41304e7d",
+      "path": "experiments/chaos-horizon/council/reports/CB3.md",
+      "sha256": "9dde6af2f0526d8f3d9ca9ca5100c8224086c7102200f7e563eb6ecfc5952521"
+    },
+    {
+      "bytes": 2733,
+      "git_blob_sha1": "e0f6e87a321471734c344bd508dde4a94d7d65f7",
+      "path": "experiments/chaos-horizon/council/reports/CB4.md",
+      "sha256": "aebc22b91db3ba9529df078e5f2fcf8b6e9add645ac7b6b57c002c3814af8152"
+    },
+    {
+      "bytes": 6220,
+      "git_blob_sha1": "b8bb01f42e42e345a8724606284d1e7ee3faeabd",
+      "path": "experiments/chaos-horizon/council/reports/CC1.md",
+      "sha256": "67609770cb798b9a4c485372564ea09efed363961140859ce650c9fa6dcf692d"
+    },
+    {
+      "bytes": 5375,
+      "git_blob_sha1": "a6d886abbc62ef02b6e752daacd429c32a2bce8b",
+      "path": "experiments/chaos-horizon/council/reports/CC2.md",
+      "sha256": "35b566e35a76699cf6d4a6384d0e34e89e995fb8fe8c248cd2f7b0b0bc4280d8"
+    },
+    {
+      "bytes": 6740,
+      "git_blob_sha1": "94267c74e9ad2919c18adbb63b78041490b930bb",
+      "path": "experiments/chaos-horizon/council/reports/CC3.md",
+      "sha256": "188213f949576835d45736f760770342be88800c07cbcca2774a8c17ad8ba34b"
+    },
+    {
+      "bytes": 6073,
+      "git_blob_sha1": "c94f7810a770ce635c90cd3493c961b518eb0a53",
+      "path": "experiments/chaos-horizon/council/reports/CC4.md",
+      "sha256": "3bda46013085d2b5e5dba4dccfe29227f3381aa340638fa0de226aad06fa9791"
+    },
+    {
+      "bytes": 5045,
+      "git_blob_sha1": "fbe68af2ac46d1dcb2b3fee6e010a3a4a7bba23b",
+      "path": "experiments/chaos-horizon/council/reports/CC5.md",
+      "sha256": "eefacb8dfe37ac4e540b6e0ee642171283dae71423e30d3f5017e98a72e91e46"
+    },
+    {
+      "bytes": 6238,
+      "git_blob_sha1": "2cd9d47fea7f7e1b5c53796cfe51bf381460380e",
+      "path": "experiments/chaos-horizon/council/reports/CD1.md",
+      "sha256": "66e2c1f21a9f40919de2d014d4890dbd40557f9fe2d765bb3e5db34b89ed39ec"
+    },
+    {
+      "bytes": 3157,
+      "git_blob_sha1": "c75c0c40b42f2c1e142f509d4fc07abe3bda1343",
+      "path": "experiments/chaos-horizon/council/reports/CD2.md",
+      "sha256": "18fead01bed071bd0491a9b5c1fdbcd2e71bfcc5af7c7ca57eafa5c4bdb877d9"
+    },
+    {
+      "bytes": 6678,
+      "git_blob_sha1": "a38a2baa4ae1d7e638eb0b5910f3ecf64e76cac6",
+      "path": "experiments/chaos-horizon/council/reports/CD3.md",
+      "sha256": "e2bc7cf68c4f2cf5a725ddb80b06a2c3bad237d8ce8fefba7aaadd6e6cfa4aee"
+    },
+    {
+      "bytes": 5956,
+      "git_blob_sha1": "855c0f0ef52f9c216c59ee31494a1780ef4d42f0",
+      "path": "experiments/chaos-horizon/council/reports/CD4.md",
+      "sha256": "0abde208b75eb8a8cb64b60cce35f0a8e49ec8bafe4187cb0639e981e1f4d882"
+    },
+    {
+      "bytes": 7973,
+      "git_blob_sha1": "4c0015424689d12f4c5d2698e8c04c01b9f3552b",
+      "path": "experiments/chaos-horizon/council/reports/CE1.md",
+      "sha256": "02cb336104792fe3c971a794a5f3c1d0fcad2073cc21b51e17e606e8d720446a"
+    },
+    {
+      "bytes": 5253,
+      "git_blob_sha1": "692110050e32294aaf3191e7c38b6401d7933613",
+      "path": "experiments/chaos-horizon/council/reports/CE2.md",
+      "sha256": "44c8c56a1d29d93bafd923bf0fcd8f5519eecc5570e44ddc7b8c308db170c039"
+    },
+    {
+      "bytes": 6971,
+      "git_blob_sha1": "99743055b0b0a3c1fdd06489808fcc7a193a7314",
+      "path": "experiments/chaos-horizon/council/reports/CE3.md",
+      "sha256": "bad3487b77cc0dcaf093e3d0c4217df1929cc5f02a416ed3ab49a5687bab9662"
+    },
+    {
+      "bytes": 5363,
+      "git_blob_sha1": "1d7c04a06e382c48a46ecf183fb91a4baebf53c8",
+      "path": "experiments/chaos-horizon/council/reports/CE4.md",
+      "sha256": "dafb5fb78d778f163b2c6443458e960b2576e30abab5917515211a02a3d9ab42"
+    },
+    {
+      "bytes": 4938,
+      "git_blob_sha1": "a163fdfc676f87bdee0b19873e95c4f33381f701",
+      "path": "experiments/chaos-horizon/council/reports/CE5.md",
+      "sha256": "28758f5eec6e2d0ebc5da42ec7805974ea78fb556b5bac00e123997ad07eb82e"
+    },
+    {
+      "bytes": 4312,
+      "git_blob_sha1": "b79abb6ddaaf7cfe9f6506076016c9a04792a3dd",
+      "path": "experiments/chaos-horizon/council/reports/CF1.md",
+      "sha256": "a2f9a7c525e286e463ef2a5a303801a98ff822955e81b54798d6855f4976df46"
+    },
+    {
+      "bytes": 6427,
+      "git_blob_sha1": "78c0c48ad9ee40e382986592662189ca5dabad66",
+      "path": "experiments/chaos-horizon/council/reports/CF2.md",
+      "sha256": "fd2f7ed6c28ae41527a57f801ad7d75055e2b0b73ce2aa19a8149d11ef53fe30"
+    },
+    {
+      "bytes": 5300,
+      "git_blob_sha1": "47c799ea048286f8e7685e3ccadec36af4a3ccc8",
+      "path": "experiments/chaos-horizon/council/reports/CF3.md",
+      "sha256": "3c6c9722450236bfb5eb844b8cf20347c8a0808bf311ececbaf42633704a8d0d"
+    },
+    {
+      "bytes": 5292,
+      "git_blob_sha1": "0cdb160efcec7a544c489f52e236f318a59a9987",
+      "path": "experiments/chaos-horizon/council/reports/CF4.md",
+      "sha256": "e70c20774162a0e2f8a6a630f9824748ad3c89e759895a6ad21efa4ed863375d"
+    },
+    {
+      "bytes": 6696,
+      "git_blob_sha1": "39f873b8325c81d3c461b38ea054f06a26f00c6e",
+      "path": "experiments/chaos-horizon/council/reports/CG1.md",
+      "sha256": "9ae6543daec8d0ca98a84c8d25ac61ba3bbd037f6f239a028855619b15900cfb"
+    },
+    {
+      "bytes": 4045,
+      "git_blob_sha1": "f68b9ad4cebe20be201bdad1169491c47edf2095",
+      "path": "experiments/chaos-horizon/council/reports/CG2.md",
+      "sha256": "1df8902654960a8e9551627c9348c8a8971f11ac8cea3dbf5abf6dfbb1084b9f"
+    },
+    {
+      "bytes": 5623,
+      "git_blob_sha1": "73fa1ac1fd6f062d6f7b265ed016bdd468f0ddb9",
+      "path": "experiments/chaos-horizon/council/reports/CG3.md",
+      "sha256": "e89dee543a4757455e6737c1b0060624e01f788e05199ca134539669af0f6fca"
+    },
+    {
+      "bytes": 5911,
+      "git_blob_sha1": "ac44006d3cac6497a6ce3b6350483d0cc6d00502",
+      "path": "experiments/chaos-horizon/council/reports/CG4.md",
+      "sha256": "4e40398f3e3c2c9559f70a756d8922e09ef69cef9021ddca6fec23df214276fb"
+    },
+    {
+      "bytes": 4516,
+      "git_blob_sha1": "33a247090eb65c1683cbfe59a2d7efeaef28a90f",
+      "path": "experiments/chaos-horizon/council/reports/CG5.md",
+      "sha256": "b400a52cb18b0a0888d7f7542a23fb05bf7fe00f1e84942c753f6a73c0018697"
+    },
+    {
+      "bytes": 5445,
+      "git_blob_sha1": "13a77cc82a75caf68487cd18716827f4dbdb941b",
+      "path": "experiments/chaos-horizon/council/reports/CH1.md",
+      "sha256": "dfb34b2c34e43280fe1fcb4f5cec4500ef9b25250376c74f848ee6844a6d5359"
+    },
+    {
+      "bytes": 5743,
+      "git_blob_sha1": "77af2d9a47aee5d28583992bc7dfcbb2d651bf0f",
+      "path": "experiments/chaos-horizon/council/reports/CH2.md",
+      "sha256": "dcaefa6250ee6f5432e158236fd95cc3b849a412db667bef4dafb6f5409b15ea"
+    },
+    {
+      "bytes": 4844,
+      "git_blob_sha1": "ac7472a83b962850228aa5ae72e6c453f1b4db4d",
+      "path": "experiments/chaos-horizon/council/reports/CH3.md",
+      "sha256": "ee7ebb2c40a14c0c7df153a4e2732f8405ba0eec3bcab1e6c906ed05e576490c"
+    },
+    {
+      "bytes": 7850,
+      "git_blob_sha1": "531e8be0a96cdd24e521f3f1be39fa14a3ef768b",
+      "path": "experiments/chaos-horizon/council/reports/CH4.md",
+      "sha256": "520b44ae834eb76aa0ff82b039e7673fe8715611ab30f4c6c58d7b3b3b219a99"
+    },
+    {
+      "bytes": 6203,
+      "git_blob_sha1": "e96321243398bef3135aaa56ad24ea9df1994b39",
+      "path": "experiments/chaos-horizon/council/reports/CI1.md",
+      "sha256": "81d93f1df3c78cadf03f7803d85786af91c2162d698934a014dd21a53af2156d"
+    },
+    {
+      "bytes": 9655,
+      "git_blob_sha1": "22c7b741cb78c91e8958558e63ab573f7c8c69a8",
+      "path": "experiments/chaos-horizon/council/reports/CI2.md",
+      "sha256": "f7c67f107ec511503bed6931f777b26de93a69d925dc782e8b41d3dafc23b0cd"
+    },
+    {
+      "bytes": 7996,
+      "git_blob_sha1": "7efa6da0acb80ef71754e679ede4acad57816ed2",
+      "path": "experiments/chaos-horizon/council/reports/CI3.md",
+      "sha256": "23752db1d34731490977b7298eb4be61d7bfd9436f9f30dc6942584f196fc68f"
+    },
+    {
+      "bytes": 7465,
+      "git_blob_sha1": "cf828be503f11201c3557b405e2a56c329bc24d1",
+      "path": "experiments/chaos-horizon/council/reports/CI4.md",
+      "sha256": "3cd132f286c39b7d17868b56866fe55cc635ecc897d098a9be179ead4c1b7f79"
+    },
+    {
+      "bytes": 6363,
+      "git_blob_sha1": "853b62cbfe4b34540980379224c29997287c7339",
+      "path": "experiments/chaos-horizon/council/reports/CI5.md",
+      "sha256": "c8620a991bf8d37f313d2cbc4cc6a5175c2b69e80f88621764e13c37b769d0b1"
+    },
+    {
+      "bytes": 7243,
+      "git_blob_sha1": "734f100534a72b711df55c85b09d9304c3a06c94",
+      "path": "experiments/chaos-horizon/council/reports/CI6.md",
+      "sha256": "36f4105ca05033a6e10ed9ef9ed4ad2ae3db555b9e22d3674e7ad24c1558d254"
+    },
+    {
+      "bytes": 2515,
+      "git_blob_sha1": "5dfa4fcdc97c74a1c69a318c7bc3658d99eb104c",
+      "path": "experiments/chaos-horizon/council/reports/CJ1-refute-pass10.md",
+      "sha256": "f1b453f629d7164451ba5ea21e0d02dfae2232aec771e8599eda49732fba91e4"
+    },
+    {
+      "bytes": 6301,
+      "git_blob_sha1": "163f3b9e32414e903f318d47c30997c0917b9877",
+      "path": "experiments/chaos-horizon/council/reports/CJ1.md",
+      "sha256": "e534ea6e9095ecb30542d8f9c470b0e75893a95c1adbf993d7bbd2f0efca8f03"
+    },
+    {
+      "bytes": 6331,
+      "git_blob_sha1": "9d21c9bd021196ea91cfef5fa98132ec8a38ee81",
+      "path": "experiments/chaos-horizon/council/reports/CJ2.md",
+      "sha256": "2a64d894fb813180b259be71bcc5ba0160274edc165f7bdd68d56b9e4230510b"
+    },
+    {
+      "bytes": 7002,
+      "git_blob_sha1": "1c26ce1a917302647a16b3adb81e582cf58d0102",
+      "path": "experiments/chaos-horizon/council/reports/CJ3.md",
+      "sha256": "908c7393071e347353a6d35f169c43d7c7355a104a4efc109ff458f0800c9446"
+    },
+    {
+      "bytes": 9766,
+      "git_blob_sha1": "27fc3c3de74ebf9bfa6e2b2665d1b6d9ec69dfdb",
+      "path": "experiments/chaos-horizon/council/reports/CJ4.md",
+      "sha256": "37ccce3793683a12904f6a62c44f06545a52838474153a11774c5c35291522b7"
+    },
+    {
+      "bytes": 6450,
+      "git_blob_sha1": "3dc2fe98d8153e06ca4e88720b68772d19574170",
+      "path": "experiments/chaos-horizon/council/reports/CJ5.md",
+      "sha256": "74a09bc8efe4e8914a465c596025579877486b297541aab4280d6d2e0f985ba0"
+    },
+    {
+      "bytes": 9033,
+      "git_blob_sha1": "c3c95ee133342cb7f9023e09f0cf3fdd71c39e82",
+      "path": "experiments/chaos-horizon/council/reports/CK1.md",
+      "sha256": "6ac9dd67745429767b5a40dbcadbd8109ed2e028caa126f15c93bd1829e22fa8"
+    },
+    {
+      "bytes": 7452,
+      "git_blob_sha1": "b0396572ffab83105ec8ce1c567f31401b6c1aa3",
+      "path": "experiments/chaos-horizon/council/reports/CK2.md",
+      "sha256": "13fc1422dba8a5ed9ac958932425a0e83379313e2e73811bef96195f10a99a16"
+    },
+    {
+      "bytes": 9446,
+      "git_blob_sha1": "26dbd3fd5ab82b60276d936b8fe962ae226fa1ab",
+      "path": "experiments/chaos-horizon/council/reports/CK3.md",
+      "sha256": "0638d6d30c32b0aebf0cb0b652b8725745a7ddf65ee38633dafaaf5f7c19d268"
+    },
+    {
+      "bytes": 8246,
+      "git_blob_sha1": "7b973f07ac48ad47208fb95eae76a3abb192ceb4",
+      "path": "experiments/chaos-horizon/council/reports/CK4.md",
+      "sha256": "7e6c3b05ada25bdf69c931e0a93da3194f2b45c1b68aa3bea342cf7d1beeef63"
+    },
+    {
+      "bytes": 6141,
+      "git_blob_sha1": "3d48cdf568ff6f7e7b9454bea881b256a9a983b3",
+      "path": "experiments/chaos-horizon/council/reports/CK5.md",
+      "sha256": "8d124a9033f443bd3f3b94771f172d5d0d0ab2ebfeb725544a5d03b1743a7ff4"
+    },
+    {
+      "bytes": 6506,
+      "git_blob_sha1": "a2e135aa167030cbd2ca27a3637c3ce73ad8b7dc",
+      "path": "experiments/chaos-horizon/council/reports/CK6.md",
+      "sha256": "5bf8b7315194cf5d2e7e9ed3567ccc80539d2d9aa3e4aa6c463fbf542726a8c2"
+    },
+    {
+      "bytes": 7696,
+      "git_blob_sha1": "17d79d41756ee905e64c9925905899d9c60e139b",
+      "path": "experiments/chaos-horizon/council/reports/CL2.md",
+      "sha256": "d9178507a66f0310cb20d1219424d4b67168fe5c2e16ea3e66cbae4334a6f307"
+    },
+    {
+      "bytes": 7613,
+      "git_blob_sha1": "dbab18c7e1b4621831dc63e127c9fa11690bb42b",
+      "path": "experiments/chaos-horizon/council/reports/CL3.md",
+      "sha256": "9491c042a79558af355d550d60876191f97ae807ea9b502e0f4bec5a131c4e25"
+    },
+    {
+      "bytes": 6008,
+      "git_blob_sha1": "eaf185d9a12fe85c412b59b0edd1ea97daea052a",
+      "path": "experiments/chaos-horizon/council/reports/CL4.md",
+      "sha256": "8ebd27b0fb3d0fd0b3c4685e50a678c29b413281330219200bdf2be6c134a679"
+    },
+    {
+      "bytes": 7211,
+      "git_blob_sha1": "69d0088d636d915dc4ffa15d89fea2d34dead017",
+      "path": "experiments/chaos-horizon/council/reports/CL5.md",
+      "sha256": "6e3f1c7e9878d85ead1298cd8eaa788637023954a00070485486bad827a06a1a"
+    },
+    {
+      "bytes": 4082,
+      "git_blob_sha1": "27425adf220af0e5593bbc23c38787a218d733e4",
+      "path": "experiments/chaos-horizon/council/reports/pass11_CK4-refute.md",
+      "sha256": "0235c1713aa4cd716ff1a9f43a9b4f736e38e474c89c4ccb179ffe20b47f7b2c"
+    },
+    {
+      "bytes": 1537,
+      "git_blob_sha1": "4a3a7b6b247f117d5cbbd3e54e2f84a230c8a005",
+      "path": "experiments/chaos-horizon/council/scratch-A2/probe_flow.py",
+      "sha256": "1d9c62c80beccb92f8df2a35c243fdd06bd0f6c5612b18f6af680086dd824c15"
+    },
+    {
+      "bytes": 1600,
+      "git_blob_sha1": "22752539c29d03a5b38148063913c36365c924f6",
+      "path": "experiments/chaos-horizon/council/scratch-A2/probe_memorizer.py",
+      "sha256": "388246b3a43317a341a2214ef4facc837ea07d1a127de697c25c21dd2fd15f9a"
+    },
+    {
+      "bytes": 3100,
+      "git_blob_sha1": "609040783c28e0bf25f76669fe67d0fae051d938",
+      "path": "experiments/chaos-horizon/council/scratch-A4/ceiling_exact.py",
+      "sha256": "3608f9daa8fe5fb42d8a7db307c8079e7f4c454e591f34df349ab9d7af56d335"
+    },
+    {
+      "bytes": 2152,
+      "git_blob_sha1": "80f81feadc0e7f46ae6aea5a3ad51cdde7e43fb1",
+      "path": "experiments/chaos-horizon/council/scratch-A4/check_bits.py",
+      "sha256": "e940af7414bb94e31e0849139847b83a0a787a2a5edf598f7ac44c53a890dcd8"
+    },
+    {
+      "bytes": 2194,
+      "git_blob_sha1": "12e59daf8ced2b12a02801438a74f1342bf6cf1c",
+      "path": "experiments/chaos-horizon/council/scratch-A4/lookup_cliff.py",
+      "sha256": "c9d4870ddcce681681a4beff9161b0fdd1e95163f9994a866e02cb3c0309cbdb"
+    },
+    {
+      "bytes": 433,
+      "git_blob_sha1": "c05caf30f2c75753b53581edb5df6585e3e77e21",
+      "path": "experiments/chaos-horizon/council/scratch-A4/mc_recheck.py",
+      "sha256": "064ffdcc57a0a5c5f557b786277e14a0d3f610543d8819fc047df8ee352e1ff1"
+    },
+    {
+      "bytes": 1945,
+      "git_blob_sha1": "a014cbc3ad496591a7277da9f06478beb2eb32f6",
+      "path": "experiments/chaos-horizon/council/scratch-A4/stats_check.py",
+      "sha256": "50d5cd6957e47b9e278cad29462c1b9976de97953a0366a04a62fe6df4a4fa0f"
+    },
+    {
+      "bytes": 2248,
+      "git_blob_sha1": "c42350d62379ea4a0abdaadf4dc0a171c1aba0e2",
+      "path": "experiments/chaos-horizon/council/scratch-B4/b4lib.py",
+      "sha256": "dc022ebc190a5291ede4b9a70e419863e4cad8728cc294c7f9fc8a53afd9a2cd"
+    },
+    {
+      "bytes": 1464,
+      "git_blob_sha1": "a5ecec1675c63830b47f4916aa1a7a4222fc20d4",
+      "path": "experiments/chaos-horizon/council/scratch-B4/pop_bayes.json",
+      "sha256": "7e0647e854120eef79acddd56a6ee863772c834a4039faf0ce6761fbf31ec1ce"
+    },
+    {
+      "bytes": 1952,
+      "git_blob_sha1": "19c5fe21c085d4ee4c4f8ba29f08c8d44970570b",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s1_bayes_exact.py",
+      "sha256": "999679b83ae484aebe4801ca479586e629a0b4333491d126f64bb872b5eaebb2"
+    },
+    {
+      "bytes": 4051,
+      "git_blob_sha1": "782c4dbf76cf75b4e0b3e77273dc5398e7bc0c46",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s2_split.py",
+      "sha256": "73e5ce3c8e93e701da39e9c59fa77c48df2123ba5f96d2a8c6837f3e9b7a008a"
+    },
+    {
+      "bytes": 2990,
+      "git_blob_sha1": "ac79bb4eb2484a41f8040ef5cf6918bcb3191bb1",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s3_memoriser.py",
+      "sha256": "641995fbc855df56a15c1533fcac68d4e6551ef398b299d251e3bb37209b0838"
+    },
+    {
+      "bytes": 3011,
+      "git_blob_sha1": "68c6238de2fc281f142e7e8bcfcd053948755213",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s4_stop_rule.py",
+      "sha256": "53b96a2d5de79b63b7f429d1605ef497470c7adcbb390315d2d0261b31b0222a"
+    },
+    {
+      "bytes": 2355,
+      "git_blob_sha1": "ad14837fa2f09f187645d681d5218be7ffba78a7",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s5_baserate.py",
+      "sha256": "bb14c9bf8e67a3d8e3ca004da004e107f1be880dba8423a28be6e99a0264d83c"
+    },
+    {
+      "bytes": 1373,
+      "git_blob_sha1": "054eef90db340f0ea80d7b71a63fa90bdf29950d",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s5b_endcells.py",
+      "sha256": "901f296193cac1c7e1c3dbaa987c24a546e77f8145419bec7e89c4051d8ee0dc"
+    },
+    {
+      "bytes": 1870,
+      "git_blob_sha1": "795cf6f20a94c2746fcd9cda46ab4343b5b1c291",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s6_bits_bound.py",
+      "sha256": "82be11af30733dc874381045e0501916fdc2443cc98a84ad1f5283309cee5341"
+    },
+    {
+      "bytes": 1516,
+      "git_blob_sha1": "fc39b6c76ac6ab7c302bfe2e58ddccee44e730f7",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s6b_precision.py",
+      "sha256": "dab8603fe14800feaf099b0b99fcff9a3a5ad92df4a9bc258f8f0c06e8f9fd3a"
+    },
+    {
+      "bytes": 1457,
+      "git_blob_sha1": "90ce270c6592954faef82c9956ec83b0d4516b0f",
+      "path": "experiments/chaos-horizon/council/scratch-B4/s6c_ties.py",
+      "sha256": "63c518b3a739e8e40b2dffb7bb50d84e8df55ed425f73cb79cc25b04f763088c"
+    },
+    {
+      "bytes": 1253,
+      "git_blob_sha1": "07c013121ff907978b2e8581238d82f0a460d0e6",
+      "path": "experiments/chaos-horizon/council/scratch-CA2/cliff_check.py",
+      "sha256": "099abccd62fac7ec280e0fab04680d5c85cca6d8d018adf403c5cedbad9f4200"
+    },
+    {
+      "bytes": 897,
+      "git_blob_sha1": "5694927658fbeec77af1c9e2374505e8cf6cb751",
+      "path": "experiments/chaos-horizon/council/scratch-CA5/planted_label_bug.py",
+      "sha256": "5ec23198b3481deb6d0fb943b129d6f41805f123471a7108f4020c59bd2f19fb"
+    },
+    {
+      "bytes": 4721,
+      "git_blob_sha1": "279e2f9c4c27e106374936e1e54327d32e89f124",
+      "path": "experiments/chaos-horizon/council/scratch-CA5/planted_leaks.py",
+      "sha256": "f21b743f2e92dec0dd669f1c0c2fb132cc20b9a53c37d2e055933d9dbea1098b"
+    },
+    {
+      "bytes": 3835,
+      "git_blob_sha1": "af8fdeddbec6a659812ef5d58ddbb2cf1868288d",
+      "path": "experiments/chaos-horizon/council/scratch-CA5/stats_probe.py",
+      "sha256": "c4cec7eebe7016a0aa3ec6a36169b713eac0e2a6ef538218b131eccd3fa4e706"
+    },
+    {
+      "bytes": 669,
+      "git_blob_sha1": "635690bc12446db26a7b61712d52cee618d16747",
+      "path": "experiments/chaos-horizon/council/scratch-CA5/val_base_rates.py",
+      "sha256": "0a70b881fcad6f966627a8e95edd06e65803772c06eda3e18332ad65be801e4f"
+    },
+    {
+      "bytes": 2934,
+      "git_blob_sha1": "51c6005b56dc2e49f24882dfb5472dda8cfeabf6",
+      "path": "experiments/chaos-horizon/council/scratch-CB2/probe_cb2.py",
+      "sha256": "091ee73ce19f6f19229c7bf12aee78ddac8da729c568574477fe268ea1e6b041"
+    },
+    {
+      "bytes": 870,
+      "git_blob_sha1": "9b0b8b5019a25e4c1792e23e06c9a39e53575c2b",
+      "path": "experiments/chaos-horizon/council/scratch-CB2/probe_ceiling.py",
+      "sha256": "97f7482cc6078f3fd96504ba962dbd4637060aa7df8a1f4f4aab0efd59a664fb"
+    },
+    {
+      "bytes": 1507,
+      "git_blob_sha1": "ccb13a8936bd63ef01cf799eccb83fad717571f9",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/crash_a.out",
+      "sha256": "8e6df87e3d20efde0c77721f276bd1cc600bd279fac7f4aafe0af9b8ae384b47"
+    },
+    {
+      "bytes": 3130,
+      "git_blob_sha1": "e8ffc439b734bcae67aec0a17b38ee660e1fd425",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/crash_b.out",
+      "sha256": "a74bb36a01c956337b406faba3f8b178fafa93690b5bba1ae62baa6be01ea528"
+    },
+    {
+      "bytes": 9458,
+      "git_blob_sha1": "153e9ad59a716ed93a74cca794b8d932bfa522a2",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/driver.py",
+      "sha256": "78eaefd584a4f2f08685e6268ce9a56d3629803d33c27f57d5b921b36c4bd529"
+    },
+    {
+      "bytes": 3577,
+      "git_blob_sha1": "34cbbc51c2f3619c7d07283aba963dc726ef6a7a",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/full.out",
+      "sha256": "3fc4a498c16234065f943c863c05958ee62867443195a0b992b24a13e54d0761"
+    },
+    {
+      "bytes": 95,
+      "git_blob_sha1": "8b3756d2869cc82205d83b6bbbb89c8970551caa",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/glob.out",
+      "sha256": "465f4d961c753a9e49e40862c1249ecd5225fd5b951cc9ad4fe20a33020f3430"
+    },
+    {
+      "bytes": 158,
+      "git_blob_sha1": "bd33a4ec6041125aa66f9ff7ebf3de9b8dbd3932",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/lock_dead.out",
+      "sha256": "6408dd0364f5a270bd9e287ce33535889e3153636fb0e89aa1b17d8242c2fccb"
+    },
+    {
+      "bytes": 174,
+      "git_blob_sha1": "e554170cd4da707445ab19557c04e762a57f1b25",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/lock_empty.out",
+      "sha256": "995a4e33f6f2b164f9b6abaa334fd9943e3d424740408f6c2764861c137eac06"
+    },
+    {
+      "bytes": 194,
+      "git_blob_sha1": "2f00c3c38f70908da2eb2366d3959156b78d63e0",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/lock_live.out",
+      "sha256": "507c0226b94f89a894f10993f11fcd1fc3240063bb63a08f8600338fdff208ea"
+    },
+    {
+      "bytes": 989,
+      "git_blob_sha1": "912432a75734052d1bfea2b2cf01053467a2653c",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/missing_a.out",
+      "sha256": "908132838ec5333db6286e797ba2be19db390b1ef0f86c824c12ad8b3affeb65"
+    },
+    {
+      "bytes": 691,
+      "git_blob_sha1": "33e2ec5ed287246288ff21e88559e7a5f9d2b685",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/missing_b.out",
+      "sha256": "5f4b1f281d05973f147f5d9a56fb82be46bbea91d7fc095c994f7684e1a16edf"
+    },
+    {
+      "bytes": 985,
+      "git_blob_sha1": "f1afee98e36f80953b799f606061a306a166da85",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/nocsv_a.out",
+      "sha256": "c70e76d6189b12a7dafafac3674bdf9130c35562b8847c5b55f2939ee4080eef"
+    },
+    {
+      "bytes": 3135,
+      "git_blob_sha1": "f08757a67828e32e55f7fe218aa189136157ca5c",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/nocsv_b.out",
+      "sha256": "7baa3f1b96c12367db6ab8a68b85ecfc187926d2a02af34aa3061a12457aa24f"
+    },
+    {
+      "bytes": 985,
+      "git_blob_sha1": "65b626aacb8a1971e51ab0f01f6a504c131898d4",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/pause_a.out",
+      "sha256": "d10c085ded56c0973378c34e2acb9738c3c6271448ee16a6d6b5a1255ff4ffa9"
+    },
+    {
+      "bytes": 3225,
+      "git_blob_sha1": "a3110dee466a865ee8c9afaf73b224afd179fb92",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/pause_b.out",
+      "sha256": "4d81a248855d9f4d50630195afaa04ce41ee2593cc3d6930d9a7356ef7d75dc7"
+    },
+    {
+      "bytes": 264,
+      "git_blob_sha1": "8c2750156c43d14ce4044ae5aa0a8402375b6301",
+      "path": "experiments/chaos-horizon/council/scratch-CB4/rerun.out",
+      "sha256": "cde6bb88181990707480155f6b975ec65cfc565e9d3b2e51691dd0d1d661a324"
+    },
+    {
+      "bytes": 2578,
+      "git_blob_sha1": "c7b54943991d433319d75f574393b5f14d4128cf",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/common.py",
+      "sha256": "ae6eeb7ba638f4551af364ee20f719d274375369e25b39b1e9c95d9b8356ba91"
+    },
+    {
+      "bytes": 1207,
+      "git_blob_sha1": "f2e0c144c7cddaa9e73a4bd000ef7fa11de05fd8",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/res/cliffs_b24_s20261128.json",
+      "sha256": "a82b63fadcf782ebc7ff51bc4de4b68062b206035b629e65dc652df5af2e3dc0"
+    },
+    {
+      "bytes": 394,
+      "git_blob_sha1": "8827bc60ffc3287ba2ed49b16ec52b357e7676d5",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/res/commands.log",
+      "sha256": "f6765aea4b231710e439dbd81c61f6cb8de935d92bd33dd38fafe020626516b3"
+    },
+    {
+      "bytes": 647,
+      "git_blob_sha1": "c3f3e709dac1b87115c10d853fa0f2daac8d4133",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/res/config_b24_s20261128.json",
+      "sha256": "b3b6000df68ae5507671db2075ae6f4092bc31d8ac6179e72b43dd56ca098b3a"
+    },
+    {
+      "bytes": 3796,
+      "git_blob_sha1": "0590f329ded9853afd7fbfcda807f41d3d90a38e",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/res/controls_b24_s20261128.json",
+      "sha256": "edf76c31a20d47759e5e6ceaac09eec5494e602b998b5b3e8485da030859a2e3"
+    },
+    {
+      "bytes": 3087,
+      "git_blob_sha1": "41422899c6020f2bae4721a0eabfe13cb7b53bde",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/res/gates_b24_s20261128.json",
+      "sha256": "ae041dff881ce51ebaa6d0de909d759c28a45c2b808b74bbd41aebde35bb4def"
+    },
+    {
+      "bytes": 858,
+      "git_blob_sha1": "eb6ca5f43eddd5f252146e8373d88daee04806f0",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/res/ladder_state_b24_s20261128.json",
+      "sha256": "fe0009c22fdb797f1de341a360264e36e5726971266f12fe767f8bd37b89a65e"
+    },
+    {
+      "bytes": 477,
+      "git_blob_sha1": "998f009b79903a164524f68cde329c7dd5bfe97f",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/res/run_b24_s20261128.json",
+      "sha256": "046d50b950001cb5872b94cf879a942695e49c347fa2ac6f25ae8950711f532f"
+    },
+    {
+      "bytes": 3227,
+      "git_blob_sha1": "ca1d3acd0de47bbaa87206f7416238820525f097",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/t1_t2.py",
+      "sha256": "ff090966b71319ef599dfc3a64f9c384acc287e28e4d514c1f5bee8e57e89f4e"
+    },
+    {
+      "bytes": 10622,
+      "git_blob_sha1": "c9efb87fe53a6a0cee6c3bf54f89a87019cba82a",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/t3.out",
+      "sha256": "50fa5fe09c79511179355d7a2afaef9d60472ee20f338d227864250d40df0e84"
+    },
+    {
+      "bytes": 2984,
+      "git_blob_sha1": "86a44f94da398e3cd6c7f0eadd4f62381dc67aab",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/t3.py",
+      "sha256": "6f205aeb5636d86d8d171dde9591a64f0c89f204ccc1edfebcaf06502bb53d41"
+    },
+    {
+      "bytes": 5666,
+      "git_blob_sha1": "670b4acb0ed7344c6ff0c5669e01ffd7fee9ae2c",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/t4_t5.out",
+      "sha256": "7315538cd65791827956247adbcdf1db856ba6692e269309d1aded6b213ebca5"
+    },
+    {
+      "bytes": 4885,
+      "git_blob_sha1": "f3eb89a36f987bdf7e4f7385993cb8143c859d92",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/t4_t5.py",
+      "sha256": "d5c2af351a16a74f098af7edee55cd64ac8eba3f911ea06c0ccd24c3c3e83fef"
+    },
+    {
+      "bytes": 4776,
+      "git_blob_sha1": "a4e3d79e4588d18fca2d5691d428fd5487d92c22",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/t6.out",
+      "sha256": "1a93739e69f494fff0c110b816e13b5b9ff6b47fa8a9a2cdc085a4bb4f74b91a"
+    },
+    {
+      "bytes": 2519,
+      "git_blob_sha1": "49ce4d5714fd963c74b5b77ac8be5e31ba5cf29a",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/t6_crash.py",
+      "sha256": "c4acfd3ab6767ac9f274a085b600306b880f115b6d5f00de70b52899e09fb1eb"
+    },
+    {
+      "bytes": 2349,
+      "git_blob_sha1": "c0687a76101c76fb63a7e6c6742e9e1f4d40eaf4",
+      "path": "experiments/chaos-horizon/council/scratch-CC5/unit.out",
+      "sha256": "059653fc6102de1af4b484979ff7d429507df0a3cbb43928e9aaecf37f8b8408"
+    },
+    {
+      "bytes": 3916,
+      "git_blob_sha1": "ea74268713ada2cb0406b5e1003610cadfe833c4",
+      "path": "experiments/chaos-horizon/council/scratch-CD2/cd2_checks.py",
+      "sha256": "4a5fa5c8f2336c0d541d3d345e785143b0edc1286682ce474108a600b033b190"
+    },
+    {
+      "bytes": 1302,
+      "git_blob_sha1": "2d8a6fa79a714302df2bbada2d51bf7db1904bf0",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/A/commands.log",
+      "sha256": "3f335baaa474fe30b16b5a6f6153527c94e726678cc48d7a367b2d8100916e9c"
+    },
+    {
+      "bytes": 1195,
+      "git_blob_sha1": "d556a00043e71fd7113d3f5aa8d8e3076a66ed4f",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/A/config_b24_s20261128.json",
+      "sha256": "6b98628f6fdf917a7543ad87675473949662b2b9978ec60fabbda15587fee4a9"
+    },
+    {
+      "bytes": 7581,
+      "git_blob_sha1": "86a82d37cf6d6c918d1b0a20f3de30b0db2b7db0",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/A/controls_b24_s20261128.json",
+      "sha256": "df62fa4fd7354f796955b21dfadd9b65d95bee3e8cb88f8bd135beca7ea65561"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "dbb88f79ff2db8bea651ec715c99228690fcd1d8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/A/gates_b24_s20261128.json",
+      "sha256": "6234cd6bed4c037de51ccc4b3082f9059f99f2456d5b638fe935dfc1d81e3010"
+    },
+    {
+      "bytes": 938,
+      "git_blob_sha1": "9c4a25b3a998d09fdc16a3e6d7a103cbde379ddd",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/A/ladder_state_b24_s20261128.json",
+      "sha256": "de21ab359fc8d146b687fddcb7c80c2889cf987fb9e71baf7b5d7315cf04b018"
+    },
+    {
+      "bytes": 570,
+      "git_blob_sha1": "d2715c92151c0d8516a81c1ef02d6a4b833de68d",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/A/run_b24_s20261128.json",
+      "sha256": "9a1235b8d1802dfb0c26d68a186d84a9e6199942726dd24cca5d9e6f1cb0d63c"
+    },
+    {
+      "bytes": 490,
+      "git_blob_sha1": "84a649f55cce2adaaebd639a10db2303b65a8706",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/C/commands.log",
+      "sha256": "5bb70ccbc26dfdb4d4291b8c80301a382d1528cbfa0062efee796042c0aa86a1"
+    },
+    {
+      "bytes": 1172,
+      "git_blob_sha1": "2b7ab2e3ac36b0fd3df2e5a899f83282c9630b98",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/C/config_b24_s20261128.json",
+      "sha256": "591288ba2c666479fd7346c6170f28b0bf63cbe720c32a158a7dbf2bbff62fe1"
+    },
+    {
+      "bytes": 3977,
+      "git_blob_sha1": "bcd8ff83d0c7d61d2275821739f85f026a290f5f",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/C/controls_b24_s20261128.json",
+      "sha256": "d6bc5b06e706c50a64dccd5640c82128c2b31a3144f53ba516572755d44a80dc"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "dbb88f79ff2db8bea651ec715c99228690fcd1d8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/C/gates_b24_s20261128.json",
+      "sha256": "6234cd6bed4c037de51ccc4b3082f9059f99f2456d5b638fe935dfc1d81e3010"
+    },
+    {
+      "bytes": 906,
+      "git_blob_sha1": "6f11e3f1b127710145dee4ad8ca4ec7620091f60",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/C/ladder_state_b24_s20261128.json",
+      "sha256": "1184ca50fb8330ddd47cc9e16ef37819aec53cf51685a2e438739038c62abeb3"
+    },
+    {
+      "bytes": 933,
+      "git_blob_sha1": "05ea03c17a5a233a43cc22325b84c12a516ae31f",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/C/run_b24_s20261128.json",
+      "sha256": "bc2f58d0dc7a12ea293630b8423a22396d329130186bab2f6c6a57444d3c5ea5"
+    },
+    {
+      "bytes": 322,
+      "git_blob_sha1": "581497800e7460afec6eeea4a8cedf16f4500847",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/D/commands.log",
+      "sha256": "18e7272fab51364ced050dbc2f816c0adef6da4ec5f3bf85d2432d02e888f6da"
+    },
+    {
+      "bytes": 1172,
+      "git_blob_sha1": "7a290792437f06b51dfd1b014c14d84229cc6b83",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/D/config_b24_s20261128.json",
+      "sha256": "c12081599a2becd400fc16844afb8251698e155b065190ca2d715fe28e214970"
+    },
+    {
+      "bytes": 3977,
+      "git_blob_sha1": "b4f4076f9b20cdaeabe8c7de955c75726b89baa7",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/D/controls_b24_s20261128.json",
+      "sha256": "7ca8af0ca5898ac2bbaefdee0b4a93f9dfbce3982ad0c69a21150f2ff7f1ed2c"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "dbb88f79ff2db8bea651ec715c99228690fcd1d8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/D/gates_b24_s20261128.json",
+      "sha256": "6234cd6bed4c037de51ccc4b3082f9059f99f2456d5b638fe935dfc1d81e3010"
+    },
+    {
+      "bytes": 906,
+      "git_blob_sha1": "25c399959b4517bae7a435b5bc5ce38babd60253",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/D/ladder_state_b24_s20261128.json",
+      "sha256": "08b459dc65ace50cd4cdff574c5816e65ee6befd8e7b40dc54db7b59b59fdeff"
+    },
+    {
+      "bytes": 571,
+      "git_blob_sha1": "ca09ab3bc9b801aaec62205dd5b2569d127dfebb",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/D/run_b24_s20261128.json",
+      "sha256": "dffea1edbbe054b3ba87eaa3befbee4b29133461089aa61eff6007cf0233a3ee"
+    },
+    {
+      "bytes": 1353,
+      "git_blob_sha1": "8180e0e8a1654b0fda4cdbb725a397e5c502e595",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/E/commands.log",
+      "sha256": "eb71c63f0032f903d1a99d2e3fd06cd673b3083c7e7970419f612c2684f3bd08"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "dbb88f79ff2db8bea651ec715c99228690fcd1d8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/E/gates_b24_s20261128.json",
+      "sha256": "6234cd6bed4c037de51ccc4b3082f9059f99f2456d5b638fe935dfc1d81e3010"
+    },
+    {
+      "bytes": 446,
+      "git_blob_sha1": "b985f15a6f65178b856163c1bd295ba07edc913f",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/E/run_b24_s20261128.json",
+      "sha256": "ee60d80a553c24888b797355a982dcefb5701a96f9e4f20c1667dedabd08206d"
+    },
+    {
+      "bytes": 499,
+      "git_blob_sha1": "58e71bdc14aaf760e0596325f0241ccb683e843d",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/F/commands.log",
+      "sha256": "9c50c72ee23f9554b98eca4c19b32dbb4f63efd4816ee5c12a4652ada07f392c"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "dbb88f79ff2db8bea651ec715c99228690fcd1d8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/F/gates_b24_s20261128.json",
+      "sha256": "6234cd6bed4c037de51ccc4b3082f9059f99f2456d5b638fe935dfc1d81e3010"
+    },
+    {
+      "bytes": 602,
+      "git_blob_sha1": "5478540999913de815a9c3dc9a08a767a903eed8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/F/run_b24_s20261128.json",
+      "sha256": "cfbaea95304934983e91880a9d30f1b350c2f266c8f19e14d9ae8a8f731f1f10"
+    },
+    {
+      "bytes": 205,
+      "git_blob_sha1": "d8bd34fa1e62b8c38de3c4bea3ef18e8a138bd96",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/G/commands.log",
+      "sha256": "4913eefccd121effe0187b26452ad2e68acf4f3f43609c6630ddc1bbd372907f"
+    },
+    {
+      "bytes": 1172,
+      "git_blob_sha1": "1b95df9c1d88cd8d20d8859dbe46c95a8bd8c996",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/G/config_b24_s20261128.json",
+      "sha256": "6f35ad1f0ed29212930bd0f6a1c2e8222c9adc3f72c0a583bd9e5fae9424ec00"
+    },
+    {
+      "bytes": 3979,
+      "git_blob_sha1": "2f3338b5dd89e09e9b2923346476f7dd0c7b747a",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/G/controls_b24_s20261128.json",
+      "sha256": "32c70c4eb1f9d00be0f4b812ea3efae14957abf2f695364fa809d4a42439f986"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "dbb88f79ff2db8bea651ec715c99228690fcd1d8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/G/gates_b24_s20261128.json",
+      "sha256": "6234cd6bed4c037de51ccc4b3082f9059f99f2456d5b638fe935dfc1d81e3010"
+    },
+    {
+      "bytes": 915,
+      "git_blob_sha1": "9b364720e306ed25f8857f20ec385a5ca9c3023c",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/G/ladder_state_b24_s20261128.json",
+      "sha256": "9212c55fc5575879997e1b1facbfb2dde1447d5b3baa25bca0ca1eb6a4c699fd"
+    },
+    {
+      "bytes": 568,
+      "git_blob_sha1": "2bd05f8205a563ac1316fa7bc23e841e54d37b38",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/G/run_b24_s20261128.json",
+      "sha256": "d29a8495dd34a2a7a51893ad843fcbb03335ef9dd183a74bef6a377fbb4133fa"
+    },
+    {
+      "bytes": 3977,
+      "git_blob_sha1": "b4f4076f9b20cdaeabe8c7de955c75726b89baa7",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/controls_orig_A.json",
+      "sha256": "7ca8af0ca5898ac2bbaefdee0b4a93f9dfbce3982ad0c69a21150f2ff7f1ed2c"
+    },
+    {
+      "bytes": 2322,
+      "git_blob_sha1": "9c4ce297ece6e61eb9a674bde17366f1dd3a0cd7",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/drive.py",
+      "sha256": "e6c6b5fe73f1fd944d70718128d47f1711d5833e9c3d83a8b4ed10a5dd2e1ea4"
+    },
+    {
+      "bytes": 448,
+      "git_blob_sha1": "505014364fe17b29947832e6289fea73bf6397c6",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/forge.py",
+      "sha256": "ded3c821af99d984f22e7cedea044c2d10261c7ee1f922a13774c10f256a665e"
+    },
+    {
+      "bytes": 648,
+      "git_blob_sha1": "1abb0ef9095ef59e3ee7dedde6e88c1720fcf5cf",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/lock_holder.py",
+      "sha256": "b3fa971cd3c032a19ff57338cedc0191fc9dfd3b2c7d97f8069959c7bb3d8035"
+    },
+    {
+      "bytes": 437,
+      "git_blob_sha1": "75dc73723dfc3c6c9588a2f2ca2b4e170cfc3bf0",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/lock_probe.py",
+      "sha256": "13ed076e3955ca432bfad33123f5f934cc701b2965f7442563f752f65f301730"
+    },
+    {
+      "bytes": 5,
+      "git_blob_sha1": "e9d4340207de25b9eb0b2908db7358f046397be9",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/lockrun/holder_ready.txt",
+      "sha256": "0309bffef959fca64ebc2c58c8e7c0b2501d33949ebca66561b171d9b761c488"
+    },
+    {
+      "bytes": 516,
+      "git_blob_sha1": "4e7450ded30c4fda97197519dc7695d0a44440a8",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/setup_check.py",
+      "sha256": "75d93bd3c293a3f9f51e82a1f478ad819511da2dc09265813598cceca1238153"
+    },
+    {
+      "bytes": 2772,
+      "git_blob_sha1": "4be9fa1bbf6ba91e9098979fef952d7f4ad3e558",
+      "path": "experiments/chaos-horizon/council/scratch-CD4/unit_tests_CD4.log",
+      "sha256": "e9f597d19732bfcbecef2bfbf9b3d2638dd9c9c450d3a4fb940d475fab12b227"
+    },
+    {
+      "bytes": 3734,
+      "git_blob_sha1": "aeec052b1d19bb8bf2590dc998b7108f6d509708",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/chaos_stats.orig.py",
+      "sha256": "6c434c80bca7c899cb4c0d356a1ce714d9f7201731919daa81bb02dc0ae23d38"
+    },
+    {
+      "bytes": 155,
+      "git_blob_sha1": "bbd261383f2647d11abd318884a482a7aed5dbb5",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/data_sha_original.txt",
+      "sha256": "14835c30192d8103f4bf33d88dc44978a50feaeaec6792250765998b0dd1f1de"
+    },
+    {
+      "bytes": 2762,
+      "git_blob_sha1": "ba9ecd76dbb4ac9367e33247ff58ea83769c3c99",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/drv.py",
+      "sha256": "c733650c5b17b5e9ba560a37941e6d3ed44558790f56f27b144e260b23fa1354"
+    },
+    {
+      "bytes": 178,
+      "git_blob_sha1": "d3acc65535b3a4ac058b18e7f422c43ad8fbc859",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out1_ab.log",
+      "sha256": "1db166347ae1cdd3effc1d2035e748f2a5fe15206a07bc5af46d92b04a43d1ef"
+    },
+    {
+      "bytes": 180,
+      "git_blob_sha1": "bf460557fdaf7fd7eeb6d8986140867da0288502",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out1_empty12.log",
+      "sha256": "0ea89fae26f1893d113394a26c45dfaf6c197d397359652489143c3da5d7aeab"
+    },
+    {
+      "bytes": 163,
+      "git_blob_sha1": "19fa3f14564906908b76901ce239e78420c4e556",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out1_k0.log",
+      "sha256": "c06229a854c13514939d359cb6ef90bdc3df070408ccd4324fd7939933824f0d"
+    },
+    {
+      "bytes": 165,
+      "git_blob_sha1": "2e3f3384b14c7151303d3b27d22d143cb3153016",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out1_k35.log",
+      "sha256": "b25c952824d4b8eb8576766d69582ee4f8b87931fc6ccc435533a6ba3ce17e86"
+    },
+    {
+      "bytes": 201,
+      "git_blob_sha1": "bf6c5768572fcfb4be371bfcba025107a42679ad",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out1_noshuffle.log",
+      "sha256": "3b7e464b8f447a14387eacfb1033e2b5aa404c57f0fd6dbefeec1aea90b30377"
+    },
+    {
+      "bytes": 1565,
+      "git_blob_sha1": "423f75a6232d111311d7b4d4823f3e65b99798e7",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out2a.log",
+      "sha256": "d4440ad3b78581a3bce21e0bd66b248c679fa2907005cb7343b95672435ccafb"
+    },
+    {
+      "bytes": 3010,
+      "git_blob_sha1": "796c16b8cf807341b23233b6e53477ef65137663",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out2b.log",
+      "sha256": "c7dd345988eaa91697e90cff20638d73132ca361eead9e20f078dd6f50d4625f"
+    },
+    {
+      "bytes": 6581,
+      "git_blob_sha1": "86cf447287a0bb0cad51c77565bebffe47dbcb26",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out3.log",
+      "sha256": "ef57cf8737b0d02bcad073770621184a32d91f03bc12a83ec6712fb5cfc3b1d5"
+    },
+    {
+      "bytes": 527,
+      "git_blob_sha1": "873a939a61b02df34210956cbad0beacd54b2f27",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out4_allk.log",
+      "sha256": "bc5a1bcb6873bc8b69109abed92a3f6837467c9a45a027c533a75ff5ea57d66c"
+    },
+    {
+      "bytes": 196,
+      "git_blob_sha1": "316b1b46dc0a07685b554a9960d7f90d4d9c3f70",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out4_allnok.log",
+      "sha256": "3448f0bc7f0cf9aa088b1dd43232a147a629bcd1fa966c216efa43c2830bd159"
+    },
+    {
+      "bytes": 383,
+      "git_blob_sha1": "28c520cd5463db351c6f21d036f41ecd606cad50",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out4_ladder.log",
+      "sha256": "fab88f1dcb31d7e1696d875ac978e475e4213bbccf541b96f0a813397c6248c7"
+    },
+    {
+      "bytes": 3804,
+      "git_blob_sha1": "d0c61c1c4dc2e3139881ca53047c9826eb2cbabc",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out4a.log",
+      "sha256": "2a59657ab94e034b2dacb5241f7d07dfd7fe31d73e47fe5b81e9f9b6904a59ad"
+    },
+    {
+      "bytes": 2978,
+      "git_blob_sha1": "662473894545043bfdd77d18b62c03f5a4d1e71d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out4c.log",
+      "sha256": "f2b090584a9bb8bce2a77df41f4c674d7a67fd7969539ff1cca1301ca87ceba2"
+    },
+    {
+      "bytes": 3525,
+      "git_blob_sha1": "79c170f58145301eefe8d082dbde8068befb2e02",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out5.log",
+      "sha256": "609ed9e948e6a682dbfeb064ee984814a3b91707a2f69ed56a9cfea4bebbeaad"
+    },
+    {
+      "bytes": 1141,
+      "git_blob_sha1": "b68a158c591fede716f1b52a9440dfbd41409390",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/out_prepare.log",
+      "sha256": "94fd6e60bbc9c3f944bb3eb755823653c7f9d59672cd2f747f29c3670136a7ea"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_ab_after.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_ab_before.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_empty12_after.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_empty12_before.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_k0_after.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_k0_before.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_k35_after.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_k35_before.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "bed03c72253c250097bbf281050eeaf2affe1a4d",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_noshuffle_after.txt",
+      "sha256": "7318ab1de3e7edfdb2026d8332e3e791cc855732ca773e9d28a51004ae7463cd"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "dcf7306dbe5d7c75051b2db148f06729571cb7db",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s1_noshuffle_before.txt",
+      "sha256": "8433265566f90f5577f35cb0088b0f217c43b08241facb291220a3bf8585a87c"
+    },
+    {
+      "bytes": 404,
+      "git_blob_sha1": "25740f83dc34acfcb9cef03cbbd38676aa2163f4",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s2_ledger_before.jsonl",
+      "sha256": "cc51bde5d20a0189849e3454072477f49d18a6462330418b794f736bc88391a4"
+    },
+    {
+      "bytes": 89,
+      "git_blob_sha1": "9643e9132a979e0cfa97a6025b62eff155a40bd0",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s2_ledger_lines_before.txt",
+      "sha256": "1e4c4450961f896df5a699aa2c4176d7bbeb2a56ab924dc7206053d2ae38cc7f"
+    },
+    {
+      "bytes": 765,
+      "git_blob_sha1": "065635d440b700b0dd6cedd86ea62660cb6ce81a",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s2a_after.txt",
+      "sha256": "1be1383c6dac2c3e7e0f055cccd311ab503c3a529abdfe3131e6d00a71a8d45f"
+    },
+    {
+      "bytes": 1351,
+      "git_blob_sha1": "1d47932dc42f3e7e85107c62b1ac61fe6850f539",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_ledger_before.jsonl",
+      "sha256": "9e07149db88ecc58ee947a90d6eef61b295b93cccbfba20492b0062331fa4193"
+    },
+    {
+      "bytes": 2185,
+      "git_blob_sha1": "c8c66f55ca20d339da31a1ba926b5dc191e588e5",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/cliffs_b24_s20261128.json",
+      "sha256": "5b86b8e7237a995a4e26ae40485ef0d70e73fb5c91b6d847c9f7e22432bf49ff"
+    },
+    {
+      "bytes": 709,
+      "git_blob_sha1": "e75a7cc30e78f7f96ab555fde84472043ec481da",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/commands.log",
+      "sha256": "1fe68eadab5a5c0ba00e457377700ab2714fc0c7fab7ecd4fc4d4448ec563b84"
+    },
+    {
+      "bytes": 1485,
+      "git_blob_sha1": "cd7b9e9400f5c76efe3d6ea85ae8db4d00446598",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/config_b24_s20261128.json",
+      "sha256": "130114e93295b076f2bd71f190bdc1dd66058c5385270aaadf3da968a56ee44f"
+    },
+    {
+      "bytes": 4079,
+      "git_blob_sha1": "0ba8a2cff6bf5f3b2d2c8fb9dc6436b76217893b",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/controls_b24_s20261128.json",
+      "sha256": "14a472ee82dd7611bf2d76037ce940dd338c71be7290ef11b1e1ad976957b751"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "53b789621abfa84cb6ec0e0958b544e43afaa3d4",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/gates_b24_s20261128.json",
+      "sha256": "ce90b569e39e4a8fa3fd7776c9226d32c04ca46760cbe56e1bb3a05c66486e25"
+    },
+    {
+      "bytes": 921,
+      "git_blob_sha1": "1f71569f327845b4eb58f7db45d9134aedb95e8b",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/ladder_state_b24_s20261128.json",
+      "sha256": "c3f48feda38dcf1b16fa60597f89d22880650c38f0cebf68bf3d2571a5af644f"
+    },
+    {
+      "bytes": 1351,
+      "git_blob_sha1": "1d47932dc42f3e7e85107c62b1ac61fe6850f539",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/results_ledger.jsonl",
+      "sha256": "9e07149db88ecc58ee947a90d6eef61b295b93cccbfba20492b0062331fa4193"
+    },
+    {
+      "bytes": 637,
+      "git_blob_sha1": "8b8f578e0e6152089d2ad616ec14ec68507f63fa",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s3_pre_copy/run_b24_s20261128.json",
+      "sha256": "ef4e997ae6edb71ad50f819850d1b76a9cbfc297d6dd07b2ace130a767c1ef46"
+    },
+    {
+      "bytes": 3935,
+      "git_blob_sha1": "d39ff05068b9bb7fa82b9e8ac49741fa1e17d16c",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_allk_after.txt",
+      "sha256": "ae0f56a8fe3eff25a587b2e0589e997a8077b557689316bfba699879d32dd86d"
+    },
+    {
+      "bytes": 3934,
+      "git_blob_sha1": "05f199f937b706903f496f9ac9677ef349123764",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_allk_before.txt",
+      "sha256": "2f615cd366b5fb471d2efd9633ba60c8a34c5323a76aee484e34109ae0b012da"
+    },
+    {
+      "bytes": 3935,
+      "git_blob_sha1": "c11f2f0eec97ac59a70688d7d4709a466fd407a9",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_allnok_after.txt",
+      "sha256": "3abe6a17f6fcea6d8ce61f22f7ce2a512ce0084a4ff0f31596ca632795b67be7"
+    },
+    {
+      "bytes": 3935,
+      "git_blob_sha1": "d39ff05068b9bb7fa82b9e8ac49741fa1e17d16c",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_allnok_before.txt",
+      "sha256": "ae0f56a8fe3eff25a587b2e0589e997a8077b557689316bfba699879d32dd86d"
+    },
+    {
+      "bytes": 3934,
+      "git_blob_sha1": "05f199f937b706903f496f9ac9677ef349123764",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_ladder_after.txt",
+      "sha256": "2f615cd366b5fb471d2efd9633ba60c8a34c5323a76aee484e34109ae0b012da"
+    },
+    {
+      "bytes": 3934,
+      "git_blob_sha1": "d491dc9dfc5c6c9f55e1aa0159f06eb74a043fd6",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_ladder_before.txt",
+      "sha256": "d3b36465117d65cc5fd5f1af837c06b4ec3cfaff3fc221a9b17c958df0c1feb2"
+    },
+    {
+      "bytes": 2724,
+      "git_blob_sha1": "1d19d4dd5ff43ae25a7c32c190eac03abe07377f",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_ledger_before.jsonl",
+      "sha256": "bc63ce27a3b1c8b9b5e381a70886a79441b5e789e8a004bacc4c79d5f29c66b2"
+    },
+    {
+      "bytes": 147,
+      "git_blob_sha1": "50e677bbbf7f97fd6ac9ee10daa9c29b6fceb13e",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s4_stats_sha_before.txt",
+      "sha256": "2b95d23161c4dac62cba0f35087dbb83c843f85ab204277dffcfba5bfed0eab1"
+    },
+    {
+      "bytes": 4694,
+      "git_blob_sha1": "d379501a54c7f325ad340b95007710da832b248e",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s5_ledger_before.jsonl",
+      "sha256": "b2f161e5c65dac01881430d7e64a100aaa9ccd6bc100b643b85512446f09b593"
+    },
+    {
+      "bytes": 3,
+      "git_blob_sha1": "b4de3947675361a7770d29b8982c407b0ec6b2a0",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/s5_ledger_lines_before.txt",
+      "sha256": "25d4f2a86deb5e2574bb3210b67bb24fcc4afb19f93a7b65a057daa874a9d18e"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "dcf7306dbe5d7c75051b2db148f06729571cb7db",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/snap0_after_prepare.txt",
+      "sha256": "8433265566f90f5577f35cb0088b0f217c43b08241facb291220a3bf8585a87c"
+    },
+    {
+      "bytes": 61,
+      "git_blob_sha1": "6f5eecb92d0a3e26437f8afabd4e9389a82642ae",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/snap0_before_prepare.txt",
+      "sha256": "c664b8ca693db3c01d27303717fa2f31edab9243911dd49f5263f0593f7afdd4"
+    },
+    {
+      "bytes": 695,
+      "git_blob_sha1": "b20561b3f6b2fb5c043b86b9105b26ed9f8a04e2",
+      "path": "experiments/chaos-horizon/council/scratch-CE5/drivers/unit.log",
+      "sha256": "81738510cb10de2e867b84e534b290ef42ac645b3f3434b7af63851dfda5fd2b"
+    },
+    {
+      "bytes": 796,
+      "git_blob_sha1": "959bed533a61c84670b75775d292233e3ac46d50",
+      "path": "experiments/chaos-horizon/council/scratch-CF2/hash_check.py",
+      "sha256": "ab4d622c7e7adb54eb34decfc590d8eae374acbc0e8792568f7e3c6d16e57d1f"
+    },
+    {
+      "bytes": 1988,
+      "git_blob_sha1": "956d11ac5c022a5723e1ea5ab15c2e8f97c06946",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/drivers/drv.py",
+      "sha256": "922219e580e32277bd5afb98593f02c6a4bd37bbfc727fc6f12024ac818ed6d2"
+    },
+    {
+      "bytes": 1728,
+      "git_blob_sha1": "b5322a618182550352d1ac515d7dc9f7a1381718",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/drivers/t3_archive.py",
+      "sha256": "28d706ffc848bf02c29cc0d16349aadfd33fcdf6ff99317294ecb686561da202"
+    },
+    {
+      "bytes": 313,
+      "git_blob_sha1": "751016944a557a5e9e69116e706c2ba2b545baf1",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/drivers/t6_lockprobe.py",
+      "sha256": "6ca26c186eae552cbfa63e3aa3aec20010dc9629cd1c9c92e7db17473b1d6c07"
+    },
+    {
+      "bytes": 612,
+      "git_blob_sha1": "deeb82bcf9c13283f6df7ad93e6a9a75e3d3870d",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/drivers/t6b_lockcontend.py",
+      "sha256": "00ae301d3e348e2bc4a390e21e00b290b34d13c69596a22cd1906f88c9de4984"
+    },
+    {
+      "bytes": 290,
+      "git_blob_sha1": "49e6d214a08e728df8488de7a0e3e05e702fb655",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/drivers/t8_peak.py",
+      "sha256": "d33de0a15b3ef81c5325036affb76f4d0a9b6970a4e621e309bfc7863ffaa9f0"
+    },
+    {
+      "bytes": 1290,
+      "git_blob_sha1": "4bc5f1c824b6a2730e0adb76b32c62c112fabf20",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/drivers/t8b_peak_probe.py",
+      "sha256": "7fbeee2b2decd364ae3c5a528f24383c4c1c285946a55f816c70ead1d75c0b95"
+    },
+    {
+      "bytes": 3836,
+      "git_blob_sha1": "40f9319bdb03779e7110b1718343db675341c4df",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t1a.log",
+      "sha256": "8899a064a5a8c0acf71672b854aadb7a1b34c12e593ac8100f3f063b4a502348"
+    },
+    {
+      "bytes": 3079,
+      "git_blob_sha1": "1e298ad255d90dbf02eb33e114b2ccf2a6f972ae",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t1b.log",
+      "sha256": "5de7a59b18c5a375370ff2accc805da6b61f207cc199315fc598042c08a57ec3"
+    },
+    {
+      "bytes": 1199,
+      "git_blob_sha1": "66568f22abcd9f3b26ee15635d0af8c32264761c",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t2.log",
+      "sha256": "055039485a0227f6464e185441195c0fc39d14d414aaffd90351ac4ba59f8d44"
+    },
+    {
+      "bytes": 1091,
+      "git_blob_sha1": "ba330430a8131a256de7d0c308912145c8c84bab",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t2_after_hashes.txt",
+      "sha256": "41776147a442c2608b4e9eda2fbb274f215045e3a1a837a6c0c04f7f620753a1"
+    },
+    {
+      "bytes": 460,
+      "git_blob_sha1": "f36de992a7378c0829619287ee824e36c6982f99",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t2_before_hashes.txt",
+      "sha256": "8e0fffc875367d2907101b75c8f4e87a2558b9c494c935e3caf83e2dde26e31f"
+    },
+    {
+      "bytes": 215,
+      "git_blob_sha1": "1decc5a98159c32b2d5721ea837645fd712a2717",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t3.log",
+      "sha256": "098cd1f25a43b0cc5c1d97fd70ee0e9b25fac888b1915d9432c2d0d19dcf251f"
+    },
+    {
+      "bytes": 3853,
+      "git_blob_sha1": "0f07e11e3656761dfc2876bb503691b4d22f2d38",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t4.log",
+      "sha256": "c1c70d8ebfcd16dbac5d41ae43a841813613185ae78607b90687ef87c6babae1"
+    },
+    {
+      "bytes": 268,
+      "git_blob_sha1": "dd6b22d129c6d0ad438d9b74100740e13039d8ed",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t5a.log",
+      "sha256": "9f06df23fd5e6b8e7254839986476d8ffc02fc617b92a3800bf60fb505b85378"
+    },
+    {
+      "bytes": 2996,
+      "git_blob_sha1": "324e6e2abdcd995bc76578eb928bcb009ed6b233",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t5a_after.txt",
+      "sha256": "f812b382f6ff06b86a5d9d72e33adbfe088067585ced8bdf8df8e7dd9123a14a"
+    },
+    {
+      "bytes": 2996,
+      "git_blob_sha1": "324e6e2abdcd995bc76578eb928bcb009ed6b233",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t5a_before.txt",
+      "sha256": "f812b382f6ff06b86a5d9d72e33adbfe088067585ced8bdf8df8e7dd9123a14a"
+    },
+    {
+      "bytes": 920,
+      "git_blob_sha1": "dee8baa2d61fb75639c630dfe486865c0da882a0",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t5a_before_ls.txt",
+      "sha256": "4dbd8c9a7c074da49a1408a84fc78b328b55dd7fe61afaf733e7429e643a7d88"
+    },
+    {
+      "bytes": 338,
+      "git_blob_sha1": "310b5d672439f350db2e8b033f21bbcdac4658db",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t5b.log",
+      "sha256": "ec0b3a16536beee99505e039e648e7d31dd54c0dc110b111627c013c98e074cf"
+    },
+    {
+      "bytes": 2996,
+      "git_blob_sha1": "0f331e0e6e79d71de6e82c257abb07074d54c4e4",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t5b_after.txt",
+      "sha256": "3850012aa7f7738d6988e831138dae7fef31765b228a3aa7078dfcb8e93facb6"
+    },
+    {
+      "bytes": 2996,
+      "git_blob_sha1": "0f331e0e6e79d71de6e82c257abb07074d54c4e4",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t5b_before.txt",
+      "sha256": "3850012aa7f7738d6988e831138dae7fef31765b228a3aa7078dfcb8e93facb6"
+    },
+    {
+      "bytes": 4247,
+      "git_blob_sha1": "48fc97fc675382dcafe9585d8272ffcc8b728aa2",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t6.log",
+      "sha256": "0993e391fff682d8fc2961687f9843a85ca1cf533d10ce778c1fc36088917bcc"
+    },
+    {
+      "bytes": 703,
+      "git_blob_sha1": "b0455a3f125355dfb251533af5fff73454e57db0",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t7_unit.log",
+      "sha256": "24082d081e467c6341085a649ee8d8744503323ce9873a33c95d992bcffc10c3"
+    },
+    {
+      "bytes": 335,
+      "git_blob_sha1": "a9e75c95443767f4f5dc30ca13a0af39a7847bde",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/logs/t9_nodata.log",
+      "sha256": "b3a5ebd4248215e6eccf1b05d6f9d51a9c9a4bd3a72fafc4eca4826539c27245"
+    },
+    {
+      "bytes": 362330,
+      "git_blob_sha1": "9e31d2a3793a29faa108da249b23ea79fc953010",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/results_t3/commands.log",
+      "sha256": "fb532072030c38760c5dfd8b6e90c931ef2d1a9e079b5b5c7c259ae5595aa251"
+    },
+    {
+      "bytes": 2170,
+      "git_blob_sha1": "e3c9d82003bb7e5dfe8d98240219464ff7c9721f",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/cliffs_b24_s20261128.json",
+      "sha256": "e12e67952292c8f09ab7a2cf1e72b667a2c54a8adacb2d120c82ffb460f1f943"
+    },
+    {
+      "bytes": 365,
+      "git_blob_sha1": "8d5f1f3c10b341d44fe8723aa90d14b1555b47ac",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/commands.log",
+      "sha256": "054694dfa7fc69366abd4609e102c8ff5a9d873cc5184638a6fd5a792499ac98"
+    },
+    {
+      "bytes": 1508,
+      "git_blob_sha1": "fb6c12e4063a9ad64a736dabce6752fc1ec49d0a",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/config_b24_s20261128.json",
+      "sha256": "9934591528872534eda3d82ede4788da7862d1584e616d7bf33b403a5a289232"
+    },
+    {
+      "bytes": 7680,
+      "git_blob_sha1": "509e2307562b4815cf6210a9332659a1fb4c4271",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/controls_b24_s20261128.json",
+      "sha256": "957e62940017efad54cfef71146ebe95d9d33a9b2b26458eed6fbe6d5cc49f08"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "e91a5a481a69d82b4670d6abc50d4454ee76ca65",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/gates_b24_s20261128.json",
+      "sha256": "c0c35b1e1e06f9c60761136a1d5341e61148401904a510cd0c9e9ff1321c78f7"
+    },
+    {
+      "bytes": 929,
+      "git_blob_sha1": "c545d234fd649f3591694b2dbf903287136c1119",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/ladder_state_b24_s20261128.json",
+      "sha256": "c06da935908eca452d2733cff394ba0c157f868435cf238abda9773111d25062"
+    },
+    {
+      "bytes": 1640,
+      "git_blob_sha1": "770818dc0bcbd5cec2ffbeb50ee5c183e394b31d",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/results_ledger.jsonl",
+      "sha256": "db09a1d3b1dfc4a7265e99e10be5fb465547212ee36d20fbcc518b38383b44ac"
+    },
+    {
+      "bytes": 570,
+      "git_blob_sha1": "247a4abbf2db3e5c26b3af8e00d254208a80b52c",
+      "path": "experiments/chaos-horizon/council/scratch-CF4/snap_t1_final/run_b24_s20261128.json",
+      "sha256": "72249216f6793e812634281e41af72a710e07bd01af884f76a11f43c0c2a522e"
+    },
+    {
+      "bytes": 1104,
+      "git_blob_sha1": "26092b43cb58fd6d1155cfc08cc66aebaab3fad7",
+      "path": "experiments/chaos-horizon/council/scratch-CG2/codehash_check.py",
+      "sha256": "fcba1db2a37d84e0c60540a7831912f09f5efc3b49c1f873d76cfa3affad6128"
+    },
+    {
+      "bytes": 3712,
+      "git_blob_sha1": "54c8529e656e2efd2e850677c69e83ee6ad8302d",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/drive.py",
+      "sha256": "8fe9db109384af92a2f82dc7b02819980c44391a0a07cfee22b88b9c3dfb135e"
+    },
+    {
+      "bytes": 1785,
+      "git_blob_sha1": "77321b7b917d8512daf8a6f7148853db1c693cf0",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/real_harness_after.txt",
+      "sha256": "164a3d80a4d00a4ded5587fb3db4909cf57213e688c03a305261623befbae5ea"
+    },
+    {
+      "bytes": 1602,
+      "git_blob_sha1": "1f89b5492bdcae683fa6bc25f2c84eb81d60a76b",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/real_harness_before.txt",
+      "sha256": "6a471928b226c2e2ed249150c120fd335f1796f5e65e4d872ecf9de58025740e"
+    },
+    {
+      "bytes": 3865,
+      "git_blob_sha1": "92d68717700cfb66c4001419ad816175122c5bf7",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/real_results_after.txt",
+      "sha256": "5d23e27ed559cb194496ac33c81cbbedcd4a86f3f3a13dd473dda7b204a654bf"
+    },
+    {
+      "bytes": 3773,
+      "git_blob_sha1": "a88bcd546688b26e9ca79eea5d6f3d4feabff72c",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/real_results_before.txt",
+      "sha256": "4b7b03e531ea841d5ce10d358ef2ebbeaf688ac8a76fb183dd94f90a8028f1c0"
+    },
+    {
+      "bytes": 3804,
+      "git_blob_sha1": "b8ee9a629653c6e5db1950955fbdce42a61c6c95",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s1a.log",
+      "sha256": "d0ea795baa873af3df3feba8fa7e6acd3751e73ad63b828655701491fefc57c9"
+    },
+    {
+      "bytes": 3031,
+      "git_blob_sha1": "0d8499a304be2295d2cafe944e1557a48a1245cb",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s1b.log",
+      "sha256": "390905c1fe4238d348d1854d09464c7738b53eb6626c08d5451c9fc5a4865120"
+    },
+    {
+      "bytes": 4889,
+      "git_blob_sha1": "0cf2b00ed2d237134d19f913ebabe2607e4da6c9",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s2a_crash.log",
+      "sha256": "f625c419e71293bdc5414bcd427151292a578031f2e8aaf9e5ebea5d4c0dba29"
+    },
+    {
+      "bytes": 2679,
+      "git_blob_sha1": "d9f1a18fedda925ceff0e709002b829f86216f2b",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s2b_resume.log",
+      "sha256": "0b66a3cca396d42d6a265e8fca77b8cff26a8c9517ec38fb429d7c459fb50110"
+    },
+    {
+      "bytes": 3930,
+      "git_blob_sha1": "1569c8b3959117e18b03da2dd562efea10a6091b",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s3a_crash_c1.log",
+      "sha256": "70bf5a820fb7a2f9c0d10cbe2e260276486591aafd3295661e063a19eefeddf3"
+    },
+    {
+      "bytes": 3506,
+      "git_blob_sha1": "9fdf51a612d03eaec1ec4632e223d79ef905c0a2",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s3b_orphan_resume.log",
+      "sha256": "afe73e45e28107d6775e4a0b03fb8ba186e1879e5b402ab8fb9ca826d1d2cacb"
+    },
+    {
+      "bytes": 2175,
+      "git_blob_sha1": "8bf76ffb0b0dd389b09b3c8e0414ffb3aef81d0c",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s4a_controls_fresh.log",
+      "sha256": "bd9c13a44a4514dd3c65dad08f128b992d71282b0758339358eafbea44c165b9"
+    },
+    {
+      "bytes": 498,
+      "git_blob_sha1": "44f271acd010fa44792bee0f4ddecd43e4da9510",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s4b_k_change.log",
+      "sha256": "48f4618a11a7b41cb743d5eb08128c0b4ff3b3ba039078ddb6a255cbeb29a38f"
+    },
+    {
+      "bytes": 1014,
+      "git_blob_sha1": "9abbc6f78e28d34652c859ac266fc3a0247de4e1",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s4c_k16_fresh.log",
+      "sha256": "a88082dca5a80fe2032220add5d910ec2d2bbeb37ebf76c5ad7a7630e4f1017f"
+    },
+    {
+      "bytes": 292,
+      "git_blob_sha1": "d262a14d22c80c94f5c7c6baac082319e2c56c0a",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s5_missing_data.log",
+      "sha256": "592afa26dbae976873e63952c5432982a138b1f45e8a20e2f511ee9ff5538d30"
+    },
+    {
+      "bytes": 997,
+      "git_blob_sha1": "e959f285e66d77b77678717a496c8622a541e0cc",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s5b_controls_missing_data.log",
+      "sha256": "4df7fc44c90231dd936b1a00bf94a7b912c3a537b90eade8b7c4dd4c09d92ecb"
+    },
+    {
+      "bytes": 4409,
+      "git_blob_sha1": "6b4bb3132e7bd44a5d0809fd96b7fb94cb8ef2a3",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s6_unit_tests.log",
+      "sha256": "b4b10e025aab1f6bee9fdda0ec6e563a594bd614cf880da80de31895a4ddcc83"
+    },
+    {
+      "bytes": 239,
+      "git_blob_sha1": "674c409553288b851d9f44d12324f6a575f8b7db",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s7_controls_nok_passing.log",
+      "sha256": "090a628056c7ac6e314e87d6a39537e2bc4ed2eb92b10276b8a52abb267a275b"
+    },
+    {
+      "bytes": 1151,
+      "git_blob_sha1": "631ae3f6e7026a5c7a2c72e7c632ff2ae63c9556",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/s8_prepare_only.log",
+      "sha256": "aea5427b199b8978fccb74e19bf49ea388227ed87f658e96d0cc152b2b04c1f0"
+    },
+    {
+      "bytes": 6814,
+      "git_blob_sha1": "344edacbdf0afdbc36352ad4650f2e5ff9d9c3b3",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/scratch_results_after_step5.txt",
+      "sha256": "46660edd4944120c4e479afafd455d599f7039750f07e025d6be596c69164484"
+    },
+    {
+      "bytes": 116,
+      "git_blob_sha1": "9df531a5d1a6c00c0a879df90cdb6a9941b94d4f",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/scratch_results_before_step1.txt",
+      "sha256": "2e2d21bb6516367ce3a8eedf9a516e9e702cdbe82299527da52e175d36417562"
+    },
+    {
+      "bytes": 1360,
+      "git_blob_sha1": "e0dbb1d1f8f943ffd264c5927a10787c1c07b8d9",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/scratch_results_before_step2.txt",
+      "sha256": "128434d3cee684c84303bc6170339126e407a9e4779c4e6d09e6c439a634b51a"
+    },
+    {
+      "bytes": 6870,
+      "git_blob_sha1": "8dfdb34b6a9c5f8a4aece28578b06ae45e20f9f6",
+      "path": "experiments/chaos-horizon/council/scratch-CG5/logs/scratch_results_before_step5.txt",
+      "sha256": "ff1ac8ed8fdde12b40c0b5f3940882bce2ca785fa7dae2555fb60bb7eb3b9b79"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c3a/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c3b/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c3c/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c3d/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c3e/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c4a/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c4b/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c4c/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c4d/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c5a/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/c5b/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 2195,
+      "git_blob_sha1": "d5e154e4ee4cd0c82312a6ddfeed565b2a408cb4",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/compare.py",
+      "sha256": "094af6d2121eb5a70d7a5cea3f79a8f026c9db614d65b9b6d8c48d0d3fd1dea6"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 5544,
+      "git_blob_sha1": "4a8395ef6c739b616157fd72c0315ca42ed90638",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/base_all.log",
+      "sha256": "5426651b81ea2313a31fb215861923e68ec5916a13659814852e2ea174393fa2"
+    },
+    {
+      "bytes": 1521,
+      "git_blob_sha1": "515f3f54977a3bae305a14f3898a9fc34e286754",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c3a.out",
+      "sha256": "6cbc51d25732d2328ed5b5e6804f74ba0db6a947bd32ea4f7ef4bd0aa3214bef"
+    },
+    {
+      "bytes": 1635,
+      "git_blob_sha1": "ceb81870625470689e5565ed92f363c648ba7acc",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c3b.out",
+      "sha256": "c5ecfa81f7b17447f1eb7d4df5fa2a718b82c79f01c6934e7560987dddb81ced"
+    },
+    {
+      "bytes": 1715,
+      "git_blob_sha1": "d36f3c30c7cfb3138061ca380cb0cb9a343ab6a8",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c3c.out",
+      "sha256": "ba6f019a0ede63e6009790dadf0cbbbfc4b7bb1c3fdd04fe140d1dd0c75e4cd5"
+    },
+    {
+      "bytes": 3494,
+      "git_blob_sha1": "b9ca118f58ba9e52d4458d14bcff02fa2add46a2",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c3d.out",
+      "sha256": "f2142436100428f47b99f18f88a524c43779b317fd40ac8fe0be169d2756d757"
+    },
+    {
+      "bytes": 3020,
+      "git_blob_sha1": "b2d3bf46fff420a27dc1544906d2264fba5c77fe",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c3e.out",
+      "sha256": "106df18f426304bbf7a0048fc3f7dd927999d4f58f909f6a718ab670b3464a65"
+    },
+    {
+      "bytes": 623,
+      "git_blob_sha1": "0f3e91df76950a191ac14ae9258692562257e88d",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c4a.out",
+      "sha256": "52e66d3788714de4f300cc0bfdcd5a55a1d6f226e3058fbef227093cb4048543"
+    },
+    {
+      "bytes": 425,
+      "git_blob_sha1": "2cb6abbeb13a57888b75e65ff9980427cc1958fa",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c4b.out",
+      "sha256": "b861ebe3733ac1b1d20980ddc7e9d355707ad5458c4fb3451323ee730ab3a77f"
+    },
+    {
+      "bytes": 623,
+      "git_blob_sha1": "1028b6318fbce924dcfbe39cc62a1fefb79f9816",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c4c.out",
+      "sha256": "e3bf492b32151f209ed9b343a40d3c344d211f3452daf4f85fbcad3e9da5608e"
+    },
+    {
+      "bytes": 921,
+      "git_blob_sha1": "8f1406d6f07f691109ccdb4667033e0fd2b2a739",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c4d.out",
+      "sha256": "dcb90da234cf896d2e406ae9b9cef6635fa0e30d14a72dc2d69f3a00211fe9e4"
+    },
+    {
+      "bytes": 3537,
+      "git_blob_sha1": "5788adbe256ef295d224bf171c0a3a02fb49a99b",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c5a.out",
+      "sha256": "3fdbd811d6e071412c98eeda61d87aea8461a5795db0abfdb074ea1cb2699159"
+    },
+    {
+      "bytes": 496,
+      "git_blob_sha1": "32a72f1a55675325f9a6a241f0f583f9eaa60b58",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/c5b.out",
+      "sha256": "3180b764cd8ee2bd32ba7fd037aa737588708a5b61604027b436f8e3135bf576"
+    },
+    {
+      "bytes": 467,
+      "git_blob_sha1": "afa4931a115558dca4f5163775ac7fe6ab1b69da",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/compare_base_kill.txt",
+      "sha256": "cf00754011d07a749e2d291b0936d399b02d609e6af88a51b406fe2c8ff50c2b"
+    },
+    {
+      "bytes": 5544,
+      "git_blob_sha1": "f2a2561e91b2356c87f29b5c45fdaf99d6c934a4",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/conc_A.out",
+      "sha256": "d23feaf45677d6a02e88229a459abeb3f792bf90ed597c1ec69bb644ad5be165"
+    },
+    {
+      "bytes": 256,
+      "git_blob_sha1": "b8b480b9bb5c3bc8c2e70ec0d7212eae447574f1",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/conc_B1.out",
+      "sha256": "b75124e70d3752909ad0e37483d5aa74a050323403f4b4d9c0694049b11279c3"
+    },
+    {
+      "bytes": 269,
+      "git_blob_sha1": "9bd5bbdcca4888b7ad41a9ab81fb36d466b31766",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/conc_B2.out",
+      "sha256": "16fd35bf73a588bc16e66f966bd2f9e7c30a96a121c182993379b2f80fb352c9"
+    },
+    {
+      "bytes": 244,
+      "git_blob_sha1": "54d05e3821881196fa72e24b25299d97d2998362",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/conc_B3.out",
+      "sha256": "25eb304ae7b1419b11b3087dedb6ac259f27481df6b7695a128e701d4964a0dd"
+    },
+    {
+      "bytes": 1891,
+      "git_blob_sha1": "b2b36bfe6ec446918a49312638402472f06fd0cb",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/kill_resume.out",
+      "sha256": "ccf7289927e99441372b6d2faee4ce7341f97e7ae3fd543950eb3a33b552f0de"
+    },
+    {
+      "bytes": 3781,
+      "git_blob_sha1": "953f4ff88113c00b601a706cfc2499bfba204be4",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/kill_run1.out",
+      "sha256": "34f861140c662eac77d24c4b4e8e50ad08aabd30541231a7156f8b8f343938a0"
+    },
+    {
+      "bytes": 957,
+      "git_blob_sha1": "7a55cd501c18e7c1a29a9c7440d5f4105b0ca727",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/kill_state_before_resume.json",
+      "sha256": "abd6ce77b0a20f21d70a3b4742e61b41a35fd36b389a347126ba8db1bf78dcce"
+    },
+    {
+      "bytes": 1182,
+      "git_blob_sha1": "e1fa38823eaf4e83372d6020ab878fa0c9b2499c",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/pause_prep.log",
+      "sha256": "f460de33b20d626828b3f97d161ea8fe0ff7a0cb3b1c3708f823fded16e35495"
+    },
+    {
+      "bytes": 2765,
+      "git_blob_sha1": "390e3119d142b4d1bbae63564cfb16f7a9b0d75c",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/pause_run1.log",
+      "sha256": "7cefd4976e924648bb2da2b96afd8ef16584afa5eda84ae302e182f75e9b5943"
+    },
+    {
+      "bytes": 1183,
+      "git_blob_sha1": "4a1690281ff671039cf2801e084f725a05966b6e",
+      "path": "experiments/chaos-horizon/council/scratch-CH4/logs/prep1.log",
+      "sha256": "f66b18e779b74650da5279182f700919b6e72db03dc464688fc58d6487d660bb"
+    },
+    {
+      "bytes": 897,
+      "git_blob_sha1": "61658ed09b50173432b9d348839e15174573a664",
+      "path": "experiments/chaos-horizon/council/scratch-CI2-v2/merge_probe.py",
+      "sha256": "5c93c018f6392e5c8ac174effe087ebc4e0e5fabd9c204116498ba5dd0a9a4cd"
+    },
+    {
+      "bytes": 19613,
+      "git_blob_sha1": "9f753ab409c2695c2bef860f0cff9c5731138738",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/attack.py",
+      "sha256": "7956e0fa418720de81682338167e5bd0850089a80868ac3cebf7f3532deb3cc5"
+    },
+    {
+      "bytes": 234,
+      "git_blob_sha1": "a6ab71d92b27c6a158071cc54952ffcebf3e629d",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/base_ctl/commands.log",
+      "sha256": "23c3610a30c655542f9643d26690acc6bade663d20db7b33b7902a0809c29ded"
+    },
+    {
+      "bytes": 5301,
+      "git_blob_sha1": "13d362ceaa377c9f08b90b8daae120d50cf96771",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/base_ctl/controls_b24_s20261128.json",
+      "sha256": "25bf2b7279a059d16cc0152a8956e011ceea940398f18f0b006d849ed7e04b74"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "28a4ad04bab72c85b3d4959d86f7cc4a8e1450a5",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/base_ctl/gates_b24_s20261128.json",
+      "sha256": "2541576cc6eb3592f079e3cb934dc505fa688aca8b0745c21588526c082219c6"
+    },
+    {
+      "bytes": 789,
+      "git_blob_sha1": "0e7a3c83b23278e44b58c70822c461a9aca6f22c",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/base_ctl/results_ledger.jsonl",
+      "sha256": "2c2bd21b508c310f5bb3cbf67e19d2da229d012781a03485d330124ac129a6f6"
+    },
+    {
+      "bytes": 456,
+      "git_blob_sha1": "d87240ba354672c249ec8a15545a82993d37d9bb",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/base_ctl/run_b24_s20261128.json",
+      "sha256": "bdcb28e39b1be489129be8fe33913feb17a3f0f3c155a7e0d52c733c83eebf30"
+    },
+    {
+      "bytes": 913,
+      "git_blob_sha1": "e4913ba733e10257b058d2dac43855811da7f74a",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/cmp_metrics.py",
+      "sha256": "729317f82f6de7132a0ceb75233adfd16ed8633b48527465a117d3611e7818b1"
+    },
+    {
+      "bytes": 1519,
+      "git_blob_sha1": "9dd79b858ca0a8594d383c45e02cec2fb6c796fc",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ctl1.out",
+      "sha256": "79516155936fb1923b7ac6f28cf9a12493b55045cf41f3ba9364f2f19bd2e01c"
+    },
+    {
+      "bytes": 497,
+      "git_blob_sha1": "06335d5d4d756e35f2ef9866204927b9b0623e4a",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/diffcols.py",
+      "sha256": "c94c6aafb8f2292fa7c2f7473f16ed306eb971a8f925d890eafbab092a10d8f9"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 17843,
+      "git_blob_sha1": "c993e7bde7ff84bd5ac3314f9facee433f35c208",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/grpAB.log",
+      "sha256": "118436316f5701e2193ec69e20f29ca37f9de787b88260eab5ce88ec3b9429de"
+    },
+    {
+      "bytes": 11647,
+      "git_blob_sha1": "98def3f6c7c4e2064aa6bef204c0765362f3cf29",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/grpCD.log",
+      "sha256": "3d52785df8068b1ec9f75a952bb15ad7b30a7b98bbd9c47aa58114476cf6cb0b"
+    },
+    {
+      "bytes": 17534,
+      "git_blob_sha1": "10e75295a94329edf8e01f024f390bff3934aa52",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/grpD.log",
+      "sha256": "313f10375581017ef53e07c5e3e23a7814d8e966fbf6154fecfe0cc9e10f8a3c"
+    },
+    {
+      "bytes": 14550,
+      "git_blob_sha1": "22b5ce943c0cae945ad1fa1928b0e676d39d2524",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/grpE.log",
+      "sha256": "4984d0fb5a09bdafee220ab7acc83c1e56cf2d8f24667ae03a6cbb152dc2d734"
+    },
+    {
+      "bytes": 3433,
+      "git_blob_sha1": "76ecdc01f0ba6416644671f412ad88f117761533",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ladder_ref.out",
+      "sha256": "0c04ea760e6ddc88cfc6b00a0b573852685173472428f0ad704a15ecf66ce0da"
+    },
+    {
+      "bytes": 833,
+      "git_blob_sha1": "a5860c1a2a2bb24bf69a8ec5edec66ff709f80fa",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/nontiming.py",
+      "sha256": "d911ed71c37b40def96c13b5c6af6e89bf40bcb10006c50169eeb1246e63d038"
+    },
+    {
+      "bytes": 358,
+      "git_blob_sha1": "8fc75cd294325316fa55842c2426ab964c107258",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/partial/commands.log",
+      "sha256": "0cbbb8a9067c35b4fc1813082c5e1708dc4d0866c36325e59b31c20b74c261bf"
+    },
+    {
+      "bytes": 1989,
+      "git_blob_sha1": "16c4407b9260d24918946e1969137e4a4c053619",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/partial/config_b24_s20261128.json",
+      "sha256": "ecaa18ba75c2e8466d147f9bf01f04998b81bf0e21e11d5f7696440f2c5589ae"
+    },
+    {
+      "bytes": 5301,
+      "git_blob_sha1": "13d362ceaa377c9f08b90b8daae120d50cf96771",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/partial/controls_b24_s20261128.json",
+      "sha256": "25bf2b7279a059d16cc0152a8956e011ceea940398f18f0b006d849ed7e04b74"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "28a4ad04bab72c85b3d4959d86f7cc4a8e1450a5",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/partial/gates_b24_s20261128.json",
+      "sha256": "2541576cc6eb3592f079e3cb934dc505fa688aca8b0745c21588526c082219c6"
+    },
+    {
+      "bytes": 1420,
+      "git_blob_sha1": "467618b176f778680da0fb7404f5d1212ced1582",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/partial/ladder_state_b24_s20261128.json",
+      "sha256": "0f10a1ef44c0ee72921128e6e756c0f48c75b6163b1768e1d9c68f6ca4a5e583"
+    },
+    {
+      "bytes": 1738,
+      "git_blob_sha1": "98fa151dd9a829244e2106715186b0852d286f02",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/partial/results_ledger.jsonl",
+      "sha256": "a08fdbe0f00d6fddd21a7150afa1c05675b0f9e1b3966f071a51f25b823f0465"
+    },
+    {
+      "bytes": 665,
+      "git_blob_sha1": "b299b7ddf3088876005428f4f2dee64c28a7800c",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/partial/run_b24_s20261128.json",
+      "sha256": "c3214aecfbe2f888c580dfd4fee5fe0424d290661745d94d8b42a847699cbf41"
+    },
+    {
+      "bytes": 2185,
+      "git_blob_sha1": "f993a1ff5cbaa8d6af1c4833c2f516a16ed6aaef",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/cliffs_b24_s20261128.json",
+      "sha256": "974164796083ed5ca260a73da6f80cd574e1ade58f9d46e911fcdeb3edc5a1c1"
+    },
+    {
+      "bytes": 337,
+      "git_blob_sha1": "1bd81d427693d7fa0bb769d01915b6a4765a4252",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/commands.log",
+      "sha256": "955692677ca836e033b8d0aaff049c1b595366c81b41e8fda5029140fb672861"
+    },
+    {
+      "bytes": 1989,
+      "git_blob_sha1": "62f0b54a5b8aa04136b817d8bd5d9ad5dcc8a225",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/config_b24_s20261128.json",
+      "sha256": "6d1c83f623946b29aff503be7e45c339ba7947f004c70c9eb297d86216529d83"
+    },
+    {
+      "bytes": 5301,
+      "git_blob_sha1": "13d362ceaa377c9f08b90b8daae120d50cf96771",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/controls_b24_s20261128.json",
+      "sha256": "25bf2b7279a059d16cc0152a8956e011ceea940398f18f0b006d849ed7e04b74"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "28a4ad04bab72c85b3d4959d86f7cc4a8e1450a5",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/gates_b24_s20261128.json",
+      "sha256": "2541576cc6eb3592f079e3cb934dc505fa688aca8b0745c21588526c082219c6"
+    },
+    {
+      "bytes": 1425,
+      "git_blob_sha1": "5e95a3490a0b479c4958e0a11525b65c2f139d65",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/ladder_state_b24_s20261128.json",
+      "sha256": "5481bbb62f4a48f64c5712fe75c08b2d0654ae6bbd4f7f9908a97a745d526e39"
+    },
+    {
+      "bytes": 2296,
+      "git_blob_sha1": "698186071e2e9b018a1d4b4925fb1e379f14a0c7",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/results_ledger.jsonl",
+      "sha256": "52e462c2059b216d3037c86c4d73642674413ade6270660aa3e482da7daffdef"
+    },
+    {
+      "bytes": 574,
+      "git_blob_sha1": "0054b658608c3e3987b7e6194aed1422d1689c67",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/ref_done/run_b24_s20261128.json",
+      "sha256": "cb04a138e5cd36b73de38f52426e1ff456230f36a093278876ebd2c458b858bd"
+    },
+    {
+      "bytes": 416,
+      "git_blob_sha1": "2c60116285ce8d9946adee664d42e8fd81911e9a",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/settings_diff.py",
+      "sha256": "198926d08586293e1c5ec27ea802c66c056314295e7ee60b4d23d581f2f60f32"
+    },
+    {
+      "bytes": 2185,
+      "git_blob_sha1": "f993a1ff5cbaa8d6af1c4833c2f516a16ed6aaef",
+      "path": "experiments/chaos-horizon/council/scratch-CI5/snap/cliffs_b24_s20261128.json",
+      "sha256": "974164796083ed5ca260a73da6f80cd574e1ade58f9d46e911fcdeb3edc5a1c1"
+    },
+    {
+      "bytes": 814,
+      "git_blob_sha1": "62154c799f9aa70961a613cd28bb6fbb6195cf0b",
+      "path": "experiments/chaos-horizon/council/scratch-CI6-v1/probe.py",
+      "sha256": "86d3d58c9fe499bacc6c704ea1491aca2b7e958a1be1918f05df25b2f5ad5ae3"
+    },
+    {
+      "bytes": 984,
+      "git_blob_sha1": "f5065360dbf03e8c21c91267dca71ed69c72948b",
+      "path": "experiments/chaos-horizon/council/scratch-CJ2/binom_threshold.py",
+      "sha256": "d422448d2d83fece255018de08815bba3e84f0073b7f089d3546c0d404b8c421"
+    },
+    {
+      "bytes": 18799,
+      "git_blob_sha1": "4dc00c8ec94dd3e5e223d6779566cc0a5742541e",
+      "path": "experiments/chaos-horizon/council/scratch-CJ2/unit_rerun.log",
+      "sha256": "60827456bb9c9ced447fe0b0db2e04a4b2e85a68126c03dcd32397c7ac2a4673"
+    },
+    {
+      "bytes": 63404,
+      "git_blob_sha1": "29f86f9e8c7381b8e28db58e43472a6cea81aa25",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/attack.log",
+      "sha256": "3428ef81f34afcb693c541b66a2f060feefa9aa6da41740e3377b1d651773536"
+    },
+    {
+      "bytes": 27752,
+      "git_blob_sha1": "1cd4df5c29fcc9744d179a577d70693f9b01dd5e",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/attack.py",
+      "sha256": "13ea67daec4247fcea1f6d66d2cf16ffdcc1d3a3c9a48b6de677873ef130bb3e"
+    },
+    {
+      "bytes": 63097,
+      "git_blob_sha1": "c5b39062a3d43d2a891e3ccb539938a84fb5c0d1",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/attack_summary.jsonl",
+      "sha256": "1b5b76b611f3788cf42b6ca5f0210a2fe62dcaa5f6686205f40bb1cae1f1c1d8"
+    },
+    {
+      "bytes": 232,
+      "git_blob_sha1": "94ad68608c39c05392c56185cde2bd30051fc369",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/base_ctl/commands.log",
+      "sha256": "8c04e6d2dd9069741e49aab7b6053e0032b8a544dd6aa096ba082ea86c203459"
+    },
+    {
+      "bytes": 7704,
+      "git_blob_sha1": "b1746aeb3d57cb41b56fbf667c437f377ac247d6",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/base_ctl/controls_b24_s20261128.json",
+      "sha256": "fc5fed29d7a9ab5a2d270261c2ab113e66dc6e5bd72dbafa6292bee51334c312"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "af4cb49c5b1e98b9c70d2f1e97453f4f81922fc8",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/base_ctl/gates_b24_s20261128.json",
+      "sha256": "ec0925a3e3c5b33bec9d7a586dad544e35d4ead759e1eb65b0dd3228a71ab466"
+    },
+    {
+      "bytes": 797,
+      "git_blob_sha1": "c57fe5b638fc120f1691297b90dd444bef53195f",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/base_ctl/results_ledger.jsonl",
+      "sha256": "0007e2e59263974b4c339770cd7ab3937fb4b4de39edf13d83bfc9effa9be159"
+    },
+    {
+      "bytes": 462,
+      "git_blob_sha1": "1cd10dcecea45f0c3a02b993009f1dc59324b187",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/base_ctl/run_b24_s20261128.json",
+      "sha256": "1900d3ac406b8f943ce98d5a054f35fe240695d576a372e8644bf3d44b33aaef"
+    },
+    {
+      "bytes": 2294,
+      "git_blob_sha1": "324dab4f9ad16d3ba01e06c23b76c348fdaaa09c",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/ctl1.log",
+      "sha256": "46ab346cd10c38b1415ea495801ef7a6076003527a6ee905ca4c31f6013a3d0e"
+    },
+    {
+      "bytes": 2860,
+      "git_blob_sha1": "05daa78297d1f0e9e8c646fa0a132cd33d0852d5",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/drive.py",
+      "sha256": "80ba8de0d97fc1fef69908bdd3f75e659d0dcbbfbb05767be9bc4389e83bdac5"
+    },
+    {
+      "bytes": 4065,
+      "git_blob_sha1": "9ef01ae9e8aecab34ece78e2fe65e14a3d840089",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/drive2.py",
+      "sha256": "18be23002d50f53b8a3a92395c68bd21171c2c21ad2bc110e341922f85d8e75f"
+    },
+    {
+      "bytes": 1148,
+      "git_blob_sha1": "4fc1f8f8ec58260a8d5dfca0443d80f8bac2cd7e",
+      "path": "experiments/chaos-horizon/council/scratch-CJ4/prep.log",
+      "sha256": "a01877744951b772e9fe4346bf0d3a6d2fce42db67a281a4cebfad7f8276198c"
+    },
+    {
+      "bytes": 3573,
+      "git_blob_sha1": "22a901ab9228a962c238bedbdf6f98f6ae545d87",
+      "path": "experiments/chaos-horizon/council/scratch-CK5-v1/refute_CK5_1.md",
+      "sha256": "eda625241f3ef3913e50afb8b39f9eb19d27cbcdd87e113d366e107345bd22d2"
+    },
+    {
+      "bytes": 3809,
+      "git_blob_sha1": "e359ff0ec5e5e9b3b2e5724baac4124c68ab9e7a",
+      "path": "experiments/chaos-horizon/council/scratch-CK5-v3/CK5-3_refutation.md",
+      "sha256": "fe8af2fa6e9d77415fc12c10d6dc637ad284537eab2791c2efe69d3d7522a482"
+    },
+    {
+      "bytes": 21119,
+      "git_blob_sha1": "1cbf4cd12f8d09149be4438e8e9276573ea1b45a",
+      "path": "experiments/chaos-horizon/council/scratch-CK5/ck.py",
+      "sha256": "a57cea1ec2b5c12a9a7aa31bfebd9cc023ec29713056b157b2c7d6a7d6ec6686"
+    },
+    {
+      "bytes": 35967,
+      "git_blob_sha1": "399cdfe33c4a56e624740df3828643c3a2b0af61",
+      "path": "experiments/chaos-horizon/council/scratch-CK5/ck5_summary.jsonl",
+      "sha256": "d0f0c03ed4712e9ec577c0dfb643306b8e0f44d567c520cf2253841f19a4ac41"
+    },
+    {
+      "bytes": 3948,
+      "git_blob_sha1": "f58da798fcb77212281412c0985dff692d3d6e68",
+      "path": "experiments/chaos-horizon/council/scratch-CK5/ck_k.py",
+      "sha256": "6cd76e86984034a6257c258944a7ed915428f0963bfad6dea795e8146b8907bf"
+    },
+    {
+      "bytes": 1901,
+      "git_blob_sha1": "d971a22c896d6ff62b820c42dbc3220053bb7f0c",
+      "path": "experiments/chaos-horizon/council/scratch-CK5/ck_m.py",
+      "sha256": "7c7e0fbbca2dca87602bae943328768dd23f99e3565f94a89501b51f9fddf3d9"
+    },
+    {
+      "bytes": 4313,
+      "git_blob_sha1": "5c31b2e9027276befa90c9b93d47024f48748c14",
+      "path": "experiments/chaos-horizon/council/scratch-CK5/drive.py",
+      "sha256": "196064ea7f397ff8757ce085ba7d67da3b3b2c461869c3d1756cf9d5d88578ab"
+    },
+    {
+      "bytes": 2550,
+      "git_blob_sha1": "f9287b6a4bb712355f93622208a32697c10db4e6",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/backfill_ledger.py",
+      "sha256": "def4470b7f177e01e1d27a2197f35bb265a82ef21357408b5aeeedcda4c96f30"
+    },
+    {
+      "bytes": 3503,
+      "git_blob_sha1": "67974a9643151620fcc17a7c91d657bd0bac74bd",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/backfill_ledger2.py",
+      "sha256": "6a52c1af221b3e443eef93719e3489f7d17784f7ac19c384e132101ca18930bc"
+    },
+    {
+      "bytes": 1332,
+      "git_blob_sha1": "642c5f7853db53b7187be9d2c048fe91a7933bba",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/backfill_ledger3.py",
+      "sha256": "8feadc398ad32fcc15eaa0f8e8bed8c1f86e9872d36dcfeb7c0c40b6e7110298"
+    },
+    {
+      "bytes": 2544,
+      "git_blob_sha1": "15526137e6b06326aa4f6a16192ffa40c421c44f",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/backfill_ledger4.py",
+      "sha256": "3e90fcf0cddc6c18f5b2d1512a8396e307dbee54f39d692b69a38295b32ee14e"
+    },
+    {
+      "bytes": 1315,
+      "git_blob_sha1": "682efefdc30f6e4fbfb42c05b1c4047b5cc9745e",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/chaos_bayes.py",
+      "sha256": "6996b8f0896b9f58d25e347fea308386bb8166ca9e986e1409c3f9393486cc12"
+    },
+    {
+      "bytes": 5298,
+      "git_blob_sha1": "1d868014f9cbab41fec6b57afd3449b0f30d32a4",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/chaos_data.py",
+      "sha256": "0a57d2e13fa3314491bb321440290a21d5cf2f20dc4538df4b69f6ad60d3c433"
+    },
+    {
+      "bytes": 9358,
+      "git_blob_sha1": "154b8d1f89a65cc900f18caca54988bf1c2c3d2b",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/chaos_models.py",
+      "sha256": "87c30e02bab0f0c6b333f356712bf20a333e093566a30e142cfa563faf6bd022"
+    },
+    {
+      "bytes": 4389,
+      "git_blob_sha1": "a819a2e5e28697b681bc4b1dcd2d21c45f3faac1",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/chaos_stats.py",
+      "sha256": "64dec7054f09635c74383c0516820c157d1bc2fa2e1e634744b1b82ef0591780"
+    },
+    {
+      "bytes": 1565,
+      "git_blob_sha1": "3f7651b1080be3f39eb18f5c2352c047d04e99ee",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_cross_process.py",
+      "sha256": "087851cb3cbae17f50e223f71d6adc79dc932ccf3da80095c417aad351a3c5c6"
+    },
+    {
+      "bytes": 787,
+      "git_blob_sha1": "2fba1f5d7bf866f89ab24a14359a98ba1b7cb005",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_determinism.py",
+      "sha256": "dc61d7534d24b5fff948e0fb652971d8c20cac046b724868e21ff54cf1a05873"
+    },
+    {
+      "bytes": 1722,
+      "git_blob_sha1": "dc6657ca2c6eeb584e9411179662169d57c29cb7",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_determinism2.py",
+      "sha256": "4019b294b7e6ad8a63981e994b26d767e0dcebe6b92fb7e804a942e90565ac24"
+    },
+    {
+      "bytes": 1617,
+      "git_blob_sha1": "bf83cb2b4a9dc223135f68231420de8efb783e8c",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_determinism3.py",
+      "sha256": "c779f77270d5e23e482e192a93b4639d2510a0843315c28b9015349d77e973a1"
+    },
+    {
+      "bytes": 2277,
+      "git_blob_sha1": "1c9f3519a495490ae1d9a61e3a55e75cc8d913e4",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_shuffle_mechanism.py",
+      "sha256": "d960891195323e877c7a77e170459f9fa3685efac42b4216a091432556f5bdbb"
+    },
+    {
+      "bytes": 2391,
+      "git_blob_sha1": "10bbf195a1608289be9b115e2e17b3eacf3cb90b",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_shuffle_mechanism2.py",
+      "sha256": "fd74d3b6cba5784ee4bcec85b27c663242755c8f459a2652dbe967e2ecfd5f60"
+    },
+    {
+      "bytes": 3049,
+      "git_blob_sha1": "fe77e01ac6d34f806d2c49a144ac525848702c78",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_shuffle_null.py",
+      "sha256": "254edc15637fba2af1cdf162af2584ea5c186a278296ecf8b97caac08b881f37"
+    },
+    {
+      "bytes": 3411,
+      "git_blob_sha1": "63f5afe2e05e5a110f2d0773c968f064851e95fc",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_shuffle_null2.py",
+      "sha256": "e34c70b09179a52af243bcd672ea44cf9d888c764dd40b9f20de143534119389"
+    },
+    {
+      "bytes": 3150,
+      "git_blob_sha1": "5c5bd372b2aebcfd8a6848647bdaedb5eba0c1af",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_shuffle_sweep.py",
+      "sha256": "b0e6f54173e9cf665a7aafcfc28c0a3559fcaa906058faf50cdd9dc6d3c82811"
+    },
+    {
+      "bytes": 935,
+      "git_blob_sha1": "35bada0d14809fe25b477790cd7fbfdef716f2ae",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/probe_timing.py",
+      "sha256": "aea0bab58248f8c414bfba3fe19779ced12662b3b753c5fc8547514e608fd11d"
+    },
+    {
+      "bytes": 1651,
+      "git_blob_sha1": "9c203dea289253d90a3ac6f8be37ba28a520606a",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/refute_CL2_1.txt",
+      "sha256": "5fa68169fcaeb0f70428e770bee81740223fc3c53d11d5a8e0993f9e2df8e2d7"
+    },
+    {
+      "bytes": 36888,
+      "git_blob_sha1": "8eaaa047a1aaf6605becfc9514cbc7547814de2b",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/rerun.out",
+      "sha256": "4b5bdeab4d9353c7fdebe4f362405ac49a99200a7dd6013ba52842c9adb466eb"
+    },
+    {
+      "bytes": 81999,
+      "git_blob_sha1": "01543db166e328a185380f45e90410fd08c5a60b",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/run.py",
+      "sha256": "35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b"
+    },
+    {
+      "bytes": 46334,
+      "git_blob_sha1": "ed3be7a67ac9926ccf30ee4dd69098b042be3299",
+      "path": "experiments/chaos-horizon/council/scratch-CL2-v1/test_harness.py",
+      "sha256": "6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e"
+    },
+    {
+      "bytes": 1882,
+      "git_blob_sha1": "00fbb1ff6c1e28572324565f354dc7ba7347f76a",
+      "path": "experiments/chaos-horizon/council/scratch-CL2/hash_check.py",
+      "sha256": "0e7814ddb19dbd322c78787deb80c1f1e7d1cbf8987b7214b35554401b36e6ee"
+    },
+    {
+      "bytes": 960,
+      "git_blob_sha1": "b6659cc7735caeb437885b365f3983a3f4058ae9",
+      "path": "experiments/chaos-horizon/council/scratch-CL2/line_check.py",
+      "sha256": "a6d80f79921679479b20af13604bba61b222786932ad81b6bb0a751574663f18"
+    },
+    {
+      "bytes": 713,
+      "git_blob_sha1": "6f971c65b1ef1ae102b5fbb5d796c8446b224f0e",
+      "path": "experiments/chaos-horizon/council/scratch-CL2/read_gates.py",
+      "sha256": "1de4b6f598358752dd03b37bb96b299ae8d65959714cffb6fc5e54c863b69a16"
+    },
+    {
+      "bytes": 1424,
+      "git_blob_sha1": "a2fa6041e88b9ee251667caf7401776de8b6e760",
+      "path": "experiments/chaos-horizon/council/scratch-CL2/recount.py",
+      "sha256": "1afdfefddfbdde08045b3766e954858f775ef1e90f76fe41244934e0f5dbfd0d"
+    },
+    {
+      "bytes": 8078,
+      "git_blob_sha1": "2bafd75697f140eca621fbb33cf8ce102dcfc2c0",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_E1.log",
+      "sha256": "11b2e240c0176f76230441c35525d4f8b1afa727fcf5b1054a4386b7625e7dc4"
+    },
+    {
+      "bytes": 7905,
+      "git_blob_sha1": "34566b7ca3321ed70807d176e888525952aecf61",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_E2.log",
+      "sha256": "b2b1c7e9365653d02e24d5f283d1c9f60d8961c48211bb0594642a1268a2def4"
+    },
+    {
+      "bytes": 3315,
+      "git_blob_sha1": "e08830bb729a5c411da721e3cc226fe5ef676a2c",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_E3.log",
+      "sha256": "f95084a0458e4148b10f897c2a4fd1869bbce93c3fa8b62bfa0406f792115f01"
+    },
+    {
+      "bytes": 1580,
+      "git_blob_sha1": "7060b824fd046ba14743544055260407214994eb",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_K1.log",
+      "sha256": "36cc48552b4706c02b602d6c42ab702fc93f9b03ec427c5d2b5a7f9960354594"
+    },
+    {
+      "bytes": 5608,
+      "git_blob_sha1": "8465063d68337920fa4e755bd491360dba35cda6",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_K2.log",
+      "sha256": "15491a1369e0e3a2fa95da9c9ac6b492a3ea48a3bd3336ea7a14f480a6971cb1"
+    },
+    {
+      "bytes": 5209,
+      "git_blob_sha1": "e981d21fc40708f41fec472f21fe5dea5e97e5a3",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_K3.log",
+      "sha256": "038ed1ba80278d1152e52dbad18cc529f04d4a9e8daac5069e88c7b6516d6636"
+    },
+    {
+      "bytes": 2826,
+      "git_blob_sha1": "e5283802e7b263f8da6bafb5cbec276a205e4fe6",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_K4.log",
+      "sha256": "64b1393597f9913b627f6ceaca45981e0715dbdef4d08acfc66ed352b1c0f0b4"
+    },
+    {
+      "bytes": 8384,
+      "git_blob_sha1": "a277137066001613f7b7fdff56602e677933b3e2",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_LO.log",
+      "sha256": "aeda6db5f52b1a661b6aff2c5d6153894b2e8047e74e581ad94d0cd9dfbbe337"
+    },
+    {
+      "bytes": 5728,
+      "git_blob_sha1": "9937bb413dc36118f80dec42a734f1416cb41c8c",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/batch_R.log",
+      "sha256": "623ff537b1ac53b14f505b38ac6907a17f9c0e02b0cf5f70eacfba6b5db85a70"
+    },
+    {
+      "bytes": 22596,
+      "git_blob_sha1": "3c28a203b4007b4464b456c0cc0e7d2fa5532200",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/cl.py",
+      "sha256": "dd286da5da903c16ca801cbc9f7edc0c61fb70c1a47400869d26a437d5d8b32a"
+    },
+    {
+      "bytes": 48552,
+      "git_blob_sha1": "a4e69c2074727fe16a37f9ba2ff14064566a5cff",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/cl4_summary.jsonl",
+      "sha256": "7da29ba514b44f5e967434727104cd1dd1493b90547fca134d6f98fdcdd218b0"
+    },
+    {
+      "bytes": 4313,
+      "git_blob_sha1": "5c31b2e9027276befa90c9b93d47024f48748c14",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/drive.py",
+      "sha256": "196064ea7f397ff8757ce085ba7d67da3b3b2c461869c3d1756cf9d5d88578ab"
+    },
+    {
+      "bytes": 5018,
+      "git_blob_sha1": "c738b0bab71b37e09466b2601884471579c1619f",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/drive2.py",
+      "sha256": "531a8fd9e99336fe612992d13ecc173cea5197c32c1cbfa7af1fc8d9c05ff83d"
+    },
+    {
+      "bytes": 1220,
+      "git_blob_sha1": "f8e35dbfa1b4dd695505b60cbd6fcc6b9d38ccee",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/prep.log",
+      "sha256": "709d6d37587a282d0cce6f184a34d537eb4edd38ab3308e0d0427f1324609ba8"
+    },
+    {
+      "bytes": 5680,
+      "git_blob_sha1": "332fc1eb11c705d5d48cb84487246a7d963787aa",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_all.log",
+      "sha256": "234a3c23b9e89ec2496becbe388c56da78a8c60d332eb3f49b8e14ec236f5362"
+    },
+    {
+      "bytes": 2185,
+      "git_blob_sha1": "8cf8d6ff166a509e373787f2407a7be1a9f8673e",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/cliffs_b24_s20261128.json",
+      "sha256": "05a267adbec8582ffc0912b933b7e085189ba7d900d96ddf3381041696d9de14"
+    },
+    {
+      "bytes": 250,
+      "git_blob_sha1": "d3b5b7f06228ed212368a7b605809eb11a7866c9",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/commands.log",
+      "sha256": "ef3f77937460ff9a48fc78ba0b4ff35b3efbcdb87dc938378134f8c3f761f7cb"
+    },
+    {
+      "bytes": 2025,
+      "git_blob_sha1": "f65d6340dd7ba233d802cfa6390dc20e8dcb9aee",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/config_b24_s20261128.json",
+      "sha256": "44668fe64641196e598ae41ada3274aa52799847e6da8a59f171cd262915a1fd"
+    },
+    {
+      "bytes": 7906,
+      "git_blob_sha1": "6354ca6d34f95766480657ac00d286b734c47f53",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/controls_b24_s20261128.json",
+      "sha256": "b9764a426c1b838fb622969335f0e1d90414ebb795f447cb49bfba5ca44d84ff"
+    },
+    {
+      "bytes": 3728,
+      "git_blob_sha1": "40adf6b798474989f05b7b2d67d4ff1074bf140a",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/gates_b24_s20261128.json",
+      "sha256": "81ac06b4f7c9cc4d47e610b2ceef6f6aa23d29542d5545f0255ae8239a42dd1b"
+    },
+    {
+      "bytes": 2573,
+      "git_blob_sha1": "7737f8328510a2938e93371352d9f8eec6bf9e1d",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/ladder_state_b24_s20261128.json",
+      "sha256": "4e54b63ae71025aff04a08e6f129107c6341f85b909e4bd5742f26a3e0d1a167"
+    },
+    {
+      "bytes": 21856,
+      "git_blob_sha1": "2c95d9b2732a2f1a03bf0e3ef05fad493ea5c19f",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/results_ledger.jsonl",
+      "sha256": "1c4a6e07f274c3f0d314ce39ca1daa7e7a95b8e5e7d134f98bc8bc8ab0dd34e4"
+    },
+    {
+      "bytes": 594,
+      "git_blob_sha1": "c6177fea7bccc76846d24d02ee438477fba7b4eb",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/ref_done/run_b24_s20261128.json",
+      "sha256": "b2bf82f512632236e43d7e099fcfb4f211a186449b444c113e697baec1753b1c"
+    },
+    {
+      "bytes": 1098,
+      "git_blob_sha1": "7018bb2ab31316bab0de7f83eb4b2993818f73b0",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/snap.py",
+      "sha256": "d6cddcf8b74184c187e2623ff7e9c9a0532ec253f052bb51d7214b26ae6f563c"
+    },
+    {
+      "bytes": 250,
+      "git_blob_sha1": "d3b5b7f06228ed212368a7b605809eb11a7866c9",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/snap_ctl/commands.log",
+      "sha256": "ef3f77937460ff9a48fc78ba0b4ff35b3efbcdb87dc938378134f8c3f761f7cb"
+    },
+    {
+      "bytes": 7906,
+      "git_blob_sha1": "6354ca6d34f95766480657ac00d286b734c47f53",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/snap_ctl/controls_b24_s20261128.json",
+      "sha256": "b9764a426c1b838fb622969335f0e1d90414ebb795f447cb49bfba5ca44d84ff"
+    },
+    {
+      "bytes": 3728,
+      "git_blob_sha1": "40adf6b798474989f05b7b2d67d4ff1074bf140a",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/snap_ctl/gates_b24_s20261128.json",
+      "sha256": "81ac06b4f7c9cc4d47e610b2ceef6f6aa23d29542d5545f0255ae8239a42dd1b"
+    },
+    {
+      "bytes": 881,
+      "git_blob_sha1": "eeb8fe5cc7db320fe95ca700d54488d5d1932016",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/snap_ctl/results_ledger.jsonl",
+      "sha256": "bdfc07c127285506a2575470da2fe8147690b09bac5168970ea1e0a6fb49afd1"
+    },
+    {
+      "bytes": 594,
+      "git_blob_sha1": "c6177fea7bccc76846d24d02ee438477fba7b4eb",
+      "path": "experiments/chaos-horizon/council/scratch-CL4/snap_ctl/run_b24_s20261128.json",
+      "sha256": "b2bf82f512632236e43d7e099fcfb4f211a186449b444c113e697baec1753b1c"
+    },
+    {
+      "bytes": 2185,
+      "git_blob_sha1": "57b00783733d2a6fa3bd54c66ca3826d0af39220",
+      "path": "experiments/chaos-horizon/council/scratch-CL5-v1/refute_CL5_1.txt",
+      "sha256": "b8ff4fd01fe8bbae031c12c24c2b7f60103368ab5f58fa83c19681e4f2ee56a0"
+    },
+    {
+      "bytes": 1292,
+      "git_blob_sha1": "889a45e5ee7fe5481dada332035a831e42e927bb",
+      "path": "experiments/chaos-horizon/gate0/bayes_ceiling.log",
+      "sha256": "a9a9fa1cfc50b099ff64eeb74a1d3a7bd08941fc8e96ea6b164c6b372ac0680f"
+    },
+    {
+      "bytes": 2339,
+      "git_blob_sha1": "7f32d5c6808afc2e067297b17d1344d765322e0c",
+      "path": "experiments/chaos-horizon/gate0/bayes_ceiling.py",
+      "sha256": "8a9d1853d8e179b1c3f87cc41f9ca943bd452101a26f34e6a9a36ff59d156b23"
+    },
+    {
+      "bytes": 1795,
+      "git_blob_sha1": "be9c1801f678ea580f89274d1cbda03b75e56285",
+      "path": "experiments/chaos-horizon/gate0/bayes_exact.log",
+      "sha256": "479b82363f34c181c77334859da5d1b9a62ff212749199f15978f05917dee42e"
+    },
+    {
+      "bytes": 2079,
+      "git_blob_sha1": "c8961b95722544023eefd748a253469f7b45f840",
+      "path": "experiments/chaos-horizon/gate0/bayes_exact.py",
+      "sha256": "1f5cf5fa59c40d46e92f9f7c3f1f0b05411cf4405329f5dec01b15b88eb87a12"
+    },
+    {
+      "bytes": 96,
+      "git_blob_sha1": "7a68117a85bbe4bc941cd6a0b9c1c01c1af7377f",
+      "path": "experiments/chaos-horizon/gate0/check_bit_rule.log",
+      "sha256": "15de13456053724d5f54769b91582dcbb59300c526701673433b653cbc0f3837"
+    },
+    {
+      "bytes": 1137,
+      "git_blob_sha1": "f87837f7e184a029645fcfc4da1597e0be3f4425",
+      "path": "experiments/chaos-horizon/gate0/check_bit_rule.py",
+      "sha256": "9d2050649394ac0ddf38e68035fd346c25dd501bfb2925cd40ee1a9ce010cef5"
+    },
+    {
+      "bytes": 6108,
+      "git_blob_sha1": "5c09110e1e97287e61a1216760329b170a2b54c0",
+      "path": "experiments/chaos-horizon/gate0/fractal_tests.log",
+      "sha256": "09e83b62c4c7b3b1913c014348c59620872a149afc4bfca5c592c1c5c65e5704"
+    },
+    {
+      "bytes": 247,
+      "git_blob_sha1": "ff70b3165b02644c6300c1b6edc7ee8bd6bad193",
+      "path": "experiments/chaos-horizon/gate0/json_depth_probe.log",
+      "sha256": "12d96907dd95ae586dd1fec1af1d67a48648e1e0d70808e0afd368208fbaba60"
+    },
+    {
+      "bytes": 612,
+      "git_blob_sha1": "92385163fe0d6de5ba0c75d8311b7addc4921190",
+      "path": "experiments/chaos-horizon/gate0/json_depth_probe.py",
+      "sha256": "fff8e43e7db2da46954aecbf6939813425796b2d076fc5f9ac187d184cbcb1d7"
+    },
+    {
+      "bytes": 2550,
+      "git_blob_sha1": "f9287b6a4bb712355f93622208a32697c10db4e6",
+      "path": "experiments/chaos-horizon/harness/backfill_ledger.py",
+      "sha256": "def4470b7f177e01e1d27a2197f35bb265a82ef21357408b5aeeedcda4c96f30"
+    },
+    {
+      "bytes": 3503,
+      "git_blob_sha1": "67974a9643151620fcc17a7c91d657bd0bac74bd",
+      "path": "experiments/chaos-horizon/harness/backfill_ledger2.py",
+      "sha256": "6a52c1af221b3e443eef93719e3489f7d17784f7ac19c384e132101ca18930bc"
+    },
+    {
+      "bytes": 1332,
+      "git_blob_sha1": "642c5f7853db53b7187be9d2c048fe91a7933bba",
+      "path": "experiments/chaos-horizon/harness/backfill_ledger3.py",
+      "sha256": "8feadc398ad32fcc15eaa0f8e8bed8c1f86e9872d36dcfeb7c0c40b6e7110298"
+    },
+    {
+      "bytes": 2544,
+      "git_blob_sha1": "15526137e6b06326aa4f6a16192ffa40c421c44f",
+      "path": "experiments/chaos-horizon/harness/backfill_ledger4.py",
+      "sha256": "3e90fcf0cddc6c18f5b2d1512a8396e307dbee54f39d692b69a38295b32ee14e"
+    },
+    {
+      "bytes": 3526,
+      "git_blob_sha1": "3dd8647f999aec7ca73349c531c62caf1b769d19",
+      "path": "experiments/chaos-horizon/harness/backfill_ledger5.py",
+      "sha256": "a07c40abee1f6dc6cbd553ae9d3751baf7959f6358871bf3a611700d9fb10d8e"
+    },
+    {
+      "bytes": 1315,
+      "git_blob_sha1": "682efefdc30f6e4fbfb42c05b1c4047b5cc9745e",
+      "path": "experiments/chaos-horizon/harness/chaos_bayes.py",
+      "sha256": "6996b8f0896b9f58d25e347fea308386bb8166ca9e986e1409c3f9393486cc12"
+    },
+    {
+      "bytes": 5298,
+      "git_blob_sha1": "1d868014f9cbab41fec6b57afd3449b0f30d32a4",
+      "path": "experiments/chaos-horizon/harness/chaos_data.py",
+      "sha256": "0a57d2e13fa3314491bb321440290a21d5cf2f20dc4538df4b69f6ad60d3c433"
+    },
+    {
+      "bytes": 9358,
+      "git_blob_sha1": "154b8d1f89a65cc900f18caca54988bf1c2c3d2b",
+      "path": "experiments/chaos-horizon/harness/chaos_models.py",
+      "sha256": "87c30e02bab0f0c6b333f356712bf20a333e093566a30e142cfa563faf6bd022"
+    },
+    {
+      "bytes": 4389,
+      "git_blob_sha1": "a819a2e5e28697b681bc4b1dcd2d21c45f3faac1",
+      "path": "experiments/chaos-horizon/harness/chaos_stats.py",
+      "sha256": "64dec7054f09635c74383c0516820c157d1bc2fa2e1e634744b1b82ef0591780"
+    },
+    {
+      "bytes": 1565,
+      "git_blob_sha1": "3f7651b1080be3f39eb18f5c2352c047d04e99ee",
+      "path": "experiments/chaos-horizon/harness/probe_cross_process.py",
+      "sha256": "087851cb3cbae17f50e223f71d6adc79dc932ccf3da80095c417aad351a3c5c6"
+    },
+    {
+      "bytes": 787,
+      "git_blob_sha1": "2fba1f5d7bf866f89ab24a14359a98ba1b7cb005",
+      "path": "experiments/chaos-horizon/harness/probe_determinism.py",
+      "sha256": "dc61d7534d24b5fff948e0fb652971d8c20cac046b724868e21ff54cf1a05873"
+    },
+    {
+      "bytes": 1722,
+      "git_blob_sha1": "dc6657ca2c6eeb584e9411179662169d57c29cb7",
+      "path": "experiments/chaos-horizon/harness/probe_determinism2.py",
+      "sha256": "4019b294b7e6ad8a63981e994b26d767e0dcebe6b92fb7e804a942e90565ac24"
+    },
+    {
+      "bytes": 1617,
+      "git_blob_sha1": "bf83cb2b4a9dc223135f68231420de8efb783e8c",
+      "path": "experiments/chaos-horizon/harness/probe_determinism3.py",
+      "sha256": "c779f77270d5e23e482e192a93b4639d2510a0843315c28b9015349d77e973a1"
+    },
+    {
+      "bytes": 2277,
+      "git_blob_sha1": "1c9f3519a495490ae1d9a61e3a55e75cc8d913e4",
+      "path": "experiments/chaos-horizon/harness/probe_shuffle_mechanism.py",
+      "sha256": "d960891195323e877c7a77e170459f9fa3685efac42b4216a091432556f5bdbb"
+    },
+    {
+      "bytes": 2391,
+      "git_blob_sha1": "10bbf195a1608289be9b115e2e17b3eacf3cb90b",
+      "path": "experiments/chaos-horizon/harness/probe_shuffle_mechanism2.py",
+      "sha256": "fd74d3b6cba5784ee4bcec85b27c663242755c8f459a2652dbe967e2ecfd5f60"
+    },
+    {
+      "bytes": 3049,
+      "git_blob_sha1": "fe77e01ac6d34f806d2c49a144ac525848702c78",
+      "path": "experiments/chaos-horizon/harness/probe_shuffle_null.py",
+      "sha256": "254edc15637fba2af1cdf162af2584ea5c186a278296ecf8b97caac08b881f37"
+    },
+    {
+      "bytes": 3411,
+      "git_blob_sha1": "63f5afe2e05e5a110f2d0773c968f064851e95fc",
+      "path": "experiments/chaos-horizon/harness/probe_shuffle_null2.py",
+      "sha256": "e34c70b09179a52af243bcd672ea44cf9d888c764dd40b9f20de143534119389"
+    },
+    {
+      "bytes": 3150,
+      "git_blob_sha1": "5c5bd372b2aebcfd8a6848647bdaedb5eba0c1af",
+      "path": "experiments/chaos-horizon/harness/probe_shuffle_sweep.py",
+      "sha256": "b0e6f54173e9cf665a7aafcfc28c0a3559fcaa906058faf50cdd9dc6d3c82811"
+    },
+    {
+      "bytes": 935,
+      "git_blob_sha1": "35bada0d14809fe25b477790cd7fbfdef716f2ae",
+      "path": "experiments/chaos-horizon/harness/probe_timing.py",
+      "sha256": "aea0bab58248f8c414bfba3fe19779ced12662b3b753c5fc8547514e608fd11d"
+    },
+    {
+      "bytes": 81999,
+      "git_blob_sha1": "01543db166e328a185380f45e90410fd08c5a60b",
+      "path": "experiments/chaos-horizon/harness/run.py",
+      "sha256": "35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b"
+    },
+    {
+      "bytes": 46334,
+      "git_blob_sha1": "ed3be7a67ac9926ccf30ee4dd69098b042be3299",
+      "path": "experiments/chaos-horizon/harness/test_harness.py",
+      "sha256": "6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e"
+    },
+    {
+      "bytes": 43116,
+      "git_blob_sha1": "d6ee14dc9df88472e72af2e6045129d4cd9b64a6",
+      "path": "experiments/chaos-horizon/harness/unit_tests.log",
+      "sha256": "8cef265430d53c6c023f92270974e1052cf2ad9e17b6a6bdddcca5d7461773d9"
+    },
+    {
+      "bytes": 3977,
+      "git_blob_sha1": "b4f4076f9b20cdaeabe8c7de955c75726b89baa7",
+      "path": "experiments/chaos-horizon/results/archive_20261128T091030Z_prepare/controls_b24_s20261128.json",
+      "sha256": "7ca8af0ca5898ac2bbaefdee0b4a93f9dfbce3982ad0c69a21150f2ff7f1ed2c"
+    },
+    {
+      "bytes": 898,
+      "git_blob_sha1": "c77d9f02ae2a8d8cb76e1bca20584460b41eeb10",
+      "path": "experiments/chaos-horizon/results/archive_20261128T091030Z_prepare/controls_b24_s20261128.log",
+      "sha256": "6f456d147d58767944d603460a2f907a9507755151b7d22e8baacedda5340020"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "dbb88f79ff2db8bea651ec715c99228690fcd1d8",
+      "path": "experiments/chaos-horizon/results/archive_20261128T091030Z_prepare/gates_b24_s20261128.json",
+      "sha256": "6234cd6bed4c037de51ccc4b3082f9059f99f2456d5b638fe935dfc1d81e3010"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T092651148895Z_prepare_p16676/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "ab04ff0325d285349f30f472d827e3fff67b38d0",
+      "path": "experiments/chaos-horizon/results/archive_20261128T092651148895Z_prepare_p16676/gates_b24_s20261128.json",
+      "sha256": "1d25a39dd2744e76e601eaa556777aa82cb904c5e0cdf908ffd2fccdd50abc70"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "b2ac6dd7af2159ec78472f8be6dd9669b9f550e4",
+      "path": "experiments/chaos-horizon/results/archive_20261128T092651148895Z_prepare_p16676/run_b24_s20261128.json",
+      "sha256": "0fb291fdaf5ffef23b6a207301b1075300eeee745e190c45434bdfb2f1fdee72"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T093915307847Z_prepare_p4444/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "bdb63fa7861aead63934455d5a17f5893d8ce925",
+      "path": "experiments/chaos-horizon/results/archive_20261128T093915307847Z_prepare_p4444/gates_b24_s20261128.json",
+      "sha256": "d81ce6866fc84b09f0545001915e45400d368b3a89399bb8615cfa53aa2d5fd2"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "982f272c02fa276b31449970ece4788c0b12ecf5",
+      "path": "experiments/chaos-horizon/results/archive_20261128T093915307847Z_prepare_p4444/run_b24_s20261128.json",
+      "sha256": "4a85ac93cc360dc31b345400690a0b4d1231e7fa2987209d1f4abbfa69fc0075"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T095447466736Z_prepare_p35520/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "095598b35f80f070d1c8ef219f138056fcf4616b",
+      "path": "experiments/chaos-horizon/results/archive_20261128T095447466736Z_prepare_p35520/gates_b24_s20261128.json",
+      "sha256": "cae372f2ab4fcdcfa5d2879839fe46eaf40aa6468710ca8a8bdabbbd93c160f5"
+    },
+    {
+      "bytes": 487,
+      "git_blob_sha1": "b7cb59b4816ed15a2fa78e452bc167d44db9031c",
+      "path": "experiments/chaos-horizon/results/archive_20261128T095447466736Z_prepare_p35520/run_b24_s20261128.json",
+      "sha256": "f6e280218b4da6225464365ac0e15f669a1b127154e3b73eb5a49e319536bc0d"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T100027899900Z_prepare_p14272/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "7fbd66630c03c6a503999dddd38565863e6a0b3b",
+      "path": "experiments/chaos-horizon/results/archive_20261128T100027899900Z_prepare_p14272/gates_b24_s20261128.json",
+      "sha256": "1f34b6908b9b42f194fd9ff316f6b61d0454e4f6aa997ea9ec5e060b76b295f8"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "0700880bac7a2678384b261211425ea20f6eee06",
+      "path": "experiments/chaos-horizon/results/archive_20261128T100027899900Z_prepare_p14272/run_b24_s20261128.json",
+      "sha256": "baccbc72197286067f809c46fb88e4faabe39712ce1cb6a07680f334eb5b65d1"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T102910258392Z_prepare_p13372/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "689637cba8965af2d6233a7d53f15a7a4ada018e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T102910258392Z_prepare_p13372/gates_b24_s20261128.json",
+      "sha256": "14a277fbf6b572a1810c48131ace56aac78043795901d8eba2dceaf4a0a525d0"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "dde432068007d6d8b485732a696fa249fd0870f8",
+      "path": "experiments/chaos-horizon/results/archive_20261128T102910258392Z_prepare_p13372/run_b24_s20261128.json",
+      "sha256": "095951383a122bc599d00a72efa52e2b3fb7e00f885cfc3d5c87e609f4832550"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T110852841638Z_prepare_p36544/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "8aa43cfc060306206b82938313f46c0d5b257484",
+      "path": "experiments/chaos-horizon/results/archive_20261128T110852841638Z_prepare_p36544/gates_b24_s20261128.json",
+      "sha256": "cd26d573dd5b1523ef5aa2db754f8ca09636cac800d4eb47a5f725a6b36270e7"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "8d9722d8755d69a720cc59ca44ce7228773b1395",
+      "path": "experiments/chaos-horizon/results/archive_20261128T110852841638Z_prepare_p36544/run_b24_s20261128.json",
+      "sha256": "9ff576beb4597b7e65f9548f4be079de2738a6f8570773bbdc3894579a4e3f10"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T113758591241Z_prepare_p12732/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3257,
+      "git_blob_sha1": "4faa6ca6b1b6cd6807ff53db73d6912a79757471",
+      "path": "experiments/chaos-horizon/results/archive_20261128T113758591241Z_prepare_p12732/gates_b24_s20261128.json",
+      "sha256": "38efa88705c4e5ac33f3973b39d247ca15823ba46b5402c70dda100c7d161d22"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "b8e08b3dce9f605361d736938e81d54a51c8125e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T113758591241Z_prepare_p12732/run_b24_s20261128.json",
+      "sha256": "b0effb8cfb97c384402bbdd073f31a2f9a40b36b304254e502e9b0d816ebc8bf"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T114606309993Z_prepare_p34072/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3728,
+      "git_blob_sha1": "f28b233dd5bf3666e171865410f6f3e5937e3f67",
+      "path": "experiments/chaos-horizon/results/archive_20261128T114606309993Z_prepare_p34072/gates_b24_s20261128.json",
+      "sha256": "aa8bdc963821cb360aa2e787f3096eec9d58e2153eea5826703119167cc62ae0"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "52bc1cfed44cfa3c17ecef185714d1380a8f28af",
+      "path": "experiments/chaos-horizon/results/archive_20261128T114606309993Z_prepare_p34072/run_b24_s20261128.json",
+      "sha256": "12f01711e9dcb0d83f130f018cf69608b44c8284aee6fcadbd73f800087be608"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/archive_20261128T123841711878Z_prepare_p31396/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 3728,
+      "git_blob_sha1": "53b2b2d6205162a4008d5c9602165a1cf6982577",
+      "path": "experiments/chaos-horizon/results/archive_20261128T123841711878Z_prepare_p31396/gates_b24_s20261128.json",
+      "sha256": "0b25a404325d704379d04bd8b1a32884d7b1df4b70e872cb6d592074733902af"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "58a2c0a59a9f3296ce07fa7a35090c9e8978edc4",
+      "path": "experiments/chaos-horizon/results/archive_20261128T123841711878Z_prepare_p31396/run_b24_s20261128.json",
+      "sha256": "e7340eecbbe0b111e54fb5fb5d9da8870b3bdf426c69d4d25027e19f3a8ed75c"
+    },
+    {
+      "bytes": 8782,
+      "git_blob_sha1": "9612b66717413af75382810c0ba2b7a7cf1372ef",
+      "path": "experiments/chaos-horizon/results/commands.log",
+      "sha256": "514feeeb0184289560a93edb8019641a998faddaf1ddd9aca949f6d613a15eeb"
+    },
+    {
+      "bytes": 366,
+      "git_blob_sha1": "258bd3d6a79f7660add52f4f59e57b5fdead9840",
+      "path": "experiments/chaos-horizon/results/cross_process_probe.log",
+      "sha256": "075e7130e07ae10054e46a6100ebb4647108d12f18ba160587f78f2c01b6a454"
+    },
+    {
+      "bytes": 3671514,
+      "git_blob_sha1": "bf62b69ad28691177d047dc9d7efa6139963f17e",
+      "path": "experiments/chaos-horizon/results/data_b24_s20261128.npz",
+      "sha256": "3f66b86d9e4413c88b2be59319b297c67ca725e8c07578dae40047ef48d21d0b"
+    },
+    {
+      "bytes": 162,
+      "git_blob_sha1": "c65f7cb831a1b25309bdf0591964bc41ef08bb9e",
+      "path": "experiments/chaos-horizon/results/determinism_probe.log",
+      "sha256": "f5437106ca7bb91a601f566da909e7fd707f1b335476d3c9c70fbe1a89cfaff6"
+    },
+    {
+      "bytes": 339,
+      "git_blob_sha1": "e69508a9684c80603b76c93c8abcc2c26600ab03",
+      "path": "experiments/chaos-horizon/results/determinism_probe2.log",
+      "sha256": "f5a3ec626516376b3fab7853247ad7fbb4d353e9024fb5aa4c22f75fd05e649e"
+    },
+    {
+      "bytes": 475,
+      "git_blob_sha1": "ec20ddd83a0db7bd7dfe23cc7e076651e2d7f063",
+      "path": "experiments/chaos-horizon/results/determinism_probe3.log",
+      "sha256": "9adc02e0236596277f4d69bbf8209801d024af973a495b7f72282c8d975227bb"
+    },
+    {
+      "bytes": 3728,
+      "git_blob_sha1": "159fde35a7e342ecda95cfe9bc9038431e76be70",
+      "path": "experiments/chaos-horizon/results/gates_b24_s20261128.json",
+      "sha256": "84fd258bf8d73ff0963f3c73532e144417c30bcc8e27fa0f061f5d6ccda8f3e6"
+    },
+    {
+      "bytes": 1937,
+      "git_blob_sha1": "24bad63eb39ea4977ad4ab1538abfa8624f8bbf3",
+      "path": "experiments/chaos-horizon/results/pre_fix_1/controls_b24.halted-1.json",
+      "sha256": "0f4792308f4c2a314c0d47b23ba551c33fa52f464c182743c984789d166b5c0c"
+    },
+    {
+      "bytes": 1936,
+      "git_blob_sha1": "7286ffd4f5ae8574220fbe5dc1587c224c338908",
+      "path": "experiments/chaos-horizon/results/pre_fix_1/controls_b24.json",
+      "sha256": "e4703eebbf9e493b8de2093f4b3b3cc5df295a4aac60d2cc2e327407a88840e3"
+    },
+    {
+      "bytes": 671,
+      "git_blob_sha1": "0ea4b1a31e81a800084c24f4d5d8a73718a167c8",
+      "path": "experiments/chaos-horizon/results/pre_fix_1/controls_b24.log",
+      "sha256": "d8edb9f1f1382c7e4d7dc50eb0c6c7d3481a164364f605a266ed5a4a13a8f962"
+    },
+    {
+      "bytes": 1935,
+      "git_blob_sha1": "db1c47776e744b9865a25f7b163a4fbfa372f1fa",
+      "path": "experiments/chaos-horizon/results/pre_fix_1/controls_b24.pass-4threads.json",
+      "sha256": "27e5b66f490ab76f679fe1eafd3002aca341fce0e3c89b1f87855727e6db2d9a"
+    },
+    {
+      "bytes": 2469,
+      "git_blob_sha1": "bf4e584e80c98d1177363fd036c41ec97b91234a",
+      "path": "experiments/chaos-horizon/results/pre_fix_1/gates_b24.json",
+      "sha256": "3588d7089cc12de6a251a039a5bcc12d67e8be9bdeb8dbeb344041ee8c377f74"
+    },
+    {
+      "bytes": 649,
+      "git_blob_sha1": "452b3bed8e3ce972ba720cc8a8f134b332df2daa",
+      "path": "experiments/chaos-horizon/results/pre_fix_1/prepare_b24.log",
+      "sha256": "e67cc798fe397a065755ca68ed51686045f492c343e4916a00fe1e4bc0d730a4"
+    },
+    {
+      "bytes": 780,
+      "git_blob_sha1": "a2bd6d6484788c92d6512bbb0217ac63b8940931",
+      "path": "experiments/chaos-horizon/results/pre_fix_1/run.json",
+      "sha256": "e666541f0fd2b1702fb1b9ffa7b7a04ffd84a81e0717facd34bf239f11f60f2e"
+    },
+    {
+      "bytes": 1068,
+      "git_blob_sha1": "04d5ed2b685aa6f41bd4b2a75da8fe6135a595ea",
+      "path": "experiments/chaos-horizon/results/prepare_b24_s20261128.log",
+      "sha256": "53b7423fd0db0d030279dec31ddab03e4b8d80cc5935b06bce6927e708538263"
+    },
+    {
+      "bytes": 16535,
+      "git_blob_sha1": "8c6a76a709f32b5657600c1b6af15e82234fbad1",
+      "path": "experiments/chaos-horizon/results/results_ledger.jsonl",
+      "sha256": "07b4ef06efab3ebaf61e37ad92a9a4ca84da341709de585f537a6f114152a400"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "d0133f75b6a5f8c8728ecfd4c155b0a823b38f9d",
+      "path": "experiments/chaos-horizon/results/run_b24_s20261128.json",
+      "sha256": "4ced9fd488599645548ca7bef078ef2e58aacb8046ff4e130d224485d71010d3"
+    },
+    {
+      "bytes": 852,
+      "git_blob_sha1": "dd6aa38397fee12ace1e697f88886fc05571fa03",
+      "path": "experiments/chaos-horizon/results/shuffle_mechanism2_b24.json",
+      "sha256": "b40b73cc74192aab1345ab52559dd00b4e9b12a1e917937df59659c8a3c754b4"
+    },
+    {
+      "bytes": 447,
+      "git_blob_sha1": "5d2b982780e8986543b2c8eccefe0ff75c511d0f",
+      "path": "experiments/chaos-horizon/results/shuffle_mechanism2_b24.log",
+      "sha256": "f1a9acb0c19ca78446994ebcb45da06c66431ebcd4b37b93c531c6d15582b524"
+    },
+    {
+      "bytes": 488,
+      "git_blob_sha1": "b92b267e77fb7a36c1482bf133780539fef316c0",
+      "path": "experiments/chaos-horizon/results/shuffle_mechanism_b24.json",
+      "sha256": "6a9e02e4230e504ad9617df36811ae24a4d0a1d15a6dd818f29fe03ecac3a66f"
+    },
+    {
+      "bytes": 355,
+      "git_blob_sha1": "c46d36e757499f2f8475791fc6ec78af284dd7b4",
+      "path": "experiments/chaos-horizon/results/shuffle_mechanism_b24.log",
+      "sha256": "2c1d05844a9f982cf7f92beb8c58927517134130d600cc7340fcab84f1c48e10"
+    },
+    {
+      "bytes": 1428,
+      "git_blob_sha1": "13a6ee0f11fb876f73b1aafa13acdb8a087035b1",
+      "path": "experiments/chaos-horizon/results/shuffle_null2_b24.json",
+      "sha256": "8956419d0e3387da5336356c95a10d98afb7ee07d9c8abc91be36e3df95fcc00"
+    },
+    {
+      "bytes": 1134,
+      "git_blob_sha1": "de999c56bef00f9bf282df4dabb7a95e1e209c93",
+      "path": "experiments/chaos-horizon/results/shuffle_null2_b24.log",
+      "sha256": "31bffbefe5853191c5125a020297485f40f0f4eb762edb47b259ec95427f6746"
+    },
+    {
+      "bytes": 4967,
+      "git_blob_sha1": "9a98d68a9bbcb47c30eee6a9239fd89cda913eb4",
+      "path": "experiments/chaos-horizon/results/shuffle_null_b24.json",
+      "sha256": "09f059ddb20e444aa9a4442a26e922bb20b9361f81fa1df2834ba6f38d1ced8b"
+    },
+    {
+      "bytes": 892,
+      "git_blob_sha1": "69d72b295717ce45a0ef7f5c4d9c91d043b056c6",
+      "path": "experiments/chaos-horizon/results/shuffle_null_b24.log",
+      "sha256": "ec3c998375dc1542ae66a5f382a9a905a0d8c520514df63117cf487d0bec4d31"
+    },
+    {
+      "bytes": 2287,
+      "git_blob_sha1": "002ac6392de5ab4cdf578d900a4b4c5fd53ba2ab",
+      "path": "experiments/chaos-horizon/results/shuffle_sweep_b24.json",
+      "sha256": "892dd42861fa76f3963b62055ef3e96d9c05532fa052674aa7a4bf60e49c9f1c"
+    },
+    {
+      "bytes": 1276,
+      "git_blob_sha1": "c22f5a54df84a8b7c93a6c457c9d2040cebc26ba",
+      "path": "experiments/chaos-horizon/results/shuffle_sweep_b24.log",
+      "sha256": "2c150c3f95f9b7cef54e56134b35ee9d1372c3728a8db24e07f56fd623bbc7c8"
+    },
+    {
+      "bytes": 2540,
+      "git_blob_sha1": "fdac3f8347f9121e26b901e52a4bf96440052436",
+      "path": "experiments/chaos-horizon/results/shuffle_sweep_b24_code021be9850fac.json",
+      "sha256": "a73c783f7390982fcacc724d3b7b0697f99f893b590a9f692dc7282d0c80e599"
+    },
+    {
+      "bytes": 1370,
+      "git_blob_sha1": "629efdc11796a44224370335700d4f57b1539099",
+      "path": "experiments/chaos-horizon/results/shuffle_sweep_console_20261128T110908Z.log",
+      "sha256": "3c02ec027dbf80df087b6202907b05275bfaca4f5a22ad58183cfc0ea69a99e8"
+    },
+    {
+      "bytes": 2196,
+      "git_blob_sha1": "74d9f12297309ec9a9822aea2b05cbe8a046a9e8",
+      "path": "experiments/chaos-horizon/seed-card.json",
+      "sha256": "93b5c98dc7b3539c32045ef4eb8218eb6781e8ae1b72da1743d3092bb15fd6f9"
+    },
+    {
+      "bytes": 9447,
+      "git_blob_sha1": "112792aa17b794c034684d0e6d442bb5ec6bc2f6",
+      "path": "experiments/chaos-horizon/seed.sealed.json",
+      "sha256": "7340c2b8870d53469591d7236714190d7ca0ae6774d9a8b3bcd6f8df4d96f8cb"
+    },
+    {
+      "bytes": 99,
+      "git_blob_sha1": "8c9645b3d98f327c81322609ccf46335a3cc377f",
+      "path": "experiments/chaos-horizon/vendor/fidelity-main-4c5730e5/SOURCE.txt",
+      "sha256": "4584ed66cd04c2351a0151459a51bdff5cf6639296041b7d0300c1c0dc9aac5a"
+    },
+    {
+      "bytes": 799,
+      "git_blob_sha1": "d84f0f9ff6a39b61b3fc37a61762ce286d0ff204",
+      "path": "experiments/chaos-horizon/vendor/fidelity-main-4c5730e5/tools/examples/thermal-battery-card.json",
+      "sha256": "130b586dab36481439ba80ef3f094b5b09735c13f134a3e771dc6e5694349e35"
+    },
+    {
+      "bytes": 59363,
+      "git_blob_sha1": "907880603d46b9fe609e2bfd647f164fec91ca6a",
+      "path": "experiments/chaos-horizon/vendor/fidelity-main-4c5730e5/tools/fidelity_fractal.py",
+      "sha256": "5a1b0f2260b15bca7ab9c946678f112b6121589132b99c0803d8abc206355c92"
+    }
+  ],
+  "source_commit": "9411d34fb03633f402d756bf81927399bbfa2532",
+  "source_tree_truncated": false
+}

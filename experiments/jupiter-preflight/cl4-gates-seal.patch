@@ -1,0 +1,177 @@
+--- a/experiments/chaos-horizon/harness/run.py
++++ b/experiments/chaos-horizon/harness/run.py
+@@ -768,6 +768,25 @@
+                        "it, run the controls again with the same --shuffle-k (the unsealed record is archived); if it "
+                        "was edited, put back the record that passed from the newest results/archive_* folder; a "
+                        "different k set needs the owner's word")                  # council CK2 #5
++    gates_name = f"gates_{T}.json"
++    try:
++        gates_sha = sha256_file(path(gates_name))
++        gates_pass = last_ledger(b, seed, "gates", "PASS")
++    except OSError as e:
++        halt("ladder", f"the gates record or its ledger seal could not be read ({type(e).__name__}: {e})",
++             gates_name, next_step="put back the gates record and results ledger from the same passing prepare "
++             "run, or rerun --phase all --fresh --shuffle-k <same k set>")
++    if not gates_pass or gates_pass.get("gates_sha256") != gates_sha:
++        halt("ladder", "the gates record does not match the SHA-256 its ledger PASS row recorded (missing, edited, "
++             "or prepare stopped before sealing it)", gates_name,
++             next_step="put back the gates record that passed from the newest results/archive_* folder, or rerun "
++             "--phase all --fresh --shuffle-k <same k set>")
++    if controls.get("gates_sha256") != gates_sha:
++        halt("ladder", "the gates record SHA-256 does not match the fingerprint in the sealed controls record "
++             "(the gates used by controls are not the gates on disk)",
++             {"gates_sha256": gates_sha, "controls_gates_sha256": controls.get("gates_sha256")},
++             next_step="put back the matching sealed gates and controls records from the same passing run, or rerun "
++             "--phase all --fresh --shuffle-k <same k set>")
+     if controls.get("versions") != runtime_versions():                 # council CK5 #3
+         halt("ladder", "the interpreter or library versions differ from the ones the controls ran with",
+              {"controls": controls.get("versions"), "now": runtime_versions()},
+--- a/experiments/chaos-horizon/harness/test_harness.py
++++ b/experiments/chaos-horizon/harness/test_harness.py
+@@ -327,6 +327,8 @@
+                                                           "versions": self.R.runtime_versions()})):
+             with open(os.path.join(self.tmp, name), "w", encoding="utf-8") as fh:
+                 json.dump(rec, fh)
++        self._edit_json(f"controls_b24_s{seed}.json", lambda r: r.update(
++            gates_sha256=self.R.sha256_file(os.path.join(self.tmp, f"gates_b24_s{seed}.json"))))
+         self._seal("gates", f"gates_b24_s{seed}.json", seed)              # the seals a passing prepare and
+         self._seal("controls", f"controls_b24_s{seed}.json", seed)        # controls run write
+         return seed
+@@ -693,6 +695,127 @@
+         finally:
+             restore()
+ 
++    def _use_fake_gate_ladder(self):
++        restore = self._fake_learners()
++        self.addCleanup(restore)
++
++    def _assert_ladder_gate_halt(self, seed):
++        self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 2)
++        self.assertEqual(self._run_record(seed)["status"], "halted")
++        self.assertIn("gates record", self._run_record(seed)["reason"])
++        self.assertEqual(self._ledger()[-1]["event"], "halt")
++        self.assertEqual(self._ledger()[-1]["phase"], "ladder")
++
++    def test_ladder_refuses_edited_gates_on_resume(self):             # council CL4 #1, E8
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        gate_name = f"gates_b24_s{seed}.json"
++        gate_path = os.path.join(self.tmp, gate_name)
++        with open(gate_path, "rb") as fh:
++            original_gate = fh.read()
++        self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
++        names = [f"{prefix}_b24_s{seed}.{ext}" for prefix, ext in
++                 (("ladder_state", "json"), ("metrics", "csv"), ("config", "json"))]
++        before = {}
++        for name in names:
++            with open(os.path.join(self.tmp, name), "rb") as fh:
++                before[name] = fh.read()
++        states_before = sum(r["event"] == "state" for r in self._ledger())
++        self._edit_json(gate_name, lambda r: r.update(note="edited after controls"))
++        with open(gate_path, "rb") as fh:
++            edited_gate = fh.read()
++        self._assert_ladder_gate_halt(seed)
++        self.assertEqual(sum(r["event"] == "state" for r in self._ledger()), states_before)
++        for name, contents in before.items():
++            with open(os.path.join(self.tmp, name), "rb") as fh:
++                self.assertEqual(fh.read(), contents)
++        with open(gate_path, "rb") as fh:
++            self.assertEqual(fh.read(), edited_gate)                  # the evidence is left in place
++        with open(gate_path, "wb") as fh:
++            fh.write(original_gate)                                  # restore only this synthetic fixture
++        self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed), "--max-minutes", "1e-9"), 4)
++
++    def test_ladder_refuses_missing_gates_before_start(self):
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        gate = os.path.join(self.tmp, f"gates_b24_s{seed}.json")
++        os.replace(gate, gate + ".aside")                            # retain the synthetic missing file
++        self._assert_ladder_gate_halt(seed)
++        self.assertFalse(os.path.exists(os.path.join(self.tmp, f"ladder_state_b24_s{seed}.json")))
++
++    def test_ladder_refuses_unreadable_gates(self):
++        from unittest.mock import patch
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        actual_sha = self.R.sha256_file
++
++        def fail_gate_read(name):
++            if name == os.path.join(self.tmp, f"gates_b24_s{seed}.json"):
++                raise PermissionError("synthetic gate read failure")
++            return actual_sha(name)
++
++        with patch.object(self.R, "sha256_file", side_effect=fail_gate_read):
++            self._assert_ladder_gate_halt(seed)
++        self.assertFalse(os.path.exists(os.path.join(self.tmp, f"ladder_state_b24_s{seed}.json")))
++
++    def test_ladder_refuses_resealed_gates_not_used_by_controls(self):
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        gate_name = f"gates_b24_s{seed}.json"
++        self._edit_json(gate_name, lambda r: r.update(all_pass=False))
++        self._seal("gates", gate_name, seed)                          # valid new seal, but not the controls' gate
++        self.assertTrue(self.R.gates_sealed(24, seed))
++        self._assert_ladder_gate_halt(seed)
++        self.assertFalse(os.path.exists(os.path.join(self.tmp, f"ladder_state_b24_s{seed}.json")))
++
++    def test_ladder_refuses_gates_without_pass_seal(self):
++        import json
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        ledger_path = os.path.join(self.tmp, "results_ledger.jsonl")
++        retained = [r for r in self._ledger() if not (r.get("event") == "gates" and r.get("verdict") == "PASS")]
++        with open(ledger_path, "w", encoding="utf-8") as fh:
++            for row in retained:
++                fh.write(json.dumps(row) + "\n")
++        self.assertIsNone(self.R.last_ledger(24, seed, "gates", "PASS"))
++        self._assert_ladder_gate_halt(seed)
++        self.assertFalse(os.path.exists(os.path.join(self.tmp, f"ladder_state_b24_s{seed}.json")))
++
++    def test_ladder_refuses_unsealed_gates_even_if_controls_match(self):
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        gate_name, ctl_name = f"gates_b24_s{seed}.json", f"controls_b24_s{seed}.json"
++        self._edit_json(gate_name, lambda r: r.update(note="edited"))
++        gate_sha = self.R.sha256_file(os.path.join(self.tmp, gate_name))
++        self._edit_json(ctl_name, lambda r: r.update(gates_sha256=gate_sha))
++        self._seal("controls", ctl_name, seed)
++        self.assertTrue(self.R.controls_sealed(24, seed))
++        self.assertFalse(self.R.gates_sealed(24, seed))
++        self._assert_ladder_gate_halt(seed)
++
++    def test_ladder_refuses_controls_without_gate_fingerprint(self):
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        ctl_name = f"controls_b24_s{seed}.json"
++        self._edit_json(ctl_name, lambda r: r.pop("gates_sha256"))
++        self._seal("controls", ctl_name, seed)
++        self.assertTrue(self.R.controls_sealed(24, seed))
++        self._assert_ladder_gate_halt(seed)
++
++    def test_ladder_rechecks_gates_after_completion(self):
++        seed = self._small_world()
++        self._use_fake_gate_ladder()
++        self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 0)
++        cliffs = os.path.join(self.tmp, f"cliffs_b24_s{seed}.json")
++        with open(cliffs, "rb") as fh:
++            original_cliffs = fh.read()
++        done_before = sum(r["event"] == "ladder" and r["verdict"] == "DONE" for r in self._ledger())
++        self._edit_json(f"gates_b24_s{seed}.json", lambda r: r.update(note="edited after completion"))
++        self._assert_ladder_gate_halt(seed)
++        with open(cliffs, "rb") as fh:
++            self.assertEqual(fh.read(), original_cliffs)
++        self.assertEqual(sum(r["event"] == "ladder" and r["verdict"] == "DONE" for r in self._ledger()), done_before)
++
+     def test_gates_seal_versions_and_missing_fields(self):            # council CK4 #1, CK5 #3, CK6 #3
+         seed = self._small_world()
+         g = f"gates_b24_s{seed}.json"
+@@ -704,7 +827,8 @@
+         self.assertEqual(self._main("--phase", "controls", "--shuffle-k", "8,12,16,20", "--seed", str(seed)), 2)
+         self.assertIn("gates did not pass", self._run_record(seed)["reason"])
+         c = f"controls_b24_s{seed}.json"
+-        self._edit_json(c, lambda r: r.update(versions={**r["versions"], "torch": "0.0.0"}))
++        self._edit_json(c, lambda r: r.update(versions={**r["versions"], "torch": "0.0.0"},
++                                               gates_sha256=self.R.sha256_file(os.path.join(self.tmp, g))))
+         self._seal("controls", c, seed)
+         self.assertEqual(self._main("--phase", "ladder", "--seed", str(seed)), 2)
+         self.assertIn("library versions differ", self._run_record(seed)["reason"])

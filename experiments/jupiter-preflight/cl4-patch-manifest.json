@@ -1,0 +1,96 @@
+{
+  "checkout_head": "53c76d170fed253134021e43b0b23625ac3a2f54",
+  "created_utc": "2026-11-29T11:06:34.778048+00:00",
+  "patch": {
+    "application_check": "git apply --check and git apply succeeded against a fresh minimal copy of the pinned original paths; resulting files were byte-for-byte equal to the isolated patched copies",
+    "bytes": 10504,
+    "files_changed": [
+      {
+        "original_bytes": 81999,
+        "original_git_blob_sha1": "01543db166e328a185380f45e90410fd08c5a60b",
+        "original_sha256": "35855b4d239458c0303ad9596cef4fb65a5914d70c2aa2a9c8477aaad4aac05b",
+        "patched_bytes": 83410,
+        "patched_git_blob_sha1": "a6af71dc179e9d6f1792cf834d8ddf93f57755ea",
+        "patched_sha256": "fc5da616433df0aa4216a34529e79f0f570b27689a2d3c547c6e194ee784abd5",
+        "path": "experiments/chaos-horizon/harness/run.py"
+      },
+      {
+        "original_bytes": 46334,
+        "original_git_blob_sha1": "ed3be7a67ac9926ccf30ee4dd69098b042be3299",
+        "original_sha256": "6c481e3fc5792db7349025ff8c26f9d46938aaf42a7e018ac93358c941ff903e",
+        "patched_bytes": 53084,
+        "patched_git_blob_sha1": "52e06199e19a58837e93aa95be0e7c039f9a25f2",
+        "patched_sha256": "056e07fc7c8992d4461c1843e4a459353008faca4514bac77df908a24412c7b7",
+        "path": "experiments/chaos-horizon/harness/test_harness.py"
+      }
+    ],
+    "path": "experiments/jupiter-preflight/cl4-gates-seal.patch",
+    "sha256": "213722932ea89908f0a55dd071e0ef1edb699e28618aaa16a1760116941048b7"
+  },
+  "pinned_experiment_tree_manifest": {
+    "path": "experiments/jupiter-preflight/experiment-tree-manifest.json",
+    "sha256": "20a594430031d07c2948cb5bc5720779fc0bf8aac9cf05459d12f0b3fa54c50c",
+    "verified_files": 579
+  },
+  "pinned_source_commit": "9411d34fb03633f402d756bf81927399bbfa2532",
+  "pinned_source_manifest": {
+    "path": "experiments/jupiter-preflight/source-manifest.json",
+    "sha256": "e47a0643f6eb95873de139f673ac186ad04b610509a582600da7b95220a340cb"
+  },
+  "scope_and_gate": {
+    "applied_to_claude_branch_or_pr": false,
+    "applied_to_upstream_tree": false,
+    "independent_council_passes": 0,
+    "real_controls_run": false,
+    "real_ladder_run": false,
+    "status": "synthetic unit/regression suite passes; controls and ladder remain gated pending two genuine independent council passes"
+  },
+  "session_branch": "arena/7d2ade3a-fidelity",
+  "tests": {
+    "environment": {
+      "cpu_threads": 1,
+      "cuda_available": false,
+      "launch_flags": "-I -B",
+      "mpmath": "1.3.0",
+      "numpy": "2.1.3",
+      "python": "3.11.2",
+      "torch": "2.5.1+cu124"
+    },
+    "final_patched_full_suite": {
+      "log": "experiments/jupiter-preflight/run-logs/12-patched-full-suite.log",
+      "log_sha256": "2733882889577fdb5c051629972cfdc2f7c437bab2ecb4379bd4fbf59f97a7b5",
+      "summary": {
+        "result": "OK",
+        "seconds": 8.499,
+        "tests": 67
+      }
+    },
+    "missing_gate_pass_seal_regression": {
+      "log": "experiments/jupiter-preflight/run-logs/11-missing-gate-seal-retry.log",
+      "log_sha256": "6815e215f90241c5f7af94a5f77efc843082a547df35810ca4e0d4d52f708124",
+      "summary": {
+        "result": "OK",
+        "seconds": 1.949,
+        "tests": 1
+      }
+    },
+    "targeted_cl4_regressions": {
+      "log": "experiments/jupiter-preflight/run-logs/06-patch-targeted.log",
+      "log_sha256": "6d9607f892ec258ce8d65d4dbc599c7b9182f5cdb73b76b201354041b32b5343",
+      "summary": {
+        "result": "OK",
+        "seconds": 4.863,
+        "tests": 7
+      }
+    },
+    "unmodified_baseline": {
+      "log": "experiments/jupiter-preflight/run-logs/03-upstream-tests.log",
+      "log_sha256": "3a68b8391827f9c926d9d71bf644f749d8ff41c4f2bd802634a8d006733dcdd6",
+      "summary": {
+        "result": "OK",
+        "seconds": 8.646,
+        "tests": 59
+      }
+    }
+  }
+}

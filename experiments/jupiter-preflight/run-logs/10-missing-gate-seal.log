@@ -1,0 +1,20 @@
+test_ladder_refuses_gates_without_pass_seal (__main__.RunControl.test_ladder_refuses_gates_without_pass_seal) ... note: the ledger has 1 unreadable line(s) (torn by a crash, or edited); they are kept as they are and skipped by every check
+HALTED in ladder: the controls record does not match the SHA-256 the ledger recorded when it passed (edited, or the process stopped before sealing it; the ledger also has 1 unreadable line(s), so the PASS row may be one torn by a crash)
+next step: the controls record on disk is not the sealed one: if a controls run stopped before sealing it, run the controls again with the same --shuffle-k (the unsealed record is archived); if it was edited, put back the record that passed from the newest results/archive_* folder; a different k set needs the owner's word
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+FAIL
+
+======================================================================
+FAIL: test_ladder_refuses_gates_without_pass_seal (__main__.RunControl.test_ladder_refuses_gates_without_pass_seal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fidelity-jupiter-stage-DflpUGhw/patched/experiments/chaos-horizon/harness/test_harness.py", line 781, in test_ladder_refuses_gates_without_pass_seal
+    self._assert_ladder_gate_halt(seed)
+  File "/tmp/fidelity-jupiter-stage-DflpUGhw/patched/experiments/chaos-horizon/harness/test_harness.py", line 705, in _assert_ladder_gate_halt
+    self.assertIn("gates record", self._run_record(seed)["reason"])
+AssertionError: 'gates record' not found in 'the controls record does not match the SHA-256 the ledger recorded when it passed (edited, or the process stopped before sealing it; the ledger also has 1 unreadable line(s), so the PASS row may be one torn by a crash)'
+
+----------------------------------------------------------------------
+Ran 1 test in 2.057s
+
+FAILED (failures=1)

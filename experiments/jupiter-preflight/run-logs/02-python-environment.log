@@ -1,0 +1,6 @@
+python 3.11.2
+numpy 2.1.3
+mpmath 1.3.0
+torch 2.5.1+cu124
+cuda_available False
+isolated 1 dont_write_bytecode 1

@@ -1,0 +1,9 @@
+test_ladder_refuses_gates_without_pass_seal (__main__.RunControl.test_ladder_refuses_gates_without_pass_seal) ... HALTED in ladder: the gates record does not match the SHA-256 its ledger PASS row recorded (missing, edited, or prepare stopped before sealing it)
+next step: put back the gates record that passed from the newest results/archive_* folder, or rerun --phase all --fresh --shuffle-k <same k set>
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.949s
+
+OK

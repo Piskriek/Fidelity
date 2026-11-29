@@ -1,0 +1,15 @@
+test_gates_seal_versions_and_missing_fields (__main__.RunControl.test_gates_seal_versions_and_missing_fields) ... HALTED in controls: the gates record does not match the SHA-256 the ledger recorded when it passed (edited, or prepare stopped before sealing it)
+next step: rerun --phase prepare (it archives the gates, controls and config records, so the controls run again after it; with --fresh if a ladder exists)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in controls: gates did not pass
+next step: find the gate's cause first, then rerun --phase prepare (it archives the gates, controls and config records, so the controls run again after it; with --fresh if a ladder exists)
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+HALTED in ladder: the interpreter or library versions differ from the ones the controls ran with
+next step: run with the same interpreter and libraries (C:\MarbleGp\tools\python312); if the change is intended, run the controls again with the same --shuffle-k (with --fresh if a ladder exists); results from two library versions are never mixed
+Do not change k, seed or a setting to make a check pass; any such change needs the owner's word and is recorded in results/results_ledger.jsonl.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.014s
+
+OK
