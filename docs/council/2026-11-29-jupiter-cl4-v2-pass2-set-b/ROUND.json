@@ -1,0 +1,45 @@
+{
+  "schema": "fidelity-council-round-v1",
+  "date": "2026-11-29",
+  "slug": "jupiter-cl4-v2-pass2-set-b",
+  "target": "Referee-only V2 Pass #2 (Lens Set B + P11 Second-Reader Refutation) of frozen cl4-gates-seal-v2.patch (8b97b127) and V2 Pass #1 Set A (6d9ab34d) against pinned source 9411d34",
+  "created_at": "2026-11-29T13:17:07.544Z",
+  "voices": [
+    {
+      "id": "B1",
+      "side": "builder",
+      "lens": "pass1-second-reader-refutation",
+      "report": "B1-pass1-second-reader-refutation.md"
+    },
+    {
+      "id": "B2",
+      "side": "builder",
+      "lens": "spec-alignment-sq-v96-compliance",
+      "report": "B2-spec-alignment-sq-v96-compliance.md"
+    },
+    {
+      "id": "B3",
+      "side": "builder",
+      "lens": "anti-test-gaming-five-failures",
+      "report": "B3-anti-test-gaming-five-failures.md"
+    },
+    {
+      "id": "O1",
+      "side": "opposer",
+      "lens": "f1-f2-f3-toctou-payload-attack",
+      "report": "O1-f1-f2-f3-toctou-payload-attack.md"
+    },
+    {
+      "id": "O2",
+      "side": "opposer",
+      "lens": "f4-windows-binary-f5-ledger-attack",
+      "report": "O2-f4-windows-binary-f5-ledger-attack.md"
+    },
+    {
+      "id": "O3",
+      "side": "opposer",
+      "lens": "f6-f11-boundary-crossversion-probe",
+      "report": "O3-f6-f11-boundary-crossversion-probe.md"
+    }
+  ]
+}
