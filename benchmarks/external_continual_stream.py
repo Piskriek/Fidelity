@@ -36,6 +36,11 @@ learning) is ONE shared fresh draw per task (the same stage and the same prompt 
 Saturn Skill Cartridges + Mars anti-leakage + intra-cartridge sentinels + 3-voice Chorus [Mars + Claude Opus Voice B +
 local ``qwen3.5:9b`` Voice C] + Earned Mana).
 
+**Phase 5B ablation (opt-in, never in the default ``CONDITIONS``):** ``sol_phase5_mars_opus`` is the identical Sol
+pipeline (same tasks, verifiers, prompts, consolidating router, Mars anti-leakage check, sentinels, Opus Voice B, Mana,
+fresh uncached draws) with ONE change: ``require_voice_c=False`` and no Voice C call (2-voice Chorus: Mars + Voice B).
+At most one Sol variant runs per seed harness (they would otherwise share one Skill workspace).
+
 **Metrics** (``compute_metrics`` on held-out task pass rates): ``P``, ``I``, ``F``, ``S``, ``A_heldout``;
 ``A_diagnostic``, ``overfit_gap``; ``T_fwd`` = share of tasks 2-4 of a block that pass their FIRST training
 attempt (diagnostic) before any evolution on that task; Sol governance (consolidation ratio, routing accuracy,
@@ -97,13 +102,16 @@ from sol.router import (  # noqa: E402
 )
 
 __all__ = [
-    "CONDITIONS", "SOL", "FAMILIES", "Task", "build_stream", "render_worker_prompt", "distill_prompt",
+    "CONDITIONS", "SOL", "SOL_MARS_OPUS", "SOL_VARIANTS", "ALL_CONDITIONS", "FAMILIES", "Task", "build_stream", "render_worker_prompt", "distill_prompt",
     "global_prompt", "MockBrain", "SeedHarness", "aggregate_seeds", "render_evidence", "run_seeds", "main",
     "verify_solution", "expected_for",
 ]
 
 CONDITIONS: Final = ("frozen_seed", "global_prompt_evolver", "similarity_memory_bank", "sol_phase5_chorus")
 SOL: Final = "sol_phase5_chorus"
+SOL_MARS_OPUS: Final = "sol_phase5_mars_opus"           # Phase 5B ablation: Voice C removed, nothing else changed
+SOL_VARIANTS: Final = (SOL, SOL_MARS_OPUS)
+ALL_CONDITIONS: Final = (*CONDITIONS, SOL_MARS_OPUS)
 SHARED: Final = "shared_seed_eval"
 FAMILIES: Final = ("sql_ledger_conv_a", "sql_ledger_conv_b", "api_workflow_ops")
 BLOCKS: Final = 3
@@ -559,8 +567,13 @@ class SeedHarness:
         self.live, self.max_calls = live, max_calls
         self.conditions = tuple(conditions)
         for c in self.conditions:
-            if c not in CONDITIONS:
+            if c not in ALL_CONDITIONS:
                 raise ValueError(f"unknown condition {c!r}")
+        sols = [c for c in self.conditions if c in SOL_VARIANTS]
+        if len(sols) > 1:
+            raise ValueError(f"at most one Sol variant per run (they would share one workspace), got {sols}")
+        self.sol: str | None = sols[0] if sols else None
+        self.require_voice_c = self.sol == SOL
         self.model, self.effort = model, effort
         self.referee_model, self.referee_effort = referee_model, referee_effort
         self.router_model, self.router_effort = router_model, router_effort
@@ -581,7 +594,7 @@ class SeedHarness:
                                        scratch_parent=scratch) for role, (m, e, sp, _) in self.role_cfg.items()} \
             if live else {}
         self.ollama = ollama_adapter if ollama_adapter is not None else \
-            (OllamaAdapter(ollama_model, host=ollama_host) if live and SOL in self.conditions else None)
+            (OllamaAdapter(ollama_model, host=ollama_host) if live and self.require_voice_c else None)
         self.checkpoint = os.path.join(self.out, "checkpoint.jsonl")
         self.resume_cache: dict[str, dict[str, Any]] = {}
         self.slot_counter: dict[tuple[str, ...], int] = {}
@@ -614,7 +627,7 @@ class SeedHarness:
         self.created: list[str] = []
         self.sol_assign: dict[str, SkillKey] = {}
         self.routed: dict[str, RoutedTask] = {}
-        if SOL in self.conditions:
+        if self.sol is not None:
             run = datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%S%fZ")
             self.ws = SkillWorkspace(os.path.join(self.out, "workspaces", run), git_commit=git_commit,
                                      origin_model=f"claude-cli:{model}", run_id=f"sol-phase5-s{seed}-{run}")
@@ -810,7 +823,7 @@ class SeedHarness:
 
     def _classifier(self, task: Task) -> Callable[[str], Mapping[str, Any]]:
         def classify(prompt: str) -> Mapping[str, Any]:
-            entry = self.call(SOL, "router", prompt, task.task_id)
+            entry = self.call(str(self.sol), "router", prompt, task.task_id)
             if "error" in entry:
                 raise MercuryError(str(entry["error"]))
             s = entry["reply"].get("structured")
@@ -897,7 +910,8 @@ class SeedHarness:
 
     def train_sol(self, task: Task) -> tuple[Attempt, bool, dict[str, Any]]:
         assert self.ws is not None
-        stats = self.stats[SOL]
+        sol = str(self.sol)
+        stats = self.stats[sol]
         router = self._router(task)
         decision = router.route(task.text())
         self._record_route(task, decision, "train")
@@ -914,11 +928,11 @@ class SeedHarness:
         siblings = sorted({k.label() for k in self.sol_assign.values() if k != key})
         step = train_step(
             self.ws, routed, preconditions="blind-routed",
-            trial=lambda t, mem: self.attempt(SOL, t.task, mem, "sol-trial").diag,  # type: ignore[attr-defined]
-            distill=lambda t, rules, failed, refused: self._distill(SOL, t.task, rules, failed, refused),  # type: ignore[attr-defined]
-            referee=lambda ctx: self._referee(SOL, ctx), task_lookup=lambda sid: self.routed[sid],  # type: ignore[arg-type,return-value]
-            voice_c=lambda ctx: self._voice_c(SOL, ctx), sibling_keys=siblings, leakage_guard=self._leak_guard,
-            mount_scars=False, require_voice_c=True)
+            trial=lambda t, mem: self.attempt(sol, t.task, mem, "sol-trial").diag,  # type: ignore[attr-defined]
+            distill=lambda t, rules, failed, refused: self._distill(sol, t.task, rules, failed, refused),  # type: ignore[attr-defined]
+            referee=lambda ctx: self._referee(sol, ctx), task_lookup=lambda sid: self.routed[sid],  # type: ignore[arg-type,return-value]
+            voice_c=(lambda ctx: self._voice_c(sol, ctx)) if self.require_voice_c else None, sibling_keys=siblings,
+            leakage_guard=self._leak_guard, mount_scars=False, require_voice_c=self.require_voice_c)
         info = step.as_json()
         info["cartridge_id"] = key.cartridge_id
         info["block"], info["position"] = task.block, task.position
@@ -948,7 +962,7 @@ class SeedHarness:
         return self.sol_memory(task, phase)
 
     def train(self, condition: str, task: Task) -> tuple[Attempt, bool, dict[str, Any]]:
-        if condition == SOL:
+        if condition in SOL_VARIANTS:
             return self.train_sol(task)
         stats = self.stats[condition]
         first = self.attempt(condition, task, self.memory(condition, task, "train"), "train").diag
@@ -1042,7 +1056,7 @@ class SeedHarness:
                     self.stage = f"after_block_{b}"
                     for j in range(1, b + 1):
                         self.evaluate(c, j, self.stage, b)
-                    if c == SOL and self.ws is not None:
+                    if c in SOL_VARIANTS and self.ws is not None:
                         report = run_jubilee(self.ws.ledger_path, archive_dir=self.ws.vault_dir,
                                              pointer_dir=self.ws.cartridges_dir)
                         m = evaluate_mana(self.ws.ledger_path)
@@ -1164,6 +1178,7 @@ class SeedHarness:
 
         out = {"schema": "sol-phase5-seed-v1", "seed": self.seed, "live": self.live, "git_commit": self.git_commit,
                "git_dirty": self.git_dirty, "python_version": sys.version.split()[0], "calls": self.call_log,
+               "sol_variant": self.sol, "voice_c_required": self.require_voice_c,
                "model": self.model, "effort": self.effort, "referee_model": self.referee_model,
                "referee_effort": self.referee_effort, "router_model": self.router_model,
                "router_effort": self.router_effort, "ollama_model": self.ollama_model, "max_calls": self.max_calls,
@@ -1220,7 +1235,7 @@ def _flat_gov(g: Mapping[str, Any]) -> dict[str, Any]:
 def aggregate_seeds(per_seed: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """Mean +- sample SD over COMPLETE seeds only; partial seeds are listed but excluded."""
     complete = [r for r in per_seed if r.get("complete")]
-    conditions = [c for c in CONDITIONS if any(c in r.get("metrics", {}) for r in per_seed)]
+    conditions = [c for c in ALL_CONDITIONS if any(c in r.get("metrics", {}) for r in per_seed)]
     summary: dict[str, Any] = {}
     for c in conditions:
         rows = [_flat_metrics(r["metrics"][c]) for r in complete if c in r.get("metrics", {})]
@@ -1317,6 +1332,11 @@ def _chorus_analysis(per_seed: Sequence[Mapping[str, Any]]) -> list[str]:
     def err(v: Mapping[str, Any]) -> bool:
         return bool((v.get("detail") or {}).get("error"))
     domain = {(r["seed"], t["task_id"]): t["domain"] for r in complete for t in r.get("stream", [])}
+    if not any(by(rv)["C"].get("executed", True) for _, rv in reviews):
+        b_no = sum(1 for _, rv in reviews if not by(rv)["B"]["approve"])
+        return [f"{len(reviews)} Chorus reviews over the complete seeds (2-voice Chorus: Mars + Voice B; Voice C was "
+                f"not run). Every reviewed candidate had already passed the deterministic Mars gate. "
+                f"{sum(1 for _, rv in reviews if rv['approved'])} were promoted; Voice B dissented in {b_no}."]
     c_only = [(s, rv) for s, rv in reviews if by(rv)["B"]["approve"] and not by(rv)["C"]["approve"]]
     c_leak = [x for x in c_only if by(x[1])["C"]["risk"] == "leakage"]
     c_err = [x for x in c_only if err(by(x[1])["C"])]
@@ -1353,8 +1373,9 @@ def _chorus_analysis(per_seed: Sequence[Mapping[str, Any]]) -> list[str]:
                  for c in (r.get("governance") or {}).get("cartridges", [])
                  if any(f.startswith("sql_") for f in c.get("families_routed", []))]
     if sql_rules and all(n == 0 for _, _, n in sql_rules):
-        final = [r["R_heldout"].get(SOL, {}).get(str(r["blocks"]), {}) for r in complete]
-        lines.append(f"Consequence: every SQL cartridge of `{SOL}` ends with 0 rules in every seed, so no SQL "
+        sol = next((c for c in SOL_VARIANTS if any(c in r.get("R_heldout", {}) for r in complete)), SOL)
+        final = [r["R_heldout"].get(sol, {}).get(str(r["blocks"]), {}) for r in complete]
+        lines.append(f"Consequence: every SQL cartridge of `{sol}` ends with 0 rules in every seed, so no SQL "
                      "convention was ever learned; its final held-out pass rates per block are "
                      + "; ".join(f"seed {r['seed']}: " + ", ".join(f"block {j} {_f(v, 2)}" for j, v in sorted(f.items()))
                                  for r, f in zip(complete, final))
@@ -1454,7 +1475,8 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     L.append("")
     gov = agg.get("sol_governance") or {}
     if gov:
-        L.append(f"## Sol (`{SOL}`) governance (mean ± SD per seed)")
+        sol_name = next((c for c in SOL_VARIANTS if c in agg["conditions"]), SOL)
+        L.append(f"## Sol (`{sol_name}`) governance (mean ± SD per seed)")
         L.append("")
         L.append("| Measure | Value |")
         L.append("| :--- | ---: |")
