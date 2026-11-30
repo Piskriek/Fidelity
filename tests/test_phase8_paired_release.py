@@ -261,6 +261,28 @@ class MockPairedRunTests(unittest.TestCase):
         else:
             self.assertIn("fixed in code committed before the run", self.text)
 
+    def test_zero_never_prints_with_a_minus_sign(self) -> None:
+        self.assertEqual(pc._x(-2.7755575615628914e-17, 3), "0.000")
+        self.assertEqual(pc._x(-0.25, 3), "-0.250")
+        self.assertEqual(pc._x(None), "n/a")
+        self.assertNotIn("| -0.000 |", self.text)
+
+    def test_final_pass_rate_per_block_and_the_identical_block_disclosure(self) -> None:
+        fb = self.res["final_by_block"]
+        self.assertEqual(sorted(fb), sorted(pc.CONDITIONS))
+        for c in pc.CONDITIONS:
+            self.assertEqual(sorted(fb[c]), ["1", "2", "3"])
+            self.assertTrue(all(len(v) == 5 for v in fb[c].values()))
+        self.assertIn("## Where the held-out score comes from: final pass rate per block", self.text)
+        res = json.loads(json.dumps(self.res))
+        same = [0.5, 0.5, 0.5, 0.5, 0.5]
+        for c in pc.CONDITIONS:
+            res["final_by_block"][c]["3"] = list(same) if c != "frozen_seed" else [0.0] * 5
+        res["final_by_block"]["global_prompt_evolver"]["2"] = [0.1, 0.2, 0.3, 0.4, 0.5]
+        lines = pc.disclosures(res, [])
+        self.assertTrue(any(ln.startswith("Block 3: every learning condition") for ln in lines))
+        self.assertFalse(any(ln.startswith("Block 2: every learning condition") for ln in lines))
+
     def test_evidence_only_keeps_the_run_provenance(self) -> None:
         doc2 = os.path.join(self.tmp.name, "regen.md")
         with contextlib.redirect_stdout(io.StringIO()):

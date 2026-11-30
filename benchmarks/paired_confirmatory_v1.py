@@ -302,7 +302,7 @@ def build_results(out_dir: str, seeds: Sequence[int], per_seed: Sequence[Mapping
             "conditions": list(CONDITIONS), "sol": SOL, "aggregate": agg, "paired": paired_analysis(per_seed),
             "audits": {"oracle_tags": oracle_tag_audit(seeds), "disjointness": disjointness_audit(seeds),
                        "cache": cache_audit(out_dir, per_seed), "voice_c": voice_c_audit(per_seed)},
-            "sol_telemetry": sol_telemetry(per_seed), "calls_total": calls,
+            "sol_telemetry": sol_telemetry(per_seed), "final_by_block": final_by_block(per_seed), "calls_total": calls,
             "claude_calls_total": sum(int(r.get("live_calls", 0)) for r in per_seed),
             "per_seed_files": [os.path.join(out_dir, f"seed_{r['seed']}", "results.json") for r in per_seed],
             "per_seed_status": [{"seed": r["seed"], "complete": bool(r.get("complete")), "stopped": r.get("stopped"),
@@ -313,7 +313,24 @@ def build_results(out_dir: str, seeds: Sequence[int], per_seed: Sequence[Mapping
 
 # ============================================================================================== evidence
 def _x(v: Any, nd: int = 6) -> str:
-    return "n/a" if v is None else (f"{v:.{nd}f}" if isinstance(v, float) else str(v))
+    if v is None:
+        return "n/a"
+    if not isinstance(v, float):
+        return str(v)
+    s = f"{v:.{nd}f}"
+    return s.lstrip("-") if float(s) == 0 else s      # float noise (e.g. -2.8e-17) never prints as "-0.000"
+
+
+def final_by_block(per_seed: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, list[float | None]]]:
+    """``R_heldout[last][j]`` per condition and block, one value per COMPLETE seed (in seed order)."""
+    complete = [r for r in per_seed if r.get("complete")]
+    out: dict[str, dict[str, list[float | None]]] = {}
+    for c in CONDITIONS:
+        for r in complete:
+            last = (r.get("R_heldout") or {}).get(c, {}).get(str(r["blocks"]), {})
+            for j in range(1, int(r["blocks"]) + 1):
+                out.setdefault(c, {}).setdefault(str(j), []).append(last.get(str(j)))
+    return out
 
 
 def _p(k: int, total: int) -> str:
@@ -401,6 +418,21 @@ def render_evidence(res: Mapping[str, Any]) -> str:
     allb = {k: sum(v[k] for v in tot.values()) for k in ecs.CALL_KEYS}
     tel = res["sol_telemetry"]
     gov = agg.get("sol_governance") or {}
+    fb = res.get("final_by_block") or {}
+    if fb:
+        blocks = sorted({j for by in fb.values() for j in by}, key=int)
+        L += ["", "## Where the held-out score comes from: final pass rate per block", "",
+              "`R_heldout[last][j]` = held-out task pass rate of block j after the last block (block 1: SQL Convention "
+              "A; block 2: SQL Convention B; block 3: API). Per-seed values in seed order, then their mean.", "",
+              "| Condition | " + " | ".join(f"block {j} per seed | block {j} mean" for j in blocks) + " |",
+              "| :--- | " + " | ".join(":--- | ---:" for _ in blocks) + " |"]
+        for c in CONDITIONS:
+            cells = []
+            for j in blocks:
+                v = fb.get(c, {}).get(j, [])
+                xs = [x for x in v if x is not None]
+                cells.append(", ".join(_x(x, 2) for x in v) + " | " + (_x(sum(xs) / len(xs), 3) if xs else "n/a"))
+            L.append(f"| `{c}` | " + " | ".join(cells) + " |")
     L += ["", "## Governance telemetry", "", "| key | value |", "| :--- | :--- |",
           f"| `claude_calls_total` | {res['claude_calls_total']} |",
           f"| `input_tokens_total` | {allb['input_tokens']} |", f"| `output_tokens_total` | {allb['output_tokens']} |",
@@ -498,6 +530,15 @@ def disclosures(res: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]]) -
         if not a["ok"]:
             out.append(f"Audit `{name}` did NOT pass; see the Audits table.")
     out.extend(ecs._vacuity(agg, per_seed))
+    fb = res.get("final_by_block") or {}
+    learners = [c for c in CONDITIONS if c != "frozen_seed" and c in fb]
+    for j in sorted({j for c in learners for j in fb[c]}, key=int):
+        cols = [fb[c][j] for c in learners]
+        if cols and all(col == cols[0] for col in cols):
+            out.append(f"Block {j}: every learning condition ({', '.join(f'`{c}`' for c in learners)}) ended with the "
+                       f"same held-out pass rate in every seed ({', '.join(_x(x, 2) for x in cols[0])}), so block {j} "
+                       "contributes nothing to any paired A_heldout difference between them; those differences come "
+                       "from the other blocks.")
     gaps = [r["metrics"][c]["overfit_gap"] for r in per_seed if r.get("complete") for c in CONDITIONS
             if c in r.get("metrics", {})]
     if gaps and all(g == 0 for g in gaps):
