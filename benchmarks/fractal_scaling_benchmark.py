@@ -540,25 +540,39 @@ def run_part_b(out_dir: str, *, live: bool, seed: int = 0, max_calls: int = 130,
     res = ecs.run_seeds(out_b, [seed], live=live, log=log, brain_factory=brain_factory, max_calls=max_calls,
                         conditions=[ecs.SOL_PHASE6], git_commit=git_commit, git_dirty=git_dirty, blocks=blocks, **kw)
     r = res["per_seed"][0] if res["per_seed"] else {}
+    return summarize_part_b(r, out_b=out_b, seed=seed, max_calls=max_calls,
+                            refs={"sealed_phase5_chorus": ref_sealed, "phase5b_mars_opus": ref_ablation})
+
+
+def _reference(path: str, seed: int) -> dict[str, Any] | None:
+    """One earlier run's seed result (read-only). Older seed files predate ``sol_variant``: the Sol condition is then
+    the one Sol variant present in its metrics."""
+    from benchmarks import external_continual_stream as ecs
+    ref = _load_json(os.path.join(path, f"seed_{seed}", "results.json"))
+    if not ref:
+        return None
+    metrics = ref.get("metrics") or {}
+    cond = ref.get("sol_variant") or next((c for c in ecs.SOL_VARIANTS if c in metrics), None)
+    rm = metrics.get(cond) or {}
+    rh = rm.get("heldout") or {}
+    g = ref.get("governance") or {}
+    return {"path": path, "commit": ref.get("git_commit"), "condition": cond, "A_heldout": rm.get("A_heldout"),
+            "T_fwd": rm.get("T_fwd"), "P": rh.get("P"), "F": rh.get("F"), "S": rh.get("S"),
+            "mana_peak_tier": g.get("mana_peak_tier"), "voice_c": _sql_voice_c_vetoes(ref)}
+
+
+def summarize_part_b(r: Mapping[str, Any], *, out_b: str, seed: int, max_calls: int,
+                     refs: Mapping[str, str | None]) -> dict[str, Any]:
+    """Part B summary derived from the raw per-seed results (also used by ``--evidence-only``)."""
+    from benchmarks import external_continual_stream as ecs
     m = (r.get("metrics") or {}).get(ecs.SOL_PHASE6) or {}
     g = r.get("governance") or {}
     p6 = g.get("phase6") or {}
     h = m.get("heldout") or {}
     st = (r.get("stats") or {}).get(ecs.SOL_PHASE6, {})
     shared = (r.get("stats") or {}).get(ecs.SHARED, {})
-    refs = {}
-    for name, path in (("sealed_phase5_chorus", ref_sealed), ("phase5b_mars_opus", ref_ablation)):
-        if path:
-            ref = _load_json(os.path.join(path, f"seed_{seed}", "results.json"))
-            if ref:
-                cond = ref.get("sol_variant")
-                rm = (ref.get("metrics") or {}).get(cond) or {}
-                rh = rm.get("heldout") or {}
-                refs[name] = {"path": path, "commit": ref.get("git_commit"), "condition": cond,
-                              "A_heldout": rm.get("A_heldout"), "T_fwd": rm.get("T_fwd"), "P": rh.get("P"),
-                              "F": rh.get("F"), "S": rh.get("S"),
-                              "mana_peak_tier": (ref.get("governance") or {}).get("mana_peak_tier"),
-                              "voice_c": _sql_voice_c_vetoes(ref)}
+    references = {name: ref for name, path in refs.items() if path and (ref := _reference(path, seed))}
+    brakes = ((p6.get("mana_final") or {}).get("friction_brake_events")) or []
     return {
         "seed": seed, "live": bool(r.get("live")), "complete": bool(r.get("complete")), "stopped": r.get("stopped"),
         "completed_blocks": r.get("completed_blocks"), "condition": ecs.SOL_PHASE6, "max_calls": max_calls,
@@ -575,8 +589,11 @@ def run_part_b(out_dir: str, *, live: bool, seed: int = 0, max_calls: int = 130,
         "voice_b_dissents": g.get("voice_b_dissents"), "sentinel_rollbacks": g.get("sentinel_rollbacks"),
         "mars_leakage_refused": g.get("mars_leakage_refused"), "chorus_reviews": g.get("chorus_reviews"),
         "mana_peak_tier": g.get("mana_peak_tier"), "mana_final_tier": g.get("mana_final_tier"),
+        "tier1_multi_candidate_steps": g.get("tier1_multi_candidate_steps"),
+        "brakes_above_tier0": sum(1 for b in brakes if b.get("tier_before", 0) > 0),
+        "brakes_total": len(brakes),
         "phase6": p6, "mana_trajectory": r.get("mana_trajectory"), "cartridges": g.get("cartridges"),
-        "seed_results": os.path.join(out_b, f"seed_{seed}", "results.json"), "references": refs,
+        "seed_results": os.path.join(out_b, f"seed_{seed}", "results.json"), "references": references,
         "finished": r.get("finished"), "wall_s": r.get("wall_s"),
     }
 
@@ -741,8 +758,13 @@ def render_evidence(res: Mapping[str, Any]) -> str:
               f"- Verified generalizations counted by Mana: {_f(p6.get('verified_generalizations'))}; held-out "
               f"verification draws: {len(p6.get('heldout_checks') or [])} "
               f"(passed {sum(1 for h in p6.get('heldout_checks') or [] if h.get('passed'))}).",
-              f"- Mana peak tier {_f(B['mana_peak_tier'])}, final tier {_f(B['mana_final_tier'])}; tier transitions: "
-              f"`{json.dumps(p6.get('mana_tier_transitions'))}`.",
+              f"- Mana peak tier {_f(B['mana_peak_tier'])}, final tier {_f(B['mana_final_tier'])}; Tier-1 "
+              f"multi-candidate steps {_f(B.get('tier1_multi_candidate_steps'))}; tier transitions: "
+              f"`{json.dumps(p6.get('mana_tier_transitions'))}` (a transition whose `step_friction` is empty is a "
+              "streak/run change, not the brake).",
+              f"- Brake engagements while the effective tier was above Tier 0 (a friction-triggered demotion): "
+              f"{_f(B.get('brakes_above_tier0'))} of {_f(B.get('brakes_total'))}; the others clamped at Tier 0 "
+              "(SLOWDOWN state recorded, no tier change possible).",
               f"- SQL rules learned (in cartridges created by SQL tasks): {_f(p6.get('sql_rules_learned'))}.", ""]
         for rule in p6.get("sql_rules") or []:
             L.append(f"  - {rule}")
@@ -850,6 +872,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
         res["provenance"].update(doc_commit=sha, doc_git_dirty=dirty, doc_generated_utc=stamp["utc"],
                                  doc_generated_sast=stamp["sast"])
+        b = res.get("part_b")
+        if b and os.path.isfile(str(b.get("seed_results"))):
+            raw = _load_json(b["seed_results"])
+            refs = {name: ref.get("path") for name, ref in (b.get("references") or {}).items()}
+            refs = refs or {"sealed_phase5_chorus": args.ref_sealed, "phase5b_mars_opus": args.ref_ablation}
+            refs.setdefault("sealed_phase5_chorus", args.ref_sealed)
+            refs.setdefault("phase5b_mars_opus", args.ref_ablation)
+            res["part_b"] = summarize_part_b(raw, out_b=os.path.dirname(os.path.dirname(b["seed_results"])),
+                                             seed=int(b["seed"]), max_calls=int(b["max_calls"]), refs=refs)
     else:
         if args.live and dirty and not args.allow_dirty:
             print("refusing a live run from a dirty working tree (commit first, or pass --allow-dirty)",
