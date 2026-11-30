@@ -22,10 +22,10 @@
 | `started_utc` | `2026-11-30T08:07:31Z` |
 | `finished_utc` | `2026-11-30T08:57:49Z` |
 | `finished_sast` | `2026-11-30 10:57:49 SAST (UTC+2)` |
-| `evidence_regenerated_utc` | `2026-11-30T09:20:45Z` |
+| `evidence_regenerated_utc` | `2026-11-30T09:25:00Z` |
 | `evidence_argv` | `python -X utf8 benchmarks/external_continual_stream.py --evidence-only --seeds 0,1,2 --out E:\ClaudeTemp\sol-phase5-bench --evidence-doc docs/sol/phase5-evidence.md` |
-| `evidence_commit` | `ca61d3289880759d89772da66fee3d18016e5142` |
-| `evidence_git_dirty` | `True` |
+| `evidence_commit` | `903642c81d6e77a8c12360cc632891791efca982` |
+| `evidence_git_dirty` | `False` |
 | mode | LIVE (real `claude -p` workers + local Ollama Voice C) |
 | seeds complete / partial | [0, 1, 2] / none |
 
