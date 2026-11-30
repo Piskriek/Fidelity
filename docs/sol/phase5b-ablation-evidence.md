@@ -210,3 +210,15 @@
 - Sealed run: `R[0][j] = 0` for every block in every seed (no task passes its held-out suite with empty memory), so `I = R[0][j] - R[j-1][j]` cannot be positive; `I = 0` only says the previous block's learning did not raise the next block's held-out pass rate before training on it.
 - With 3 seeds per run the SDs are wide; no difference is claimed as statistically significant.
 - Forensic categories are deterministic string tests on the verbatim rationale (quoted fragments split at ellipses, numbers of three or more digits) against the rule text, the task statement and the task's diagnostic literals; they describe what the rationale cites, not Voice C's intent.
+
+## Lock record (hand-appended after the Referee PASS; not produced by `phase5b_ablation.py`)
+
+| Item | Value |
+| :--- | :--- |
+| Branch | `claude/sol-phase5b-voice-c-ablation`, stacked on the sealed `claude/sol-phase5-chorus-external` @ `84f415b7f96e6503dd1777b6733c783d92e8bc18` (left unchanged) |
+| Ablation run commit | `a54c932b08044f9ff02fb4d67ad503103f59d612` (clean tree); `--live --seeds 0,1,2 --jobs 3 --max-calls-per-seed 160 --conditions sol_phase5_mars_opus`; 3/3 seeds complete, 2026-11-30 09:49:22Z-10:07:07Z |
+| Full `unittest` (Windows Python 3.12.10, `-X utf8 -Werror::ResourceWarning`) | 417 tests, OK (2 environment skips), 0 warnings, exit 0, 280.6 s, at `37f6da0` (code identical to `0c3fbb1`); 0 CR bytes in changed files |
+| Referee (fresh, zero-history, read-only `claude -p --model opus --effort high`, tools Read/Grep/Glob, never `--bare`) | audit of `84f415b..37f6da0` + this document + both raw runs: **PASS, 0 High / 0 Medium / 8 Low**, 64 turns, 354.3 s; no fix pass needed |
+| Open Lows (documented, not fixed after review) | L1 the "identical streams" check compares stream metadata (ids, templates, cues, conventions, case counts), not case contents (the Referee confirmed identity via matching R[0] prompt hashes); L2 the `treats_correction_as_leakage` description is a fallthrough, not a tested reading (V5 actually asserts a case reference the rule does not contain); L3 the forensic Mars re-check omits the failure records (every vetoed candidate had passed the stronger in-run guard); L4 2-voice `chorus_dissent` rows carry no `dissent_voices`, so the 8 ablation Voice B dissent texts are not printed (they are in `chorus_reviews[].dissent`); L5 the code between `6931a64` and `a54c932` also differs by the Phase 5 fix pass (evidence and rendering only, per the Phase 5 lock record); L6 the ablation was designed after the sealed Voice C vetoes were known: the effect estimate (3 unpaired seeds per arm) is exploratory; L7 the 2-voice `_chorus_analysis` branch and the `sol_name` heading have no unit test; L8 byte-identical prompts recur within a run, and each was a separate fresh live draw (0 cache or resume replays) |
+| Not checked by the Referee | commit-to-commit code identity (no git in its sandbox; covered by `diff.patch` 84f415b..HEAD); raw prompt texts (hashes only); byte identity of the sealed per-seed files since the sealed run |
+| Locked | 2026-11-30T10:19:26Z UTC / 2026-11-30 12:19:26 SAST (UTC+2) |
