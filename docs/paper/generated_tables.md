@@ -1,4 +1,4 @@
-**Table (phase4).** Phase 4 (one live seed, in-sample, 12 tasks; docs/sol/phase4-evidence.md §3).
+**Table (phase4).** Phase 4 (one live seed, in-sample, 12 tasks; Sol alone also mounted scars of refused rules, and live calls are confounded by a shared prompt cache, so they are not a cost comparison; docs/sol/phase4-evidence.md §3).
 
 | Condition | P | F | S | A_final | live calls |
 | :--- | ---: | ---: | ---: | ---: | ---: |

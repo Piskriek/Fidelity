@@ -742,6 +742,11 @@ def render_doc(res: Mapping[str, Any]) -> str:
           f"{c2['leak_audit']['longest_common_substring_chars']} chars (ordinary shared words, below the 48-char "
           f"window); `Traceback` in packet {c2['leak_audit']['traceback_marker_in_packet']}; `FAIL ` in packet "
           f"{c2['leak_audit']['fail_marker_in_packet']}.",
+          *(["- **What this audit can and cannot show.** In this run the archived transcript was the harness probe; "
+             "it reached no distiller, no reviewer and no candidate rule (the distiller saw only the task and the "
+             "passing code). The zero-overlap result therefore shows that boot does not copy cold-archive content "
+             "into a packet; it does not test isolation of a transcript that did reach the distiller or a candidate "
+             "rule, which is covered by the unit tests only."] if c1["probe_transcript_used"] else []),
           "- Attempts: " + "; ".join(f"#{a['n']} {'PASS' if a['passed'] else 'FAIL'} "
                                      f"{a['checks_passed']}/{a['checks_total']}" for a in c2["attempts"]) + ".",
           "", "## Portability check (same task, `--target qwen`, local `qwen3.5:9b`)", "",
@@ -750,19 +755,28 @@ def render_doc(res: Mapping[str, Any]) -> str:
           f"{q['boot']['budget']['free_headroom_ratio']}; one answer, checks {q['check']['checks_passed']}/"
           f"{q['check']['checks_total']} (passed {q['check']['passed']}). One draw; not a model comparison.",
           "", "## Calls", "",
-          f"- Live calls: {calls['total']} of the {calls['ceiling']} ceiling; by role {calls['by_role']}.", "",
+          f"- Counted live calls: {calls['total']} of the {calls['ceiling']} ceiling; by role {calls['by_role']} "
+          "(Voice B adapter retries inside the CLI debrief are not visible to this counter; see below).", "",
           "## Final `status`", "", "```json", json.dumps(res["final_status"], indent=1, sort_keys=True), "```", "",
           "## Not checked / stated limitations", "",
           "- One live run of two cycles: no variance, no significance, no control run without the cycle-1 rule.",
           "- The cue lexicon (`sol.workshop.WORKSHOP_CUE_LEXICON`) is hand-written by the same author as the tasks.",
-          "- The 48-character window check cannot see a leaked fragment shorter than 48 characters; the marker check "
-          "and the Mars literal check cover short literals, and the longest common substring is reported above.",
+          "- The 48-character window check cannot see a leaked fragment shorter than 48 characters. Boot packets are "
+          "also marker-checked and promoted rules pass the Mars literal check, which covers short literals there; "
+          "debrief outputs get the window check only. The longest common substring is reported above.",
           "- Debrief trusts the session log's record of which attempt passed; here that record was produced by "
           "executing the checks in a separate process, but the CLI does not re-run them.",
           "- Token counts are `ceil(bytes / 3)` estimates, not a tokenizer.",
           "- Voice B / Voice C calls made inside the CLI debrief are counted from the debrief record (one per executed "
           "voice); an adapter-level Voice B structured-output retry there would not be visible to the harness "
           "counter, so three calls per candidate were reserved under the ceiling before the debrief ran.",
+          *([f"- The brief's cycle 1 asks the debrief to refresh the parent Meta-Cartridge; this run "
+             f"{'built' if all(x['action'] == 'built' for x in rec1['meta_cartridges']) else 'refreshed'} it "
+             f"({', '.join(x['meta'] + ':' + x['action'] for x in rec1['meta_cartridges'])}) because the fresh "
+             "workspace had no parent yet; the refresh path is covered by the unit tests only."]
+            if any(x["action"] == "built" for x in rec1["meta_cartridges"]) else []),
+          "- `--human-confirm` is an unauthenticated flag: it keeps every automated path (debrief, propose) from "
+          "changing the card, not an actor with shell access to the workspace.",
           "- No multi-week or multi-user longitudinal use was run.", ""]
     return "\n".join(L) + "\n"
 

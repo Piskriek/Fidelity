@@ -81,7 +81,7 @@ def inline(text: str) -> str:
     s = "".join(out)
     for md, tex in CITES:
         s = s.replace(esc(md), tex)
-    return s
+    return re.sub(r"\bTable (phase[0-9a-z]+)\b", r"Table~\\ref{tab:\1}", s)
 
 
 def _emph(s: str) -> str:
@@ -203,8 +203,8 @@ def convert(md: str) -> str:
     flush()
     close_list()
     bib = [r"\begin{thebibliography}{9}"]
-    for key, (authors, ttl, venue) in R.VERIFIED_REFERENCES.items():
-        bib.append(f"\\bibitem{{{key}}} {esc(authors)}. {esc(ttl)}. {esc(venue)}.")
+    for key, parts in R.VERIFIED_REFERENCES.items():
+        bib.append(f"\\bibitem{{{key}}} {esc(R.ref_line(*parts))}")
     bib.append(r"\end{thebibliography}")
     head = (PREAMBLE + f"\\title{{{esc(title)}}}\n\\author{{{esc(author)}}}\n\\date{{{inline(subtitle)}}}\n"
             "\\begin{document}\n\\maketitle\n\n")

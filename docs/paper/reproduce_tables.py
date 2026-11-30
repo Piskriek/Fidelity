@@ -11,18 +11,23 @@ What it does:
 
 1. **Extract** the headline metrics of Phases 4, 4B, 5, 5B, 6 and 7 from ``docs/sol/*-evidence.md`` by parsing their
    Markdown tables and fixed sentences (``ExtractionError`` if an anchor is missing; nothing is defaulted).
-2. **Cross-check internal arithmetic** (``CHECKS``; the brief's Check 1 / Check 2): every reported mean +- sample SD
-   that has per-seed values in the same document is recomputed from them, Ma headroom ratios are recomputed from
-   token counts, category counts are summed against their totals, and quoted cross-phase numbers are compared with
-   their source. A failed check exits 1.
+2. **Cross-check internal arithmetic** (``checks()``; the brief's Check 1 / Check 2): the reported means +- sample SD
+   of the paper's tables and headline rows (Phase 4B A_heldout / F / S and fragmentation; Phase 5 A_heldout / P / F /
+   S / T_fwd per condition, consolidation and routing accuracy; Phase 5B all five) are recomputed from the per-seed
+   values in the same document, Ma headroom ratios are recomputed from token counts, category counts are summed
+   against their totals, and quoted cross-phase numbers are compared with their source. A failed check exits 1.
 3. **Emit** ``generated_tables.json`` (all metrics + check results), ``generated_tables.md`` and
    ``generated_tables.tex`` (canonical tables), byte-deterministic.
 4. ``--verify`` additionally fails (exit 1) when, in ``sol_fractal_continual_learning.md`` or ``.tex``:
 
-   * any registered claim (``CLAIMS``: a phrase with its numbers filled from the evidence) is missing;
-   * ANY number in the body (outside the reference list and the LaTeX preamble) is not a number of the evidence
-     documents, a declared derived form (``DERIVED``: percentages / rounded forms of extracted values) or a declared
-     structural number (``STRUCTURAL``: section numbers, years, the Python version);
+   * any registered claim (``CLAIMS``: a phrase with its numbers filled from the evidence) is missing; a registered
+     number is therefore bound to its exact source value;
+   * any other number in the body (outside the reference list and the LaTeX preamble) is not a number that occurs
+     somewhere in the evidence documents, a declared derived form (``derived()``: percentages of extracted ratios) or
+     a declared structural number (``STRUCTURAL``). This is a membership test, not a binding: an unregistered number
+     that drifts to another number of the evidence documents is NOT caught, which is why every headline number is
+     registered;
+   * the Markdown reference list does not contain each ``VERIFIED_REFERENCES`` entry rendered by ``ref_line``;
    * the generated-table block of the Markdown paper, ``generated_tables.*`` on disk, or the LaTeX ``\\input`` of
      the tables differ from a fresh regeneration;
    * a citation key or arXiv id is not in ``VERIFIED_REFERENCES`` (each one was opened on arXiv / PMLR on
@@ -56,19 +61,26 @@ TEX_INPUT: Final = r"\input{generated_tables}"
 # key -> (authors, title, venue / id). Each was opened on arxiv.org or proceedings.mlr.press on 2026-11-30.
 VERIFIED_REFERENCES: Final[Mapping[str, tuple[str, str, str]]] = {
     "chen2026selfevolving": ("X. Chen, Y. Huang, Y. Xu, Z. Zhao, E. McQuinn, J. Liu, H. Yao",
-                             "Are Self-Evolving Agents Continual Learners?", "arXiv:2610.25858"),
+                             "Are Self-Evolving Agents Continual Learners?", "arXiv:2610.25858, 2026"),
     "kirkpatrick2017ewc": ("J. Kirkpatrick et al.", "Overcoming catastrophic forgetting in neural networks",
-                           "arXiv:1612.00796"),
+                           "arXiv:1612.00796, 2016"),
     "lopezpaz2017gem": ("D. Lopez-Paz, M. Ranzato", "Gradient Episodic Memory for Continual Learning",
-                        "arXiv:1706.08840"),
+                        "NeurIPS 2017, arXiv:1706.08840"),
     "li2023bird": ("J. Li et al.", "Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale "
-                   "Database Grounded Text-to-SQLs", "arXiv:2305.03111"),
+                   "Database Grounded Text-to-SQLs", "arXiv:2305.03111, 2023"),
     "wang2023voyager": ("G. Wang et al.", "Voyager: An Open-Ended Embodied Agent with Large Language Models",
-                        "arXiv:2305.16291"),
+                        "arXiv:2305.16291, 2023"),
     "patil2025bfcl": ("S. G. Patil, H. Mao, F. Yan, C. C.-J. Ji, V. Suresh, I. Stoica, J. E. Gonzalez",
                       "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of "
                       "Large Language Models", "ICML 2025, PMLR 267:48371-48392"),
 }
+
+
+def ref_line(authors: str, title: str, venue: str) -> str:
+    """One reference, punctuated once: ``Authors. Title. Venue.`` (no doubled '.' after 'et al.' or a '?')."""
+    def end(x: str) -> str:
+        return x if x.endswith((".", "?", "!")) else x + "."
+    return f"{end(authors)} {end(title)} {end(venue)}"
 
 
 class ExtractionError(RuntimeError):
@@ -164,6 +176,12 @@ def extract(docs: Mapping[str, str] = DOCS) -> dict[str, Any]:
     for s in (0, 1):
         sec = section(t["p4b"], f"### Seed {s} — complete")
         M[f"p4b.seed{s}.cartridges"] = str(len(re.findall(r"^\| `skill\.auto\.c\d\d` \|", sec, re.MULTILINE)))
+        rows = table(sec, ["condition", "A_heldout", "F", "S"], f"p4b seed {s}")
+        for c in ("global_prompt_evolver", "similarity_memory_bank", "sol_evolution_loop_blind"):
+            r = row(rows, "condition", c, f"p4b seed {s}")
+            M[f"p4b.seed{s}.{c}"] = {k: r[k] for k in ("A_heldout", "F", "S")}
+        M[f"p4b.seed{s}.fragmentation"] = grab(r"misroutes \d+, fragmentation (\d+), methods", sec,
+                                               f"p4b seed {s}").group(1)
     M["p4b.global_cli_failures"] = grab(r"(\d+) live call\(s\) of `global_prompt_evolver` failed in total",
                                         t["p4b"], "p4b").group(1)
     M["p4b.global_cli_failures_by_seed"] = grab(r"\(per seed \{0: (\d+), 1: (\d+), 2: (\d+)\}; not retried",
@@ -192,9 +210,9 @@ def extract(docs: Mapping[str, str] = DOCS) -> dict[str, Any]:
     for s in (0, 1, 2):
         sec = section(t["p5"], f"### Seed {s} (complete")
         rows = table(sec, ["Condition", "A_heldout", "F", "S"], f"p5 seed {s}")
-        for c in ("global_prompt_evolver", "similarity_memory_bank", "sol_phase5_chorus"):
+        for c in ("frozen_seed", "global_prompt_evolver", "similarity_memory_bank", "sol_phase5_chorus"):
             r = row(rows, "Condition", c, f"p5 seed {s}")
-            M[f"p5.seed{s}.{c}"] = {k: r[k] for k in ("A_heldout", "F", "S")}
+            M[f"p5.seed{s}.{c}"] = {k: r[k] for k in ("A_heldout", "P", "F", "S", "T_fwd")}
         m = grab(r"Sol cartridges created: (\d+) for (\d+) true families \(ratio ([\d.]+)\); training routes (\d+), "
                  r"accuracy ([\d.]+), misroutes (\d+)", sec, f"p5 seed {s}")
         M[f"p5.seed{s}.sol"] = {"ratio": m.group(3), "accuracy": m.group(5)}
@@ -225,21 +243,24 @@ def extract(docs: Mapping[str, str] = DOCS) -> dict[str, Any]:
              r"output tokens", t["p6"], "p6")
     M["p6.skills"], M["p6.metas"], M["p6.window"], M["p6.reserved"] = m.groups()
     pb = table(t["p6"], ["A_heldout", "A_diagnostic", "Mars leakage refusals"], "p6 part B")[0]
-    M["p6.partb"] = {k: pb[k] for k in ("A_heldout", "T_fwd", "F", "S", "promotions", "HONEST_NULL")}
+    M["p6.partb"] = {k: pb[k] for k in ("A_heldout", "T_fwd", "F", "S", "promotions", "HONEST_NULL",
+                                         "Voice B dissents")}
     vc = table(t["p6"], ["Reviews", "clear", "friction_warning", "SQL reviews approved"], "p6 voice C")[0]
     M["p6.voice_c"] = {"reviews": vc["Reviews"], "clear": vc["clear"], "friction": vc["friction_warning"],
                        "unavailable": vc["unavailable"], "sql_approved": vc["SQL reviews approved"],
                        "prompts": vc["prompts audited"], "leaked": vc["prompts with a leaked diagnostic literal"]}
     m = grab(r"Mana peak tier (\d+), final tier (\d+)", t["p6"], "p6")
     M["p6.mana_peak"], M["p6.mana_final"] = m.groups()
-    M["p6.sql_by_domain"] = grab(r'"sql": \{"approved": (\d+), "clear": (\d+), "friction_warning": (\d+)', t["p6"],
-                                 "p6").groups()
+    M["p6.sql_by_domain"] = grab(r'"sql": \{"approved": (\d+), "clear": (\d+), "friction_warning": (\d+), '
+                                 r'"unavailable": (\d+), "unexecuted": (\d+)\}', t["p6"], "p6").groups()
+    M["p6.sql_reviews"] = str(sum(int(x) for x in M["p6.sql_by_domain"][1:]))
     M["p6.sql_rules_learned"] = grab(r"SQL rules learned \(in cartridges created by SQL tasks\): (\d+)", t["p6"],
                                      "p6").group(1)
     M["p6.suite_tests"] = grab(r"full suite `(\d+) tests OK", t["p6"], "p6").group(1)
     # ---------------------------------------------------------------- Phase 7
     kv = {r["key"].strip("`"): r["value"] for r in table(t["p7"], ["key", "value"], "p7")}
     need = ("live_calls_total", "live_calls_ceiling", "c1_attempts", "c1_first_attempt_checks", "c1_final_passed",
+            "c1_probe_transcript_used", "c2_attempts", "final_mana_state", "init_without_confirm_exit",
             "c1_cold_archived_transcripts", "c1_promoted_rules", "c1_proposal_status", "gate_boot_with_pending_exit",
             "gate_approve_without_confirm_exit", "gate_card_unchanged", "c2_mounted_rules",
             "c2_all_cycle1_rules_mounted", "c2_meta_checksum_match", "c2_prompt_tokens", "c2_window_tokens",
@@ -271,11 +292,15 @@ def checks(M: Mapping[str, Any]) -> list[dict[str, Any]]:
         out.append({"check": name, "recomputed": round(recomputed, 6), "reported": reported, "tolerance": tol,
                     "ok": ok})
 
+    def half_unit(x: str) -> float:              # half a unit in the reported value's last decimal place
+        return 0.5 * 10 ** -(len(x.split(".", 1)[1]) if "." in x else 0)
+
     def mean_sd(name: str, seeds: Sequence[str], reported: tuple[str, str]) -> None:
+        # per-seed inputs are themselves rounded to 3 dp: allow that (0.0006) plus the reported rounding
         vals = [float(v) for v in seeds]
         m, s = _mean_sd(vals)
-        add(f"{name} mean", m, float(reported[0]), 0.0011)
-        add(f"{name} sample SD", s, float(reported[1]), 0.002)
+        add(f"{name} mean", m, float(reported[0]), round(0.0006 + half_unit(reported[0]), 6))
+        add(f"{name} sample SD", s, float(reported[1]), round(0.0015 + half_unit(reported[1]), 6))
 
     # Phase 6: headroom = 1 - (prompt + reserved) / window (the mean is linear, so it carries over exactly)
     w, r = int(M["p6.window"]), int(M["p6.reserved"])
@@ -286,12 +311,18 @@ def checks(M: Mapping[str, Any]) -> list[dict[str, Any]]:
     add("p6 Voice C clear + friction + unavailable == reviews",
         int(vc["clear"]) + int(vc["friction"]) + int(vc["unavailable"]), int(vc["reviews"]), 0)
     add("p6 SQL-by-domain approved == table", int(M["p6.sql_by_domain"][0]), int(vc["sql_approved"]), 0)
+    add("p6 SQL approved <= SQL reviews", 1.0 if int(vc["sql_approved"]) <= int(M["p6.sql_reviews"]) else 0.0, 1.0, 0)
+    # Phase 4B: 2 complete seeds -> mean +- sample SD
+    for c in ("global_prompt_evolver", "similarity_memory_bank", "sol_evolution_loop_blind"):
+        for k in ("A_heldout", "F", "S"):
+            mean_sd(f"p4b {c} {k}", [M[f"p4b.seed{s}.{c}"][k] for s in (0, 1)], M[f"p4b.{c}"][k])
+    mean_sd("p4b fragmentation", [M[f"p4b.seed{s}.fragmentation"] for s in (0, 1)], M["p4b.sol.fragmentation"])
     # Phase 5: per-seed -> mean +- SD
     mean_sd("p5 consolidation_ratio", [M[f"p5.seed{s}.sol"]["ratio"] for s in range(3)],
             M["p5.sol.consolidation_ratio"])
     mean_sd("p5 routing_accuracy", [M[f"p5.seed{s}.sol"]["accuracy"] for s in range(3)], M["p5.sol.routing_accuracy"])
-    for c in ("global_prompt_evolver", "similarity_memory_bank", "sol_phase5_chorus"):
-        for k in ("A_heldout", "F", "S"):
+    for c in ("frozen_seed", "global_prompt_evolver", "similarity_memory_bank", "sol_phase5_chorus"):
+        for k in ("A_heldout", "P", "F", "S", "T_fwd"):
             mean_sd(f"p5 {c} {k}", [M[f"p5.seed{s}.{c}"][k] for s in range(3)], M[f"p5.{c}"][k])
     sql = M["p5.sql"]
     add("p5 SQL Voice C rejected == leakage + no verdict", int(sql["c_leakage"]) + int(sql["c_no_verdict"]),
@@ -330,7 +361,8 @@ def _rows(M: Mapping[str, Any]) -> dict[str, tuple[list[str], list[list[str]], s
     t1 = (["Condition", "P", "F", "S", "A_final", "live calls"],
           [[c, *[M[f"p4.{c}"][k] for k in ("P", "F", "S", "A_final", "live calls")]]
            for c in ("frozen_seed", "global_prompt_evolver", "similarity_memory_bank", "sol_evolution_loop")],
-          "Phase 4 (one live seed, in-sample, 12 tasks; docs/sol/phase4-evidence.md §3).")
+          "Phase 4 (one live seed, in-sample, 12 tasks; Sol alone also mounted scars of refused rules, and live calls "
+          "are confounded by a shared prompt cache, so they are not a cost comparison; docs/sol/phase4-evidence.md §3).")
     t2 = (["Condition", "A_heldout", "F", "S"],
           [[c, *[f(M[f"p4b.{c}"][k]) for k in ("A_heldout", "F", "S")]]
            for c in ("global_prompt_evolver", "similarity_memory_bank", "sol_evolution_loop_blind")],
@@ -449,11 +481,27 @@ CLAIMS: Final[Sequence[tuple[str, str]]] = (
     ("p6 within", "{p6.flat|within_ma} flat mounts and {p6.hier|within_ma} hierarchical mounts fit the Ma guard"),
     ("p6 partb", "A_heldout = {p6.partb|A_heldout} on one seed"),
     ("p6 voice c", "{p6.voice_c|leaked} of {p6.voice_c|prompts} audited Voice C prompts carried a diagnostic literal"),
-    ("p6 sql", "Voice C approved {p6.voice_c|sql_approved} of {p6.sql_by_domain|0} SQL reviews"),
+    ("p6 sql", "Voice C approved {p6.voice_c|sql_approved} of {p6.sql_reviews} SQL reviews"),
+    ("p6 friction", "Voice C raised friction on {p6.voice_c|friction} of {p6.voice_c|reviews} reviews"),
+    ("p6 promotions", "{p6.partb|promotions} promotions with {p6.partb|Voice B dissents} Voice B dissents"),
+    ("p5b spec", "{p5b.forensics|quotes_task_spec_vocabulary} quote only task-statement vocabulary"),
+    ("p5b correction", "{p5b.forensics|treats_correction_as_leakage} treat the correction itself as leakage"),
+    ("p5b none", "{p5b.forensics|no_usable_verdict} returned no usable verdict"),
     ("p6 mana", "Mana peaked at Tier {p6.mana_peak} and ended at Tier {p6.mana_final}"),
     ("p7 c1 first", "first cycle-1 attempt passed {p7|c1_first_attempt_checks} checks"),
+    ("p7 c1 attempts", "the cycle ended after {p7|c1_attempts} attempt(s)"),
+    ("p7 c1 probe", "probe transcript used: {p7|c1_probe_transcript_used}"),
+    ("p7 c1 promoted", "promoted {p7|c1_promoted_rules} distilled rule(s)"),
+    ("p7 approve gate", "approving it without --human-confirm was refused with exit code "
+                        "{p7|gate_approve_without_confirm_exit}"),
+    ("p7 card", "the live Orientation Card was unchanged ({p7|gate_card_unchanged})"),
+    ("p7 c2 lines", "{p7|c2_transcript_lines_in_packet} transcript lines of 16 or more characters"),
+    ("p7 c2 bytes", "the {p7|c1_transcript_bytes} bytes of cycle-1 raw transcript"),
+    ("p7 c2 first", "The first cycle-2 attempt passed {p7|c2_first_attempt_checks} checks"),
+    ("p7 qwen check", "passed only {p7|qwen_check} checks"),
+    ("p7 mana", "Earned Mana ended at Tier {p7|final_mana_tier}"),
     ("p7 cold", "{p7|c1_cold_archived_transcripts} raw failure transcript(s) cold-archived"),
-    ("p7 gate", "exit code {p7|gate_boot_with_pending_exit}"),
+    ("p7 gate", "Booting with that pending proposal was refused with exit code {p7|gate_boot_with_pending_exit}"),
     ("p7 c2 rules", "cycle-2 boot mounted {p7|c2_mounted_rules} verified rule(s)"),
     ("p7 c2 headroom", "free headroom {p7|c2_free_headroom_ratio} of a {p7|c2_window_tokens}-token window"),
     ("p7 c2 leak", "{p7|c2_shared_48char_windows} shared 48-character windows"),
@@ -487,8 +535,8 @@ def normalise(text: str, kind: str) -> str:
             text = text.replace(a, b)
         text = re.sub(r"\\(?:texttt|textbf|emph|textit|text|mathrm|url|nolinkurl)\{", "", text)
         text = re.sub(r"\\(?:cite|ref|label|input|eqref)\{[^{}]*\}", "", text)
+        text = text.replace("---", "-").replace("--", "-")      # LaTeX dash ligatures (before "-{}-" loses its braces)
         text = text.replace("{", "").replace("}", "").replace("$", "")
-        text = text.replace("---", "-").replace("--", "-")
     else:
         text = text.replace("**", "").replace("`", "")
     text = text.replace("−", "-").replace("–", "-").replace("—", "-")
@@ -589,9 +637,12 @@ def verify(M: Mapping[str, Any], C: Sequence[Mapping[str, Any]], md: str, tex: s
     for k in VERIFIED_REFERENCES:
         if k not in cited or k not in bib:
             errs.append(f"verified reference {k!r} is not both cited and listed in the LaTeX paper")
+    for key, parts in VERIFIED_REFERENCES.items():
+        if f"- {ref_line(*parts)}" not in md:
+            errs.append(f"the Markdown reference list lacks the registry entry {key!r}: - {ref_line(*parts)}")
     for label, src in (("md", md), ("tex", tex)):
         ids = set(re.findall(r"arXiv:\s*(\d{4}\.\d{4,5})", src))
-        known = {v[2].split(":", 1)[1] for v in VERIFIED_REFERENCES.values() if v[2].startswith("arXiv:")}
+        known = {i for v in VERIFIED_REFERENCES.values() for i in re.findall(r"arXiv:(\d{4}\.\d{4,5})", v[2])}
         for i in sorted(ids - known):
             errs.append(f"arXiv id {i} in the {label} paper is not a verified reference")
         for i in sorted(known - ids):

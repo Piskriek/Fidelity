@@ -107,6 +107,7 @@
 - Meta-Cartridge checksum written by debrief 1 {'meta.w01': 'a5ad174d180e2793dfb849991d56b41bb51eab61bab74d3dd4e1e3904f3606f4'} vs selected at boot 2 {'meta.w01': 'a5ad174d180e2793dfb849991d56b41bb51eab61bab74d3dd4e1e3904f3606f4'}: match = True (boot re-verified it under the Present-State Lock).
 - Ma: 670 prompt tokens + 16000 reserved of 48000; free headroom 0.6527 (>= 0.30 required).
 - Leak audit of the cycle-2 packet (prompt + JSON) against the 1 cycle-1 raw transcript(s) (937 bytes): shared 48-char windows 0; transcript lines of >= 16 chars found 0; longest common substring 12 chars (ordinary shared words, below the 48-char window); `Traceback` in packet False; `FAIL ` in packet False.
+- **What this audit can and cannot show.** In this run the archived transcript was the harness probe; it reached no distiller, no reviewer and no candidate rule (the distiller saw only the task and the passing code). The zero-overlap result therefore shows that boot does not copy cold-archive content into a packet; it does not test isolation of a transcript that did reach the distiller or a candidate rule, which is covered by the unit tests only.
 - Attempts: #1 PASS 7/7.
 
 ## Portability check (same task, `--target qwen`, local `qwen3.5:9b`)
@@ -115,7 +116,7 @@
 
 ## Calls
 
-- Live calls: 6 of the 15 ceiling; by role {'chorus_voice_b': 1, 'chorus_voice_c': 1, 'distiller': 1, 'worker': 2, 'worker_qwen_portability': 1}.
+- Counted live calls: 6 of the 15 ceiling; by role {'chorus_voice_b': 1, 'chorus_voice_c': 1, 'distiller': 1, 'worker': 2, 'worker_qwen_portability': 1} (Voice B adapter retries inside the CLI debrief are not visible to this counter; see below).
 
 ## Final `status`
 
@@ -173,9 +174,11 @@
 
 - One live run of two cycles: no variance, no significance, no control run without the cycle-1 rule.
 - The cue lexicon (`sol.workshop.WORKSHOP_CUE_LEXICON`) is hand-written by the same author as the tasks.
-- The 48-character window check cannot see a leaked fragment shorter than 48 characters; the marker check and the Mars literal check cover short literals, and the longest common substring is reported above.
+- The 48-character window check cannot see a leaked fragment shorter than 48 characters. Boot packets are also marker-checked and promoted rules pass the Mars literal check, which covers short literals there; debrief outputs get the window check only. The longest common substring is reported above.
 - Debrief trusts the session log's record of which attempt passed; here that record was produced by executing the checks in a separate process, but the CLI does not re-run them.
 - Token counts are `ceil(bytes / 3)` estimates, not a tokenizer.
 - Voice B / Voice C calls made inside the CLI debrief are counted from the debrief record (one per executed voice); an adapter-level Voice B structured-output retry there would not be visible to the harness counter, so three calls per candidate were reserved under the ceiling before the debrief ran.
+- The brief's cycle 1 asks the debrief to refresh the parent Meta-Cartridge; this run built it (meta.w01:built) because the fresh workspace had no parent yet; the refresh path is covered by the unit tests only.
+- `--human-confirm` is an unauthenticated flag: it keeps every automated path (debrief, propose) from changing the card, not an actor with shell access to the workspace.
 - No multi-week or multi-user longitudinal use was run.
 

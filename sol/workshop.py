@@ -14,7 +14,8 @@ the active domain focus, priorities, non-destructive guardrails, stop rules and 
 failure markers). *Anti-Meta-Ego safeguard*: a proposal (from a human or from an automated debrief) is an immutable,
 content-addressed file with ``status: "pending_human_approval"``; only ``approve --proposal-id <id> --human-confirm``
 replaces the live card, and only when the proposal's ``base_core_checksum`` is still the live core (a stale proposal
-is refused). ``debrief`` can only ever *propose*. ``boot --proposal-id <id>`` fails closed unless that proposal was
+is refused). ``orientation show`` and ``approve`` print the line-level change a proposal makes, and the debrief report
+lists it, so a human sees what is approved. ``debrief`` can only ever *propose*. ``boot --proposal-id <id>`` fails closed unless that proposal was
 approved and its approved core is the live card. ``init`` itself also needs ``--human-confirm``.
 
 **Veiled boot** (``boot``). Mounts ONLY: (a) the live, Pluto-verified Orientation Card; (b) the gated rules of the one
@@ -22,14 +23,16 @@ Skill Cartridge chosen by ``sol.router.HierarchicalMetaRouter`` (Stage 1 over Pr
 Meta-Cartridges, Stage 2 consolidating skill routing, the routing mount priced against Ma), read again through
 ``sol.evolve.route_skill_cartridge`` and required to match the routing snapshot's core checksum; (c) repository
 references that exist NOW (*Present-State Lock*: every ``--ref path[::symbol]`` and every back-quoted
-``path.ext[::symbol]`` in the task must resolve to a regular file inside ``--repo``, and the symbol must be defined in
-it; anything else refuses the boot). The rendered Markdown prompt is then priced with ``earth.expand.estimate_tokens``
+``path.ext[::symbol]`` (the extensions in ``_REF_IN_TEXT_RE``) in the task must resolve to a regular file inside
+``--repo``, and the symbol must be defined in it (Python: a ``def`` / ``class`` / top-level assignment; other files: a
+whole-word mention); anything else refuses the boot. Other path-like prose in the task is not checked). The rendered Markdown prompt is then priced with ``earth.expand.estimate_tokens``
 against the target's window and must keep free headroom >= 30% (``earth.expand.check_ma_headroom``, exact integer
 form). *Cold Archive Separation* is checked deterministically before anything is written: the prompt and every string
 in the packet must carry no raw-diagnostic marker (``sol.meta_cartridge.check_cold_separation``), and no window of
 ``COLD_WINDOW_CHARS`` (48) consecutive characters (whitespace-normalised) of any cold-archived failure transcript may
-occur in the prompt or packet. Output: ``boot_packet.json`` + ``boot_prompt.md`` (a plain Markdown prompt usable by
-Claude, Gemini or a local Qwen model), a boot record under ``workshop/boots/`` and a ``workshop_boot`` ledger row.
+occur in the prompt or packet. Output: ``boot_packet.json`` + ``boot_prompt.md`` (a plain Markdown prompt designed to
+be usable by any chat model; exercised live with Claude and a local ``qwen3.5:9b`` only), a boot record under
+``workshop/boots/`` and a ``workshop_boot`` ledger row.
 Boot never writes a cartridge.
 
 **Debrief** (``debrief --session-log <json>``). Lifted-veil consolidation, in this order:
@@ -59,8 +62,11 @@ verification, ledger chain head, Mana tier and SLOWDOWN state, cold archive coun
 Stated limits: the cue lexicon (``WORKSHOP_CUE_LEXICON``) is hand-written (a structural prior, like every earlier
 phase's lexicon); token counts are ``ceil(bytes / 3)`` estimates; the transcript-window check cannot see a leak shorter
 than 48 characters (the marker check and the Mars literal check cover short literals); debrief trusts the
-session log's own record of which attempt passed (the dogfood harness produces that record by running the checks).
-Standard library only.
+session log's own record of which attempt passed (the dogfood harness produces that record by running the checks);
+``--human-confirm`` is an unauthenticated flag: it keeps every automated code path (debrief, propose) from changing the
+card, not an actor with shell access to the workspace. The module calls three private helpers of earlier modules
+(``sol.evolve._rebind_index``, ``sol.meta_cartridge._mount_meta_raw`` / ``_parse_meta``), on the same verified,
+Pluto-mediated paths their own modules use; it modifies no earlier module. Standard library only.
 """
 from __future__ import annotations
 
@@ -127,6 +133,7 @@ MAX_ATTEMPTS: Final = 16
 MAX_CANDIDATE_GROUPS: Final = 4
 MAX_FRICTION_PER_KIND: Final = 16
 MAX_REFS: Final = 32
+MAX_TRANSCRIPT_CHARS: Final = 1 << 20           # a cold blob must stay readable (read cap 4 MiB) by every later boot
 # target -> (context window tokens, reserved output tokens). claude: the Phase 4 worker Ka (48k window, 16k output;
 # docs/sol/phase4-evidence.md §2). qwen: mercury.ollama_adapter.OllamaAdapter's default num_ctx 8192 with 1024
 # reserved for the reply. generic: the same conservative 8192 / 1024. These are the workshop's budgets, not model maxima.
@@ -342,12 +349,23 @@ def _approval_path(ws: SkillWorkspace, pid: str) -> str:
     return _wdir(ws, "approvals", f"{pid}.json")
 
 
+def card_diff(old: Mapping[str, Any], new: Mapping[str, Any]) -> list[str]:
+    """Line-level change between two cards: ``- field: line`` removed, ``+ field: line`` added (in card order)."""
+    out: list[str] = []
+    for name in ("focus", *CARD_LIMITS):
+        a = [old[name]] if name == "focus" else list(old[name])
+        b = [new[name]] if name == "focus" else list(new[name])
+        out += [f"- {name}: {v}" for v in a if v not in b] + [f"+ {name}: {v}" for v in b if v not in a]
+    return out
+
+
 def propose_orientation(ws: SkillWorkspace, card: Mapping[str, Any], *, source: str, reason: str) -> dict[str, Any]:
     """Write an immutable proposal with status ``pending_human_approval``. It never touches the live card."""
     if source not in ("human", "debrief"):
         raise WorkshopError("source must be 'human' or 'debrief'")
     live = load_orientation(ws)
     inv = card_invariants(card)
+    _separation_audit_windows(ws, [*inv, reason], "orientation proposal")
     body = {"schema": PROPOSAL_SCHEMA, "status": PENDING, "source": source, "reason": _clean_line(reason, "reason"),
             "base_core_checksum": live["core_checksum"], "proposed_card": validate_card(card),
             "proposed_core_checksum": compute_core_checksum(inv), "created_utc": utc_now()}
@@ -380,10 +398,28 @@ def proposal_status(ws: SkillWorkspace, pid: str) -> dict[str, Any]:
         rec = _read_json(apath, where="orientation approval")
         if not isinstance(rec, dict) or rec.get("proposal_id") != pid or rec.get("schema") != APPROVAL_SCHEMA:
             raise OrientationGateError(f"approval record for {pid} is malformed")
+        if (rec.get("new_core_checksum") != prop["proposed_core_checksum"]
+                or rec.get("prior_core_checksum") != prop["base_core_checksum"]
+                or not _approval_on_ledger(ws, pid, str(rec.get("new_core_checksum")))):
+            raise OrientationGateError(f"approval record for {pid} does not match its proposal and the ledger")
         return {"proposal_id": pid, "status": APPROVED, "approval": rec, "proposal": prop}
     live = load_orientation(ws)
     st = PENDING if prop["base_core_checksum"] == live["core_checksum"] else STALE
     return {"proposal_id": pid, "status": st, "approval": None, "proposal": prop}
+
+
+def _approval_on_ledger(ws: SkillWorkspace, pid: str, new_core: str) -> bool:
+    found: list[bool] = []
+
+    def visit(row: Any) -> None:
+        p = row["payload"]
+        if (row["event_type"] == "honest_null" and p.get("stage") == WORKSHOP_STAGE
+                and p.get("kind") == "workshop_orientation_approved" and p.get("proposal_id") == pid
+                and p.get("new_core_checksum") == new_core):
+            found.append(True)
+
+    verify_chain(ws.ledger_path, lock_timeout=ws.lock_timeout, visit=visit)
+    return bool(found)
 
 
 def list_proposals(ws: SkillWorkspace) -> list[dict[str, Any]]:
@@ -394,8 +430,13 @@ def list_proposals(ws: SkillWorkspace) -> list[dict[str, Any]]:
     for name in sorted(os.listdir(d)):
         if name.endswith(".json") and _PID_RE.fullmatch(name[:-5]):
             st = proposal_status(ws, name[:-5])
-            out.append({"proposal_id": st["proposal_id"], "status": st["status"],
-                        "source": st["proposal"]["source"], "reason": st["proposal"]["reason"]})
+            prop = st["proposal"]
+            entry = {"proposal_id": st["proposal_id"], "status": st["status"], "source": prop["source"],
+                     "reason": prop["reason"], "base_core_checksum": prop["base_core_checksum"],
+                     "proposed_core_checksum": prop["proposed_core_checksum"]}
+            if st["status"] == PENDING:
+                entry["changes"] = card_diff(load_orientation(ws)["card"], prop["proposed_card"])
+            out.append(entry)
     return out
 
 
@@ -415,6 +456,7 @@ def approve_orientation(ws: SkillWorkspace, pid: str, *, human_confirm: bool, ap
     inv = card_invariants(prop["proposed_card"])
     if compute_core_checksum(inv) != prop["proposed_core_checksum"]:
         raise OrientationGateError(f"proposal {pid}: the proposed card does not reproduce its recorded checksum")
+    changes = card_diff(_parse_card(cart["core_invariants"]), prop["proposed_card"])
     evolved = evolve_core(cart, inv, ws.isnad(f"human-approved orientation ({_clean_line(approver, 'approver')})"))
     evolved["commentary_log"].append({"long_count": evolved["ren"]["long_count"], "type": "audit",
                                       "note": f"orientation proposal {pid} approved by {approver} (--human-confirm)"})
@@ -425,9 +467,9 @@ def approve_orientation(ws: SkillWorkspace, pid: str, *, human_confirm: bool, ap
                         validate_new=parse_cartridge_bytes, lock_timeout=ws.lock_timeout, expected_prior_sha256=sha)
     rec = {"schema": APPROVAL_SCHEMA, "proposal_id": pid, "approver": approver, "approved_utc": utc_now(),
            "prior_core_checksum": cart["core_checksum"], "new_core_checksum": evolved["core_checksum"]}
-    _write_json_exclusive(_approval_path(ws, pid), rec)
     _append(ws, "workshop_orientation_approved", {k: v for k, v in rec.items() if k != "schema"})
-    return {"approval": rec, "orientation": load_orientation(ws)}
+    _write_json_exclusive(_approval_path(ws, pid), rec)        # after the ledger row it is cross-checked against
+    return {"approval": rec, "changes": changes, "orientation": load_orientation(ws)}
 
 
 # ============================================================================================== present-state lock
@@ -455,10 +497,14 @@ def resolve_refs(repo: str, refs: Sequence[str]) -> list[dict[str, Any]]:
             raise PresentStateError("an empty repository reference")
         path, _, symbol = raw.strip().partition("::")
         rel = path.replace("\\", "/")
-        if os.path.isabs(path) or rel.startswith("../") or "/../" in f"/{rel}":
+        if os.path.splitdrive(path)[0] or os.path.isabs(path) or rel.startswith("../") or "/../" in f"/{rel}":
             raise PresentStateError(f"reference {raw!r} must be a path inside the repository")
         full = os.path.realpath(os.path.join(root, rel))
-        if os.path.commonpath([root, full]) != root:
+        try:
+            inside = os.path.commonpath([root, full]) == root
+        except ValueError:                       # e.g. a different drive on Windows
+            inside = False
+        if not inside:
             raise PresentStateError(f"reference {raw!r} resolves outside the repository")
         if not os.path.isfile(full):
             raise PresentStateError(f"reference {raw!r}: no such file in the present repository state")
@@ -742,6 +788,8 @@ def _validate_session(log: object) -> dict[str, Any]:
         _int(a.get("checks_passed"), f"attempts[{i}].checks_passed", 0, total)
         if not isinstance(a.get("transcript", ""), str) or not isinstance(a.get("failures", []), list):
             raise WorkshopError(f"attempts[{i}]: transcript must be text and failures a list")
+        if len(a.get("transcript", "")) > MAX_TRANSCRIPT_CHARS:
+            raise WorkshopError(f"attempts[{i}].transcript is longer than {MAX_TRANSCRIPT_CHARS} characters")
     groups = log.get("candidate_invariants", [])
     if not isinstance(groups, list) or len(groups) > MAX_CANDIDATE_GROUPS:
         raise WorkshopError(f"candidate_invariants must be a list of at most {MAX_CANDIDATE_GROUPS}")
@@ -750,8 +798,15 @@ def _validate_session(log: object) -> dict[str, Any]:
             raise WorkshopError(f"candidate_invariants[{i}] needs a 'rules' list")
         _int(g.get("evidence_attempt"), f"candidate_invariants[{i}].evidence_attempt", 1, MAX_ATTEMPTS)
     ft = log.get("failure_transcripts", [])
-    if not isinstance(ft, list) or not all(isinstance(t, str) for t in ft):
-        raise WorkshopError("failure_transcripts must be a list of text")
+    if not isinstance(ft, list) or not all(isinstance(t, str) and len(t) <= MAX_TRANSCRIPT_CHARS for t in ft):
+        raise WorkshopError(f"failure_transcripts must be a list of text of at most {MAX_TRANSCRIPT_CHARS} characters")
+    sug = log.get("orientation_suggestion")
+    if sug is not None:
+        if not isinstance(sug, dict) or not isinstance(sug.get("card"), dict) or set(sug) - {"card", "reason"}:
+            raise WorkshopError("orientation_suggestion must be {card: {...}, reason: text}")
+        validate_card(sug["card"])
+        if sug.get("reason") is not None:
+            _clean_line(sug["reason"], "orientation_suggestion.reason")
     fr = log.get("friction", {})
     if not isinstance(fr, dict) or set(fr) - set(FRICTION_MAP):
         raise WorkshopError(f"friction must be an object with keys from {sorted(FRICTION_MAP)}")
@@ -822,17 +877,31 @@ def _mana_json(m: Mana) -> dict[str, Any]:
 def debrief(ws: SkillWorkspace, session_log: Mapping[str, Any], *, referee: Referee | None = None,
             advisor: Advisor | None = None, out_dir: str | None = None) -> dict[str, Any]:
     """Lifted-veil consolidation of one booted session (see the module docstring). Debriefs a packet at most once."""
-    log = _validate_session(dict(session_log))
+    log = _validate_session(dict(session_log))           # the whole log is validated before anything is written
     psha = log.get("boot_packet_sha256")
     packet = _load_boot(ws, str(psha))
-    sid, task_text = packet["session_id"], packet["task"]["text"]
-    task_id = "w" + packet["task"]["sha256"][:10]
     started = _wdir(ws, "debriefs", f"{psha}.started")
     try:
         _write_json_exclusive(started, {"boot_packet_sha256": psha, "started_utc": utc_now()})
     except FileExistsError:
-        raise WorkshopError(f"boot packet {psha[:12]}… was already debriefed (or a debrief was interrupted: "
-                            "inspect workshop/debriefs by hand)") from None
+        raise WorkshopError(f"boot packet {psha[:12]}… was already debriefed (or a debrief was interrupted: see "
+                            f"workshop/debriefs/{psha[:12]}…failed.json if present, and inspect by hand)") from None
+    try:
+        return _debrief_run(ws, log, packet, str(psha), referee=referee, advisor=advisor, out_dir=out_dir)
+    except BaseException as e:
+        try:                                     # leave a record of how far it got; the error still propagates
+            _write_json_exclusive(_wdir(ws, "debriefs", f"{psha}.failed.json"),
+                                  {"boot_packet_sha256": psha, "failed_utc": utc_now(), "error": type(e).__name__,
+                                   "detail": str(e)[:500]})
+        except OSError:
+            pass
+        raise
+
+
+def _debrief_run(ws: SkillWorkspace, log: Mapping[str, Any], packet: Mapping[str, Any], psha: str, *,
+                 referee: Referee | None, advisor: Advisor | None, out_dir: str | None) -> dict[str, Any]:
+    sid, task_text = packet["session_id"], packet["task"]["text"]
+    task_id = "w" + packet["task"]["sha256"][:10]
     attempts = sorted(log["attempts"], key=lambda a: a["n"])
     by_n = {a["n"]: a for a in attempts}
     mana_before = _mana(ws)                      # read before this debrief writes any friction or outcome row
@@ -851,6 +920,8 @@ def debrief(ws: SkillWorkspace, session_log: Mapping[str, Any], *, referee: Refe
                                                                 for c in cold]})
     raw_texts = [t for _, t in transcripts]
     failures = [f for a in attempts if not a["passed"] for f in a.get("failures", [])]
+    failures_text = json.dumps(failures, ensure_ascii=False, sort_keys=True, default=str) if failures else ""
+    window_sources = [t for _, t in cold_transcripts(ws)] + ([failures_text] if failures_text else [])
 
     # 2. route target: the skill boot mounted, or a new opaque one if boot found none
     key: SkillKey | None = None
@@ -867,7 +938,7 @@ def debrief(ws: SkillWorkspace, session_log: Mapping[str, Any], *, referee: Refe
         results.append(res)
         ev = by_n.get(group["evidence_attempt"])
         if ev is None or not ev["passed"] or ev["checks_total"] <= 0 or ev["checks_passed"] != ev["checks_total"]:
-            res.update(outcome="refused_unverified", rules=[str(r)[:400] for r in group["rules"]],
+            res.update(outcome="refused_unverified", rules=["[redacted: the cited attempt did not pass all of its checks]"],
                        detail="the cited attempt did not pass all of its checks")
             _append(ws, "workshop_candidate_refused", {"session_id": sid, "reason": "unverified", "group": gi})
             continue
@@ -884,8 +955,9 @@ def debrief(ws: SkillWorkspace, session_log: Mapping[str, Any], *, referee: Refe
                 mc.check_cold_separation(r, "candidate rule")
             except mc.ColdArchiveError as e:
                 reasons.append(f"cold separation: {e}"[:200])
-            if any(shared_windows(r, t) for t in raw_texts):
-                reasons.append(f"shares a {COLD_WINDOW_CHARS}-character window with a failure transcript")
+            if any(shared_windows(r, t) for t in window_sources):
+                reasons.append(f"shares a {COLD_WINDOW_CHARS}-character window with a cold transcript or a failure "
+                               "record")
         if reasons:
             res.update(outcome="mars_leakage_refused", rules=["[redacted: refused by the Mars leakage check]"],
                        reasons=len(reasons))
@@ -961,11 +1033,10 @@ def debrief(ws: SkillWorkspace, session_log: Mapping[str, Any], *, referee: Refe
     # 4. pending orientation proposal (never applied here)
     proposal = None
     sug = log.get("orientation_suggestion")
-    if sug is not None:
-        if not isinstance(sug, dict) or not isinstance(sug.get("card"), dict):
-            raise WorkshopError("orientation_suggestion must be {card: {...}, reason: text}")
+    if sug is not None:                          # shape and card already validated before the start marker
         proposal = propose_orientation(ws, sug["card"], source="debrief",
                                        reason=str(sug.get("reason") or f"debrief of session {sid}"))
+        proposal["changes"] = card_diff(load_orientation(ws)["card"], proposal["proposed_card"])
     orient = load_orientation(ws)
     record = {"schema": DEBRIEF_SCHEMA, "session_id": sid, "boot_packet_sha256": psha, "task_id": task_id,
               "finished_utc": utc_now(),
@@ -980,9 +1051,11 @@ def debrief(ws: SkillWorkspace, session_log: Mapping[str, Any], *, referee: Refe
               "pending_proposal": None if proposal is None else {"proposal_id": proposal["proposal_id"],
                                                                  "status": proposal["status"],
                                                                  "proposed_core_checksum":
-                                                                     proposal["proposed_core_checksum"]}}
+                                                                     proposal["proposed_core_checksum"],
+                                                                 "changes": proposal["changes"]}}
     report = _render_report(record, ws)
-    _separation_audit_windows(ws, [report, *_string_leaves(record)], "debrief output")
+    _separation_audit_windows(ws, [report, *_string_leaves(record)], "debrief output",
+                              extra=[failures_text] if failures_text else ())
     _write_json_exclusive(_wdir(ws, "debriefs", f"{psha}.json"), record)
     out = out_dir or _wdir(ws, "sessions", sid)
     os.makedirs(out, exist_ok=True)
@@ -995,12 +1068,14 @@ def debrief(ws: SkillWorkspace, session_log: Mapping[str, Any], *, referee: Refe
     return {"record": record, "report": report, "report_path": os.path.join(out, "debrief_report.md")}
 
 
-def _separation_audit_windows(ws: SkillWorkspace, texts: Sequence[str], where: str) -> None:
-    """Debrief outputs may name markers like 'kintsugi' in prose; they must still carry no transcript window."""
+def _separation_audit_windows(ws: SkillWorkspace, texts: Sequence[str], where: str,
+                              extra: Sequence[str] = ()) -> None:
+    """Debrief outputs may name markers like 'kintsugi' in prose; they must still carry no window of a cold transcript
+    (or of ``extra`` texts such as this session's structured failure records)."""
     joined = "\n".join(texts)
-    for digest, text in cold_transcripts(ws):
+    for digest, text in [*cold_transcripts(ws), *(("failure records", t) for t in extra)]:
         if shared_windows(joined, text):
-            raise ColdLeakError(f"{where}: text of cold transcript {digest[:12]} reached the report")
+            raise ColdLeakError(f"{where}: text of {digest[:16]} reached the output")
 
 
 def _render_report(rec: Mapping[str, Any], ws: SkillWorkspace) -> str:
@@ -1037,6 +1112,9 @@ def _render_report(rec: Mapping[str, Any], ws: SkillWorkspace) -> str:
         L.append("- no orientation proposal")
     else:
         L += [f"- proposal `{p['proposal_id']}`: **{p['status']}** (never applied by a debrief)",
+              "  - what it would change (`-` removed, `+` added):"]
+        L += [f"    - `{c}`" for c in p.get("changes", [])] or ["    - (no change)"]
+        L += [
               f"  - a human applies it with `python -m sol.workshop orientation approve --workspace {ws.root} "
               f"--proposal-id {p['proposal_id']} --human-confirm`"]
     return "\n".join(L) + "\n"

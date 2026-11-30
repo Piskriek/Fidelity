@@ -29,6 +29,153 @@
    "tolerance": 0
   },
   {
+   "check": "p6 SQL approved <= SQL reviews",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p4b global_prompt_evolver A_heldout mean",
+   "ok": true,
+   "recomputed": 0.406,
+   "reported": 0.406,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b global_prompt_evolver A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.132936,
+   "reported": 0.133,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b global_prompt_evolver F mean",
+   "ok": true,
+   "recomputed": 0.375,
+   "reported": 0.375,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b global_prompt_evolver F sample SD",
+   "ok": true,
+   "recomputed": 0.41295,
+   "reported": 0.412,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b global_prompt_evolver S mean",
+   "ok": true,
+   "recomputed": 0.6875,
+   "reported": 0.688,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b global_prompt_evolver S sample SD",
+   "ok": true,
+   "recomputed": 0.265165,
+   "reported": 0.265,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b similarity_memory_bank A_heldout mean",
+   "ok": true,
+   "recomputed": 0.75,
+   "reported": 0.75,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b similarity_memory_bank A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.087681,
+   "reported": 0.088,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b similarity_memory_bank F mean",
+   "ok": true,
+   "recomputed": 0.1665,
+   "reported": 0.167,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b similarity_memory_bank F sample SD",
+   "ok": true,
+   "recomputed": 0.118087,
+   "reported": 0.118,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b similarity_memory_bank S mean",
+   "ok": true,
+   "recomputed": 0.75,
+   "reported": 0.75,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b similarity_memory_bank S sample SD",
+   "ok": true,
+   "recomputed": 0.176777,
+   "reported": 0.177,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b sol_evolution_loop_blind A_heldout mean",
+   "ok": true,
+   "recomputed": 0.813,
+   "reported": 0.812,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b sol_evolution_loop_blind A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.176777,
+   "reported": 0.177,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b sol_evolution_loop_blind F mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b sol_evolution_loop_blind F sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b sol_evolution_loop_blind S mean",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p4b sol_evolution_loop_blind S sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p4b fragmentation mean",
+   "ok": true,
+   "recomputed": 8.5,
+   "reported": 8.5,
+   "tolerance": 0.0056
+  },
+  {
+   "check": "p4b fragmentation sample SD",
+   "ok": true,
+   "recomputed": 0.707107,
+   "reported": 0.71,
+   "tolerance": 0.0065
+  },
+  {
    "check": "p5 consolidation_ratio mean",
    "ok": true,
    "recomputed": 1.111,
@@ -57,6 +204,76 @@
    "tolerance": 0.002
   },
   {
+   "check": "p5 frozen_seed A_heldout mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 frozen_seed A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 frozen_seed P mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 frozen_seed P sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 frozen_seed F mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 frozen_seed F sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 frozen_seed S mean",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 frozen_seed S sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 frozen_seed T_fwd mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 frozen_seed T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
    "check": "p5 global_prompt_evolver A_heldout mean",
    "ok": true,
    "recomputed": 0.333667,
@@ -68,6 +285,20 @@
    "ok": true,
    "recomputed": 0.144338,
    "reported": 0.144,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 global_prompt_evolver P mean",
+   "ok": true,
+   "recomputed": 0.722333,
+   "reported": 0.722,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 global_prompt_evolver P sample SD",
+   "ok": true,
+   "recomputed": 0.254551,
+   "reported": 0.255,
    "tolerance": 0.002
   },
   {
@@ -99,6 +330,20 @@
    "tolerance": 0.002
   },
   {
+   "check": "p5 global_prompt_evolver T_fwd mean",
+   "ok": true,
+   "recomputed": 0.518667,
+   "reported": 0.519,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 global_prompt_evolver T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.170101,
+   "reported": 0.17,
+   "tolerance": 0.002
+  },
+  {
    "check": "p5 similarity_memory_bank A_heldout mean",
    "ok": true,
    "recomputed": 0.389,
@@ -110,6 +355,20 @@
    "ok": true,
    "recomputed": 0.12733,
    "reported": 0.127,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 similarity_memory_bank P mean",
+   "ok": true,
+   "recomputed": 0.583333,
+   "reported": 0.583,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 similarity_memory_bank P sample SD",
+   "ok": true,
+   "recomputed": 0.144338,
+   "reported": 0.144,
    "tolerance": 0.002
   },
   {
@@ -141,6 +400,20 @@
    "tolerance": 0.002
   },
   {
+   "check": "p5 similarity_memory_bank T_fwd mean",
+   "ok": true,
+   "recomputed": 0.296,
+   "reported": 0.296,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 similarity_memory_bank T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.064086,
+   "reported": 0.064,
+   "tolerance": 0.002
+  },
+  {
    "check": "p5 sol_phase5_chorus A_heldout mean",
    "ok": true,
    "recomputed": 0.167,
@@ -149,6 +422,20 @@
   },
   {
    "check": "p5 sol_phase5_chorus A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 sol_phase5_chorus P mean",
+   "ok": true,
+   "recomputed": 0.167,
+   "reported": 0.167,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 sol_phase5_chorus P sample SD",
    "ok": true,
    "recomputed": 0.0,
    "reported": 0.0,
@@ -180,6 +467,20 @@
    "ok": true,
    "recomputed": 0.0,
    "reported": 0.0,
+   "tolerance": 0.002
+  },
+  {
+   "check": "p5 sol_phase5_chorus T_fwd mean",
+   "ok": true,
+   "recomputed": 0.074,
+   "reported": 0.074,
+   "tolerance": 0.0011
+  },
+  {
+   "check": "p5 sol_phase5_chorus T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.064086,
+   "reported": 0.064,
    "tolerance": 0.002
   },
   {
@@ -378,10 +679,25 @@
   "A_heldout = 0.500 on one seed",
   "0 of 3 audited Voice C prompts carried a diagnostic literal",
   "Voice C approved 2 of 2 SQL reviews",
+  "Voice C raised friction on 2 of 3 reviews",
+  "3 promotions with 0 Voice B dissents",
+  "2 quote only task-statement vocabulary",
+  "2 treat the correction itself as leakage",
+  "1 returned no usable verdict",
   "Mana peaked at Tier 1 and ended at Tier 0",
   "first cycle-1 attempt passed 10/10 checks",
+  "the cycle ended after 1 attempt(s)",
+  "probe transcript used: True",
+  "promoted 3 distilled rule(s)",
+  "approving it without --human-confirm was refused with exit code 6",
+  "the live Orientation Card was unchanged (True)",
+  "0 transcript lines of 16 or more characters",
+  "the 937 bytes of cycle-1 raw transcript",
+  "The first cycle-2 attempt passed 7/7 checks",
+  "passed only 5/7 checks",
+  "Earned Mana ended at Tier 0",
   "1 raw failure transcript(s) cold-archived",
-  "exit code 6",
+  "Booting with that pending proposal was refused with exit code 6",
   "cycle-2 boot mounted 3 verified rule(s)",
   "free headroom 0.6527 of a 48000-token window",
   "0 shared 48-character windows",
@@ -448,7 +764,39 @@
    ]
   },
   "p4b.seed0.cartridges": "12",
+  "p4b.seed0.fragmentation": "8",
+  "p4b.seed0.global_prompt_evolver": {
+   "A_heldout": "0.312",
+   "F": "0.667",
+   "S": "0.500"
+  },
+  "p4b.seed0.similarity_memory_bank": {
+   "A_heldout": "0.688",
+   "F": "0.250",
+   "S": "0.625"
+  },
+  "p4b.seed0.sol_evolution_loop_blind": {
+   "A_heldout": "0.938",
+   "F": "0.000",
+   "S": "1.000"
+  },
   "p4b.seed1.cartridges": "13",
+  "p4b.seed1.fragmentation": "9",
+  "p4b.seed1.global_prompt_evolver": {
+   "A_heldout": "0.500",
+   "F": "0.083",
+   "S": "0.875"
+  },
+  "p4b.seed1.similarity_memory_bank": {
+   "A_heldout": "0.812",
+   "F": "0.083",
+   "S": "0.875"
+  },
+  "p4b.seed1.sol_evolution_loop_blind": {
+   "A_heldout": "0.688",
+   "F": "0.000",
+   "S": "1.000"
+  },
   "p4b.seeds_complete": "[0, 1]",
   "p4b.similarity_memory_bank": {
    "A_heldout": [
@@ -548,15 +896,26 @@
    "3.0",
    "3.25"
   ],
+  "p5.seed0.frozen_seed": {
+   "A_heldout": "0.000",
+   "F": "0.000",
+   "P": "0.000",
+   "S": "1.000",
+   "T_fwd": "0.000"
+  },
   "p5.seed0.global_prompt_evolver": {
    "A_heldout": "0.417",
    "F": "0.125",
-   "S": "0.917"
+   "P": "0.500",
+   "S": "0.917",
+   "T_fwd": "0.333"
   },
   "p5.seed0.similarity_memory_bank": {
    "A_heldout": "0.500",
    "F": "0.000",
-   "S": "1.000"
+   "P": "0.500",
+   "S": "1.000",
+   "T_fwd": "0.333"
   },
   "p5.seed0.sol": {
    "accuracy": "1.000",
@@ -565,17 +924,30 @@
   "p5.seed0.sol_phase5_chorus": {
    "A_heldout": "0.167",
    "F": "0.000",
-   "S": "1.000"
+   "P": "0.167",
+   "S": "1.000",
+   "T_fwd": "0.111"
+  },
+  "p5.seed1.frozen_seed": {
+   "A_heldout": "0.000",
+   "F": "0.000",
+   "P": "0.000",
+   "S": "1.000",
+   "T_fwd": "0.000"
   },
   "p5.seed1.global_prompt_evolver": {
    "A_heldout": "0.417",
    "F": "0.875",
-   "S": "0.083"
+   "P": "1.000",
+   "S": "0.083",
+   "T_fwd": "0.667"
   },
   "p5.seed1.similarity_memory_bank": {
    "A_heldout": "0.417",
    "F": "0.500",
-   "S": "0.333"
+   "P": "0.750",
+   "S": "0.333",
+   "T_fwd": "0.222"
   },
   "p5.seed1.sol": {
    "accuracy": "0.917",
@@ -584,17 +956,30 @@
   "p5.seed1.sol_phase5_chorus": {
    "A_heldout": "0.167",
    "F": "0.000",
-   "S": "1.000"
+   "P": "0.167",
+   "S": "1.000",
+   "T_fwd": "0.000"
+  },
+  "p5.seed2.frozen_seed": {
+   "A_heldout": "0.000",
+   "F": "0.000",
+   "P": "0.000",
+   "S": "1.000",
+   "T_fwd": "0.000"
   },
   "p5.seed2.global_prompt_evolver": {
    "A_heldout": "0.167",
    "F": "0.750",
-   "S": "0.250"
+   "P": "0.667",
+   "S": "0.250",
+   "T_fwd": "0.556"
   },
   "p5.seed2.similarity_memory_bank": {
    "A_heldout": "0.250",
    "F": "0.375",
-   "S": "0.500"
+   "P": "0.500",
+   "S": "0.500",
+   "T_fwd": "0.333"
   },
   "p5.seed2.sol": {
    "accuracy": "0.917",
@@ -603,7 +988,9 @@
   "p5.seed2.sol_phase5_chorus": {
    "A_heldout": "0.167",
    "F": "0.000",
-   "S": "1.000"
+   "P": "0.167",
+   "S": "1.000",
+   "T_fwd": "0.111"
   },
   "p5.similarity_memory_bank": {
    "A_heldout": [
@@ -762,6 +1149,7 @@
    "HONEST_NULL": "6",
    "S": "1.000",
    "T_fwd": "0.333",
+   "Voice B dissents": "0",
    "promotions": "3"
   },
   "p6.reserved": "256",
@@ -769,8 +1157,11 @@
   "p6.sql_by_domain": [
    "2",
    "1",
-   "1"
+   "1",
+   "0",
+   "0"
   ],
+  "p6.sql_reviews": "2",
   "p6.sql_rules_learned": "3",
   "p6.suite_tests": "449",
   "p6.voice_c": {
@@ -789,12 +1180,14 @@
    "c1_final_passed": "True",
    "c1_first_attempt_checks": "10/10",
    "c1_meta_action": "meta.w01:built",
+   "c1_probe_transcript_used": "True",
    "c1_promoted_rules": "3",
    "c1_proposal_status": "pending_human_approval",
    "c1_transcript_bytes": "937",
    "c1_voice_b_approve": "True",
    "c1_voice_c_status": "clear",
    "c2_all_cycle1_rules_mounted": "True",
+   "c2_attempts": "1",
    "c2_first_attempt_checks": "7/7",
    "c2_free_headroom_ratio": "0.6527",
    "c2_longest_common_substring_chars": "12",
@@ -806,11 +1199,13 @@
    "c2_shared_48char_windows": "0",
    "c2_transcript_lines_in_packet": "0",
    "c2_window_tokens": "48000",
+   "final_mana_state": "SANDBOX_ONLY",
    "final_mana_tier": "0",
    "final_status_healthy": "True",
    "gate_approve_without_confirm_exit": "6",
    "gate_boot_with_pending_exit": "6",
    "gate_card_unchanged": "True",
+   "init_without_confirm_exit": "6",
    "live_calls_ceiling": "15",
    "live_calls_total": "6",
    "qwen_check": "5/7",

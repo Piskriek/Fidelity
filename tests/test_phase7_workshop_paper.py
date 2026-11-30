@@ -178,6 +178,36 @@ class OrientationTests(WorkshopCase):
         with self.assertRaises(W.OrientationGateError):
             W.approve_orientation(self.ws, p3["proposal_id"], human_confirm=True)
 
+    def test_show_and_approve_print_the_exact_change(self) -> None:
+        self.init()
+        p = W.propose_orientation(self.ws, {**CARD, "guardrails": ["never mutate main"]}, source="debrief",
+                                  reason="harmless sounding")
+        listed = W.list_proposals(self.ws)[0]
+        self.assertEqual(listed["changes"], ["- guardrails: never delete ledger rows"])
+        self.assertEqual(listed["proposed_core_checksum"], p["proposed_core_checksum"])
+        res = W.approve_orientation(self.ws, p["proposal_id"], human_confirm=True)
+        self.assertEqual(res["changes"], ["- guardrails: never delete ledger rows"])
+        self.assertEqual(W.card_diff(CARD, CARD), [])
+
+    def test_a_planted_approval_record_is_refused(self) -> None:
+        o = self.init()
+        p = W.propose_orientation(self.ws, {**CARD, "focus": "smuggled"}, source="debrief", reason="x")
+        fake = {"schema": W.APPROVAL_SCHEMA, "proposal_id": p["proposal_id"], "approver": "nobody",
+                "approved_utc": "2026-11-30T00:00:00Z", "prior_core_checksum": o["core_checksum"],
+                "new_core_checksum": o["core_checksum"]}
+        W._write_json_exclusive(W._approval_path(self.ws, p["proposal_id"]), fake)
+        with self.assertRaises(W.OrientationGateError):
+            W.proposal_status(self.ws, p["proposal_id"])
+        with self.assertRaises(W.OrientationGateError):
+            self.boot(proposal_id=p["proposal_id"])
+        fake["new_core_checksum"] = p["proposed_core_checksum"]          # matches, but no ledger row backs it
+        os.chmod(W._approval_path(self.ws, p["proposal_id"]), 0o666)
+        with open(W._approval_path(self.ws, p["proposal_id"]), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(fake, fh)
+        with self.assertRaises(W.OrientationGateError):
+            W.proposal_status(self.ws, p["proposal_id"])
+        self.assertEqual(W.load_orientation(self.ws)["core_checksum"], o["core_checksum"])
+
     def test_tampered_card_fails_verification(self) -> None:
         self.init()
         path = self.ws.path_for(W.ORIENTATION_ID)
@@ -219,7 +249,8 @@ class BootTests(WorkshopCase):
 
     def test_present_state_lock_refuses_missing_files_symbols_and_escapes(self) -> None:
         self.init()
-        for ref in ("sol/no_such_module.py", "sol/workshop.py::no_such_symbol", "../outside.py", "sol"):
+        for ref in ("sol/no_such_module.py", "sol/workshop.py::no_such_symbol", "../outside.py", "sol", "C:foo.py",
+                    "Z:/elsewhere/x.py"):
             with self.subTest(ref=ref), self.assertRaises(W.PresentStateError):
                 self.boot("hash the ledger rows", refs=[ref])
         with self.assertRaises(W.PresentStateError):
@@ -310,6 +341,8 @@ class DebriefTests(WorkshopCase):
         self.assertEqual(W.load_orientation(self.ws)["core_checksum"], card0)
         self.assertIn(pid, d["report"])
         self.assertIn("--human-confirm", d["report"])
+        self.assertIn("+ focus: ledger hashing next", d["report"])
+        self.assertIn("- focus: Sol canonical hashing invariants", d["report"])
         with self.assertRaises(W.OrientationGateError):
             self.boot(TASK2, proposal_id=pid)
         self.assertNotIn("workshop_orientation_approved", kinds(self.ws))
@@ -403,6 +436,53 @@ class DebriefTests(WorkshopCase):
         E._rebind_index(self.ws, key, ev["core_checksum"])
         with self.assertRaises(W.PresentStateError):
             self.boot(TASK2, session_id="c2")
+
+    def test_a_malformed_suggestion_is_refused_before_anything_is_written(self) -> None:
+        self.init()
+        b1 = self.boot(session_id="c1")
+        for sug in ({"card": {**CARD, "priorities": []}}, {"card": "x"}, {"card": CARD, "extra": 1},
+                    {"card": CARD, "reason": "see the Traceback"}):
+            with self.subTest(sug=sug), self.assertRaises(W.WorkshopError):
+                W.debrief(self.ws, session_log(b1["packet_sha256"], orientation_suggestion=sug))
+        self.assertFalse(os.path.isdir(os.path.join(self.ws.root, "workshop", "debriefs")))
+        self.assertFalse(mc.registered_metas(self.ws))
+        W.debrief(self.ws, session_log(b1["packet_sha256"]), out_dir=self.path("d"))      # still debriefable
+
+    def test_a_rule_copying_an_earlier_sessions_transcript_is_refused_before_promotion(self) -> None:
+        b1, _ = self.cycle1()
+        norm = " ".join(TRANSCRIPT.split())
+        copied = "Never write " + norm[norm.index("case latin_text"):][:60] + " into the bytes."   # no marker
+        b2 = self.boot(TASK2, session_id="c2")
+        log = session_log(b2["packet_sha256"], rules=[copied], transcript="", failures=[])
+        rec = W.debrief(self.ws, log, out_dir=self.path("d2"))["record"]
+        self.assertEqual(rec["candidates"][0]["outcome"], "mars_leakage_refused")
+        self.assertEqual(rec["promoted"], [])
+        self.assertEqual(self.boot(TASK2, session_id="c3")["packet"]["mounted_skill"]["rules"], [RULE])
+
+    def test_an_error_after_the_start_marker_leaves_a_failure_record(self) -> None:
+        self.init()
+        b1 = self.boot(session_id="c1")
+
+        def broken(context: AdvisoryContext) -> VoiceVerdict:
+            raise RuntimeError("advisor crashed")
+
+        with self.assertRaises(RuntimeError):
+            W.debrief(self.ws, session_log(b1["packet_sha256"]), advisor=broken)
+        failed = os.path.join(self.ws.root, "workshop", "debriefs", f"{b1['packet_sha256']}.failed.json")
+        self.assertEqual(json.loads(read_regular_bytes(failed, max_bytes=1 << 16))["error"], "RuntimeError")
+        with self.assertRaisesRegex(W.WorkshopError, "failed.json"):
+            W.debrief(self.ws, session_log(b1["packet_sha256"]))
+
+    def test_unverified_candidates_are_redacted_and_oversized_transcripts_refused(self) -> None:
+        self.init()
+        b1 = self.boot(session_id="c1")
+        rec = W.debrief(self.ws, session_log(b1["packet_sha256"], evidence=1, rules=["zebra-quokka secret rule"]),
+                        out_dir=self.path("d"))
+        self.assertEqual(rec["record"]["candidates"][0]["outcome"], "refused_unverified")
+        self.assertNotIn("zebra-quokka secret", rec["report"] + json.dumps(rec["record"]))
+        b2 = self.boot(TASK2, session_id="c2")
+        with self.assertRaises(W.WorkshopError):
+            W.debrief(self.ws, session_log(b2["packet_sha256"], transcript="x" * (W.MAX_TRANSCRIPT_CHARS + 1)))
 
     def test_session_log_validation(self) -> None:
         self.init()
@@ -566,11 +646,10 @@ class DogfoodAndPaperTests(unittest.TestCase):
 
     def synthetic_paper(self, M: Mapping[str, Any], gen: Mapping[str, str]) -> tuple[str, str]:
         claims = [t for t, _ in R.rendered_claims(M)]
-        refs_md = "\n".join(f"- [{k}] {a}. {t}. {v}." for k, (a, t, v) in R.VERIFIED_REFERENCES.items())
+        refs_md = "\n".join(f"- {R.ref_line(*v)}" for v in R.VERIFIED_REFERENCES.values())
         md = ("# Synthetic\n\n" + "\n\n".join(claims) + "\n\n" + R.BEGIN_MARK + "\n\n" + gen[R.OUT_MD] + "\n"
               + R.END_MARK + "\n\n## References\n\n" + refs_md + "\n")
-        bib = "\n".join(rf"\bibitem{{{k}}} {R.tex_escape(a)}. {R.tex_escape(t)}. {R.tex_escape(v)}."
-                        for k, (a, t, v) in R.VERIFIED_REFERENCES.items())
+        bib = "\n".join(rf"\bibitem{{{k}}} {R.tex_escape(R.ref_line(*v))}" for k, v in R.VERIFIED_REFERENCES.items())
         cites = r"\cite{" + ",".join(R.VERIFIED_REFERENCES) + "}"
         tex = (r"\documentclass{article}\begin{document}" + "\n" + "\n\n".join(R.tex_escape(c) for c in claims)
                + "\n" + cites + "\n" + R.TEX_INPUT + "\n" + r"\begin{thebibliography}{9}" + "\n" + bib + "\n"
@@ -623,6 +702,12 @@ class DogfoodAndPaperTests(unittest.TestCase):
             fh.write(md.replace("1.111 ± 0.192", "1.112 ± 0.192", 1))
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(R.main(["--verify", "--paper-md", bad]), 1)
+        self.assertIn("passed only 5/7 checks", md)                         # a failed draw must not turn into a pass
+        bad2 = os.path.join(self.tmp.name, "paper-mutated-2.md")
+        with open(bad2, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(md.replace("passed only 5/7 checks", "passed only 7/7 checks", 1))
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(R.main(["--verify", "--paper-md", bad2]), 1)
         with open(tex_path, encoding="utf-8") as fh:
             tex = fh.read()
         bad_tex = os.path.join(self.tmp.name, "paper-mutated.tex")
