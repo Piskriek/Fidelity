@@ -36,6 +36,9 @@ failure) and ``referee(ReviewContext) -> VoiceVerdict`` (Chorus Voice B).
 
 Earned Mana (``sol.mana``) sets the number of candidates per failure; a tier drop is recorded as ``mana_demotion``.
 
+Phase 5 addition (opt-in): ``require_voice_c=True`` runs the 3-voice Chorus (``sol.council``): Voice C must
+execute and approve, and a dissent row tags every dissenting voice with its ``voice_id`` and ``model``.
+
 Phase 4B additions (opt-in keyword arguments; the defaults keep Phase 4 behaviour byte-for-byte):
 ``leakage_guard`` runs the deterministic Mars anti-leakage check (``sol.council.check_invariant_leakage``) on every
 candidate before any trial or Referee call (refusal: ``mars_leakage_refused``, fed back to the distiller, text redacted
@@ -422,7 +425,8 @@ class StepResult:
 def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, trial: Trial, distill: Distill,
                         referee: Referee, task_lookup: Callable[[str], TaskLike], mana: Mana,
                         voice_c: Referee | None = None, sibling_keys: Sequence[str] = (),
-                        leakage_guard: LeakageGuard | None = None, mount_scars: bool = True) -> StepResult:
+                        leakage_guard: LeakageGuard | None = None, mount_scars: bool = True,
+                        require_voice_c: bool = False) -> StepResult:
     """Steps 3-5 of the loop for one HONEST_NULL. Never edits another cartridge's core (localized by key).
 
     With ``leakage_guard`` (Phase 4B), a candidate whose rules quote diagnostic literals is refused before any trial:
@@ -508,7 +512,8 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
                                 workflow_id=key.workflow_id, current_rules=mounted.rules, candidate_rules=tuple(candidate),
                                 failure_summary=tuple(failed.failures), sibling_workflows=tuple(sibling_keys))
         chorus = run_chorus_review(context, mars_passed=True, sentinel_regressions=0, referee=referee,
-                                   voice_c=voice_c, ledger_path=ws.ledger_path, lock_timeout=ws.lock_timeout)
+                                   voice_c=voice_c, ledger_path=ws.ledger_path, lock_timeout=ws.lock_timeout,
+                                   require_voice_c=require_voice_c)
         record["chorus"] = chorus.as_json()
         if not chorus.approved:
             record["outcome"] = "chorus_dissent"
@@ -544,7 +549,7 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
 def train_step(ws: SkillWorkspace, task: TaskLike, *, preconditions: str, trial: Trial, distill: Distill,
                referee: Referee, task_lookup: Callable[[str], TaskLike], voice_c: Referee | None = None,
                sibling_keys: Sequence[str] = (), leakage_guard: LeakageGuard | None = None,
-               mount_scars: bool = True) -> StepResult:
+               mount_scars: bool = True, require_voice_c: bool = False) -> StepResult:
     """Mount by key, run Mars with the live memory, record the outcome, and evolve on HONEST_NULL."""
     key = task_key(task)
     ensure_skill(ws, key, preconditions)
@@ -560,7 +565,8 @@ def train_step(ws: SkillWorkspace, task: TaskLike, *, preconditions: str, trial:
                                     "summary": first.summary(), "failures": [dict(f) for f in first.failures[:3]]})
     result = evolve_from_failure(ws, task, first, trial=trial, distill=distill, referee=referee,
                                  task_lookup=task_lookup, mana=mana, voice_c=voice_c, sibling_keys=sibling_keys,
-                                 leakage_guard=leakage_guard, mount_scars=mount_scars)
+                                 leakage_guard=leakage_guard, mount_scars=mount_scars,
+                                 require_voice_c=require_voice_c)
     if result.mana_after is not None:
         record_demotion(ws.ledger_path, mana, result.mana_after, context=f"{task.task_id} {result.status}")
     return result

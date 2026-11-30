@@ -32,6 +32,25 @@ it is a structural prior, not a learned one).
 A wrong route onto an existing cartridge is NOT prevented beyond that: its consequence plays out honestly through
 Mars's sentinels and the Chorus, which is exactly what Phase 4B measures. The caller records every decision with the
 evaluation-only true family to measure routing accuracy and misroutes.
+
+**Phase 5: consolidation mode (opt-in ``consolidation_mode=True``; the default keeps Phase 4B byte-for-byte).**
+Phase 4B over-fragmented (every task without a shared cue fell through to a conservative ``NEW_CARTRIDGE``). In
+consolidation mode the router treats a cartridge as one *contract family that grows*:
+
+* **Behavioural contract signature.** Each cartridge's signature is its creation cues, plus the cues of every task
+  the caller confirmed onto it (``note_routed``, kept in the workspace sidecar ``blind-consolidation.json``), plus the
+  cues of its learned rules, plus the rules themselves. Keys are opaque (``k01/main``, ``k02/main`` ...; one opaque
+  contract family per cartridge, so Earned Mana can count distinct contracts). No block, task or family name enters
+  a signature.
+* **Decision.** Same-domain cartridges whose cues do not contradict the task are candidates. ``NEW_CARTRIDGE`` only
+  when there is no same-domain cartridge, when every same-domain cartridge contradicts an explicit behavioural cue of
+  the task, or when the blind classifier (shown each candidate's conventions so far and told to PREFER an existing
+  compatible cartridge and to choose ``NEW_CARTRIDGE`` ONLY on a direct contradiction) chooses it with confidence.
+  A unique best cue match routes structurally; a single compatible candidate is joined when the classifier is
+  unavailable or unsure (``consolidate_single``); several equally plausible candidates with no confident classifier
+  answer still isolate (fail closed).
+* ``lexicon`` selects the cue predicates (``PHASE5_CUE_LEXICON`` for the external SQL / API stream; same stated
+  limitation as Phase 4B: the lexicon is hand-written, a structural prior, not learned).
 """
 from __future__ import annotations
 
@@ -54,6 +73,7 @@ __all__ = [
     "NEW_CARTRIDGE", "AUTO_FAMILY", "CUE_LEXICON", "ROUTER_SCHEMA", "ROUTER_SYSTEM_PROMPT", "BlindRouteError",
     "ContractSignature", "RoutingDecision", "extract_cues", "dominant_domains", "signature_line", "parse_signature_line",
     "classifier_prompt", "parse_classifier_reply", "ClaudeClassifier", "BlindContractRouter",
+    "PHASE5_CUE_LEXICON", "CONSOLIDATION_FILE", "consolidation_prompt",
 ]
 
 NEW_CARTRIDGE: Final = "NEW_CARTRIDGE"
@@ -82,6 +102,21 @@ CUE_LEXICON: Final[Mapping[str, tuple[str, str]]] = {
                                    r"\bcapacity\b|\bresources?\b"),
 }
 _COMPILED: Final = {cid: (cat, re.compile(rx, re.IGNORECASE)) for cid, (cat, rx) in CUE_LEXICON.items()}
+
+# Phase 5 external stream (SQL ledger reporting + stateful API workflows). Generic behavioural axes (accounting basis,
+# period calendar) and two surface domains; ids are "category:value" like the Phase 4B lexicon.
+PHASE5_CUE_LEXICON: Final[Mapping[str, tuple[str, str]]] = {
+    "basis:net": ("basis", r"\bnet\b|\bclosed[- ]books?\b|\baudited\b|\bstatutory\b"),
+    "basis:gross": ("basis", r"\bgross\b|\bbooked\b|\bpipeline\b|\bforecast\w*"),
+    "period:fiscal": ("period", r"\bfiscal\b|\bfinancial[- ]year\b"),
+    "period:civil": ("period", r"\bcalendar[- ](?:year|quarter)s?\b|\bcivil year\b"),
+    "domain:ledger": ("domain", r"\bsqlite\b|\bselect\b|\bquery\b|\btransactions?\b|\bregions?\b|"
+                                r"\badjustments?\b"),
+    "domain:api": ("domain", r"\bapi\b|\bendpoints?\b|\btokens?\b|\bcursors?\b|\bidempoten\w*|"
+                             r"\btool[- ]calls?\b|\bbatch(?:es)?\b"),
+}
+CONSOLIDATION_FILE: Final = "blind-consolidation.json"
+DEFAULT_CONSOLIDATION_MIN_CONFIDENCE: Final = 0.6
 
 ROUTER_SCHEMA: Final[Mapping[str, Any]] = {
     "type": "object", "additionalProperties": False, "required": ["choice", "confidence", "rationale"],
@@ -239,13 +274,179 @@ class ClaudeClassifier:
         return reply.structured
 
 
+def consolidation_prompt(task_text: str, candidates: Sequence[ContractSignature], tasks_seen: Mapping[str, int]
+                         ) -> str:
+    """Phase 5 classifier prompt: prefer an existing compatible contract; NEW only on a direct contradiction."""
+    body = {"new_task": task_text,
+            "existing_skill_memories": [{"id": s.cartridge_id,
+                                         "contract_cues_so_far": sorted(c for c in s.cues if not c.startswith("domain:")),
+                                         "learned_rules": list(s.rules[:MAX_RULES_SHOWN]),
+                                         "tasks_already_routed_here": int(tasks_seen.get(s.cartridge_id, 0))}
+                                        for s in candidates]}
+    options = [s.cartridge_id for s in candidates] + [NEW_CARTRIDGE]
+    return ("Decide which existing skill memory the new task belongs to. Each memory holds the behavioural contract "
+            "(the house conventions discovered so far) of ONE family of related tasks. Families grow: a new task "
+            "usually EXTENDS an existing memory with a new query or operation shape while keeping its conventions. "
+            "PREFER routing to an existing memory whenever the task's stated requirements are compatible with that "
+            "memory's contract or extend it. Choose "
+            f"{NEW_CARTRIDGE} ONLY if the task's explicit requirements directly contradict every existing memory's "
+            "contract (for example it states a different accounting basis, period calendar, rounding, inclusion or "
+            "ordering rule than the memory's cues and learned rules). Shared vocabulary alone is neither evidence for "
+            "nor against a memory.\n\n"
+            + json.dumps(body, indent=1, sort_keys=True, ensure_ascii=False)
+            + f"\n\nReply with JSON {{\"choice\": one of {options}, \"confidence\": number in [0, 1], "
+              "\"rationale\": short text}.")
+
+
 # ================================================================================================ the router
 class BlindContractRouter:
     def __init__(self, ws: SkillWorkspace, *, classifier: Classifier | None = None,
-                 min_confidence: float = DEFAULT_MIN_CONFIDENCE) -> None:
+                 min_confidence: float | None = None, consolidation_mode: bool = False,
+                 lexicon: Mapping[str, tuple[str, str]] | None = None) -> None:
+        if min_confidence is None:
+            min_confidence = DEFAULT_CONSOLIDATION_MIN_CONFIDENCE if consolidation_mode else DEFAULT_MIN_CONFIDENCE
         if not 0.0 < min_confidence <= 1.0:
             raise BlindRouteError("min_confidence must be in (0, 1]")
         self.ws, self.classifier, self.min_confidence = ws, classifier, min_confidence
+        self.consolidation_mode = bool(consolidation_mode)
+        if lexicon is not None and not consolidation_mode:
+            raise BlindRouteError("a custom lexicon is only supported in consolidation mode")
+        lex = CUE_LEXICON if lexicon is None else lexicon
+        for cid, (cat, _) in lex.items():
+            if ":" not in cid or cid.split(":", 1)[0] != cat:
+                raise BlindRouteError(f"lexicon cue id {cid!r} must be '<category>:<value>' with category {cat!r}")
+        self.lexicon = lex
+        self._lex = {cid: (cat, re.compile(rx, re.IGNORECASE)) for cid, (cat, rx) in lex.items()}
+
+    # ------------------------------------------------------------------------- Phase 5 consolidation helpers
+    def cues_of(self, text: str) -> dict[str, int]:
+        return {cid: n for cid, (_, rx) in self._lex.items() if (n := len(rx.findall(text)))}
+
+    def _domains(self, cues: Mapping[str, int]) -> frozenset[str]:
+        dom = {c.split(":", 1)[1]: n for c, n in cues.items() if c.startswith("domain:")}
+        if not dom:
+            return frozenset({"unknown"})
+        top = max(dom.values())
+        return frozenset(d for d, n in dom.items() if n == top)
+
+    @staticmethod
+    def _beh(cues: Mapping[str, int] | frozenset[str] | set[str]) -> frozenset[str]:
+        return frozenset(c for c in cues if not c.startswith("domain:"))
+
+    @property
+    def sidecar_path(self) -> str:
+        return os.path.join(self.ws.root, CONSOLIDATION_FILE)
+
+    def _load_sidecar(self) -> dict[str, dict[str, Any]]:
+        if not os.path.isfile(self.sidecar_path):
+            return {}
+        with open(self.sidecar_path, encoding="utf-8") as fh:
+            obj = json.load(fh)
+        if not isinstance(obj, dict):
+            raise BlindRouteError(f"{CONSOLIDATION_FILE} is not a JSON object")
+        return obj
+
+    def _save_sidecar(self, data: Mapping[str, Any]) -> None:
+        tmp = self.sidecar_path + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(data, fh, indent=1, sort_keys=True)
+            fh.write("\n")
+        os.replace(tmp, self.sidecar_path)
+
+    def note_routed(self, cartridge_id: str, task_text: str) -> None:
+        """Extend a cartridge's behavioural signature with a task the caller routed onto it (consolidation mode)."""
+        if not self.consolidation_mode:
+            raise BlindRouteError("note_routed is only used in consolidation mode")
+        data = self._load_sidecar()
+        entry = data.setdefault(cartridge_id, {"cues": [], "tasks": 0})
+        entry["cues"] = sorted(set(entry["cues"]) | self._beh(self.cues_of(task_text)))
+        entry["tasks"] = int(entry["tasks"]) + 1
+        self._save_sidecar(data)
+
+    def _consolidated_signature(self, mounted: MountedSkill, side: Mapping[str, Any]) -> ContractSignature:
+        header = parse_route_header(mounted.cartridge["core_invariants"])
+        m = _SIG_RE.fullmatch(header["preconditions"])
+        if m is None:
+            raise BlindRouteError(f"not a blind signature line: {header['preconditions'][:120]!r}")
+        creation = frozenset() if m.group(2) == "none" else frozenset(m.group(2).split(","))
+        unknown = [c for c in creation if c not in self.lexicon]
+        if unknown:
+            raise BlindRouteError(f"signature names unknown cue(s) {unknown}")
+        noted = frozenset(c for c in side.get(mounted.key.cartridge_id, {}).get("cues", []) if c in self.lexicon)
+        rule_cues = self._beh(self.cues_of(" ".join(mounted.rules)))
+        return ContractSignature(mounted.key.cartridge_id, mounted.key, mounted.cartridge["core_checksum"],
+                                 frozenset(m.group(1).split("+")), creation | noted, rule_cues, mounted.rules)
+
+    def _by_cat(self, cues: frozenset[str]) -> dict[str, set[str]]:
+        out: dict[str, set[str]] = {}
+        for c in self._beh(cues):
+            out.setdefault(c.split(":", 1)[0], set()).add(c)
+        return out
+
+    def _route_consolidating(self, task_text: str) -> RoutingDecision:
+        cues = self.cues_of(task_text)
+        t_beh, t_dom = self._beh(cues), self._domains(cues)
+        t_by_cat = self._by_cat(t_beh)
+        side = self._load_sidecar()
+        sigs = []
+        for key in self.registered_keys():
+            try:
+                sigs.append(self._consolidated_signature(route_skill_cartridge(self.ws, key), side))
+            except BlindRouteError:
+                continue
+        base: dict[str, Any] = dict(task_cues=tuple(sorted(cues)), task_domains=tuple(sorted(t_dom)))
+        same = [s for s in sigs if s.domains & t_dom]
+        if not same:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", 1.0, "no registered cartridge shares the task's domain "
+                                   f"{sorted(t_dom)}", **base)
+        candidates, contradicted, support = [], [], {}
+        for s in same:
+            s_by_cat = self._by_cat(s.cues)
+            if any(cat in s_by_cat and not (vals & s_by_cat[cat]) for cat, vals in t_by_cat.items()):
+                contradicted.append(s.cartridge_id)
+            else:
+                candidates.append(s)
+                support[s.cartridge_id] = len(t_beh & s.cues)
+        base.update(contradicted=tuple(contradicted), support=support,
+                    candidates=tuple(s.cartridge_id for s in candidates))
+        if not candidates:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", 1.0, "the task's explicit cues contradict every "
+                                   "same-domain cartridge's contract: new cartridge", **base)
+        order = {k.cartridge_id: i for i, k in enumerate(self.registered_keys())}
+        ranked = sorted(candidates, key=lambda s: (-support[s.cartridge_id], order.get(s.cartridge_id, 0)))
+        top = support[ranked[0].cartridge_id]
+        if top >= 1 and (len(ranked) == 1 or support[ranked[1].cartridge_id] < top):
+            return RoutingDecision(ranked[0].cartridge_id, ranked[0].key, "structural", 1.0,
+                                   f"unique structural match: {top} shared contract cue(s), no contradiction", **base)
+        info: dict[str, Any] | None = None
+        fallback_reason = "no blind classifier"
+        if self.classifier is not None:
+            options = [s.cartridge_id for s in ranked] + [NEW_CARTRIDGE]
+            tasks_seen = {cid: int(v.get("tasks", 0)) for cid, v in side.items()}
+            try:
+                raw = self.classifier(consolidation_prompt(task_text, ranked, tasks_seen))
+                choice, conf, why = parse_classifier_reply(raw, options)
+            except (ClaudeRateLimited, ClaudeAuthError):
+                raise
+            except (MercuryError, BlindRouteError) as e:
+                fallback_reason = f"blind classifier failed ({e})"[:300]
+            else:
+                info = {"choice": choice, "confidence": conf, "rationale": why}
+                if conf >= self.min_confidence:
+                    if choice == NEW_CARTRIDGE:
+                        return RoutingDecision(NEW_CARTRIDGE, None, "new", conf, "blind classifier found a direct "
+                                               f"contract contradiction: {why}"[:400], classifier=info, **base)
+                    chosen = next(s for s in ranked if s.cartridge_id == choice)
+                    return RoutingDecision(chosen.cartridge_id, chosen.key, "blind_llm", conf,
+                                           f"blind classifier (consolidating): {why}"[:400], classifier=info, **base)
+                fallback_reason = f"blind classifier confidence {conf:.2f} < {self.min_confidence}"
+        if len(ranked) == 1:
+            only = ranked[0]
+            return RoutingDecision(only.cartridge_id, only.key, "consolidate_single", 0.5,
+                                   f"{fallback_reason}; the only same-domain cartridge is compatible (no cue "
+                                   "contradiction): consolidate", classifier=info, **base)
+        return RoutingDecision(NEW_CARTRIDGE, None, "new", 0.0, f"{fallback_reason}; {len(ranked)} compatible "
+                               "cartridges tie: isolate (fail closed)", classifier=info, **base)
 
     # ------------------------------------------------------------------------------------------ signatures
     def registered_keys(self) -> tuple[SkillKey, ...]:
@@ -282,6 +483,8 @@ class BlindContractRouter:
     def route(self, task_text: str) -> RoutingDecision:
         if not isinstance(task_text, str) or not task_text.strip():
             raise BlindRouteError("task text must be non-empty")
+        if self.consolidation_mode:
+            return self._route_consolidating(task_text)
         cues = extract_cues(task_text)
         t_beh = behavioural(cues)
         t_dom = dominant_domains(cues)
@@ -342,6 +545,12 @@ class BlindContractRouter:
 
     # ------------------------------------------------------------------------------------------ creation
     def next_key(self) -> SkillKey:
+        if self.consolidation_mode:
+            fams = {k.contract_family for k in self.registered_keys()}
+            n = 1
+            while f"k{n:02d}" in fams:
+                n += 1
+            return SkillKey(f"k{n:02d}", "main")
         taken = {k.workflow_id for k in self.registered_keys() if k.contract_family == AUTO_FAMILY}
         n = 1
         while f"c{n:02d}" in taken:
@@ -350,6 +559,13 @@ class BlindContractRouter:
 
     def create_cartridge(self, task_text: str) -> tuple[SkillKey, str]:
         """Bind a brand-new opaque cartridge whose signature is the task's own cue predicates."""
+        if self.consolidation_mode:
+            cues = self.cues_of(task_text)
+            preconditions = signature_line(self._domains(cues), self._beh(cues))
+            key = self.next_key()
+            ensure_skill(self.ws, key, preconditions)
+            self.note_routed(key.cartridge_id, task_text)
+            return key, preconditions
         cues = extract_cues(task_text)
         preconditions = signature_line(dominant_domains(cues), behavioural(cues))
         key = self.next_key()

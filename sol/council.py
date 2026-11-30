@@ -22,16 +22,29 @@ in Neptune as ``honest_null`` kind ``chorus_dissent`` and resolves to HONEST_NUL
 
 * ``check_invariant_leakage`` is the deterministic Mars anti-leakage check. It runs before any Referee call and
   refuses a candidate rule that quotes a literal mapping (``1.015 -> 101``, ``X => Y``, ``input=... output=...``),
-  repeats a number written with two or more digits (a zero-padded token such as ``00`` counts and is normalised
-  to 0, a known false-positive source) or a string literal that occurs in the failure diagnostics / forbidden
-  literals but not in the general task specification, or has a lookup-table shape (``if amount == '1.015'``, a
-  dict literal, three or more enumerated constants). ``sol.evolve`` logs a refusal as ``honest_null`` kind
+  repeats a number with two or more *significant* digits or a string literal that occurs in the failure
+  diagnostics / forbidden literals but not in the general task specification, or has a lookup-table shape
+  (``if amount == '1.015'``, a dict literal, three or more enumerated constants). Phase 5 fixes a Phase 4B false
+  positive: digits are counted on the normalised number, so a trivial constant written zero-padded (``00``,
+  ``007``, ``-01``) is a single-digit constant and is no longer flagged as a leaked test value. ``sol.evolve`` logs a refusal as ``honest_null`` kind
   ``mars_leakage_refused`` and feeds it back to the distiller like every other refusal (the B1 fix) when the Mana
   tier allows another candidate.
 * ``HARDENED_RISKS`` adds ``"leakage"``; ``HARDENED_REFEREE_SCHEMA`` / ``HARDENED_REFEREE_SYSTEM_PROMPT`` /
   ``hardened_referee_prompt`` tell Voice B to reject any rule that quotes concrete failure examples or test values,
   or is a narrow patch that could break a sibling edge case of the same cartridge. ``ClaudeReferee(hardened=True)``
   uses them.
+
+**Phase 5: a live multi-model Chorus (additive; Phase 4 / 4B defaults unchanged).**
+
+* ``OllamaReferee`` is Voice C, the independent open-weight 90° reviewer: one stateless ``mercury.ollama_adapter``
+  ``/api/chat`` call (default ``qwen3.5:9b``, temperature 0, ``think: false``, ``format`` = the hardened verdict
+  schema) with the same hardened system prompt and review context as Voice B. A call that fails or returns a
+  malformed verdict is a conservative dissent; its ``detail`` always names ``voice_id`` and ``model``.
+* ``run_chorus_review(..., require_voice_c=True)`` is the 3-voice consensus: promotion needs Voice A (Mars PASS, 0
+  sentinel regressions), Voice B approval AND an executed Voice C approval (a missing Voice C is a dissent, never
+  a silent pass). The ``chorus_dissent`` Neptune row then also carries ``dissent_voices`` (``voice_id``, ``model``,
+  ``risk``, ``rationale`` verbatim per dissenting voice).
+* ``voice_agreement`` measures Voice B vs Voice C agreement over the reviews where both executed.
 """
 from __future__ import annotations
 
@@ -55,6 +68,7 @@ __all__ = [
     "ChorusVerdict", "referee_prompt", "parse_verdict", "ClaudeReferee", "OllamaVoice", "probe_ollama_models",
     "run_chorus_review", "HARDENED_RISKS", "HARDENED_REFEREE_SCHEMA", "HARDENED_REFEREE_SYSTEM_PROMPT",
     "hardened_referee_prompt", "LeakageVerdict", "check_invariant_leakage", "diagnostic_literals",
+    "significant_digits", "OllamaReferee", "voice_agreement",
 ]
 
 RISKS: Final = ("none", "overfit", "collision", "bloat")
@@ -141,6 +155,11 @@ def _digit_count(token: str) -> int:
     return sum(ch.isdigit() for ch in token)
 
 
+def significant_digits(token: str) -> int:
+    """Digits of the normalised number (``00`` -> ``0`` -> 1, ``007`` -> 1, ``1.015`` -> 4, ``10`` -> 2)."""
+    return _digit_count(_norm_number(token).lstrip("-"))
+
+
 def _literals_from(obj: object) -> tuple[set[str], set[str]]:
     """``(strings, numbers)`` that occur as values anywhere in ``obj``. Mapping keys are schema, not literals; a string
     that is clipped JSON text (``[...``/``{...``, as verifier failures are clipped) is scanned for its own literals."""
@@ -217,13 +236,13 @@ def check_invariant_leakage(candidate_rule: str, failure_diagnostics: Sequence[o
         reasons.append("quotes an input=/output= example pair")
     for m in _LOOKUP_RE.finditer(rule):
         lit = m.group(1).strip("'\"")
-        if _digit_count(lit) >= 2 or m.group(1)[0] in "'\"":
+        if significant_digits(lit) >= 2 or m.group(1)[0] in "'\"":
             if not (_NUM_RE.fullmatch(lit) and _norm_number(lit) in allowed_numbers) and not _word_in(lit, allowed_text):
                 reasons.append(f"hardcoded lookup branch on the literal {m.group(1)!r}")
     if _DICT_RE.search(rule):
         reasons.append("contains a literal lookup table (dict literal)")
 
-    rule_numbers = [n for n in _NUM_RE.findall(rule) if _digit_count(n) >= 2]
+    rule_numbers = [n for n in _NUM_RE.findall(rule) if significant_digits(n) >= 2]
     foreign = sorted({_norm_number(n) for n in rule_numbers} - allowed_numbers)
     for n in foreign:
         if n in diag_numbers:
@@ -390,12 +409,75 @@ class OllamaVoice:
         return VoiceVerdict("C", True, verdict.approve, verdict.risk, verdict.rationale, {"model": self.model})
 
 
+class OllamaReferee:
+    """Voice C (Phase 5): the hardened review, asked of a local open-weight model through ``OllamaAdapter``."""
+
+    def __init__(self, adapter: Any) -> None:
+        self.adapter = adapter
+        self.model = str(getattr(adapter, "model", "unknown"))
+        self.last_reply: dict[str, Any] | None = None
+
+    def __call__(self, context: ReviewContext) -> VoiceVerdict:
+        base = {"voice_id": "C", "model": self.model}
+        try:
+            reply = self.adapter.ask(hardened_referee_prompt(context), system=HARDENED_REFEREE_SYSTEM_PROMPT,
+                                     json_format=dict(HARDENED_REFEREE_SCHEMA))
+        except MercuryError as e:
+            return VoiceVerdict("C", True, False, "none", f"voice C unavailable, conservative dissent: {e}"[:600],
+                                {**base, "error": True})
+        self.last_reply = reply.as_json()
+        detail = {**base, "prompt_tokens": reply.prompt_tokens, "output_tokens": reply.output_tokens,
+                  "wall_s": reply.wall_s, "think_stripped": reply.think_stripped}
+        try:
+            verdict = parse_verdict(reply.structured, "C", risks=HARDENED_RISKS)
+        except CouncilError as e:
+            return VoiceVerdict("C", True, False, "none", f"malformed voice C verdict, conservative dissent: {e}",
+                                {**detail, "error": True})
+        return VoiceVerdict("C", True, verdict.approve, verdict.risk, verdict.rationale, detail)
+
+
+def _voice_model(v: VoiceVerdict) -> str:
+    d = dict(v.detail or {})
+    if isinstance(d.get("model"), str):
+        return d["model"]
+    models = d.get("models")
+    if isinstance(models, list) and models:
+        return ",".join(str(m) for m in models)
+    return "deterministic-mars" if v.voice == "A" else "unknown"
+
+
+def voice_agreement(reviews: Iterable[Mapping[str, Any] | ChorusVerdict]) -> dict[str, Any]:
+    """Voice B vs Voice C over the reviews where BOTH executed: agreement rate and who dissented alone."""
+    both = agree = b_only = c_only = both_dissent = both_approve = 0
+    for r in reviews:
+        voices = r.as_json()["voices"] if isinstance(r, ChorusVerdict) else r.get("voices", [])
+        by = {v.get("voice"): v for v in voices if isinstance(v, Mapping)}
+        b, c = by.get("B"), by.get("C")
+        if not (b and c and b.get("executed") and c.get("executed")):
+            continue
+        both += 1
+        if b.get("approve") == c.get("approve"):
+            agree += 1
+            both_approve += bool(b.get("approve"))
+            both_dissent += not b.get("approve")
+        elif b.get("approve"):
+            c_only += 1
+        else:
+            b_only += 1
+    return {"reviews_both_executed": both, "agree": agree, "agreement_rate": (agree / both) if both else None,
+            "disagreement_rate": ((both - agree) / both) if both else None, "both_approve": both_approve,
+            "both_dissent": both_dissent, "voice_b_only_dissent": b_only, "voice_c_only_dissent": c_only}
+
+
 def run_chorus_review(context: ReviewContext, *, mars_passed: bool, sentinel_regressions: int,
                       referee: Callable[[ReviewContext], VoiceVerdict],
                       voice_c: Callable[[ReviewContext], VoiceVerdict] | None = None,
                       ledger_path: str | os.PathLike[str] | None = None,
-                      lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S) -> ChorusVerdict:
-    """Run the Chorus; any dissent is logged verbatim (``chorus_dissent``) and resolves to not approved."""
+                      lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S, require_voice_c: bool = False) -> ChorusVerdict:
+    """Run the Chorus; any dissent is logged verbatim (``chorus_dissent``) and resolves to not approved.
+
+    ``require_voice_c`` (Phase 5): Voice C must execute and approve; a missing Voice C is a dissent, and the dissent
+    row names every dissenting voice's ``voice_id`` and ``model``."""
     if not isinstance(context, ReviewContext):
         raise CouncilError("context must be a ReviewContext")
     if type(mars_passed) is not bool or type(sentinel_regressions) is not int or sentinel_regressions < 0:
@@ -408,8 +490,13 @@ def run_chorus_review(context: ReviewContext, *, mars_passed: bool, sentinel_reg
     voices: list[VoiceVerdict] = [voice_a]
     if a_ok:
         voices.append(referee(context))
-        voices.append(voice_c(context) if voice_c is not None else
-                      VoiceVerdict("C", False, False, "none", VOICE_C_OFFLINE))
+        if voice_c is not None:
+            voices.append(voice_c(context))
+        elif require_voice_c:
+            voices.append(VoiceVerdict("C", True, False, "none", "required Voice C is not configured: conservative "
+                                                                  "dissent"))
+        else:
+            voices.append(VoiceVerdict("C", False, False, "none", VOICE_C_OFFLINE))
     else:
         voices.append(VoiceVerdict("B", False, False, "none", "not called: Voice A already refused"))
         voices.append(VoiceVerdict("C", False, False, "none", "not called: Voice A already refused"))
@@ -417,14 +504,20 @@ def run_chorus_review(context: ReviewContext, *, mars_passed: bool, sentinel_reg
         if not isinstance(v, VoiceVerdict):
             raise CouncilError(f"a voice returned {type(v).__name__}, not a VoiceVerdict")
     approved = all(v.approve for v in voices if v.executed and v.voice in ("A", "B", "C")) and voices[1].executed
+    if require_voice_c and a_ok:
+        approved = approved and voices[2].executed and voices[2].approve
     dissent = tuple(f"voice {v.voice} ({v.risk}): {v.rationale}" for v in voices if v.executed and not v.approve)
     row: LedgerRow | None = None
     if dissent and ledger_path is not None:
+        payload: dict[str, Any] = {
+            "stage": "sol.evolve", "kind": "chorus_dissent", "status": "HONEST_NULL",
+            "task_id": context.task_id, "workflow": f"{context.contract_family}/{context.workflow_id}",
+            "candidate_rules": list(context.candidate_rules), "dissent": list(dissent),
+            "voices": [v.as_json() for v in voices], "summary": " | ".join(dissent)[:500],
+        }
+        if require_voice_c:
+            payload["dissent_voices"] = [{"voice_id": v.voice, "model": _voice_model(v), "risk": v.risk,
+                                          "rationale": v.rationale} for v in voices if v.executed and not v.approve]
         with open_ledger(ledger_path, lock_timeout=lock_timeout) as writer:
-            row = writer.append("honest_null", {
-                "stage": "sol.evolve", "kind": "chorus_dissent", "status": "HONEST_NULL",
-                "task_id": context.task_id, "workflow": f"{context.contract_family}/{context.workflow_id}",
-                "candidate_rules": list(context.candidate_rules), "dissent": list(dissent),
-                "voices": [v.as_json() for v in voices], "summary": " | ".join(dissent)[:500],
-            }, long_count=writer.head.long_count)
+            row = writer.append("honest_null", payload, long_count=writer.head.long_count)
     return ChorusVerdict(approved and not dissent, tuple(voices), dissent, row)

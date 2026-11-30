@@ -27,6 +27,22 @@ reported as measured. Verified CLI facts (``claude`` 2.1.330, Phase 4 Step 0): `
 
 Stated limits: the worker's model and effort are what the CLI reports, not independently metered; the scratch
 ``cwd`` is a scratch directory, not an OS sandbox (with every tool disabled the model has no way to act on it).
+
+**Phase 5 structured-output fix (root cause verified live, ``claude`` 2.1.330).** The CLI delivers ``--json-schema``
+output through an internal ``StructuredOutput`` tool and validates it against the schema. A schema with an upper size
+bound (``maxLength`` / ``maxItems`` / ``maxProperties``) rejects an over-long answer; the model retries the tool until
+``--max-turns`` is exhausted and the CLI exits 1 with ``subtype: error_max_turns`` (``stop_reason: tool_use``). That is
+exactly the Phase 4B ``global_prompt_evolver`` failure (``GLOBAL_SCHEMA`` caps ``strategy`` at 1800 characters; the
+model wrote ~2,500 output tokens). The same prompt without the bound succeeds even at ``--max-turns 1``;
+``stop_reason: tool_use`` on its own is normal for every successful structured call. The fix:
+
+* ``wire_schema`` strips upper size bounds from the schema sent to the CLI (``relax_schema_bounds=True``, default);
+  ``enforce_bounds`` re-applies them to the parsed object (strings truncated, arrays cut) and the clamp count is
+  reported in ``meta["bounds_clamped"]``, so callers still receive bounded output.
+* A structured call that still ends in ``error_max_turns`` raises ``ClaudeStructuredOutputError`` and is retried
+  ``structured_retries`` times (default 1); ``meta["structured_retries"]`` / ``meta["first_error"]`` log it.
+* Every CLI failure message now leads with ``subtype`` / ``terminal_reason`` / ``stop_reason`` (Phase 4B clipped the
+  subtype away, which hid the root cause).
 """
 from __future__ import annotations
 
@@ -38,7 +54,7 @@ import subprocess
 import tempfile
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Final
 
 from mercury.router import AdapterReply, MercuryError, MercuryRequest
@@ -47,7 +63,8 @@ from schemas.primitives import IntegrityError, read_regular_bytes, require_sha25
 __all__ = [
     "FORBIDDEN_FLAGS", "SCRUBBED_ENV", "DEFAULT_SYSTEM_PROMPT", "DEFAULT_MAX_RESPONSE_BYTES", "EFFORTS",
     "ClaudeRateLimited", "ClaudeAuthError", "ClaudeReply", "ClaudeCliAdapter", "resolve_claude_cli",
-    "source_blob_sha256", "verify_source_sha256",
+    "source_blob_sha256", "verify_source_sha256", "ClaudeStructuredOutputError", "UPPER_BOUND_KEYS", "wire_schema",
+    "enforce_bounds",
 ]
 
 FORBIDDEN_FLAGS: Final = frozenset({"--bare", "--continue", "-c", "--resume", "-r", "--fork-session",
@@ -76,6 +93,55 @@ class ClaudeRateLimited(MercuryError):
 
 class ClaudeAuthError(MercuryError):
     """The CLI is not signed in (or the login lapsed): no call can succeed until a human signs in again."""
+
+
+class ClaudeStructuredOutputError(MercuryError):
+    """The CLI exhausted ``--max-turns`` inside its ``StructuredOutput`` tool (``subtype: error_max_turns``)."""
+
+
+# ======================================================================================= schema bounds (Phase 5)
+UPPER_BOUND_KEYS: Final = frozenset({"maxLength", "maxItems", "maxProperties"})
+
+
+def wire_schema(schema: Any) -> Any:
+    """A deep copy of ``schema`` without upper size bounds (the CLI's StructuredOutput validator retries on them)."""
+    if isinstance(schema, Mapping):
+        return {k: wire_schema(v) for k, v in schema.items() if k not in UPPER_BOUND_KEYS}
+    if isinstance(schema, list):
+        return [wire_schema(v) for v in schema]
+    return schema
+
+
+def enforce_bounds(value: Any, schema: Any) -> tuple[Any, int]:
+    """``(value clamped to the schema's maxLength / maxItems, number of clamps)``. Pure: ``value`` is not mutated."""
+    if not isinstance(schema, Mapping):
+        return value, 0
+    if isinstance(value, str):
+        cap = schema.get("maxLength")
+        if type(cap) is int and cap >= 0 and len(value) > cap:
+            return value[:cap], 1
+        return value, 0
+    clamps = 0
+    if isinstance(value, list):
+        out = []
+        for v in value:
+            nv, n = enforce_bounds(v, schema.get("items"))
+            out.append(nv)
+            clamps += n
+        cap = schema.get("maxItems")
+        if type(cap) is int and cap >= 0 and len(out) > cap:
+            out, clamps = out[:cap], clamps + 1
+        return out, clamps
+    if isinstance(value, Mapping):
+        props = schema.get("properties")
+        props = props if isinstance(props, Mapping) else {}
+        result = {}
+        for k, v in value.items():
+            nv, n = enforce_bounds(v, props.get(k))
+            result[k] = nv
+            clamps += n
+        return result, clamps
+    return value, 0
 
 
 def _clip(text: str, limit: int = _CLIP) -> str:
@@ -164,7 +230,8 @@ class ClaudeCliAdapter:
                  max_response_bytes: int = DEFAULT_MAX_RESPONSE_BYTES, json_schema: Mapping[str, Any] | None = None,
                  system_prompt: str = DEFAULT_SYSTEM_PROMPT, max_turns: int | None = 3, cli_path: str | None = None,
                  scratch_parent: str | None = None, runner: Runner | None = None,
-                 extra_env: Mapping[str, str] | None = None) -> None:
+                 extra_env: Mapping[str, str] | None = None, relax_schema_bounds: bool = True,
+                 structured_retries: int = 1) -> None:
         if not isinstance(model, str) or _MODEL_RE.fullmatch(model) is None:
             raise MercuryError(f"model must be a CLI model alias or name, got {model!r}")
         if effort not in EFFORTS:
@@ -179,6 +246,9 @@ class ClaudeCliAdapter:
             raise MercuryError("system_prompt must be non-empty text")
         if json_schema is not None:
             self._check_schema(json_schema)
+        if type(structured_retries) is not int or not 0 <= structured_retries <= 3:
+            raise MercuryError("structured_retries must be an int in [0, 3]")
+        self.relax_schema_bounds, self.structured_retries = bool(relax_schema_bounds), structured_retries
         self.model, self.effort, self.timeout_s = model, effort, float(timeout_s)
         self.max_response_bytes, self.json_schema = max_response_bytes, json_schema
         self.system_prompt, self.max_turns = system_prompt, max_turns
@@ -211,7 +281,8 @@ class ClaudeCliAdapter:
             cmd += ["--max-turns", str(self.max_turns)]
         if schema is not None:
             self._check_schema(schema)
-            cmd += ["--json-schema", json.dumps(schema, sort_keys=True, separators=(",", ":"))]
+            sent = wire_schema(schema) if self.relax_schema_bounds else schema
+            cmd += ["--json-schema", json.dumps(sent, sort_keys=True, separators=(",", ":"))]
         bad = FORBIDDEN_FLAGS.intersection(cmd)
         if bad:                                  # unreachable by construction; never trust it silently
             raise MercuryError(f"internal: forbidden flag(s) {sorted(bad)} in the worker command")
@@ -233,6 +304,22 @@ class ClaudeCliAdapter:
         if len(data) > MAX_PROMPT_BYTES:
             raise MercuryError(f"prompt is larger than the {MAX_PROMPT_BYTES}-byte cap")
         schema = self.json_schema if json_schema is None else json_schema
+        retries = 0
+        first_error = ""
+        while True:
+            try:
+                reply = self._ask_once(data, schema)
+            except ClaudeStructuredOutputError as e:
+                if schema is None or retries >= self.structured_retries:
+                    raise
+                retries += 1
+                first_error = first_error or str(e)[:300]
+                continue
+            if retries:
+                reply = replace(reply, meta={**reply.meta, "structured_retries": retries, "first_error": first_error})
+            return reply
+
+    def _ask_once(self, data: bytes, schema: Mapping[str, Any] | None) -> ClaudeReply:
         cmd = self.build_command(json_schema=schema)
         parent = self.scratch_parent
         if parent is not None:
@@ -254,9 +341,11 @@ class ClaudeCliAdapter:
                 raise MercuryError(f"the blind worker's scratch cwd is not empty after the call: {leftovers[:5]}")
         finally:
             shutil.rmtree(cwd, ignore_errors=True)
-        return self._parse(proc, wall, schema is not None)
+        return self._parse(proc, wall, schema)
 
-    def _parse(self, proc: "subprocess.CompletedProcess[bytes]", wall: float, want_structured: bool) -> ClaudeReply:
+    def _parse(self, proc: "subprocess.CompletedProcess[bytes]", wall: float,
+               schema: Mapping[str, Any] | None) -> ClaudeReply:
+        want_structured = schema is not None
         stdout = proc.stdout or b""
         stderr = (proc.stderr or b"").decode("utf-8", "replace")
         if len(stdout) > self.max_response_bytes:
@@ -274,17 +363,27 @@ class ClaudeCliAdapter:
         problem_text = f"{text_hint}\n{stderr}"
         if proc.returncode != 0 or not isinstance(envelope, dict) or envelope.get("is_error") is not False:
             detail = _clip(text_hint or stderr or (str(envelope) if envelope is not None else "no output"))
-            where = f"claude -p failed (exit {proc.returncode}): {detail}"
+            status = ""
+            if isinstance(envelope, dict):
+                status = (f" [subtype={envelope.get('subtype')!r} terminal_reason={envelope.get('terminal_reason')!r} "
+                          f"stop_reason={envelope.get('stop_reason')!r} num_turns={envelope.get('num_turns')!r} "
+                          f"errors={_clip(str(envelope.get('errors')), 160)}]")
+            where = f"claude -p failed (exit {proc.returncode}){status}: {detail}"
             if _AUTH_RE.search(problem_text):
                 raise ClaudeAuthError(where)
             if _RATE_RE.search(problem_text):
                 raise ClaudeRateLimited(where)
             if isinstance(envelope, IntegrityError):
                 raise MercuryError(f"claude -p stdout is not one strict JSON object: {envelope}")
+            if isinstance(envelope, dict) and envelope.get("subtype") == "error_max_turns":
+                raise ClaudeStructuredOutputError(where)
             raise MercuryError(where)
         if envelope.get("type") != "result":
             raise MercuryError(f"claude -p envelope type is {envelope.get('type')!r}, not 'result'")
         if envelope.get("subtype") != "success":
+            if envelope.get("subtype") == "error_max_turns":
+                raise ClaudeStructuredOutputError(f"claude -p ended with subtype 'error_max_turns' (terminal_reason "
+                                                  f"{envelope.get('terminal_reason')!r})")
             raise MercuryError(f"claude -p ended with subtype {envelope.get('subtype')!r} (e.g. max turns)")
         result = envelope.get("result")
         if not isinstance(result, str):
@@ -306,6 +405,7 @@ class ClaudeCliAdapter:
         models_raw = envelope.get("modelUsage", {})
         models = tuple(sorted(models_raw)) if isinstance(models_raw, dict) else ()
         structured: Mapping[str, Any] | None = None
+        clamped = 0
         if want_structured:
             raw = envelope.get("structured_output")
             if raw is None:                      # fall back to a strict JSON object as the whole text result
@@ -315,12 +415,18 @@ class ClaudeCliAdapter:
                     raise MercuryError(f"a json_schema was requested but no structured output came back: {e}") from e
             if not isinstance(raw, dict):
                 raise MercuryError("claude -p structured output is not a JSON object")
+            if self.relax_schema_bounds:
+                raw, clamped = enforce_bounds(raw, schema)
             structured = raw
         session = envelope.get("session_id")
+        meta_extra: dict[str, Any] = {}
+        if want_structured and self.relax_schema_bounds:
+            meta_extra["bounds_clamped"] = clamped
         return ClaudeReply(result, structured, input_tokens, output_tokens, float(cost), duration, round(wall, 3),
                            turns, models, session if isinstance(session, str) else "",
                            {"adapter": "claude_cli", "live": True, "model_alias": self.model, "effort": self.effort,
-                            "terminal_reason": envelope.get("terminal_reason"), "stop_reason": envelope.get("stop_reason")})
+                            "terminal_reason": envelope.get("terminal_reason"), "stop_reason": envelope.get("stop_reason"),
+                            **meta_extra})
 
     def respond(self, request: MercuryRequest) -> AdapterReply:
         """Mercury ``Adapter``: send the protocol prompt blind and return the measured reply (parsed by ``route``)."""
