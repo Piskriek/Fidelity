@@ -421,6 +421,7 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
     for n in range(caps["candidates_per_failure"]):
         record: dict[str, Any] = {"n": n + 1}
         result.candidates.append(record)
+        proposed: object = None
         try:
             proposed = distill(task, mounted.rules, failed, tuple(refused))
             candidate = validate_rules(proposed, mounted.rules)
@@ -428,6 +429,11 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
             record.update(outcome="distill_refused", detail=str(e)[:300])
             ws.append_event("promotion_refused", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
                                                   "summary": f"distiller output refused: {e}"[:500]})
+            # Fed back like every other refusal, so the next candidate's distiller prompt is never a byte-identical
+            # (cache-replayable) copy of this one.
+            shown = (" | ".join(proposed) if isinstance(proposed, (list, tuple))
+                     and all(isinstance(p, str) for p in proposed) else "(no usable distiller output)")
+            refused.append(f"{shown[:400]} -> refused: distiller output not usable ({str(e)[:200]})")
             continue
         last_candidate = candidate
         record["rules"] = candidate

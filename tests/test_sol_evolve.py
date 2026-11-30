@@ -39,10 +39,11 @@ def task(tid: str, key: SkillKey = KEY_A, needs: Sequence[str] = (), breaks_on: 
 
 
 class Fakes:
-    def __init__(self, rules: Sequence[Sequence[str]] = (("fix rounding",),), approve: bool = True,
-                 rationale: str = "general convention") -> None:
-        self.rules = [list(r) for r in rules]
+    def __init__(self, rules: Sequence[Any] = (("fix rounding",),), approve: bool = True,
+                 rationale: str = "general convention", approvals: Sequence[bool] = ()) -> None:
+        self.rules = [r if isinstance(r, BaseException) else list(r) for r in rules]
         self.approve, self.rationale = approve, rationale
+        self.approvals = list(approvals)             # per-review verdicts (falls back to ``approve``)
         self.trials: list[tuple[str, tuple[str, ...]]] = []
         self.distills: list[tuple[str, tuple[str, ...]]] = []
         self.reviews: list[ReviewContext] = []
@@ -59,11 +60,15 @@ class Fakes:
     def distill(self, t: FakeTask, rules: tuple[str, ...], failed: Attempt, refused: tuple[str, ...]) -> list[str]:
         self.distills.append((t.task_id, rules))
         self.refused.append(refused)
-        return self.rules.pop(0) if self.rules else ["nothing new"]
+        nxt = self.rules.pop(0) if self.rules else ["nothing new"]
+        if isinstance(nxt, BaseException):           # e.g. a distiller call that failed
+            raise nxt
+        return nxt
 
     def referee(self, ctx: ReviewContext) -> VoiceVerdict:
         self.reviews.append(ctx)
-        return VoiceVerdict("B", True, self.approve, "none" if self.approve else "overfit", self.rationale)
+        ok = self.approvals.pop(0) if self.approvals else self.approve
+        return VoiceVerdict("B", True, ok, "none" if ok else "overfit", self.rationale)
 
     def lookup(self, tid: str) -> FakeTask:
         return self.tasks[tid]
@@ -262,6 +267,58 @@ class LoopTests(EvolveCase):
             self.step(fakes, task("A1", needs=["half-down"]))
         failed = [r for r in self.rows() if r["event_type"] == "verification_failed"]
         self.assertTrue(failed and "compare-and-swap" in failed[-1]["payload"]["error"])
+
+
+class RefusalFeedbackTests(EvolveCase):
+    """B2: every rejection branch feeds the next candidate a refusal note, so its distiller input always differs
+    (a prompt-hash cache can never replay the refused candidate)."""
+
+    def second_candidate(self, fakes: Fakes, target: FakeTask, *, sentinel_breaks: Sequence[str] = ()) -> Any:
+        for i, breaks in enumerate([tuple(sentinel_breaks), (), ()]):
+            self.step(fakes, task(f"A{i}", breaks_on=breaks))       # three qualifying passes: Tier 1
+        self.assertEqual(evaluate_mana(self.ws.ledger_path).tier, LOCAL_EVOLVE)
+        result = self.step(fakes, target)
+        first, second = fakes.refused[-2], fakes.refused[-1]
+        self.assertEqual(first, ())
+        self.assertEqual(len(second), 1)
+        self.assertNotEqual(first, second)                             # distinct distiller input bytes
+        return result, second[0]
+
+    def test_refused_distiller_output_is_fed_back(self) -> None:
+        fakes = Fakes(rules=[["x" * 401], ["Round half-down."]])
+        result, note = self.second_candidate(fakes, task("A9", needs=["half-down"]))
+        self.assertEqual([c["outcome"] for c in result.candidates], ["distill_refused", "promoted"])
+        self.assertIn("refused: distiller output not usable", note)
+        self.assertIn("401 chars", note)
+        self.assertTrue(note.startswith("x" * 50))                    # the refused text itself is shown
+
+    def test_failed_distiller_call_is_fed_back(self) -> None:
+        fakes = Fakes(rules=[EvolveError("distiller call failed: MercuryError: timed out"), ["Round half-down."]])
+        result, note = self.second_candidate(fakes, task("A9", needs=["half-down"]))
+        self.assertEqual([c["outcome"] for c in result.candidates], ["distill_refused", "promoted"])
+        self.assertIn("(no usable distiller output)", note)
+        self.assertIn("timed out", note)
+
+    def test_sentinel_regression_is_fed_back(self) -> None:
+        fakes = Fakes(rules=[["poison fix"], ["clean fix"]])
+        result, note = self.second_candidate(fakes, task("A9", needs=["fix"]), sentinel_breaks=["poison"])
+        self.assertEqual([c["outcome"] for c in result.candidates], ["sentinel_regression", "promoted"])
+        self.assertEqual(note, "poison fix -> refused: broke 1 earlier sentinel(s)")
+        self.assertEqual(route_skill_cartridge(self.ws, KEY_A).rules, ("clean fix",))
+
+    def test_chorus_dissent_is_fed_back(self) -> None:
+        fakes = Fakes(rules=[["Round 1.015 to 101."], ["Round half-down."]], approvals=[False, True],
+                      rationale="hard-codes a test case")
+        result, note = self.second_candidate(fakes, task("A9", needs=["Round"]))
+        self.assertEqual([c["outcome"] for c in result.candidates], ["chorus_dissent", "promoted"])
+        self.assertIn("Round 1.015 to 101. -> refused by the Chorus", note)
+        self.assertIn("hard-codes a test case", note)
+
+    def test_target_failure_is_fed_back(self) -> None:
+        fakes = Fakes(rules=[["Sort ascending."], ["Round half-down."]])
+        result, note = self.second_candidate(fakes, task("A9", needs=["half-down"]))
+        self.assertEqual([c["outcome"] for c in result.candidates], ["candidate_failed_target", "promoted"])
+        self.assertIn("Sort ascending. -> refused: the failed task still fails", note)
 
 
 class RuleValidationTests(EvolveCase):
