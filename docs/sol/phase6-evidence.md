@@ -1,30 +1,26 @@
 # Sol Phase 6 — Fractal Meta-Cartridges, calibrated friction Chorus, merge pre-flight
 
-> Generated programmatically by `benchmarks/fractal_scaling_benchmark.py` from `E:\ClaudeTemp\sol-phase6-bench\results.json`. No number is typed by hand.
+> Generated programmatically by `benchmarks/fractal_scaling_benchmark.py` from `E:\ClaudeTemp\sol-phase6-bench-fix1\results.json`. No number is typed by hand.
 
 ## Provenance
 
 | Item | Value |
 | :--- | :--- |
-| `commit_sha` | `f2c4612c3b5d00a89e48bf3fdac9704c1391aa38` |
+| `commit_sha` | `0a1349e666540d186d4cf449ded63d7f2c604168` |
 | `git_dirty` | `False` |
-| `argv` | `python -X utf8 benchmarks/fractal_scaling_benchmark.py --live --seed 0 --max-calls-per-seed 130 --out E:\ClaudeTemp\sol-phase6-bench --doc docs/sol/phase6-evidence.md` |
+| `argv` | `python -X utf8 benchmarks/fractal_scaling_benchmark.py --mock --parts A,C --reuse-part-b E:\ClaudeTemp\sol-phase6-bench --out E:\ClaudeTemp\sol-phase6-bench-fix1 --doc docs/sol/phase6-evidence.md` |
 | `python_version` | `3.12.10` |
-| `claude_version` | `2.1.330 (Claude Code)` |
+| `claude_version` | `mock (no CLI call)` |
 | `worker_model` | `claude-sonnet-5-5` |
 | `referee_model` | `opus` |
 | `router_model` | `claude-sonnet-5-5` |
-| `ollama_model` | `qwen3.5:9b` |
-| `ollama_digest` | `56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90` |
-| `ollama_version` | `0.40.7` |
-| `out_dir` | `E:\ClaudeTemp\sol-phase6-bench` |
-| `started_utc` | `2026-11-30T11:18:33Z` |
-| `finished_utc` | `2026-11-30T11:35:56Z` |
-| `finished_sast` | `2026-11-30 13:35:56 SAST (UTC+2)` |
-| `doc_commit` | `6c1b2972f78c8a53ba24b0a14be289d370997960` |
-| `doc_git_dirty` | `False` |
-| `doc_generated_utc` | `2026-11-30T11:37:53Z` |
-| `doc_generated_sast` | `2026-11-30 13:37:53 SAST (UTC+2)` |
+| `ollama_model` | `qwen3.5:9b (mock, not called)` |
+| `ollama_digest` | `None` |
+| `ollama_version` | `None` |
+| `out_dir` | `E:\ClaudeTemp\sol-phase6-bench-fix1` |
+| `started_utc` | `2026-11-30T12:02:27Z` |
+| `finished_utc` | `2026-11-30T12:03:33Z` |
+| `finished_sast` | `2026-11-30 14:03:33 SAST (UTC+2)` |
 
 ## Claim strength (Check 15)
 
@@ -50,13 +46,13 @@ Static footprint: flat signature index 5320 tokens; Stage-1 meta index 498 token
 | Check | Result |
 | :--- | :--- |
 | Meta-Cartridges lock-verified (`verify_meta_hierarchy`) | 6 metas, 60 skill children, max depth 1, verified=True |
-| Routing snapshot bound to index bytes | skill index `830c5d15fc20938c…`, meta index `5510384855e81195…` |
+| Routing snapshot bound to index bytes | skill index `94c28942038fc32d…`, meta index `d9d1e0f84aa6aca8…` |
 | Cold Archive Separation | 18 scarred skills -> 18 cold archive hash reference(s) in metas; active summaries carrying a diagnostic marker: 0 |
 | Present-State Lock probe: speculative child (never registered) | refused=True (`MetaCartridgeError`) |
 | Present-State Lock probe: stale checksum claim | refused=True (`MetaCartridgeError`) |
 | Present-State Lock probe: empty meta-cluster | refused=True (`MetaCartridgeError`) |
 | Present-State Lock probe: raw diagnostic dump in the summary | refused=True (`ColdArchiveError`) |
-| Present-State Lock probe: lockprobe cartridge absent afterwards | refused=True |
+| Present-State Lock probe: nothing written by the refused builds (no meta.lockprobe cartridge; meta index bytes, ledger head and cold store unchanged) | absent=True |
 
 Meta-Cartridge core checksums (each seals its children's exact `core_checksum`s):
 
@@ -69,13 +65,30 @@ Meta-Cartridge core checksums (each seals its children's exact `core_checksum`s)
 
 Hierarchical misses: 0.
 
+**Part B was run earlier and carried into this results file** (`--reuse-part-b`):
+
+| Item | Value |
+| :--- | :--- |
+| `commit_sha` | `f2c4612c3b5d00a89e48bf3fdac9704c1391aa38` |
+| `git_dirty` | `False` |
+| `argv` | `python -X utf8 benchmarks/fractal_scaling_benchmark.py --live --seed 0 --max-calls-per-seed 130 --out E:\ClaudeTemp\sol-phase6-bench --doc docs/sol/phase6-evidence.md` |
+| `claude_version` | `2.1.330 (Claude Code)` |
+| `ollama_model` | `qwen3.5:9b` |
+| `ollama_digest` | `56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90` |
+| `started_utc` | `2026-11-30T11:18:33Z` |
+| `finished_utc` | `2026-11-30T11:35:56Z` |
+| `finished_sast` | `2026-11-30 13:35:56 SAST (UTC+2)` |
+| `source` | `E:\ClaudeTemp\sol-phase6-bench\results.json` |
+
 ## Part B — live calibrated 3-voice Chorus (Claim strength: single-seed live calibration check, n = 1)
 
 Seed 0, condition `sol_phase6_calibrated`, live=True, complete=True (blocks 3; stopped: None). Claude calls: 88 of the 130 ceiling (76 for the condition + 12 shared R[0]); fresh evaluation draws 32 of 32 evaluation worker calls; resume replays 0; local Voice C calls 3; tool_use failures 0.
 
-| A_heldout | A_diagnostic | overfit_gap | T_fwd | P | I | F | S | routing acc. | misroutes | promotions | HONEST_NULL | first-pass | Voice B dissents | sentinel rollbacks | Mars leakage refusals |
+| A_heldout | A_diagnostic | overfit_gap | T_fwd | P | I | F | S | train routing acc. | train misroutes | promotions | HONEST_NULL | first-pass | Voice B dissents | sentinel rollbacks | Mars leakage refusals |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.500 | 0.500 | 0.000 | 0.333 | 0.500 | 0.000 | 0.000 | 1.000 | 0.917 | 1 | 3 | 6 | 3 | 0 | 0 | 0 |
+
+Routing: train routes n = n/a (the table's columns); all routes including evaluation-time routes of not-yet-trained tasks: accuracy n/a, misroutes n/a, n = n/a.
 
 R_heldout (block pass rates after each block): `{"0": {"1": 0.0, "2": 0.0, "3": 0.0}, "1": {"1": 1.0, "2": 0.0}, "2": {"1": 1.0, "2": 0.0, "3": 0.0}, "3": {"1": 1.0, "2": 0.0, "3": 0.5}}`
 
@@ -92,7 +105,7 @@ By domain: `{"api": {"approved": 1, "clear": 0, "friction_warning": 1, "unavaila
 - Friction signals on Neptune: `{"adapter_clamp_warning": 0, "chorus_friction_warning": 2, "distiller_retry": 0, "mars_near_miss": 4}`; `friction_brake_engaged` rows 6; brake engagements in the final Mana replay 6; SLOWDOWN at the end: False.
 - Verified generalizations counted by Mana: 1; held-out verification draws: 1 (passed 1).
 - Mana peak tier 1, final tier 0; Tier-1 multi-candidate steps 1; tier transitions: `[{"from": 0, "state": "LOCAL_EVOLVE", "step_friction": [], "task_id": "t945e06", "to": 1}, {"from": 1, "state": "SANDBOX_ONLY", "step_friction": [], "task_id": "tc123d6", "to": 0}]` (a transition whose `step_friction` is empty is a streak/run change, not the brake).
-- Brake engagements while the effective tier was above Tier 0 (a friction-triggered demotion): 0 of 6; the others clamped at Tier 0 (SLOWDOWN state recorded, no tier change possible).
+- Brake engagements while the effective tier was above Tier 0 (a friction-triggered clamp to a lower tier): 0 of 6; the others engaged at Tier 0 (SLOWDOWN state recorded, no lower tier exists). Friction clamps are not `Mana.demotions` (those are fail-closed demotions).
 - SQL rules learned (in cartridges created by SQL tasks): 3.
 
   - rule: Convert each final group total from mills to cents by truncating (floor) integer division of the summed total by 10, never ROUND, applied once after summing.
@@ -112,14 +125,14 @@ By domain: `{"api": {"approved": 1, "clear": 0, "friction_warning": 1, "unavaila
 | :--- | :--- |
 | Command | `git merge-tree --write-tree --name-only --no-messages origin/main HEAD` |
 | `origin/main` | `4c5730e5cc9e3b6c60c8e3d0e83a3ac7930d1e31` |
-| HEAD | `f2c4612c3b5d00a89e48bf3fdac9704c1391aa38` |
+| HEAD | `0a1349e666540d186d4cf449ded63d7f2c604168` |
 | merge-base | `4c5730e5cc9e3b6c60c8e3d0e83a3ac7930d1e31` |
 | exit status | `0` (clean, no conflicts) |
-| merged tree oid | `931bc4dc86ffc05a2a44fb8123f08615c226618f` |
+| merged tree oid | `4bd3ea6a36524ca6a1e7a85665710ea6de7f06b8` |
 | conflicted files | none |
-| commits ahead of `origin/main` (stacked) | 35 |
+| commits ahead of `origin/main` (stacked) | 39 |
 | commits behind | 0 |
-| changed files (`origin/main...HEAD`) | 66 |
+| changed files (`origin/main...HEAD`) | 67 |
 | refs / index / work tree unchanged | True |
 | git | `git version 2.55.0.windows.5` |
 
@@ -132,4 +145,8 @@ By domain: `{"api": {"approved": 1, "clear": 0, "friction_warning": 1, "unavaila
 - Part B is one live seed: stochastic worker, distiller, router, Referee and Voice C draws. No variance, confidence interval or significance is claimed.
 - Part B held-out verification for Mana re-runs the worker once on the task's held-out scenarios during training (pass/fail bit for Mana only; never shown to a distiller, Referee or Voice C). It shares the held-out case pool with the final evaluation, so Mana's tier can be influenced by that pool.
 - The routing snapshot is verified once and then guarded by the two index files' bytes; a cartridge file edited outside Pluto without an index change is caught by the next full verification (`verify_meta_hierarchy` / a non-snapshot route), not by the snapshot route itself.
-- Part C is valid for the recorded `origin/main` sha only; `origin/main` was not fetched by the benchmark.
+- Part C is valid for the recorded `origin/main` sha and HEAD only; `origin/main` was not fetched by the benchmark.
+- Part A's six clusters are assigned by the fixture author (one Meta-Cartridge per true domain); Stage-1 accuracy measures routing INTO author-assigned clusters, not cluster discovery.
+- The flat baseline mounts all signatures with no pruning; a flat mount pruned by the same cue ranking was not evaluated (it would be a hierarchy-free top-k, a different design).
+- Meta-Cartridges resolve each child through one index pointer (no whole-index Indra walk), so the registry size is not bounded by `sol.planet.MAX_INDRA_NODES`; the pre-existing `sol.evolve.route_skill_cartridge` still walks the whole skill index (a Phase 4 limit, unchanged here).
+- `--evidence-only` re-derives Part B from the raw per-seed file in memory and never rewrites `results.json`.
