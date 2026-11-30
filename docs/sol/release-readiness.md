@@ -59,3 +59,15 @@ git push origin main
 
 This pre-flight is valid only for `origin/main` = `4c5730e5cc9e` and HEAD = `6388925c41a4`; the commit that adds
 this document is one commit later than the HEAD it records. If `origin/main` moved, repeat the re-check line.
+
+## Referee lock record (hand-appended after the two-pass convergence PASS)
+
+| Pass | Verdict |
+| :--- | :--- |
+| Lens Set A | HEAD `275d733`; finished 2026-11-30T13:02:56Z / 2026-11-30 15:02:56 SAST (UTC+2); `claude-opus-5-5`, 30 turns, 357.1 s | **FAIL**, 0 High / 5 Medium / 9 Low |
+| Lens Set B | HEAD `275d733`; finished 2026-11-30T13:11:18Z / 2026-11-30 15:11:18 SAST (UTC+2); `claude-opus-5-5`, 53 turns, 481.4 s | **FAIL**, 0 High / 5 Medium / 6 Low |
+| Convergence re-check | HEAD `0e9803a`; finished 2026-11-30T13:31:17Z / 2026-11-30 15:31:17 SAST (UTC+2); `claude-opus-5-5`, 48 turns, 352.2 s | **PASS**, 0 High / 0 Medium / 9 Low |
+
+The merge pre-flight above was generated after the fix pass, at `0e9803a`'s parent `6388925`; this lock-record commit
+and the evidence lock record change only documentation. Before merging, re-run `python -X utf8
+benchmarks/release_readiness.py` and the manual commands above. Locked: 2026-11-30T13:32:15Z UTC / 2026-11-30 15:32:15 SAST (UTC+2).
