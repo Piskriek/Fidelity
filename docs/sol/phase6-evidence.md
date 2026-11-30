@@ -150,3 +150,41 @@ By domain: `{"api": {"approved": 1, "clear": 0, "friction_warning": 1, "unavaila
 - The flat baseline mounts all signatures with no pruning; a flat mount pruned by the same cue ranking was not evaluated (it would be a hierarchy-free top-k, a different design).
 - Meta-Cartridges resolve each child through one index pointer (no whole-index Indra walk), so the registry size is not bounded by `sol.planet.MAX_INDRA_NODES`; the pre-existing `sol.evolve.route_skill_cartridge` still walks the whole skill index (a Phase 4 limit, unchanged here).
 - `--evidence-only` re-derives Part B from the raw per-seed file in memory and never rewrites `results.json`.
+
+## Referee lock record (sq-distortion-check v9.6, Tier-3 two-pass alternating convergence)
+
+Reviewed range `e839dc559300931e949e2544863433cc5b8e87ba..HEAD`. Every Referee was a fresh, zero-history `claude -p` subprocess (`--model opus --effort high`, tools `Read Grep Glob` only, never `--bare`, CLI `2.1.330`, `loggedIn: true`). Findings were verified at `file:line` before the single fix pass.
+
+| Pass | Reviewed HEAD | Finished (UTC / SAST) | Verdict | High | Medium | Low |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: |
+| 1 — Lens Set A (claim strength; state/data flow; cross-file constants; scope and backward compatibility) | `e1bbc97` | 2026-11-30T11:46:01Z / 13:46:01 SAST | FAIL | 0 | 1 | 10 |
+| 2 — Lens Set B (verbatim requirements; skill compliance; role-mirror audit; edge-case probe) | `e1bbc97` | 2026-11-30T11:53:17Z / 13:53:17 SAST | FAIL | 0 | 3 | 12 |
+| Fix pass (one cycle) | `0a1349e` | — | 4 Medium + 19 Low addressed | | | |
+| Convergence re-check (diff-only, `e1bbc97..846604c`) | `846604c` | 2026-11-30T12:07:46Z / 14:07:46 SAST | **PASS** (ΔBugs = 0, ΔL_meta <= 0) | 0 | 0 | 5 |
+
+Confirmed Medium findings and their resolution (all verified RESOLVED by the convergence Referee):
+
+- **M1** (Pass A) `benchmarks/external_continual_stream.py`: `voice_c_mode` was written into every per-seed result, including the default Phase 5 / 5B conditions. Now only for `sol_phase6_calibrated`; regression test `test_default_conditions_keep_the_phase5b_result_keys`.
+- **M2** (Pass B) `sol/meta_cartridge.py`: a whole-index Indra walk imposed a hidden 63-skill ceiling. Children are now resolved pointer-by-pointer against the verified index; test `test_registry_size_is_not_bounded_by_the_indra_walk`.
+- **M3** (Pass B) `sol/router.py`: `RoutingSnapshot` did not bind the consolidation sidecar. It now does; the stale-snapshot test rewrites only the sidecar.
+- **M4** (Pass B) `sol/mana.py`: a friction-bearing heal forgave its own live failure without verification. It no longer does; test `test_friction_heal_never_forgives_without_the_brake_either`. The live Part B ran before this fix (at `f2c4612`). A replay of all 81 prefixes of its Neptune ledger under the pre-fix and fixed Mana (`E:\ClaudeTemp\p6-mana-replay.json`) found 0 differences in effective tier, earned tier or SLOWDOWN, so Part B was not re-run. That replay compared tier and SLOWDOWN, not the streak value itself.
+
+Post-fix verification: full suite `449 tests OK (skipped=2)` in 403.98 s, exit 0, 0 warnings (417 prior + 32 Phase 6), Python 3.12.10, `-X utf8 -Werror::ResourceWarning`. Part A and Part C were re-run at `0a1349e` (Part A numbers unchanged). Boundary check by `git diff --name-only e839dc5 HEAD`: no Phase 1–3 file, no earlier benchmark, and no prior test file changed. 0 CR bytes in every changed file. `git merge-tree --write-tree origin/main 846604c` exited 0 (clean, tree `920abad53c9578ada7a10def04c4ea46eb289ebc`, 40 commits ahead, 67 changed files, refs/index/work tree unchanged).
+
+**Open Low findings (accepted, not fixed; one fix cycle only):**
+
+- C-L1 `sol/router.py`: `HierarchicalMetaRouter.route(snapshot=None)` Stage 2 still calls `_route_consolidating`, whose `route_skill_cartridge` walks the whole skill index (the Phase 4 `MAX_INDRA_NODES` limit applies on that path; the snapshot path used by Part A does not walk).
+- C-L2 the limitation line about the snapshot still names "the two index files" (the code now also binds the sidecar), and Part A records only the two index hashes.
+- C-L3 `--reuse-part-b` copies the old Part B summary instead of re-deriving it, so the "all routes" routing sentence in Part B shows `n/a` (the per-seed file has `routing_all`: accuracy 0.900, 2 misroutes, n = 20; train routes n = 12).
+- C-L4 the doc text does not say in Part B itself that Part B's Mana numbers come from the pre-M4-fix code (recorded above and in the Part B provenance table).
+- C-L5 `MA_REFUSED` has `key = None`; repo callers that create a cartridge on `is_new or key is None` would mis-handle it if ever wired to `HierarchicalMetaRouter` (none is today).
+- B-L5 the Cold Archive diagnostic-marker regex can refuse ordinary rule wording (`input:`, `output:`, `diagnostic`) in an auto-built summary (fail-closed false positive; a hand-written summary is the workaround).
+
+**Not checked (P14):**
+
+- Multi-seed variance or significance for Part B (one live seed by design).
+- Live friction-triggered clamping from a tier above 0: all 6 live brake engagements happened at Tier 0 (the one Tier 1 -> 0 drop was a fail-closed run reset); the above-Tier-0 clamp is covered by deterministic tests only.
+- Part A cue routing on free prose (the lexicon is built from the fixture's own key phrases; clusters are author-assigned).
+- A real-tokenizer token count (estimates are ceil(bytes/3) for both modes).
+- Whether `_resolve_pointer` should also wrap `IntegrityError`/`OSError` from `mount_verified` (the same handling as before Phase 6).
+- Merge cleanliness after any later `origin/main` movement (`origin/main` = `4c5730e5cc9e` at check time).
