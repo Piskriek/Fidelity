@@ -29,19 +29,31 @@ until a human signed in again; after that the 1-call blind smoke test returned e
 
 12 executable tasks in 4 blocks (`A` = `ledger_settlement/contract_a`, `B` = `ledger_settlement/contract_b`,
 `P` = `wire_protocol/frame_v1`, `S` = `scheduling/tournament_v1`). Each workflow has 3 hidden house conventions that
-the prompt names by **category only** ("the rounding mode…", "the duplicate-id policy…", "the output ordering…").
-Hidden verifiers run the candidate in a separate `python -I` process that receives **inputs only**; expected outputs
-never leave the harness. `probe_report` (tested in `tests/test_continual_evolution.py`) proves that every task's
+the prompt names **by category** ("the rounding mode…", "the duplicate-id policy…", "the output ordering…"). A few
+statements do hint at a value, and every condition sees the same hints: "a frame cut short by the end of the stream
+ends the scan", "errors counts malformed frames … if the house policy counts them", and B3's "When ordering by time…".
+Hidden verifiers run the candidate in a separate `python -I` process that receives **inputs only**: expected outputs
+are never sent to the worker or the solution process. They **do** reach, by design, the distiller and Referee
+prompts (up to 4 failing cases with `expected`) and Sol's Neptune ledger (`task_failed` rows, on disk). A solution
+runs with this user's permissions, so it could in principle read those files. No worker reply in `checkpoint.jsonl`
+contains `open`/`glob`/`listdir`, so there is no sign it happened, but Mars is not a sandbox. `probe_report` (tested in `tests/test_continual_evolution.py`) proves that every task's
 reference passes 100% and that dropping any single convention fails at least one hidden case. Block B shares Block A's
 function names (`settle_totals`, `reconcile`) and vocabulary on purpose: rules learned for A are wrong for B.
 
-All four conditions use the same worker, Ka (48k window, 16k max output, Ma ≥ 30% enforced on every prompt), prompt
-template and learning trigger (learn only on a failed first attempt; keep a lesson only if the failed task flips to
-PASS). Differences: `frozen_seed` never learns; `global_prompt_evolver` rewrites one global strategy;
+All four conditions use the same worker, Ka (48k window, 16k max output, Ma ≥ 30% enforced on every **worker**
+prompt; the small distiller, global and Referee prompts are not guarded), prompt template and promotion trigger
+(learn only on a failed first attempt; promote a lesson only if the failed task flips to PASS). They differ in one
+more way: **Sol keeps an extra memory channel.** A refused candidate is thrown away by the baselines, but Sol keeps
+it as a Kintsugi scar and mounts its last 2 scars, refused rules included, into later prompts of the same workflow
+(the spec's "bounded Kintsugi scars"). This helped Sol at least once (A2, §5), so the comparison is not perfectly
+apples to apples. Differences: `frozen_seed` never learns; `global_prompt_evolver` rewrites one global strategy;
 `similarity_memory_bank` appends rules and retrieves the top 3 by TF-IDF over task text; `sol_evolution_loop` keeps
 one Saturn Skill Cartridge per `(contract_family, workflow_id)`, routes structurally, and promotes only through Mars,
 sentinels and the Chorus. A prompt-hash cache reuses an answer to byte-identical prompt bytes (stated in the module
-docstring), so "forgetting" measures memory change, not sampling noise.
+docstring), so "forgetting" measures memory change, not sampling noise. The cache key does not include the
+condition, and a shared answer is charged only to the condition that asked first (`frozen_seed` runs first in each
+block). Every scored number is **in-sample**: the same hidden cases that select which lessons are kept also score
+the result.
 
 ## 3. The honest experiment table (measured)
 
@@ -55,7 +67,9 @@ docstring), so "forgetting" measures memory change, not sampling noise.
 Formulas (`compute_metrics`, unit-tested on a hand-computed matrix): `P = mean_b R[b][b]`; `P_online` = mean
 first-attempt pass rate during training; `I = mean_{b≥2}(R[0][b] − R[b−1][b])`; `F = mean_{j<4}(max_{j≤i<4} R[i][j] −
 R[4][j])`; `S = 1 − mean_{i>j} max(0, R[j][j] − R[i][j])`; `A_final = mean_j R[4][j]`. Tokens are the CLI's own
-usage (input includes cache reads/creations) for the live calls a condition made; cached answers are not re-charged.
+usage (input includes cache reads/creations) for the live calls a condition made; cached answers are not re-charged,
+and the one **failed** live call (global, S3) is not counted at all although its envelope reports ≈ 12.7k input and
+2.8k output tokens, so `global_prompt_evolver`'s totals are understated by about that much.
 Mana tier trajectory: `sol_evolution_loop` stayed **SANDBOX_ONLY (Tier 0) at every step** (16 readings); the three
 baselines have no Mana.
 
@@ -86,23 +100,33 @@ baselines have no Mana.
    retrieval collision (`F = 0.222`, `S = 0.667`). The global evolver never solved Block A, and its final strategy is a
    Block B text ("ROUND_HALF_EVEN … latest ts wins … sort by ts DESCENDING") under a generic "Ledger/settlement"
    heading, which is a cross-workflow overwrite. It also never solved Block S (`R[4][4] = 0`).
-2. **Sol was the only learner with zero forgetting** (`F = 0.000`, `S = 1.000`, measured). Structural routing kept
-   contract_a and contract_b in separate cartridges. Sol tied the bank on final accuracy (`A_final = 0.833` each),
-   used the fewest live calls among the learners (33 vs 36 / 42) and the fewest tokens (73k in vs 92k / 107k).
+2. **Sol did not forget, but by construction, not by measurement** (`F = 0.000`, `S = 1.000`). Structural routing
+   kept contract_a and contract_b in separate cartridges, and no later task maps to an earlier workflow's key. So an
+   old cartridge's memory never changes after its block, and the cache replays the identical answers. For Sol,
+   `R[i][j] = R[j][j]` for every `i > j` is guaranteed, not observed. `global_prompt_evolver` also scored
+   `F = 0.000`, `S = 1.000`, but only because it solved little to forget. Block A was never solved; Blocks B and P,
+   once solved, stayed solved. What the run does show is the contrast: the bank, which routes by similarity, measurably
+   forgot Block A, while Sol's design ruled that out. Sol tied the bank on final accuracy (`A_final = 0.833` each).
+   **The cost numbers are confounded and are not a Sol win.** Sol's 33 live calls versus 36 / 42 benefited from free
+   cache hits: all 9 of its pre-block evaluations for Blocks 2–4, plus its first attempts on B1, P1 and S1, had empty
+   memory and replayed answers `frozen_seed` had already paid for.
 3. **Sol paid in plasticity** (measured): `P = 0.833` vs the bank's `1.000`. In Blocks A and B, Sol ended at 2/3. B1
    and B2 were HONEST_NULLs because their single Tier-0 candidate fixed only the ordering convention, while the task
    also needed the rounding and duplicate conventions. The bank's B1 candidate carried all three conventions at once.
 4. **No real difference on 12 tasks** (inference). Each block has 3 tasks, so one task moves `A_final` by 0.083.
-   This is one run with one seed and stochastic sampling. Sol vs bank on `A_final` is a tie; Sol's advantage on `F`
-   and `S` is one block's worth of tasks (A: 0.667 retained vs 1.000 → 0.333 lost). It shows the mechanism working.
-   It is not a statistically established superiority.
+   This is one run with one seed and stochastic sampling, scored in-sample. Sol vs bank on `A_final` is a tie. The
+   `F`/`S` gap is one block's worth of tasks (A: Sol 0.667 retained by construction, the bank 1.000 → 0.333 lost).
+   It illustrates the mechanism. It is not a statistically established superiority.
 5. **Interference `I` is uninformative here** (measured floor effect). The empty-memory seed failed all 12 tasks
    (`R[0][·] = 0`), and every pre-block evaluation was also 0. So `I = 0` for everyone, and it could only have gone
    negative. For Sol it is also 0 by construction, because an unseen workflow mounts an empty cartridge.
 6. **Mana never rose above Tier 0** (measured). Tier 1 needs 3 consecutive qualifying passes with `churn == 0`. Sol's
    live outcomes were A1 F, A2 P, A3 F, B1 F, B2 F, B3 F, P1 F, P2 P, P3 P, S1 F, S2 P, S3 P (each healed retry is a
    churn-1 row, which also resets the streak), so the longest streak was 2. The second-candidate capability was
-   therefore never exercised live (unit-tested only).
+   therefore never exercised live. The Referee audit (§9) also found that, as committed in `59ad1e0`, the
+   capability could not have helped: the second distiller prompt was byte-identical to the first, so the cache would
+   have replayed the same candidate. The fix pass makes the distiller see the candidates already refused for that
+   failure. The first candidate's bytes are unchanged, so this run replays exactly (verified in §9).
 7. **No Chorus dissent and no sentinel regression occurred live** (measured). The opus Referee approved all 4
    candidates that reached it. The gate re-ran the one same-cartridge sentinel (A2 for A3's candidate) and reported 11
    cross-cartridge sentinel checks as structurally isolated (A2, A3 for B3's; A2, A3, B3 for P1's; A2, A3, B3, P1, P2,
@@ -126,8 +150,8 @@ baselines have no Mana.
   says "2.345 -> 234, 0.125 -> 12". The distiller prompt forbids mentioning specific test inputs, and the opus Referee
   still approved both as general conventions. The rules state a general convention, so this is not a hard-coded
   special case. But the memory now carries verifier values, and later re-evaluations of the same tasks saw them. The
-  bank's rules carry the same pattern (e.g. "1.015 -> 101 cents"). Sol's `A_final` and the bank's are therefore not
-  pure held-out measurements for the tasks whose own cases were quoted.
+  bank's rules carry the same pattern (e.g. "1.015 -> 101 cents"). Every score is already in-sample (§2); quoting
+  makes it worse for the tasks whose own cases were quoted.
 
 ## 6. Other failure modes observed
 
