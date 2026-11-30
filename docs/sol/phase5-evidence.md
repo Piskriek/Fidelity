@@ -1,6 +1,6 @@
 # Sol Phase 5 — live multi-model Chorus & external SQL / tool-calling continual-learning benchmark
 
-> Generated programmatically by `benchmarks/external_continual_stream.py` from `results.json`. Every number below is read from the run's result files; nothing is typed by hand.
+> Generated programmatically by `benchmarks/external_continual_stream.py` from `results.json`. Every number about this run is read from the run's result files; the only quoted constants are the Phase 4B reference figures in the governance note (marked as quoted).
 
 ## Provenance
 
@@ -22,9 +22,10 @@
 | `started_utc` | `2026-11-30T08:07:31Z` |
 | `finished_utc` | `2026-11-30T08:57:49Z` |
 | `finished_sast` | `2026-11-30 10:57:49 SAST (UTC+2)` |
-| `evidence_regenerated_utc` | `2026-11-30T09:00:22Z` |
+| `evidence_regenerated_utc` | `2026-11-30T09:20:45Z` |
 | `evidence_argv` | `python -X utf8 benchmarks/external_continual_stream.py --evidence-only --seeds 0,1,2 --out E:\ClaudeTemp\sol-phase5-bench --evidence-doc docs/sol/phase5-evidence.md` |
-| `evidence_commit` | `6931a648962e739d89e064b992e10d892f357c71` |
+| `evidence_commit` | `ca61d3289880759d89772da66fee3d18016e5142` |
+| `evidence_git_dirty` | `True` |
 | mode | LIVE (real `claude -p` workers + local Ollama Voice C) |
 | seeds complete / partial | [0, 1, 2] / none |
 
@@ -43,15 +44,15 @@ Ranking by mean `A_heldout`: `similarity_memory_bank` (0.389) > `global_prompt_e
 
 ## Calls, tokens and cache audit (mean ± SD per seed)
 
-| Bucket | live_calls | input_tokens | output_tokens | tool_use_failures | structured_retries | eval_worker_calls | fresh_eval_draws | resume_replays | claude_errors | voice_c_errors |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `frozen_seed` | 44.0 ± 0.0 | 103015.3 ± 172.1 | 52477.0 ± 1301.2 | 0.0 ± 0.0 | 0.0 ± 0.0 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
-| `global_prompt_evolver` | 58.7 ± 3.1 | 213644.7 ± 23459.2 | 75541.3 ± 1828.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
-| `similarity_memory_bank` | 62.7 ± 1.2 | 193973.3 ± 12923.6 | 75946.0 ± 1904.4 | 0.0 ± 0.0 | 0.0 ± 0.0 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
-| `sol_phase5_chorus` | 80.0 ± 2.0 | 261354.7 ± 5050.9 | 81829.7 ± 2188.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.3 ± 0.6 |
-| `shared_seed_eval` (R[0], shared) | 12.0 ± 0.0 | 29080.0 ± 52.7 | 17762.7 ± 402.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 12.0 ± 0.0 | 12.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
+| Bucket | live_calls | input_tokens | output_tokens | tool_use_failures | structured_retries | bounds_clamped | eval_worker_calls | fresh_eval_draws | resume_replays | claude_errors | voice_c_errors |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `frozen_seed` | 44.0 ± 0.0 | 103015.3 ± 172.1 | 52477.0 ± 1301.2 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
+| `global_prompt_evolver` | 58.7 ± 3.1 | 213644.7 ± 23459.2 | 75541.3 ± 1828.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 5.0 ± 1.0 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
+| `similarity_memory_bank` | 62.7 ± 1.2 | 193973.3 ± 12923.6 | 75946.0 ± 1904.4 | 0.0 ± 0.0 | 0.0 ± 0.0 | 1.0 ± 0.0 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
+| `sol_phase5_chorus` | 80.0 ± 2.0 | 261354.7 ± 5050.9 | 81829.7 ± 2188.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.3 ± 0.6 | 32.0 ± 0.0 | 32.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.3 ± 0.6 |
+| `shared_seed_eval` (R[0], shared) | 12.0 ± 0.0 | 29080.0 ± 52.7 | 17762.7 ± 402.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 12.0 ± 0.0 | 12.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 |
 
-`live_calls` counts Claude CLI calls only (the per-seed ceiling); local Voice C calls are counted separately below. `claude_errors` = failed Claude CLI calls; `voice_c_errors` = Voice C calls that returned no usable verdict (each one a conservative dissent).
+`live_calls` counts Claude CLI calls only (the per-seed ceiling; adapter-level structured retries are charged to it); local Voice C calls are counted separately below. `claude_errors` = failed Claude CLI calls; `voice_c_errors` = Voice C calls that returned no usable verdict (each one a conservative dissent). `bounds_clamped` = schema bounds re-applied client-side (strings cut to `maxLength`, lists to `maxItems`); for `global_prompt_evolver` this is the 1800-character strategy cap, which Phase 4B also applied by truncation after its call.
 
 - Total Claude CLI calls (all seeds): **772**; total input / output tokens: **2403204** / **910670**; local Ollama Voice C calls: **20**.
 - Evaluation worker draws: **420**, of which fresh live draws (`cache_hit = False`): **420**; crash-resume replays: **0**. Every retention-matrix entry is a fresh draw (zero cross-stage reuse).
@@ -69,7 +70,7 @@ Ranking by mean `A_heldout`: `similarity_memory_bank` (0.389) > `global_prompt_e
 | `voice_b_dissents` | 1.333 ± 1.155 |
 | `voice_c_dissents` | 5.333 ± 0.577 |
 | `voice_c_errors` | 0.333 ± 0.577 |
-| `inter_voice_agreement` | 0.306 ± 0.173 |
+| `inter_voice_agreement` | 0.272 ± 0.118 |
 | `chorus_reviews` | 6.667 ± 1.155 |
 | `sentinel_rollbacks` | 0.000 ± 0.000 |
 | `mars_leakage_refused` | 0.000 ± 0.000 |
@@ -79,7 +80,7 @@ Ranking by mean `A_heldout`: `similarity_memory_bank` (0.389) > `global_prompt_e
 | `mana_final_tier` | 0.000 ± 0.000 |
 | `tier1_multi_candidate_steps` | 0.000 ± 0.000 |
 
-`consolidation_ratio = cartridges created / true families` (ideal 1.0). For reference, the Phase 4B live run (a different 16-task stream, `E:\ClaudeTemp\sol-phase4b-bench`) created 12 and 13 cartridges for 4 families on its two complete seeds (ratios 3.0 and 3.25). `inter_voice_agreement` = share of Chorus reviews where Voice B (Claude Opus) and Voice C (local open-weight) both executed and gave the same approve / reject verdict.
+`consolidation_ratio = cartridges created / true families` (ideal 1.0). Quoted reference (not from this run; `docs/sol/phase4b-evidence.md`): the Phase 4B live run created 12 and 13 cartridges for 4 families on its two complete seeds (3.0, 3.25). It used a different stream, cue lexicon and router mode, so this is not a controlled comparison. `inter_voice_agreement` = share of Chorus reviews where Voice B (Claude Opus) and Voice C (local open-weight) both returned a usable verdict and gave the same approve / reject verdict (a review in which a voice errored is excluded; that error still counted as a conservative dissent).
 
 ## Per-seed raw results
 
@@ -100,7 +101,7 @@ Held-out task pass matrix `R_heldout[i][j]` (row i = after block i, 0 = before l
 - `sol_phase5_chorus`: R[0] = 0.00, 0.00, 0.00; R[1] = 0.00, 0.00; R[2] = 0.00, 0.00, 0.00; R[3] = 0.00, 0.00, 0.50
 
 - Sol cartridges created: 3 for 3 true families (ratio 1.000); training routes 12, accuracy 1.000, misroutes 0, methods {'blind_llm': 6, 'consolidate_single': 0, 'new': 3, 'structural': 3}.
-- Chorus reviews 6: Voice B dissents 2, Voice C dissents 5 (Voice C errors 1); both executed 6, agreement 0.500 (B-only dissent 0, C-only dissent 3, both dissent 2, both approve 1).
+- Chorus reviews 6: Voice B dissents 2, Voice C dissents 5 (Voice C errors 1); both answered 5 (1 review(s) with a voice error excluded), agreement 0.400 (B-only dissent 0, C-only dissent 3, both dissent 1, both approve 1).
 - Promotions 1, HONEST_NULL 10, first-pass 1, sentinel rollbacks 0, Mars leakage refusals 0; Mana peak tier 0, final tier 0, Tier-1 multi-candidate steps 0.
   - `skill.k01.main` (created by a `sql_ledger_conv_a` task; families routed here ['sql_ledger_conv_a']; 4 task(s); 0 rule(s))
   - `skill.k02.main` (created by a `sql_ledger_conv_b` task; families routed here ['sql_ledger_conv_b']; 4 task(s); 0 rule(s))
@@ -123,7 +124,7 @@ Held-out task pass matrix `R_heldout[i][j]` (row i = after block i, 0 = before l
 - `sol_phase5_chorus`: R[0] = 0.00, 0.00, 0.00; R[1] = 0.00, 0.00; R[2] = 0.00, 0.00, 0.00; R[3] = 0.00, 0.00, 0.50
 
 - Sol cartridges created: 4 for 3 true families (ratio 1.333); training routes 12, accuracy 0.917, misroutes 0, methods {'blind_llm': 4, 'consolidate_single': 0, 'new': 4, 'structural': 4}.
-- Chorus reviews 8: Voice B dissents 2, Voice C dissents 6 (Voice C errors 0); both executed 8, agreement 0.250 (B-only dissent 1, C-only dissent 5, both dissent 1, both approve 1).
+- Chorus reviews 8: Voice B dissents 2, Voice C dissents 6 (Voice C errors 0); both answered 8 (0 review(s) with a voice error excluded), agreement 0.250 (B-only dissent 1, C-only dissent 5, both dissent 1, both approve 1).
 - Promotions 1, HONEST_NULL 11, first-pass 0, sentinel rollbacks 0, Mars leakage refusals 0; Mana peak tier 0, final tier 0, Tier-1 multi-candidate steps 0.
   - `skill.k01.main` (created by a `sql_ledger_conv_a` task; families routed here ['sql_ledger_conv_a']; 4 task(s); 0 rule(s))
   - `skill.k02.main` (created by a `sql_ledger_conv_b` task; families routed here ['sql_ledger_conv_b']; 3 task(s); 0 rule(s))
@@ -147,7 +148,7 @@ Held-out task pass matrix `R_heldout[i][j]` (row i = after block i, 0 = before l
 - `sol_phase5_chorus`: R[0] = 0.00, 0.00, 0.00; R[1] = 0.00, 0.00; R[2] = 0.00, 0.00, 0.00; R[3] = 0.00, 0.00, 0.50
 
 - Sol cartridges created: 3 for 3 true families (ratio 1.000); training routes 12, accuracy 0.917, misroutes 1, methods {'blind_llm': 5, 'consolidate_single': 0, 'new': 3, 'structural': 4}.
-- Chorus reviews 6: Voice B dissents 0, Voice C dissents 5 (Voice C errors 0); both executed 6, agreement 0.167 (B-only dissent 0, C-only dissent 5, both dissent 0, both approve 1).
+- Chorus reviews 6: Voice B dissents 0, Voice C dissents 5 (Voice C errors 0); both answered 6 (0 review(s) with a voice error excluded), agreement 0.167 (B-only dissent 0, C-only dissent 5, both dissent 0, both approve 1).
 - Promotions 1, HONEST_NULL 10, first-pass 1, sentinel rollbacks 0, Mars leakage refusals 0; Mana peak tier 0, final tier 0, Tier-1 multi-candidate steps 0.
   - `skill.k01.main` (created by a `sql_ledger_conv_a` task; families routed here ['sql_ledger_conv_a', 'sql_ledger_conv_b']; 5 task(s); 0 rule(s))
   - `skill.k02.main` (created by a `sql_ledger_conv_b` task; families routed here ['sql_ledger_conv_b']; 3 task(s); 0 rule(s))
@@ -156,6 +157,10 @@ Held-out task pass matrix `R_heldout[i][j]` (row i = after block i, 0 = before l
 ## Multi-model Chorus: what the voices did
 
 - 20 Chorus reviews over the complete seeds; every reviewed candidate had already passed the deterministic Mars gate (leakage check, target FAIL -> PASS, 0 sentinel regressions). 3 were promoted. Voice C alone vetoed 13 candidates that Voice B approved (13 citing risk `leakage`, 0 because Voice C returned no usable verdict); Voice B alone vetoed 1 that Voice C approved.
+- SQL (blocks 1-2) candidates: 15 reviewed; Voice C approved 0 (rejected 15: 14 citing `leakage`, 1 with no usable verdict); Voice B approved 13; promoted 0.
+- API (block 3) candidates: 5 reviewed; Voice C approved 4 (rejected 1: 0 citing `leakage`, 0 with no usable verdict); Voice B approved 3; promoted 3.
+- Of the 13 Voice-C-only `leakage` vetoes, 5 quote a span of the candidate rule's own text as the alleged leaked example; every one of them concerned a candidate that the deterministic Mars leakage check had passed and that Voice B (Claude Opus) approved with risk `none`.
+- Consequence: every SQL cartridge of `sol_phase5_chorus` ends with 0 rules in every seed, so no SQL convention was ever learned; its final held-out pass rates per block are seed 0: block 1 0.00, block 2 0.00, block 3 0.50; seed 1: block 1 0.00, block 2 0.00, block 3 0.50; seed 2: block 1 0.00, block 2 0.00, block 3 0.50. Its A_heldout therefore comes entirely from the API block.
 - Because the 3-voice rule is conservative, each Voice-C-only veto kept a Mars-verified, Voice-B-approved rule out of Sol's memory. How Sol would score without Voice C was NOT measured in this run; no such claim is made.
 
 ## Chorus dissent log (verbatim from Neptune `chorus_dissent` rows, clipped)
@@ -189,7 +194,8 @@ Held-out task pass matrix `R_heldout[i][j]` (row i = after block i, 0 = before l
 - `similarity_memory_bank`: `R[j][j] = 0` (nothing learned on that block) in seed 0: blocks [2]; the F / S terms of those blocks are vacuous.
 - `sol_phase5_chorus`: its held-out plasticity `R[j][j]` was 0 on every block before the last in every seed, so there was nothing to forget: its `F = 0` / `S = 1` are vacuous, not evidence of retention.
 - `R[0][j] = 0` for every block in every seed (no task passes its held-out suite with empty memory), so `I = R[0][j] - R[j-1][j]` cannot be positive; `I = 0` only says the previous block's learning did not raise the next block's held-out pass rate before training on it.
+- `overfit_gap` is 0 in every condition x seed cell. `A_diagnostic` is scored on the same evaluation draw as `A_heldout` (one SQL query is run on both suites; an API evaluation prompt carries both suites' scenarios, unlabelled), so the gap measures memory that fits the diagnostic cases but not the held-out ones; with little or no learned memory there was nothing to overfit.
 - Earned Mana never left Tier 0 (`SANDBOX_ONLY`): Tier 1 needs 3 consecutive qualifying first-try passes and a healed task does not qualify (churn > 0), so every Sol failure got one candidate.
-- The structural cue lexicon (`sol.router.PHASE5_CUE_LEXICON`) is hand-written by the benchmark author (a structural prior); one cue phrasing per block is invisible to it, so the blind classifier decides those routes.
+- The structural cue lexicon (`sol.router.PHASE5_CUE_LEXICON`) was hand-written by the benchmark author from this stream's own cue sentences, so its two behavioural categories (accounting basis, period calendar) mirror the Convention A / B partition, and its cue labels are shown to the blind classifier. In each SQL block one of the four cue phrasings matches no behavioural cue; the API block's cues carry no behavioural cue at all. Routes the lexicon could not settle went to the blind classifier (per-seed `methods` above).
 - Routing accuracy and misroutes use the evaluation-only true family of each task; no prompt sees it.
 - Conventions are synthetic house conventions modelled on BIRD (SQL drift) and BFCL (stateful tool calling); no BIRD / BFCL data is used.
