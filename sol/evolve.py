@@ -35,6 +35,11 @@ failure) and ``referee(ReviewContext) -> VoiceVerdict`` (Chorus Voice B).
    ``candidate_failed_target``) is on the ledger.
 
 Earned Mana (``sol.mana``) sets the number of candidates per failure; a tier drop is recorded as ``mana_demotion``.
+
+Phase 4B additions (opt-in keyword arguments; the defaults keep Phase 4 behaviour byte-for-byte):
+``leakage_guard`` runs the deterministic Mars anti-leakage check (``sol.council.check_invariant_leakage``) on every
+candidate before any trial or Referee call (refusal: ``mars_leakage_refused``, fed back to the distiller, text redacted
+from the scar); ``mount_scars=False`` mounts only gated rules into worker memory (scars stay on the cartridge).
 """
 from __future__ import annotations
 
@@ -53,7 +58,7 @@ from schemas.saturn_cartridge import (
     Cartridge, CommentaryEntry, Isnad, Pointer, create_cartridge, evolve_core, parse_cartridge_bytes,
     serialize_cartridge, validate_cartridge,
 )
-from sol.council import ReviewContext, VoiceVerdict, run_chorus_review
+from sol.council import LeakageVerdict, ReviewContext, VoiceVerdict, run_chorus_review
 from sol.mana import Mana, capabilities, evaluate_mana, record_demotion
 from sol.planet import IndraError, cartridge_file_name, mount_verified, resolve_pointer_graph
 
@@ -61,7 +66,7 @@ __all__ = [
     "SKILL_DOMAIN", "INDEX_ID", "MAX_RULES", "MAX_RULE_CHARS", "MAX_NEW_RULES", "MAX_SCARS_MOUNTED",
     "EvolveError", "RouteError", "SkillKey", "TaskLike", "Attempt", "MountedSkill", "SkillWorkspace", "StepResult",
     "route_header", "parse_route_header", "validate_rules", "route_skill_cartridge", "ensure_skill",
-    "registered_sentinels", "record_outcome", "evolve_from_failure", "train_step",
+    "registered_sentinels", "record_outcome", "evolve_from_failure", "train_step", "LeakageGuard", "LEAKAGE_SCAR",
 ]
 
 SKILL_DOMAIN: Final = "sol.skill"
@@ -142,6 +147,10 @@ class Attempt:
 Trial = Callable[[TaskLike, tuple[str, ...]], Attempt]
 Distill = Callable[[TaskLike, tuple[str, ...], Attempt, tuple[str, ...]], Sequence[str]]
 Referee = Callable[[ReviewContext], VoiceVerdict]
+# Phase 4B: ``guard(task, candidate_rules, failed_attempt) -> [LeakageVerdict, ...]`` (deterministic Mars check that
+# runs before any trial or Referee call; ``None`` keeps the exact Phase 4 behaviour).
+LeakageGuard = Callable[[TaskLike, tuple[str, ...], Attempt], Sequence[LeakageVerdict]]
+LEAKAGE_SCAR: Final = "[redacted: rule text refused by the Mars leakage check]"
 
 
 # ======================================================================================== routing lines
@@ -274,10 +283,13 @@ class MountedSkill:
         notes = [e["note"] for e in self.cartridge["commentary_log"] if e["type"] == "kintsugi_regression"]
         return tuple(n[:MAX_SCAR_CHARS] for n in notes[-MAX_SCARS_MOUNTED:])
 
-    def memory(self, rules: Sequence[str] | None = None) -> tuple[str, ...]:
-        """The only memory a worker sees for this key: the cartridge's rules and its bounded scars."""
+    def memory(self, rules: Sequence[str] | None = None, *, scars: bool = True) -> tuple[str, ...]:
+        """The only memory a worker sees for this key: the cartridge's rules and (Phase 4 default) its bounded scars.
+
+        ``scars=False`` (Phase 4B) mounts only gated rules: a scar quotes refused candidate rules, so mounting it is an
+        ungated channel by which a misrouted task's refused rules could reach a cartridge's future prompts."""
         use = self.rules if rules is None else tuple(rules)
-        return tuple([f"RULE: {r}" for r in use] + [f"SCAR: {s}" for s in self.scars])
+        return tuple([f"RULE: {r}" for r in use] + ([f"SCAR: {s}" for s in self.scars] if scars else []))
 
 
 def _rebind_index(ws: SkillWorkspace, key: SkillKey, core_checksum: str) -> None:
@@ -409,8 +421,14 @@ class StepResult:
 
 def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, trial: Trial, distill: Distill,
                         referee: Referee, task_lookup: Callable[[str], TaskLike], mana: Mana,
-                        voice_c: Referee | None = None, sibling_keys: Sequence[str] = ()) -> StepResult:
-    """Steps 3-5 of the loop for one HONEST_NULL. Never edits another cartridge's core (localized by key)."""
+                        voice_c: Referee | None = None, sibling_keys: Sequence[str] = (),
+                        leakage_guard: LeakageGuard | None = None, mount_scars: bool = True) -> StepResult:
+    """Steps 3-5 of the loop for one HONEST_NULL. Never edits another cartridge's core (localized by key).
+
+    With ``leakage_guard`` (Phase 4B), a candidate whose rules quote diagnostic literals is refused before any trial:
+    ``mars_leakage_refused`` on the ledger, fed back to the distiller, and its text is redacted from the scar so a
+    leaked literal never reaches mounted memory.
+    """
     key = task_key(task)
     mounted = route_skill_cartridge(ws, key)
     caps = capabilities(mana.tier)
@@ -435,9 +453,21 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
                      and all(isinstance(p, str) for p in proposed) else "(no usable distiller output)")
             refused.append(f"{shown[:400]} -> refused: distiller output not usable ({str(e)[:200]})")
             continue
-        last_candidate = candidate
         record["rules"] = candidate
-        memory = mounted.memory([*mounted.rules, *candidate])
+        if leakage_guard is not None:
+            leaks = [v for v in leakage_guard(task, tuple(candidate), failed) if v.leaked]
+            if leaks:
+                why = "; ".join(r for v in leaks for r in v.reasons)
+                record.update(outcome="mars_leakage_refused", leakage=[v.as_json() for v in leaks])
+                rejected.append("mars leakage")
+                refused.append(f"{' | '.join(candidate)[:400]} -> refused by the Mars leakage check: {why[:300]}")
+                ws.append_event("mars_leakage_refused", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
+                                                         "rules": candidate, "leakage": [v.as_json() for v in leaks],
+                                                         "summary": f"Mars leakage check: {why}"[:500]})
+                last_candidate = [LEAKAGE_SCAR]
+                continue
+        last_candidate = candidate
+        memory = mounted.memory([*mounted.rules, *candidate], scars=mount_scars)
         target = trial(task, memory)
         record["target"] = target.summary()
         if not target.passed:
@@ -513,13 +543,14 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
 
 def train_step(ws: SkillWorkspace, task: TaskLike, *, preconditions: str, trial: Trial, distill: Distill,
                referee: Referee, task_lookup: Callable[[str], TaskLike], voice_c: Referee | None = None,
-               sibling_keys: Sequence[str] = ()) -> StepResult:
+               sibling_keys: Sequence[str] = (), leakage_guard: LeakageGuard | None = None,
+               mount_scars: bool = True) -> StepResult:
     """Mount by key, run Mars with the live memory, record the outcome, and evolve on HONEST_NULL."""
     key = task_key(task)
     ensure_skill(ws, key, preconditions)
     mana = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
     mounted = route_skill_cartridge(ws, key)
-    first = trial(task, mounted.memory())
+    first = trial(task, mounted.memory(scars=mount_scars))
     record_outcome(ws, task, first, phase="live")
     if first.passed:
         after = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
@@ -528,7 +559,8 @@ def train_step(ws: SkillWorkspace, task: TaskLike, *, preconditions: str, trial:
     ws.append_event("task_failed", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
                                     "summary": first.summary(), "failures": [dict(f) for f in first.failures[:3]]})
     result = evolve_from_failure(ws, task, first, trial=trial, distill=distill, referee=referee,
-                                 task_lookup=task_lookup, mana=mana, voice_c=voice_c, sibling_keys=sibling_keys)
+                                 task_lookup=task_lookup, mana=mana, voice_c=voice_c, sibling_keys=sibling_keys,
+                                 leakage_guard=leakage_guard, mount_scars=mount_scars)
     if result.mana_after is not None:
         record_demotion(ws.ledger_path, mana, result.mana_after, context=f"{task.task_id} {result.status}")
     return result

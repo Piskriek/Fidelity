@@ -1,0 +1,357 @@
+"""Sol blind contract router: route a raw task prompt to a Skill Cartridge with ZERO oracle tags (Sol Phase 4B).
+
+why= find the right memory without being told.
+
+Phase 4 handed Sol an oracle ``(contract_family, workflow_id)`` per task, so "zero forgetting" was true by
+construction. ``BlindContractRouter`` removes that crutch. It sees only:
+
+* the raw task prompt text, and
+* each registered Skill Cartridge's **contract signature**, read through ``sol.evolve.route_skill_cartridge`` (so
+  every byte is ``verify_live`` + ``core_checksum`` verified): the cue predicates recorded when the cartridge was
+  created (its ``route:preconditions`` line), the cue predicates of the rules it has learned since, its learned rules
+  and its ``core_checksum``. Cartridges created by this router carry opaque keys (``auto/c01``, ``auto/c02`` ...); no
+  block id, task id or family name ever enters a signature.
+
+**Cue predicates** (``CUE_LEXICON``) are generic regular expressions over the prose: a behavioural cue belongs to one
+category (``rounding``, ``duplicates``, ``ordering``) and a domain cue to a surface domain (``money``, ``bytes``,
+``intervals``). The lexicon is hand-written (stated limitation: its synonyms were chosen by the benchmark author, so
+it is a structural prior, not a learned one).
+
+**Decision** (``route``; read-only, never creates anything):
+
+1. A cartridge is *same-domain* when its domain set meets the task's dominant domain(s). None -> ``NEW_CARTRIDGE``.
+2. A same-domain cartridge *contradicts* the task when, in some behavioural category, the task's cue names a value
+   and the cartridge's cues name only other values. Contradicted cartridges are excluded (fail closed: a task is never
+   routed onto memory whose stated behaviour it contradicts). All excluded -> ``NEW_CARTRIDGE``.
+3. Structural route when exactly one remaining candidate has the highest cue support and that support is >= 1.
+4. Otherwise (ambiguous / overlapping vocabulary) a bounded, stateless blind classifier is asked (one
+   ``ClaudeCliAdapter`` call: tools disabled, empty cwd, strict JSON ``{choice, confidence, rationale}``) to pick one
+   remaining candidate id or ``NEW_CARTRIDGE``. An unknown choice, a classifier error or a confidence below
+   ``min_confidence`` isolates the task in a new cartridge instead of overwriting an existing one.
+
+A wrong route onto an existing cartridge is NOT prevented beyond that: its consequence plays out honestly through
+Mars's sentinels and the Chorus, which is exactly what Phase 4B measures. The caller records every decision with the
+evaluation-only true family to measure routing accuracy and misroutes.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
+from typing import Any, Final
+
+from mercury.claude_adapter import ClaudeAuthError, ClaudeCliAdapter, ClaudeRateLimited
+from mercury.router import MercuryError
+from sol.evolve import (
+    MountedSkill, RouteError, SkillKey, SkillWorkspace, ensure_skill, parse_route_header,
+    route_skill_cartridge,
+)
+from sol.planet import mount_verified
+
+__all__ = [
+    "NEW_CARTRIDGE", "AUTO_FAMILY", "CUE_LEXICON", "ROUTER_SCHEMA", "ROUTER_SYSTEM_PROMPT", "BlindRouteError",
+    "ContractSignature", "RoutingDecision", "extract_cues", "dominant_domains", "signature_line", "parse_signature_line",
+    "classifier_prompt", "parse_classifier_reply", "ClaudeClassifier", "BlindContractRouter",
+]
+
+NEW_CARTRIDGE: Final = "NEW_CARTRIDGE"
+AUTO_FAMILY: Final = "auto"
+DEFAULT_MIN_CONFIDENCE: Final = 0.7
+MAX_RULES_SHOWN: Final = 12
+_SIG_RE: Final = re.compile(r"^blind-signature v1; domain=([a-z+]+); cues=([a-z_:,]+|none)$")
+
+# cue id -> (category, regex). "domain" cues only select same-domain candidates; the others can contradict.
+CUE_LEXICON: Final[Mapping[str, tuple[str, str]]] = {
+    "rounding:floor": ("rounding", r"\bfloor\w*|\bround\w* (?:down|toward\w* (?:minus|negative) infinity)|"
+                                   r"\bnever round\w*(?: \w+){0,3} up\b|\btruncat\w* toward\w* zero\b"),
+    "rounding:half_even": ("rounding", r"\bbanker'?s\b|\bhalf[- ](?:to[- ])?even\b|\bunbiased\b"),
+    "rounding:half_up": ("rounding", r"\bhalf[- ]up\b|\bhalf away from zero\b"),
+    "duplicates:reject": ("duplicates", r"\bexactly once\b|\bat most once\b|\bimmutable\b|\bmust be unique\b|"
+                                        r"\breject\w* (?:any )?duplicates?\b|\bduplicates? (?:are|is) (?:an )?error"),
+    "duplicates:last_write": ("duplicates", r"\bamend\w*|\bcorrections?\b|\bsupersed\w*|\bre-?sent\b|"
+                                            r"\blast[- ]write\b|\blater entr\w* (?:replace|win)\w*"),
+    "duplicates:first_write": ("duplicates", r"\bfirst[- ]write\b|\bfirst entr\w* wins?\b|\bearliest entr\w* wins?\b"),
+    "ordering:ascending": ("ordering", r"\bcanonical\b|\bascending\b|\balphabetical\w*|\blexicographic\w*"),
+    "ordering:newest_first": ("ordering", r"\bmost recent\b|\bnewest\b|\blatest (?:activity )?first\b|"
+                                          r"\breverse[- ]chronolog\w*|\bdescending\b"),
+    "domain:money": ("domain", r"\bamounts?\b|\bcents?\b|\bsettlements?\b|\bpayouts?\b|\bfees?\b|\btax\w*"),
+    "domain:bytes": ("domain", r"\bhex\b|\bbytes?\b|\bframes?\b|\bchecksums?\b|\bpayloads?\b|\bdelimiters?\b"),
+    "domain:intervals": ("domain", r"\bintervals?\b|\bwindows?\b|\bslots?\b|\bbookings?\b|\boverlap\w*|"
+                                   r"\bcapacity\b|\bresources?\b"),
+}
+_COMPILED: Final = {cid: (cat, re.compile(rx, re.IGNORECASE)) for cid, (cat, rx) in CUE_LEXICON.items()}
+
+ROUTER_SCHEMA: Final[Mapping[str, Any]] = {
+    "type": "object", "additionalProperties": False, "required": ["choice", "confidence", "rationale"],
+    "properties": {"choice": {"type": "string"}, "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+                   "rationale": {"type": "string"}},
+}
+ROUTER_SYSTEM_PROMPT: Final = (
+    "You are a stateless routing classifier with no tools, no files and no prior conversation. You decide which "
+    "existing skill memory (if any) a new coding task belongs to, judging only by behavioural contract compatibility. "
+    "Reply with the JSON object only.")
+
+
+class BlindRouteError(RouteError):
+    """A blind routing input was refused."""
+
+
+# ============================================================================================== cue predicates
+def extract_cues(text: str) -> dict[str, int]:
+    """Cue id -> number of matches in ``text`` (only cues that matched)."""
+    out: dict[str, int] = {}
+    for cid, (_, rx) in _COMPILED.items():
+        n = len(rx.findall(text))
+        if n:
+            out[cid] = n
+    return out
+
+
+def dominant_domains(cues: Mapping[str, int]) -> frozenset[str]:
+    """The domain(s) with the most domain-cue matches (ties keep all); ``{"unknown"}`` when there is none."""
+    dom = {cid.split(":", 1)[1]: n for cid, n in cues.items() if _COMPILED[cid][0] == "domain"}
+    if not dom:
+        return frozenset({"unknown"})
+    top = max(dom.values())
+    return frozenset(d for d, n in dom.items() if n == top)
+
+
+def behavioural(cues: Mapping[str, int] | frozenset[str] | set[str]) -> frozenset[str]:
+    return frozenset(c for c in cues if _COMPILED[c][0] != "domain")
+
+
+def signature_line(domains: frozenset[str], cues: frozenset[str]) -> str:
+    return (f"blind-signature v1; domain={'+'.join(sorted(domains))}; "
+            f"cues={','.join(sorted(cues)) if cues else 'none'}")
+
+
+def parse_signature_line(line: str) -> tuple[frozenset[str], frozenset[str]]:
+    m = _SIG_RE.fullmatch(line)
+    if m is None:
+        raise BlindRouteError(f"not a blind signature line: {line[:120]!r}")
+    cues = frozenset() if m.group(2) == "none" else frozenset(m.group(2).split(","))
+    unknown = [c for c in cues if c not in CUE_LEXICON]
+    if unknown:
+        raise BlindRouteError(f"signature names unknown cue(s) {unknown}")
+    return frozenset(m.group(1).split("+")), cues
+
+
+@dataclass(frozen=True)
+class ContractSignature:
+    """What the router may know about one cartridge (all of it from verified cartridge bytes)."""
+    cartridge_id: str
+    key: SkillKey
+    core_checksum: str
+    domains: frozenset[str]
+    creation_cues: frozenset[str]
+    rule_cues: frozenset[str]
+    rules: tuple[str, ...]
+
+    @property
+    def cues(self) -> frozenset[str]:
+        return self.creation_cues | self.rule_cues
+
+    def values_by_category(self) -> dict[str, set[str]]:
+        out: dict[str, set[str]] = {}
+        for c in behavioural(self.cues):
+            out.setdefault(_COMPILED[c][0], set()).add(c)
+        return out
+
+    def as_json(self) -> dict[str, Any]:
+        return {"cartridge_id": self.cartridge_id, "core_checksum": self.core_checksum,
+                "domains": sorted(self.domains), "cues": sorted(self.cues), "rules": list(self.rules)}
+
+
+@dataclass(frozen=True)
+class RoutingDecision:
+    predicted_cartridge: str                     # a cartridge id, or NEW_CARTRIDGE
+    key: SkillKey | None
+    method: str                                  # "structural" | "blind_llm" | "new"
+    confidence: float
+    reason: str
+    task_cues: tuple[str, ...]
+    task_domains: tuple[str, ...]
+    candidates: tuple[str, ...] = ()
+    contradicted: tuple[str, ...] = ()
+    support: Mapping[str, int] = field(default_factory=dict)
+    classifier: Mapping[str, Any] | None = None
+
+    @property
+    def is_new(self) -> bool:
+        return self.predicted_cartridge == NEW_CARTRIDGE
+
+    def as_json(self) -> dict[str, Any]:
+        return {"predicted_cartridge": self.predicted_cartridge, "method": self.method,
+                "confidence": round(self.confidence, 4), "reason": self.reason, "task_cues": list(self.task_cues),
+                "task_domains": list(self.task_domains), "candidates": list(self.candidates),
+                "contradicted": list(self.contradicted), "support": dict(self.support),
+                "classifier": dict(self.classifier) if self.classifier else None}
+
+
+# ============================================================================================== the classifier
+def classifier_prompt(task_text: str, candidates: Sequence[ContractSignature]) -> str:
+    body = {"new_task": task_text,
+            "existing_skill_memories": [{"id": s.cartridge_id, "behavioural_cues": sorted(behavioural(s.cues)),
+                                         "learned_rules": list(s.rules[:MAX_RULES_SHOWN])} for s in candidates]}
+    options = [s.cartridge_id for s in candidates] + [NEW_CARTRIDGE]
+    return ("Decide which existing skill memory the new task belongs to. Several memories can share surface vocabulary "
+            "(the same words, function names and data fields) while following different behavioural contracts "
+            "(rounding, duplicate handling, ordering, boundaries). Choose a memory only if the task's stated behaviour "
+            "is compatible with that memory's cues and rules; if it is unclear or contradicts every memory, choose "
+            f"{NEW_CARTRIDGE}. Wrongly merging two contracts corrupts the memory, so be conservative.\n\n"
+            + json.dumps(body, indent=1, sort_keys=True, ensure_ascii=False)
+            + f"\n\nReply with JSON {{\"choice\": one of {options}, \"confidence\": number in [0, 1], "
+              "\"rationale\": short text}.")
+
+
+def parse_classifier_reply(obj: object, options: Sequence[str]) -> tuple[str, float, str]:
+    """Strict reply: ``(choice, confidence, rationale)``; raises ``BlindRouteError`` on any defect."""
+    if not isinstance(obj, Mapping) or set(obj) != {"choice", "confidence", "rationale"}:
+        raise BlindRouteError(f"classifier reply must have exactly choice/confidence/rationale, got {obj!r}"[:300])
+    choice, conf, why = obj["choice"], obj["confidence"], obj["rationale"]
+    if not isinstance(choice, str) or choice not in options:
+        raise BlindRouteError(f"classifier chose {choice!r}, not one of {list(options)}")
+    if type(conf) is bool or not isinstance(conf, (int, float)) or not 0.0 <= float(conf) <= 1.0:
+        raise BlindRouteError(f"classifier confidence {conf!r} is not a number in [0, 1]")
+    if not isinstance(why, str):
+        raise BlindRouteError("classifier rationale is not text")
+    return choice, float(conf), why.strip()[:600]
+
+
+Classifier = Callable[[str], Mapping[str, Any]]
+
+
+class ClaudeClassifier:
+    """One stateless ``claude -p`` call per ambiguous route (tools disabled, empty cwd, strict JSON)."""
+
+    def __init__(self, adapter: ClaudeCliAdapter | None = None, *, model: str = "sonnet", effort: str = "low",
+                 timeout_s: float = 90.0, scratch_parent: str | None = None) -> None:
+        self.adapter = adapter or ClaudeCliAdapter(model=model, effort=effort, timeout_s=timeout_s,
+                                                   json_schema=ROUTER_SCHEMA, system_prompt=ROUTER_SYSTEM_PROMPT,
+                                                   scratch_parent=scratch_parent)
+
+    def __call__(self, prompt: str) -> Mapping[str, Any]:
+        reply = self.adapter.ask(prompt, json_schema=ROUTER_SCHEMA)
+        if reply.structured is None:
+            raise MercuryError("classifier returned no structured output")
+        return reply.structured
+
+
+# ================================================================================================ the router
+class BlindContractRouter:
+    def __init__(self, ws: SkillWorkspace, *, classifier: Classifier | None = None,
+                 min_confidence: float = DEFAULT_MIN_CONFIDENCE) -> None:
+        if not 0.0 < min_confidence <= 1.0:
+            raise BlindRouteError("min_confidence must be in (0, 1]")
+        self.ws, self.classifier, self.min_confidence = ws, classifier, min_confidence
+
+    # ------------------------------------------------------------------------------------------ signatures
+    def registered_keys(self) -> tuple[SkillKey, ...]:
+        if not os.path.lexists(self.ws.index_path):
+            return ()
+        index, _ = mount_verified(self.ws.index_path, self.ws.ledger_path, lock_timeout=self.ws.lock_timeout)
+        keys = []
+        for p in index["pointers"]:
+            rel = p["relation"]
+            if not rel.startswith("skill:") or "/" not in rel:
+                continue
+            fam, wf = rel[len("skill:"):].split("/", 1)
+            keys.append(SkillKey(fam, wf))
+        return tuple(sorted(keys, key=lambda k: k.cartridge_id))
+
+    @staticmethod
+    def signature_of(mounted: MountedSkill) -> ContractSignature:
+        header = parse_route_header(mounted.cartridge["core_invariants"])
+        domains, creation = parse_signature_line(header["preconditions"])
+        rule_cues = behavioural(extract_cues(" ".join(mounted.rules)))
+        return ContractSignature(mounted.key.cartridge_id, mounted.key, mounted.cartridge["core_checksum"], domains,
+                                 creation, rule_cues, mounted.rules)
+
+    def signatures(self) -> tuple[ContractSignature, ...]:
+        out = []
+        for key in self.registered_keys():
+            try:
+                out.append(self.signature_of(route_skill_cartridge(self.ws, key)))
+            except BlindRouteError:
+                continue                         # a cartridge without a blind signature is never a route target
+        return tuple(out)
+
+    # ------------------------------------------------------------------------------------------ the decision
+    def route(self, task_text: str) -> RoutingDecision:
+        if not isinstance(task_text, str) or not task_text.strip():
+            raise BlindRouteError("task text must be non-empty")
+        cues = extract_cues(task_text)
+        t_beh = behavioural(cues)
+        t_dom = dominant_domains(cues)
+        t_by_cat: dict[str, set[str]] = {}
+        for c in t_beh:
+            t_by_cat.setdefault(_COMPILED[c][0], set()).add(c)
+        sigs = self.signatures()
+        base = dict(task_cues=tuple(sorted(cues)), task_domains=tuple(sorted(t_dom)))
+        same = [s for s in sigs if s.domains & t_dom]
+        if not same:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", 1.0, "no registered cartridge shares the task's domain "
+                                   f"{sorted(t_dom)}", **base)
+        candidates, contradicted, support = [], [], {}
+        for s in same:
+            s_by_cat = s.values_by_category()
+            clash = [cat for cat, vals in t_by_cat.items() if cat in s_by_cat and not (vals & s_by_cat[cat])]
+            if clash:
+                contradicted.append(s.cartridge_id)
+            else:
+                candidates.append(s)
+                support[s.cartridge_id] = len(t_beh & s.cues)
+        base.update(contradicted=tuple(contradicted), support=support,
+                    candidates=tuple(s.cartridge_id for s in candidates))
+        if not candidates:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", 1.0, "every same-domain cartridge contradicts a "
+                                   "behavioural cue of the task (fail closed: isolate)", **base)
+        ranked = sorted(candidates, key=lambda s: (-support[s.cartridge_id], s.cartridge_id))
+        top = support[ranked[0].cartridge_id]
+        if top >= 1 and (len(ranked) == 1 or support[ranked[1].cartridge_id] < top):
+            best = ranked[0]
+            return RoutingDecision(best.cartridge_id, best.key, "structural", 1.0,
+                                   f"unique structural match: {top} shared behavioural cue(s), no contradiction",
+                                   **base)
+        if self.classifier is None:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", 0.0, "ambiguous and no blind classifier: isolate",
+                                   **base)
+        options = [s.cartridge_id for s in ranked] + [NEW_CARTRIDGE]
+        prompt = classifier_prompt(task_text, ranked)
+        try:
+            raw = self.classifier(prompt)
+            choice, conf, why = parse_classifier_reply(raw, options)
+        except (ClaudeRateLimited, ClaudeAuthError):
+            raise
+        except (MercuryError, BlindRouteError) as e:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", 0.0, f"blind classifier failed, isolate: {e}"[:400],
+                                   **base)
+        info = {"choice": choice, "confidence": conf, "rationale": why}
+        if choice == NEW_CARTRIDGE:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", conf, f"blind classifier chose a new cartridge: {why}"
+                                   [:400], classifier=info, **base)
+        if conf < self.min_confidence:
+            return RoutingDecision(NEW_CARTRIDGE, None, "new", conf, f"blind classifier confidence {conf:.2f} < "
+                                   f"{self.min_confidence} for {choice}: isolate instead of overwriting", classifier=info,
+                                   **base)
+        chosen = next(s for s in ranked if s.cartridge_id == choice)
+        return RoutingDecision(chosen.cartridge_id, chosen.key, "blind_llm", conf, f"blind classifier: {why}"[:400],
+                               classifier=info, **base)
+
+    # ------------------------------------------------------------------------------------------ creation
+    def next_key(self) -> SkillKey:
+        taken = {k.workflow_id for k in self.registered_keys() if k.contract_family == AUTO_FAMILY}
+        n = 1
+        while f"c{n:02d}" in taken:
+            n += 1
+        return SkillKey(AUTO_FAMILY, f"c{n:02d}")
+
+    def create_cartridge(self, task_text: str) -> tuple[SkillKey, str]:
+        """Bind a brand-new opaque cartridge whose signature is the task's own cue predicates."""
+        cues = extract_cues(task_text)
+        preconditions = signature_line(dominant_domains(cues), behavioural(cues))
+        key = self.next_key()
+        ensure_skill(self.ws, key, preconditions)
+        return key, preconditions
