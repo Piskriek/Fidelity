@@ -178,3 +178,32 @@ python -X utf8 -Werror::ResourceWarning -m unittest discover -s tests -t . -p "t
 python -X utf8 benchmarks/continual_evolution.py --mock --out <scratch>          # NON-LIVE plumbing check
 python -X utf8 benchmarks/continual_evolution.py --live --out <dir> [--resume]   # needs `claude auth login`
 ```
+
+## 9. Independent Referee audit (P10) and the one fix pass
+
+**First audit** (measured). A brand-new zero-history `claude -p` subprocess (`--model opus` → `claude-opus-5-5`,
+`--effort high`, `--json-schema`, tools `Read,Grep,Glob` only, cwd `E:\fidelity-sol-phase4`, 29 turns, 282.6 s)
+audited `git diff 48ff98b..6b3a7c2` plus this document and the raw results. The first attempt was killed when the
+machine rebooted at 2026-11-29T23:33:58Z (01:33:58 SAST); it was re-run unchanged. **Verdict: FAIL, 0 High,
+5 Medium, 3 Low.** Each finding was checked against the cited file:line before any edit (P11); all eight held:
+
+| # | Sev. | Finding | Resolution |
+|:--|:--|:--|:--|
+| 1 | Medium | "Sol was the only learner with zero forgetting" is false (global also F = 0); Sol's F = 0 / S = 1 is structural | §4.2 rewritten |
+| 2 | Medium | Sol's fewer calls/tokens come from free cache hits paid by `frozen_seed` | §2 and §4.2 disclose it; cost win withdrawn |
+| 3 | Medium | Expected outputs do reach the distiller, Referee and Sol's ledger on disk; all scores are in-sample | module docstring, §2, §4.4, §5 corrected |
+| 4 | Medium | Sol's mounted scars of refused candidates are an extra memory channel the baselines lack | §2 discloses it |
+| 5 | Medium | Mana Tier ≥ 1 second candidate is a cache replay (byte-identical distiller prompt) | **code fix** `0ee7798`: `Distill` gets the candidates already refused for this failure; `distill_prompt` renders them only when non-empty; new test assertions |
+| 6 | Low | Ma ≥ 30% guards worker prompts only | §2 says "every worker prompt" |
+| 7 | Low | Tokens of the one failed live call are not counted | §3 note (≈ 12.7k in / 2.8k out uncounted for global) |
+| 8 | Low | Some statements hint at convention values | §2 lists the three hints |
+
+**After the fix** (measured): full suite `Ran 340 tests in 130.173s`, `OK (skipped=1)`, exit 0, 0 warnings, 0 CR
+bytes. Because benchmark code changed, the experiment was replayed from a copy of the live checkpoint on the fixed
+code (`df028b3`, `--live --resume --out E:\ClaudeTemp\sol-phase4-bench-replay`): **0 new live calls**, and the
+metrics, the R matrix, the online rates, every per-task outcome and every promoted rule are **identical** to the
+live run. The fix changes only the second-candidate path, which Tier 0 never reached.
+
+Unexecuted by the Referee (its own disclosure): it ran no tests (read-only tools), did not re-derive per-event ledger
+counts from `ledger.jsonl`, and did not verify what the CLI's `--setting-sources ""` / `--system-prompt` load at
+runtime beyond the 995-token smoke call.
