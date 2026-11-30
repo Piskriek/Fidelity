@@ -21,10 +21,10 @@
 | `started_utc` | `2026-11-30T11:18:33Z` |
 | `finished_utc` | `2026-11-30T11:35:56Z` |
 | `finished_sast` | `2026-11-30 13:35:56 SAST (UTC+2)` |
-| `doc_commit` | `6baadcebab30194252bb1b5b7880fae336083324` |
-| `doc_git_dirty` | `True` |
-| `doc_generated_utc` | `2026-11-30T11:37:30Z` |
-| `doc_generated_sast` | `2026-11-30 13:37:30 SAST (UTC+2)` |
+| `doc_commit` | `6c1b2972f78c8a53ba24b0a14be289d370997960` |
+| `doc_git_dirty` | `False` |
+| `doc_generated_utc` | `2026-11-30T11:37:53Z` |
+| `doc_generated_sast` | `2026-11-30 13:37:53 SAST (UTC+2)` |
 
 ## Claim strength (Check 15)
 
