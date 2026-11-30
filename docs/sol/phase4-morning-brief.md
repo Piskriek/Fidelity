@@ -8,10 +8,10 @@ Full evidence: [`phase4-evidence.md`](phase4-evidence.md).
 | Item | Result |
 | :--- | :--- |
 | Code built | the five pillars, strictly additive (10 new files, then a 4-file fix pass; no Phase 1–3 file changed) |
-| Commits | `59ad1e0` build → `6b3a7c2` evidence → `0ee7798` fix pass → `df028b3` doc corrections → `c7f00a6` audit record → this brief |
-| Tests | `unittest discover -v`: **340 tests** (265 prior + 75 new), `OK (skipped=1)`, exit 0, 0 warnings, 0 CR bytes. First run 52.3 s; after the fix pass 130.2 s (post-reboot) |
-| Live experiment | **123 / 140** blind `claude -p` calls, all 4 blocks × 4 conditions, 984.8 s, no rate limit, clean exit |
-| Independent Referee | first audit **FAIL** (0 High, 5 Medium, 3 Low; all verified, all resolved in one fix pass); diff-only re-check **FAIL** (**1 Medium + 1 Low still open**, recorded, not fixed, per the one-cycle rule) |
+| Commits | `59ad1e0` build → `6b3a7c2` evidence → `0ee7798` fix pass → `df028b3` doc corrections → `c7f00a6` audit record → `330fd2c` brief → `a6fbc8f` B1/B2 fix → this lock record |
+| Tests | `unittest discover -v`: **345 tests** (265 prior + 80 new), `OK (skipped=1)`, exit 0, 0 warnings, 0 CR bytes, 0 Phase 1–3 files touched (138.5 s) |
+| Live experiment | **123 / 140** blind `claude -p` calls, all 4 blocks × 4 conditions, 984.8 s, no rate limit, clean exit; replayed on the final code with **0 new calls** and identical results |
+| Independent Referee | first audit **FAIL** (0 High, 5 Medium, 3 Low; all verified and resolved) → re-check **FAIL** (1 Medium B1 + 1 Low B2) → fixed on your instruction → final diff-only check **PASS (0 High / 0 Medium / 0 Low)** |
 | `main` / external repos | not touched by this session: no commit on `main` since 2026-11-29; `E:\fidelity-sol-phase3` is clean at `48ff98b`; nothing was written to `E:\fidelity-janus-mvp`, `E:\fidelity-repo`, `F:\Repos\GolfManager2027` or `E:\GolfManager2027` |
 
 ## The honest experiment table (one run, 3 tasks per block, scored in-sample)
@@ -52,18 +52,17 @@ statistics.
   "only learner with zero forgetting", a cache-subsidised cost win, "expected outputs never leave the harness", an
   undisclosed scar channel, and a second-candidate path that could only replay the cache.
 
-## Open blockers (after the one allowed fix cycle)
+## Blockers: closed
 
-- **B1 (Medium):** in `sol/evolve.py:427-431`, a distiller output refused by `validate_rules`, or a failed distiller
-  call, is not added to `refused`. So the next candidate can still be a byte-identical cache replay. The
-  `distill_prompt` docstring and §9 overstate the fix. No effect on this run.
-- **B2 (Low):** the refusal channel is tested only on the "target did not flip" path.
+- **B1 (Medium), closed in `a6fbc8f`:** a refused or failed distiller output is now fed back to the next candidate,
+  like every other refusal, so a later candidate can never be a cache replay.
+- **B2 (Low), closed in `a6fbc8f`:** loop-level tests now cover all five refusal paths.
+- Final independent Referee: **PASS, 0 findings.** No open High or Medium.
 
 ## Three forks for you to decide (nothing is auto-merged or started)
 
-1. **Close B1/B2, then decide on a PR.** Make the next fix cycle a two-line change: append a refusal note in the
-   `distill_refused` branch, plus loop tests for the sentinel, Chorus and refused paths. Then decide whether
-   `claude/sol-phase4-evolution` becomes a PR (never to `main` without you).
+1. **Decide on a PR.** `claude/sol-phase4-evolution` is pushed and locked. Whether it becomes a PR, and whether it
+   ever goes to `main`, is your call.
 2. **Make the result statistical.** The current stream is 12 tasks, one seed, scored in-sample. Add held-out cases
    per task (a split between selecting lessons and scoring them), more tasks per block and 3–5 seeds, and fix the
    cache attribution so cost is charged fairly. Mind the 140-call budget: that is several runs.

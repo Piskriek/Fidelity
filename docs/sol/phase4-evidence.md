@@ -217,3 +217,29 @@ fails after 1 fix cycle, STOP honestly"), **they are recorded as open blockers, 
 |:--|:--|:--|:--|
 | B1 | Medium | Finding 5 is only partly fixed. When the distiller's output is refused (`validate_rules` rejects it, or the distiller call errored), nothing is appended to `refused`. The next candidate then sends byte-identical prompt bytes and gets the cached refusal or error back. The `distill_prompt` docstring ("a later candidate never replays the first one from the cache"), the matching test comment, §4.6 and §9 row 5 overstate the fix. No effect on this run (Tier 0, one candidate) or on the identical replay. | `sol/evolve.py:427-431`; `benchmarks/continual_evolution.py:766-767`; `tests/test_continual_evolution.py` (refusal-channel comment) |
 | B2 | Low | The refusal channel is tested only on the `candidate_failed_target` path. The `sentinel_regression`, `chorus_dissent` and `distill_refused` paths have no loop-level test of what the second candidate receives. | `tests/test_sol_evolve.py` (second-candidate test) |
+
+## 10. Final lock: B1 and B2 closed (on Pierro's instruction, 2026-11-30)
+
+After the stop above, Pierro asked for B1 and B2 to be fixed before any push. The second fix cycle, commit
+`a6fbc8f`:
+
+- **B1 closed.** The `distill_refused` branch (`sol/evolve.py`) now appends a refusal note to the candidates fed to
+  the next distiller call, exactly like the target, sentinel and Chorus branches. The note carries the refused text,
+  or `(no usable distiller output)` when the distiller call itself failed, plus the reason. The list only grows, so
+  every later candidate's distiller prompt differs from the one before; the first candidate's bytes are unchanged.
+  The B1 overstatements in the `distill_prompt` docstring, §4.6 and §9 row 5 are therefore now accurate.
+- **B2 closed.** `RefusalFeedbackTests` checks, at loop level, what the second candidate receives on all five
+  refusal paths: refused output, failed distiller call, target did not flip, sentinel regression and Chorus dissent.
+  Both `distill_refused` tests assert one refusal note for the second candidate, so they fail without the fix.
+- **Suite** (measured): `Ran 345 tests in 138.536s`, `OK (skipped=1)`, exit 0, 0 warnings; 0 CR bytes in every
+  Phase 4 file; `git diff --name-only 48ff98b` over every Phase 1–3 path lists **0** files.
+- **Replay** (measured): the live checkpoint replayed on `a6fbc8f` (`--live --resume --out
+  E:\ClaudeTemp\sol-phase4-bench-replay2`) with **0 new live calls**. The metrics, R matrix, online rates, every
+  per-task outcome, every promoted rule and every Kintsugi scar are identical to the live run.
+- **Independent Referee** (measured): one fresh zero-history `claude -p` (opus, `--effort high`, tools
+  `Read,Grep,Glob`, 13 turns, 60.6 s) on `git diff 330fd2c..a6fbc8f`: **verdict PASS, 0 High / 0 Medium / 0 Low.**
+  Its own disclosed limits: it ran no tests (read-only); the sentinel, Chorus and target tests are coverage only,
+  because those branches already appended notes before this diff; and a distiller raising something other than
+  `EvolveError` (`StopRun`, `QuotaReached`) propagates by design.
+
+**Lock status: no open High or Medium finding.** The branch is ready to push; `main` is not touched.
