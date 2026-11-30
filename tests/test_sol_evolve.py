@@ -47,6 +47,7 @@ class Fakes:
         self.distills: list[tuple[str, tuple[str, ...]]] = []
         self.reviews: list[ReviewContext] = []
         self.tasks: dict[str, FakeTask] = {}
+        self.refused: list[tuple[str, ...]] = []
 
     def trial(self, t: FakeTask, memory: tuple[str, ...]) -> Attempt:
         self.trials.append((t.task_id, memory))
@@ -55,8 +56,9 @@ class Fakes:
         return Attempt(ok, 3 if ok else 1, 3, () if ok else ({"case": 2, "expected": {"ok": 1}, "got": {"ok": 0}},),
                        "def f(): pass\n", 120)
 
-    def distill(self, t: FakeTask, rules: tuple[str, ...], failed: Attempt) -> list[str]:
+    def distill(self, t: FakeTask, rules: tuple[str, ...], failed: Attempt, refused: tuple[str, ...]) -> list[str]:
         self.distills.append((t.task_id, rules))
+        self.refused.append(refused)
         return self.rules.pop(0) if self.rules else ["nothing new"]
 
     def referee(self, ctx: ReviewContext) -> VoiceVerdict:
@@ -241,6 +243,9 @@ class LoopTests(EvolveCase):
         result = self.step(fakes, task("A9", needs=["half-down"]))
         self.assertEqual(result.status, "PROMOTED")
         self.assertEqual([c["outcome"] for c in result.candidates], ["candidate_failed_target", "promoted"])
+        self.assertEqual(fakes.refused[-2], ())                         # the first candidate sees no refusals
+        self.assertEqual(len(fakes.refused[-1]), 1)                     # the second sees the first one's refusal
+        self.assertIn("wrong rule -> refused", fakes.refused[-1][0])
 
     def test_cas_refuses_a_concurrent_change(self) -> None:
         fakes = Fakes(rules=[["Round half-down."]])

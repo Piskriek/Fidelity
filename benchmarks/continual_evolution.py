@@ -16,8 +16,11 @@ value) that only the hidden verifier enforces, so they can be learned only from 
    first-write-wins duplicates, ``(start, id)`` house ordering.
 
 **Hidden verifier (Mars).** The worker's ``solution.py`` is written to a fresh scratch directory and imported by a
-separate runner process (``python -I``, 20 s timeout) that receives only the case *inputs* on stdin; expected outputs
-never leave this process, so a solution cannot read them. Each case is checked for the exact JSON result (or a
+separate runner process (``python -I``, 20 s timeout) that receives only the case *inputs* on stdin: expected outputs
+are never sent to the worker or to the solution process. They DO reach, by design, the distiller and Referee prompts
+(up to 4 failing cases with ``expected``) and the Sol Neptune ledger (``task_failed`` rows); a solution runs with this
+user's permissions and could in principle read those files (Mars is not a sandbox). Every score is in-sample: the
+same hidden cases that select which lessons are kept also score them. Each case is checked for the exact JSON result (or a
 ``ValueError`` where one is required) and for purity (arguments must not be mutated). Expected values come from the
 reference implementation with every convention on; ``probe_report`` proves every convention of every task is
 probed by at least one case (turning any single convention off fails the verifier).
@@ -36,7 +39,10 @@ then the condition's learning step on failure), then a read-only evaluation of b
 **Prompt-hash cache** (stated): a call whose (role, model, effort, system prompt, schema, prompt) bytes were already
 answered in this run reuses that answer instead of re-sampling, so re-evaluating unchanged memory costs nothing and
 "forgetting" measures memory change, not sampling noise. Conditions whose memory renders identically (e.g. any
-condition with empty memory) share answers.
+condition with empty memory) share answers, and a shared answer is charged only to the condition that asked first
+(``frozen_seed`` runs first), so per-condition call and token counts are not a like-for-like cost comparison. A
+learner whose old memory never changes (Sol, by construction) therefore replays identical answers: its ``F = 0`` is
+structural, not sampled.
 
 **Metrics** (identical for all conditions; ``compute_metrics``): Plasticity ``P = mean_b R[b][b]`` (plus the online
 first-attempt rate), Interference ``I = mean_{b>=2} (R[0][b] - R[b-1][b])`` (positive = earlier learning hurt the new
@@ -756,7 +762,11 @@ def _failure_block(task: Task, failed: Attempt) -> str:
                        "failing_solution": failed.solution[:4000]}, indent=1, ensure_ascii=False, default=repr)
 
 
-def distill_prompt(task: Task, rules: Sequence[str], failed: Attempt) -> str:
+def distill_prompt(task: Task, rules: Sequence[str], failed: Attempt, refused: Sequence[str] = ()) -> str:
+    """``refused`` (candidates already refused for this failure) is rendered only when non-empty, so a first
+    candidate's prompt bytes are unchanged and a later candidate never replays the first one from the cache."""
+    refused_block = ("" if not refused else "\n\nCANDIDATES ALREADY REFUSED FOR THIS FAILURE (propose something "
+                     "different):\n" + "\n".join(f"- {r}" for r in refused))
     return ("You maintain the procedural memory of ONE workflow. A blind coding worker failed a task of this workflow. "
             "From the verifier output, infer the workflow's hidden house convention(s) that the solution violated.\n"
             "Propose 1 to 3 minimal, general rules (at most one per house-convention category, one sentence each, at most 300 characters) that state the "
@@ -764,7 +774,7 @@ def distill_prompt(task: Task, rules: Sequence[str], failed: Attempt) -> str:
             "specific test inputs, outputs, task ids or function names. Do not repeat a current rule.\n\n"
             f"TASK STATEMENT:\n{task.text()}\n\nCURRENT RULES FOR THIS WORKFLOW:\n"
             + ("\n".join(f"- {r}" for r in rules) if rules else "(none)")
-            + f"\n\nFAILURE:\n{_failure_block(task, failed)}\n\nReply with JSON {{\"rules\": [...]}}.")
+            + f"\n\nFAILURE:\n{_failure_block(task, failed)}{refused_block}\n\nReply with JSON {{\"rules\": [...]}}.")
 
 
 def global_prompt(task: Task, strategy: str, failed: Attempt) -> str:
@@ -1081,8 +1091,9 @@ class Harness:
             return ()                            # an unseen workflow has no memory yet (read-only: nothing created)
         return route_skill_cartridge(self.ws, task.key).memory()
 
-    def _distill(self, condition: str, task: Task, rules: Sequence[str], failed: Attempt) -> list[str]:
-        entry = self.call(condition, "distiller", distill_prompt(task, rules, failed), task.task_id)
+    def _distill(self, condition: str, task: Task, rules: Sequence[str], failed: Attempt,
+                 refused: Sequence[str] = ()) -> list[str]:
+        entry = self.call(condition, "distiller", distill_prompt(task, rules, failed, refused), task.task_id)
         if "error" in entry:
             raise EvolveError(f"distiller call failed: {entry['error']}")
         structured = entry["reply"].get("structured")
@@ -1109,7 +1120,7 @@ class Harness:
             keys = sorted({t.key.label() for t in TASKS if t.block <= task.block and t.key != task.key})
             step = train_step(self.ws, task, preconditions=_PRECONDITIONS[task.workflow_id],
                               trial=lambda t, mem: self.attempt(condition, t, mem, "sol-trial"),  # type: ignore[arg-type]
-                              distill=lambda t, rules, failed: self._distill(condition, t, rules, failed),  # type: ignore[arg-type]
+                              distill=lambda t, rules, failed, refused: self._distill(condition, t, rules, failed, refused),  # type: ignore[arg-type]
                               referee=lambda ctx: self._referee(condition, ctx), task_lookup=task_lookup,
                               sibling_keys=keys)
             info = step.as_json()

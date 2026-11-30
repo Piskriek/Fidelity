@@ -79,6 +79,12 @@ class StreamTests(TempDirCase):
         self.assertIn(t.task_id, text)
         for other in TASKS[1:]:
             self.assertNotIn(f"Task {other.task_id} ", text)                       # blind to future tasks
+        self.assertNotIn("ALREADY REFUSED", text)              # first candidate: bytes unchanged by the refusal channel
+        second = distill_prompt(t, ("r1",), failed, ("rule X -> refused: the failed task still fails",))
+        self.assertIn("rule X -> refused", second)
+        self.assertNotEqual(second, text)                      # so a later candidate is never a cache replay
+        cut = second[second.index("\n\nCANDIDATES ALREADY"):second.index("\n\nReply")]
+        self.assertEqual(second.replace(cut, ""), text)        # the refusal block is the only difference
 
 
 class VerifierTests(TempDirCase):

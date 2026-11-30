@@ -18,8 +18,9 @@ Only that cartridge's rules and its last ``MAX_SCARS_MOUNTED`` Kintsugi scars ar
 
 **Closed loop** (``train_step`` / ``evolve_from_failure``): the caller supplies three callables (so the loop never runs
 model output itself): ``trial(task, memory) -> Attempt`` (Mars: a blind worker + an executable verifier, Ma guard
-included), ``distill(task, rules, failed_attempt) -> [rule, ...]`` (bounded: sees only the task's own contract, the
-current rules and the failing verifier output) and ``referee(ReviewContext) -> VoiceVerdict`` (Chorus Voice B).
+included), ``distill(task, rules, failed_attempt, refused) -> [rule, ...]`` (bounded: sees only the task's own contract, the
+current rules, the failing verifier output and, for a later candidate, the candidates already refused for this
+failure) and ``referee(ReviewContext) -> VoiceVerdict`` (Chorus Voice B).
 
 1. PASS with the mounted memory: a ``task_outcome`` is recorded (Bob ``observe``); the cartridge is untouched.
 2. HONEST_NULL: the failure is recorded (``honest_null`` kind ``task_failed``); the distiller proposes 1-3 minimal
@@ -139,7 +140,7 @@ class Attempt:
 
 
 Trial = Callable[[TaskLike, tuple[str, ...]], Attempt]
-Distill = Callable[[TaskLike, tuple[str, ...], Attempt], Sequence[str]]
+Distill = Callable[[TaskLike, tuple[str, ...], Attempt, tuple[str, ...]], Sequence[str]]
 Referee = Callable[[ReviewContext], VoiceVerdict]
 
 
@@ -415,12 +416,13 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
     caps = capabilities(mana.tier)
     result = StepResult(task.task_id, "HONEST_NULL", failed, False, mana_before=mana)
     rejected: list[str] = []
+    refused: list[str] = []                      # earlier candidates for THIS failure, with why
     last_candidate: list[str] = []
     for n in range(caps["candidates_per_failure"]):
         record: dict[str, Any] = {"n": n + 1}
         result.candidates.append(record)
         try:
-            proposed = distill(task, mounted.rules, failed)
+            proposed = distill(task, mounted.rules, failed, tuple(refused))
             candidate = validate_rules(proposed, mounted.rules)
         except EvolveError as e:
             record.update(outcome="distill_refused", detail=str(e)[:300])
@@ -435,6 +437,7 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
         if not target.passed:
             record["outcome"] = "candidate_failed_target"
             rejected.append("target did not flip")
+            refused.append(f"{' | '.join(candidate)} -> refused: the failed task still fails ({target.summary()})")
             ws.append_event("candidate_failed_target", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
                                                         "rules": candidate, "summary": target.summary()})
             continue
@@ -459,6 +462,7 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
         if regressions:
             record["outcome"] = "sentinel_regression"
             rejected.append("sentinel regression")
+            refused.append(f"{' | '.join(candidate)} -> refused: broke {len(regressions)} earlier sentinel(s)")
             ws.append_event("sentinel_regression", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
                                                     "rules": candidate, "regressions": regressions,
                                                     "summary": f"candidate broke {len(regressions)} sentinel(s): "
@@ -473,6 +477,7 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
         if not chorus.approved:
             record["outcome"] = "chorus_dissent"
             rejected.append("chorus dissent")
+            refused.append(f"{' | '.join(candidate)} -> refused by the Chorus: {'; '.join(chorus.dissent)[:300]}")
             continue
         note = _scar_note(task, failed, candidate, f"healed and promoted (target flipped, 0 sentinel regressions, "
                                                    f"Chorus approved)")
