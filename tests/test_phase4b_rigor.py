@@ -478,24 +478,48 @@ class StreamTests(TempDirCase):
 class MockRunTests(TempDirCase):
     def test_heldout_never_reaches_a_prompt_and_resume_replays(self) -> None:
         prompts: list[str] = []
+        roles: set[str] = set()
 
         class Spy(v2.MockBrain):
             def ask(self, role: str, prompt: str) -> Any:
                 prompts.append(prompt)
+                roles.add(role)
                 return super().ask(role, prompt)
 
         out = self.path("bench")
         h = v2.SeedHarness(out, 1, live=False, blocks=2, brain=Spy(v2.build_stream(1)), log=lambda m: None)
         res = h.run()
         self.assertTrue(res["complete"])
+        self.assertEqual(roles, {"worker", "distiller", "global", "router", "referee"})   # every prompt-building role
         text = "\n".join(prompts)
-        for name in (*v2._ACCTS["heldout"], *v2._RES["heldout"]):
-            self.assertNotIn(f'"{name}"', text.replace('\\"', '"'))
-        for t in v2.build_stream(1)[:8]:
-            for a in t.heldout_cases:
-                blob = json.dumps(a)
-                if len(blob) > 12:
-                    self.assertNotIn(blob, text)
+        stream = v2.build_stream(1)
+        # The mock brain answers with the reference implementation, whose source starts with CONV_FAMILY = '<family>';
+        # a failing reply is echoed back to the learners as the model's own code. Strip that reply-originated marker:
+        # anything left that names a family or template was put there by the harness.
+        harness_text = re.sub(r"CONV_FAMILY = '[a-z_0-9]+'", "", text)
+        self.assertNotIn("CONV_FAMILY", harness_text)
+        for oracle in (*v2.FAMILIES, *(t.template_id for t in stream), "contract_family", "workflow_id"):
+            self.assertNotIn(oracle, harness_text)                           # incl. router and Referee prompts
+        self.assertIsNone(re.search(r"(?i)\bblock\s*[1-4]\b", text))
+        ws = res["governance"]["workspace"]
+        stores = []
+        for d, _, files in os.walk(ws):
+            for n in files:
+                if n.endswith((".json", ".jsonl")):
+                    with open(os.path.join(d, n), encoding="utf-8") as fh:
+                        stores.append(fh.read())
+        stored = "\n".join(stores)
+        self.assertIn("ledger", " ".join(os.listdir(os.path.join(ws, "neptune"))))
+        for blob_text in (text, stored):
+            unescaped = blob_text.replace('\\"', '"')
+            for name in (*v2._ACCTS["heldout"], *v2._RES["heldout"]):
+                self.assertNotIn(f'"{name}"', unescaped)                     # prompts, Sol ledger, cartridges
+            for t in stream[:8]:
+                for a in t.heldout_cases:
+                    blob = json.dumps(a)
+                    if len(blob) > 12:
+                        self.assertNotIn(blob, blob_text)
+                        self.assertNotIn(blob, unescaped)
         self.assertTrue(os.path.exists(os.path.join(out, "seed_1", "checkpoint.jsonl")))
         calls = res["live_calls"]
         brain = Spy(v2.build_stream(1))
@@ -538,7 +562,8 @@ class MockRunTests(TempDirCase):
             self.assertEqual(g[k]["n"], 3, k)
         doc = v2.render_evidence(agg, res["per_seed"], command="mock", out_dir=out)
         for section in ("## 1. Provenance", "## 3. Summary over 3 complete seed(s)", "## 4. Per-seed raw tables",
-                        "## 5. Honest limitations", "MOCK, NON-LIVE", "overfit_gap", "routing_accuracy"):
+                        "## 5. Honest limitations", "MOCK, NON-LIVE", "overfit_gap", "routing_accuracy",
+                        "Own-block evaluations that mounted memory", "routing memo keyed by task id"):
             self.assertIn(section, doc)
         self.assertNotIn("\r", doc)
         agg2, per2 = v2.load_results(out)

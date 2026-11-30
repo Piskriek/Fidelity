@@ -22,10 +22,12 @@ in Neptune as ``honest_null`` kind ``chorus_dissent`` and resolves to HONEST_NUL
 
 * ``check_invariant_leakage`` is the deterministic Mars anti-leakage check. It runs before any Referee call and
   refuses a candidate rule that quotes a literal mapping (``1.015 -> 101``, ``X => Y``, ``input=... output=...``),
-  repeats a multi-digit number or a string literal that occurs in the failure diagnostics / forbidden literals but
-  not in the general task specification, or has a lookup-table shape (``if amount == '1.015'``, a dict literal,
-  three or more enumerated constants). ``sol.evolve`` logs a refusal as ``honest_null`` kind
-  ``mars_leakage_refused`` and feeds it back to the distiller like every other refusal (the B1 fix).
+  repeats a number written with two or more digits (a zero-padded token such as ``00`` counts and is normalised
+  to 0, a known false-positive source) or a string literal that occurs in the failure diagnostics / forbidden
+  literals but not in the general task specification, or has a lookup-table shape (``if amount == '1.015'``, a
+  dict literal, three or more enumerated constants). ``sol.evolve`` logs a refusal as ``honest_null`` kind
+  ``mars_leakage_refused`` and feeds it back to the distiller like every other refusal (the B1 fix) when the Mana
+  tier allows another candidate.
 * ``HARDENED_RISKS`` adds ``"leakage"``; ``HARDENED_REFEREE_SCHEMA`` / ``HARDENED_REFEREE_SYSTEM_PROMPT`` /
   ``hardened_referee_prompt`` tell Voice B to reject any rule that quotes concrete failure examples or test values,
   or is a narrow patch that could break a sibling edge case of the same cartridge. ``ClaudeReferee(hardened=True)``

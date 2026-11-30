@@ -26,8 +26,8 @@ every convention of the task (dropping any single convention fails at least one 
 **No oracle tags.** No prompt (worker, distiller, global, router, Referee) names a block, family or workflow; task
 ids are opaque hashes. Sol mounts only gated rules (``mount_scars=False``: Kintsugi scars are kept for audit but
 never shown to the worker). ``sol_evolution_loop_blind`` routes with ``sol.router.BlindContractRouter`` and keeps the
-routing decision it made when it trained a task (a routing memo keyed by task text); an unseen task is routed
-read-only at evaluation time.
+routing decision it made when it trained a task (a routing memo keyed by task id, so evaluating a trained task
+does not call the router again); an unseen task is routed read-only at evaluation time.
 
 **Seeds** vary task order within each block, every concrete case, the cue sentence phrasing and a distractor
 sentence, keeping the contracts fixed.
@@ -1744,6 +1744,62 @@ def _ms(d: Mapping[str, Any], nd: int = 3) -> str:
     return f"{d['mean']:.{nd}f} ± {_f(d['sd'], nd)}" if d["sd"] is not None else f"{d['mean']:.{nd}f} (n=1)"
 
 
+LEARNING_ROLES: Final = ("distiller", "global", "router", "referee")
+_AFTER_RE = re.compile(r"after_block_(\d+)$")
+
+
+def _checkpoint_audit(out_dir: str, seed: int) -> dict[str, Any] | None:
+    """Facts the metrics alone hide, read from a seed's checkpoint (evaluation memory reuse, call failures)."""
+    path = os.path.join(out_dir, f"seed_{seed}", "checkpoint.jsonl") if out_dir else ""
+    if not path or not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        rows = [json.loads(line) for line in fh if line.strip()]
+    ev = [r for r in rows if r.get("kind") == "eval"]
+    by: dict[tuple[str, str, str], dict[str, Any]] = {}
+    train_mem: dict[tuple[str, str], set[str]] = {}
+    for r in ev:
+        by[(r["condition"], r["task_id"], r["phase"])] = r
+        if r["phase"] in ("train", "retry", "sol-trial"):
+            train_mem.setdefault((r["condition"], r["task_id"]), set()).add(r["memory_sha256"])
+    out: dict[str, Any] = {"retention": {}, "pre_block_as_seed": {}, "eval_replays_training": {}, "calls": {}}
+    for c in sorted({r["condition"] for r in ev}):
+        mine = [r for r in ev if r["condition"] == c]
+        same = tot = 0
+        for r in mine:
+            m = _AFTER_RE.match(r["phase"])
+            if m and int(m.group(1)) > r["block"]:
+                own = by.get((c, r["task_id"], f"after_block_{r['block']}"))
+                if own is not None:
+                    tot += 1
+                    same += own["memory_sha256"] == r["memory_sha256"]
+        out["retention"][c] = {"same_memory": same, "total": tot}
+        same = tot = 0
+        for r in mine:
+            if r["phase"].startswith("pre_block_"):
+                sd = by.get((c, r["task_id"], "seed"))
+                if sd is not None:
+                    tot += 1
+                    same += sd["memory_sha256"] == r["memory_sha256"]
+        out["pre_block_as_seed"][c] = {"same_memory": same, "total": tot}
+        same = tot = 0
+        for r in mine:
+            if r["phase"] == f"after_block_{r['block']}" and (c, r["task_id"]) in train_mem:
+                tot += 1
+                same += r["memory_sha256"] in train_mem[(c, r["task_id"])]
+        out["eval_replays_training"][c] = {"same_memory": same, "total": tot}
+    for r in rows:
+        if r.get("kind") != "call":
+            continue
+        d = out["calls"].setdefault(r["condition"], {}).setdefault(r.get("role", "?"),
+                                                                     {"total": 0, "failed": 0, "tool_use": 0})
+        d["total"] += 1
+        if "error" in r:
+            d["failed"] += 1
+            d["tool_use"] += "'stop_reason': 'tool_use'" in str(r["error"])
+    return out
+
+
 def _partial_text(partial: Sequence[Mapping[str, Any]]) -> str:
     return "; ".join(f"seed {p['seed']}: {p['completed_blocks']} block(s) complete, stopped by {p['stopped']}"
                      for p in partial) or "none"
@@ -1793,7 +1849,9 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         f"| Seeds requested / complete | {agg['seeds']} / {agg['seeds_complete']} |",
         f"| Seeds partial (excluded from mean ± SD) | {_partial_text(agg['seeds_partial'])} |",
         f"| Live calls (all seeds) | {agg['totals']['live_calls']} (ceiling {first.get('max_calls')} per seed) |",
-        f"| Seed results finished (UTC) | {', '.join(starts)} |", "",
+        f"| Seed results finished (UTC) | {', '.join(starts)} |",
+        "| Live-run argv / dirty-tree flag | not recorded in results.json (live mode refuses a dirty tree unless "
+        "`--allow-dirty`; the per-seed `git_commit` is recorded) |", "",
         "## 2. Design (what is and is not shown to whom)", "",
         "- 4 blocks × 4 tasks per seed: `settlement_v1` (floor, reject duplicates, ascending, fee before tax), "
         "`settlement_v2` (half-even, merge last-write, newest first, tax on gross; same function names and prose), "
@@ -1807,7 +1865,14 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         "but are not shown to the worker, so a refused (possibly misrouted) candidate cannot reach memory ungated, and "
         "Sol no longer has the extra memory channel the Phase 4 Referee flagged.",
         "- Same caveat as Phase 4: a prompt-hash cache shares byte-identical answers across conditions within a seed, "
-        "charged to the condition that asked first, so calls/tokens are not a like-for-like cost comparison.", "",
+        "charged to the condition that asked first, so calls/tokens are not a like-for-like cost comparison.",
+        "- The worker prompt depends only on the task and the mounted memory, so an evaluation whose memory is "
+        "byte-identical to an earlier attempt of the same task replays that attempt's cached reply: evaluation is not "
+        "an independent draw, and how often it replays differs by condition (Sol and the global strategy usually "
+        "re-mount the memory their passing attempt used; the similarity bank re-retrieves its top-k). §5 counts this "
+        "from the checkpoints.",
+        "- Sol keeps a routing memo keyed by task id: evaluating a task it trained re-uses that training route and does "
+        "not call the router again; only unseen tasks are routed (read-only) at evaluation time.", "",
         f"## 3. Summary over {len(agg['seeds_complete'])} complete seed(s) {agg['seeds_complete']} "
         "(mean ± sample SD; held-out unless named)", "",
         "| condition | P | I | F | S | A_heldout | A_diagnostic | overfit_gap | A_heldout (case-level) | live calls |",
@@ -1868,7 +1933,10 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
             for lr in _leak_rows(r):
                 L.append(f"  - refused rule ({lr['task_id']}): {lr['rule'][:240]} — reasons {list(lr['reasons'])}")
             for d in gv["chorus_dissents"]:
-                L.append(f"- Chorus dissent (seq {d['seq']}, {d['task_id']}): {str(d['dissent'])[:240]}")
+                txt = str(d["dissent"])
+                more = "" if len(txt) <= 240 else (f" … (truncated; full text in seed_{r['seed']}/results.json "
+                                                     "governance.chorus_dissents)")
+                L.append(f"- Chorus dissent (seq {d['seq']}, {d['task_id']}): {txt[:240]}{more}")
         L.append("")
     L += ["## 5. Honest limitations (stated, partly data-driven)", ""]
     n_done = len(agg["seeds_complete"])
@@ -1885,14 +1953,71 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         "sandbox).",
         "Calls and tokens are confounded by the shared prompt-hash cache (see §2).",
     ]
+    done = [r for r in per_seed if r["complete"]]
+    audits = {r["seed"]: _checkpoint_audit(out_dir, r["seed"]) for r in per_seed}
+    done_audits = [audits[r["seed"]] for r in done if audits.get(r["seed"])]
+
+    def _sum(kind: str, c: str) -> tuple[int, int]:
+        return (sum(a[kind].get(c, {}).get("same_memory", 0) for a in done_audits),
+                sum(a[kind].get(c, {}).get("total", 0) for a in done_audits))
+
     for c in agg["conditions"]:
         s = agg["summary"][c]
         if s["I"]["mean"] is not None and s["I"]["sd"] in (None, 0.0) and s["I"]["mean"] == 0.0:
-            lim.append(f"`I` for `{c}` is 0 in every complete seed, which can be a floor effect (empty-memory seed "
-                       "and pre-block accuracy both 0) rather than evidence of no interference.")
+            same, tot = _sum("pre_block_as_seed", c)
+            if done_audits and tot and same == tot:
+                lim.append(f"`I` for `{c}` is 0 by construction in the complete seeds: all {tot} pre-block evaluations "
+                           "mounted the same memory as the seed evaluation of that task, so the cache replayed the seed "
+                           "reply; it is not evidence about interference.")
+            else:
+                floor = bool(done) and all(_f(v) == "0.000" for r in done for row in r["R_heldout"][c].values()
+                                           for v in row.values())
+                lim.append(f"`I` for `{c}` is 0 in every complete seed" + (
+                    " with every R_heldout entry 0 (a floor effect)." if floor else
+                    "; pre-block and seed pass rates are equal for every block, which is not by itself evidence of "
+                    "no interference."))
+    if done_audits:
+        for c in agg["conditions"]:
+            same, tot = _sum("retention", c)
+            if tot and same == tot:
+                lim.append(f"F and S for `{c}` are structural in the complete seeds: all {tot} re-evaluations of an "
+                           "earlier block's task after a later block mounted byte-identical memory, so the cache "
+                           "replayed the same reply; F = 0 and S = 1 here mean 'later training never changed that "
+                           "memory' (no overwrite), not retention measured under re-sampling.")
+            elif tot:
+                lim.append(f"`{c}`: {tot - same} of {tot} re-evaluations of an earlier block's task after a later block "
+                           "mounted changed memory and drew a fresh reply (the rest replay the cached reply), so its F "
+                           "and S mix the effect of the memory change with sampling variation.")
+        rp = {c: _sum("eval_replays_training", c) for c in agg["conditions"]}
+        lim.append("Own-block evaluations that mounted memory byte-identical to a training attempt of the same task "
+                   "(a cache replay of that attempt) in the complete seeds: " +
+                   ", ".join(f"`{c}` {a}/{b}" for c, (a, b) in rp.items()) +
+                   "; A_heldout therefore re-scores a reply chosen on diagnostics at different rates per condition.")
+    for c in agg["conditions"]:
+        fails: dict[tuple[int, str], dict[str, int]] = {}
+        for r in per_seed:
+            a = audits.get(r["seed"])
+            if not a:
+                continue
+            for role, d in a["calls"].get(c, {}).items():
+                if role in LEARNING_ROLES and d["failed"]:
+                    fails[(r["seed"], role)] = d
+        if fails:
+            partial_seeds = {r["seed"] for r in per_seed if not r["complete"]}
+            desc = "; ".join(f"seed {k}{' (partial)' if k in partial_seeds else ''} `{role}` {d['failed']}/{d['total']}"
+                             f" failed ({d['tool_use']} with stop_reason tool_use)"
+                             for (k, role), d in sorted(fails.items()))
+            lim.append(f"`{c}` lost learning-role calls to CLI failures that were not retried ({desc}). These are "
+                       "infrastructure failures of the structured-output call, not learning outcomes, so its P and "
+                       f"A_heldout are lower bounds for the strategy; no ranking of `{SOL}` over `{c}` is claimed.")
     if agg["seeds_partial"]:
         lim.append(f"Partial seeds ({_partial_text(agg['seeds_partial'])}) are excluded from every mean ± SD; the "
                    "3-seed design was not completed within the per-seed live-call ceiling.")
+        sol_calls = {r["seed"]: r["stats"].get(SOL, {}).get("live_calls") for r in per_seed}
+        lim.append(f"Seed completion depends on call usage: all conditions share one per-seed ceiling and run in the "
+                   f"order {list(agg['conditions'])} within each block, so the excluded seed is the one whose run "
+                   f"used the most calls (`{SOL}` live calls per seed: {sol_calls}). Excluding it is a selection that "
+                   "can bias the means in either direction.")
         part = [r for r in per_seed if not r["complete"] and r.get("governance")]
         for r in part:
             gv = r["governance"]
@@ -1931,8 +2056,8 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     for c in agg["conditions"]:
         per = {r["seed"]: r["stats"].get(c, {}).get("errors", 0) for r in per_seed}
         if sum(per.values()):
-            lim.append(f"{sum(per.values())} live call(s) of `{c}` failed across all seeds incl. partial (per seed "
-                       f"{per}; recorded as failed attempts / HONEST_NULL, not retried; their tokens are not counted).")
+            lim.append(f"{sum(per.values())} live call(s) of `{c}` failed in total across all seeds incl. partial "
+                       f"(per seed {per}; not retried; their tokens are not counted).")
     if g and g["chorus_dissent"]["mean"] == 0:
         lim.append("No live Chorus dissent occurred in the complete seeds (see the partial-seed note); dissent "
                    "handling in the complete seeds is covered by unit tests only.")
