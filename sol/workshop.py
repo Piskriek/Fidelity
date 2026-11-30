@@ -133,7 +133,10 @@ MAX_ATTEMPTS: Final = 16
 MAX_CANDIDATE_GROUPS: Final = 4
 MAX_FRICTION_PER_KIND: Final = 16
 MAX_REFS: Final = 32
-MAX_TRANSCRIPT_CHARS: Final = 1 << 20           # a cold blob must stay readable (read cap 4 MiB) by every later boot
+MAX_TRANSCRIPT_BYTES: Final = 1 << 20           # a cold blob must stay readable (read cap 4 MiB) by every later boot
+# Phase 8: the cap is measured in UTF-8 encoded BYTES (a 4-byte character counts 4), so multi-byte text cannot slip
+# past it. The Phase 7 name is kept as an alias of the same number for backward compatibility.
+MAX_TRANSCRIPT_CHARS: Final = MAX_TRANSCRIPT_BYTES
 # target -> (context window tokens, reserved output tokens). claude: the Phase 4 worker Ka (48k window, 16k output;
 # docs/sol/phase4-evidence.md §2). qwen: mercury.ollama_adapter.OllamaAdapter's default num_ctx 8192 with 1024
 # reserved for the reply. generic: the same conservative 8192 / 1024. These are the workshop's budgets, not model maxima.
@@ -349,13 +352,25 @@ def _approval_path(ws: SkillWorkspace, pid: str) -> str:
     return _wdir(ws, "approvals", f"{pid}.json")
 
 
+def _utf8_len(text: str) -> int:
+    """UTF-8 encoded length in bytes (a lone surrogate counts its 3 ``surrogatepass`` bytes instead of raising)."""
+    return len(text.encode("utf-8", "surrogatepass"))
+
+
 def card_diff(old: Mapping[str, Any], new: Mapping[str, Any]) -> list[str]:
-    """Line-level change between two cards: ``- field: line`` removed, ``+ field: line`` added (in card order)."""
+    """Line-level change between two cards: ``- field: line`` removed, ``+ field: line`` added (in card order), and
+    ``~ field: line (position i -> j)`` for every kept line whose order among the kept lines changed (Phase 8: a
+    proposal that only reorders lines changes the card's checksum, so it must not render as "no change")."""
     out: list[str] = []
     for name in ("focus", *CARD_LIMITS):
         a = [old[name]] if name == "focus" else list(old[name])
         b = [new[name]] if name == "focus" else list(new[name])
         out += [f"- {name}: {v}" for v in a if v not in b] + [f"+ {name}: {v}" for v in b if v not in a]
+        kept_a = [v for v in a if v in b]
+        kept_b = [v for v in b if v in a]
+        if kept_a != kept_b:                     # card lines are unique per field (validate_card), so index() is exact
+            out += [f"~ {name}: {v} (position {a.index(v) + 1} -> {b.index(v) + 1})"
+                    for i, v in enumerate(kept_b) if kept_a[i] != v]
     return out
 
 
@@ -788,8 +803,8 @@ def _validate_session(log: object) -> dict[str, Any]:
         _int(a.get("checks_passed"), f"attempts[{i}].checks_passed", 0, total)
         if not isinstance(a.get("transcript", ""), str) or not isinstance(a.get("failures", []), list):
             raise WorkshopError(f"attempts[{i}]: transcript must be text and failures a list")
-        if len(a.get("transcript", "")) > MAX_TRANSCRIPT_CHARS:
-            raise WorkshopError(f"attempts[{i}].transcript is longer than {MAX_TRANSCRIPT_CHARS} characters")
+        if _utf8_len(a.get("transcript", "")) > MAX_TRANSCRIPT_BYTES:
+            raise WorkshopError(f"attempts[{i}].transcript is longer than {MAX_TRANSCRIPT_BYTES} UTF-8 bytes")
     groups = log.get("candidate_invariants", [])
     if not isinstance(groups, list) or len(groups) > MAX_CANDIDATE_GROUPS:
         raise WorkshopError(f"candidate_invariants must be a list of at most {MAX_CANDIDATE_GROUPS}")
@@ -798,8 +813,8 @@ def _validate_session(log: object) -> dict[str, Any]:
             raise WorkshopError(f"candidate_invariants[{i}] needs a 'rules' list")
         _int(g.get("evidence_attempt"), f"candidate_invariants[{i}].evidence_attempt", 1, MAX_ATTEMPTS)
     ft = log.get("failure_transcripts", [])
-    if not isinstance(ft, list) or not all(isinstance(t, str) and len(t) <= MAX_TRANSCRIPT_CHARS for t in ft):
-        raise WorkshopError(f"failure_transcripts must be a list of text of at most {MAX_TRANSCRIPT_CHARS} characters")
+    if not isinstance(ft, list) or not all(isinstance(t, str) and _utf8_len(t) <= MAX_TRANSCRIPT_BYTES for t in ft):
+        raise WorkshopError(f"failure_transcripts must be a list of text of at most {MAX_TRANSCRIPT_BYTES} UTF-8 bytes")
     sug = log.get("orientation_suggestion")
     if sug is not None:
         if not isinstance(sug, dict) or not isinstance(sug.get("card"), dict) or set(sug) - {"card", "reason"}:
@@ -1112,7 +1127,7 @@ def _render_report(rec: Mapping[str, Any], ws: SkillWorkspace) -> str:
         L.append("- no orientation proposal")
     else:
         L += [f"- proposal `{p['proposal_id']}`: **{p['status']}** (never applied by a debrief)",
-              "  - what it would change (`-` removed, `+` added):"]
+              "  - what it would change (`-` removed, `+` added, `~` reordered):"]
         L += [f"    - `{c}`" for c in p.get("changes", [])] or ["    - (no change)"]
         L += [
               f"  - a human applies it with `python -m sol.workshop orientation approve --workspace {ws.root} "

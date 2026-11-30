@@ -9,13 +9,18 @@ Usage (repository root, Python 3.12 standard library only)::
 
 What it does:
 
-1. **Extract** the headline metrics of Phases 4, 4B, 5, 5B, 6 and 7 from ``docs/sol/*-evidence.md`` by parsing their
-   Markdown tables and fixed sentences (``ExtractionError`` if an anchor is missing; nothing is defaulted).
+1. **Extract** the headline metrics of Phases 4, 4B, 5, 5B, 6, 7 and 8 from ``docs/sol/*-evidence.md`` by parsing
+   their Markdown tables and fixed sentences (``ExtractionError`` if an anchor is missing; nothing is defaulted). The
+   Phase 8 document (``OPTIONAL_DOCS``) exists only after the paired live run: while it is absent nothing of Phase 8
+   is extracted, and a paper that mentions the paired evaluation then fails ``--verify``.
 2. **Cross-check internal arithmetic** (``checks()``; the brief's Check 1 / Check 2): the reported means +- sample SD
    of the paper's tables and headline rows (Phase 4B A_heldout / F / S and fragmentation; Phase 5 A_heldout / P / F /
    S / T_fwd per condition, consolidation and routing accuracy; Phase 5B all five) are recomputed from the per-seed
    values in the same document, Ma headroom ratios are recomputed from token counts, category counts are summed
-   against their totals, and quoted cross-phase numbers are compared with their source. A failed check exits 1.
+   against their totals, and quoted cross-phase numbers are compared with their source. Phase 8: every 5-seed mean
+   +- sample SD, mean paired difference, win / tie / loss count and exact sign-flip permutation count (all 2^n sign
+   assignments, recomputed here independently of the benchmark) is recomputed from the per-seed raw table. A failed
+   check exits 1.
 3. **Emit** ``generated_tables.json`` (all metrics + check results), ``generated_tables.md`` and
    ``generated_tables.tex`` (canonical tables), byte-deterministic.
 4. ``--verify`` additionally fails (exit 1) when, in ``sol_fractal_continual_learning.md`` or ``.tex``:
@@ -50,7 +55,14 @@ ROOT: Final = os.path.dirname(os.path.dirname(HERE))
 DOCS: Final[Mapping[str, str]] = {
     "p4": "docs/sol/phase4-evidence.md", "p4b": "docs/sol/phase4b-evidence.md", "p5": "docs/sol/phase5-evidence.md",
     "p5b": "docs/sol/phase5b-ablation-evidence.md", "p6": "docs/sol/phase6-evidence.md",
-    "p7": "docs/sol/phase7-workshop-evidence.md"}
+    "p7": "docs/sol/phase7-workshop-evidence.md", "p8": "docs/sol/phase8-paired-evidence.md"}
+OPTIONAL_DOCS: Final = frozenset({"p8"})          # absent before the Phase 8 live run; extracted only when present
+P8_MARKER: Final = "Paired 5-Seed Confirmatory"   # a paper that says this needs the Phase 8 evidence document
+P8_METRICS: Final[tuple[tuple[str, str], ...]] = (("A_heldout", "higher"), ("T_fwd", "higher"), ("P", "higher"),
+                                                  ("F", "lower"), ("S", "higher"), ("overfit_gap", "lower"))
+P8_BASELINES: Final = ("frozen_seed", "global_prompt_evolver", "similarity_memory_bank")
+P8_SOL: Final = "sol_phase6_calibrated"
+P8_CONDITIONS: Final = (*P8_BASELINES, P8_SOL)
 PAPER_MD: Final = "docs/paper/sol_fractal_continual_learning.md"
 PAPER_TEX: Final = "docs/paper/sol_fractal_continual_learning.tex"
 OUT_JSON, OUT_MD, OUT_TEX = "generated_tables.json", "generated_tables.md", "generated_tables.tex"
@@ -91,6 +103,11 @@ class ExtractionError(RuntimeError):
 def read(rel: str) -> str:
     with open(os.path.join(ROOT, rel), encoding="utf-8", newline="") as fh:
         return fh.read()
+
+
+def present(docs: Mapping[str, str]) -> dict[str, str]:
+    """The documents to read: every required one, and an optional one only if its file exists."""
+    return {k: v for k, v in docs.items() if k not in OPTIONAL_DOCS or os.path.isfile(os.path.join(ROOT, v))}
 
 
 def md_tables(text: str) -> list[tuple[list[str], list[list[str]]]]:
@@ -152,7 +169,7 @@ def section(text: str, start: str, end_rx: str = r"\n### |\n## ") -> str:
 
 # ============================================================================================== extraction
 def extract(docs: Mapping[str, str] = DOCS) -> dict[str, Any]:
-    t = {k: read(v) for k, v in docs.items()}
+    t = {k: read(v) for k, v in present(docs).items()}
     M: dict[str, Any] = {}
     # ---------------------------------------------------------------- Phase 4
     p4 = table(t["p4"], ["condition", "A_final", "F", "S"], "p4")
@@ -276,7 +293,84 @@ def extract(docs: Mapping[str, str] = DOCS) -> dict[str, Any]:
     M["p7.status_complete"] = grab(r"\| status \| (complete) \|", t["p7"], "p7").group(1)
     M["p7.commit"] = grab(r"\| `commit_sha` \| `([0-9a-f]{40})` \|", t["p7"], "p7").group(1)
     M["p7.mode"] = grab(r"\| `mode` \| `(live|mock)` \|", t["p7"], "p7").group(1)
+    if "p8" in t:
+        M.update(extract_p8(t["p8"]))
     return M
+
+
+def _exact_table(text: str, head: Sequence[str], where: str) -> list[dict[str, str]]:
+    found = [(h, r) for h, r in md_tables(text) if h == list(head)]
+    if len(found) != 1:
+        raise ExtractionError(f"{where}: {len(found)} tables with exactly the columns {list(head)}")
+    return [dict(zip(found[0][0], row)) for row in found[0][1]]
+
+
+def extract_p8(text: str) -> dict[str, Any]:
+    """Phase 8: provenance, audits, the per-seed raw table, the scoreboard, the paired table and telemetry."""
+    M: dict[str, Any] = {}
+    cols = [k for k, _ in P8_METRICS]
+    M["p8.commit"] = grab(r"\| `commit_sha` \| `([0-9a-f]{40})` \|", text, "p8").group(1)
+    M["p8.git_dirty"] = grab(r"\| `git_dirty` \| `(True|False)` \|", text, "p8").group(1)
+    M["p8.mode"] = grab(r"\| `mode` \| `(live|mock)` \|", text, "p8").group(1)
+    M["p8.ollama_digest"] = grab(r"\| `ollama_digest` \| `([^`]*)` \|", text, "p8").group(1)
+    audits = _exact_table(text, ["Audit", "Result", "Detail"], "p8 audits")
+    M["p8.audits"] = {r["Audit"]: r["Result"] for r in audits}
+    raw: dict[str, dict[str, dict[str, str]]] = {}
+    for r in _exact_table(text, ["Seed", "Condition", *cols], "p8 raw"):
+        raw.setdefault(r["Seed"], {})[r["Condition"].strip("`")] = {k: r[k] for k in cols}
+    if not raw or any(set(v) != set(P8_CONDITIONS) for v in raw.values()):
+        raise ExtractionError("p8 raw: every seed needs one row per condition")
+    M["p8.raw"] = raw
+    M["p8.n_seeds"] = str(len(raw))
+    sb = _exact_table(text, ["Condition", *cols], "p8 scoreboard")
+    M["p8.scoreboard"] = {}
+    for c in P8_CONDITIONS:
+        r = row(sb, "Condition", c, "p8 scoreboard")
+        M["p8.scoreboard"][c] = {k: (("n/a", "n/a") if r[k] == "n/a" else pm(r[k], f"p8 {c} {k}")) for k in cols}
+    pt = _exact_table(text, ["Metric", "Baseline", "better", "n", "mean delta", "W-T-L", "p one-sided", "p two-sided"],
+                      "p8 paired")
+    M["p8.paired"] = {}
+    for r in pt:
+        key = f"{r['Metric']}|{r['Baseline'].strip('`')}"
+        p1 = re.fullmatch(r"([\d.]+) \((\d+)/(\d+)\)", r["p one-sided"])
+        p2 = re.fullmatch(r"([\d.]+) \((\d+)/(\d+)\)", r["p two-sided"])
+        wtl = re.fullmatch(r"(\d+)-(\d+)-(\d+)", r["W-T-L"])
+        if p1 is None or p2 is None or wtl is None:
+            raise ExtractionError(f"p8 paired {key}: malformed p or W-T-L cell")
+        M["p8.paired"].setdefault(r["Metric"], {})[r["Baseline"].strip("`")] = {
+                               "better": r["better"], "n": r["n"], "mean_delta": r["mean delta"],
+                               "wtl": r["W-T-L"], "p1": r["p one-sided"], "p2": r["p two-sided"],
+                               "k1": p1.group(2), "k2": p2.group(2), "total": p1.group(3), "total2": p2.group(3)}
+    need = {f"{m}|{b}" for m, _ in P8_METRICS for b in P8_BASELINES}
+    got = {f"{m}|{b}" for m, by in M["p8.paired"].items() for b in by}
+    if got != need or len(pt) != len(need):
+        raise ExtractionError(f"p8 paired: contrasts {sorted(need ^ got)} missing, unexpected or repeated")
+    kv = {r["key"].strip("`"): r["value"] for r in _exact_table(text, ["key", "value"], "p8 telemetry")}
+    for k in ("claude_calls_total", "input_tokens_total", "output_tokens_total", "ollama_calls_total",
+              "eval_worker_calls_total", "fresh_eval_draws_total", "resume_replays_total", "tool_use_failures_total",
+              "voice_c_reviews_total", "voice_c_clear_total", "voice_c_friction_warning_total",
+              "voice_c_unavailable_total", "sol_consolidation_ratio", "sol_routing_accuracy", "sol_mana_peak_tier_max",
+              "sol_friction_brake_events_total"):
+        if k not in kv:
+            raise ExtractionError(f"p8 telemetry: missing {k}")
+    M["p8.tel"] = kv
+    vcl = grab(r"(\d+) advisory prompts audited for (\d+) reviews; prompts with a leaked diagnostic literal (\d+); "
+               r"prompts with a failing_cases key (\d+)", text, "p8 voice C audit")
+    M["p8.vc_audit"] = dict(zip(("audited", "reviews", "leaked", "failing_key"), vcl.groups()))
+    return M
+
+
+def sign_flip_counts(deltas: Sequence[float], better: str, tol: float = 1e-5) -> tuple[int, int, int]:
+    """(one-sided count in Sol's favour, two-sided count, 2^n) over every sign assignment (independent of the
+    benchmark's implementation; ``tol`` absorbs the 6-decimal rounding of the per-seed table)."""
+    n = len(deltas)
+    obs = sum(deltas)
+    one = two = 0
+    for mask in range(1 << n):
+        s = sum(-d if (mask >> i) & 1 else d for i, d in enumerate(deltas))
+        one += (s >= obs - tol) if better == "higher" else (s <= obs + tol)
+        two += abs(s) >= abs(obs) - tol
+    return one, two, 1 << n
 
 
 # ============================================================================================== Check 1 / Check 2
@@ -350,6 +444,76 @@ def checks(M: Mapping[str, Any]) -> list[dict[str, Any]]:
         add(f"p7 {k} headroom >= 0.30", 1.0 if float(p7[f"{k}_free_headroom_ratio"]) >= 0.30 else 0.0, 1.0, 0)
     add("p7 live calls <= ceiling", 1.0 if int(p7["live_calls_total"]) <= int(p7["live_calls_ceiling"]) else 0.0,
         1.0, 0)
+    if "p8.raw" in M:
+        out += checks_p8(M)
+    return out
+
+
+def checks_p8(M: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Recompute every Phase 8 statistic from the per-seed raw table (the brief's Check 1 / Check 2 / Check 11)."""
+    out: list[dict[str, Any]] = []
+
+    def add(name: str, recomputed: float, reported: float, tol: float) -> None:
+        ok = math.isfinite(recomputed) and abs(recomputed - reported) <= tol
+        out.append({"check": name, "recomputed": round(recomputed, 6), "reported": reported, "tolerance": tol,
+                    "ok": ok})
+
+    def half_unit(x: str) -> float:
+        return 0.5 * 10 ** -(len(x.split(".", 1)[1]) if "." in x else 0)
+
+    raw = M["p8.raw"]
+
+    def vals(c: str, k: str) -> dict[str, float]:
+        return {s: float(v[c][k]) for s, v in raw.items() if v[c][k] != "n/a"}
+
+    for c in P8_CONDITIONS:
+        for k, _ in P8_METRICS:
+            xs = list(vals(c, k).values())
+            rep_m, rep_s = M["p8.scoreboard"][c][k]
+            if len(xs) >= 2 and rep_m != "n/a" and rep_s != "n/a":
+                m, sd = _mean_sd(xs)
+                add(f"p8 {c} {k} mean", m, float(rep_m), round(1e-6 + half_unit(rep_m), 7))
+                add(f"p8 {c} {k} sample SD", sd, float(rep_s), round(1e-5 + half_unit(rep_s), 7))
+            else:
+                add(f"p8 {c} {k} has fewer than 2 values exactly when reported n/a",
+                    1.0 if (len(xs) < 2) == (rep_s == "n/a") else 0.0, 1.0, 0)
+    for k, better in P8_METRICS:
+        for b in P8_BASELINES:
+            p = M["p8.paired"][k][b]
+            sol, base = vals(P8_SOL, k), vals(b, k)
+            seeds = sorted(set(sol) & set(base), key=int)
+            d = [sol[s] - base[s] for s in seeds]
+            name = f"p8 {k} vs {b}"
+            add(f"{name} n", len(d), int(p["n"]), 0)
+            add(f"{name} direction", 1.0 if p["better"] == better else 0.0, 1.0, 0)
+            if d:
+                add(f"{name} mean delta", sum(d) / len(d), float(p["mean_delta"]),
+                    round(1e-5 + half_unit(p["mean_delta"]), 7))
+            sg = 1.0 if better == "higher" else -1.0
+            w = sum(1 for x in d if sg * x > 1e-5)
+            lo = sum(1 for x in d if sg * x < -1e-5)
+            wr, tr, lr = (int(x) for x in p["wtl"].split("-"))
+            add(f"{name} wins", w, wr, 0)
+            add(f"{name} ties", len(d) - w - lo, tr, 0)
+            add(f"{name} losses", lo, lr, 0)
+            k1, k2, total = sign_flip_counts(d, better)
+            add(f"{name} 2^n assignments", total, int(p["total"]), 0)
+            add(f"{name} 2^n assignments (two-sided)", total, int(p["total2"]), 0)
+            add(f"{name} sign-flip one-sided count", k1, int(p["k1"]), 0)
+            add(f"{name} sign-flip two-sided count", k2, int(p["k2"]), 0)
+            add(f"{name} p one-sided = k / 2^n", k1 / total, float(p["p1"].split()[0]), 0.000005)
+            add(f"{name} p two-sided = k / 2^n", k2 / total, float(p["p2"].split()[0]), 0.000005)
+    tel = M["p8.tel"]
+    add("p8 every evaluation draw fresh (fresh == eval)", int(tel["fresh_eval_draws_total"]),
+        int(tel["eval_worker_calls_total"]), 0)
+    add("p8 zero resume replays", int(tel["resume_replays_total"]), 0, 0)
+    add("p8 Voice C clear + friction + unavailable == reviews", int(tel["voice_c_clear_total"])
+        + int(tel["voice_c_friction_warning_total"]) + int(tel["voice_c_unavailable_total"]),
+        int(tel["voice_c_reviews_total"]), 0)
+    add("p8 Voice C audit reviews == telemetry reviews", int(M["p8.vc_audit"]["reviews"]),
+        int(tel["voice_c_reviews_total"]), 0)
+    for name, result in M["p8.audits"].items():
+        add(f"p8 audit passed: {name}", 1.0 if result == "PASS" else 0.0, 1.0, 0)
     return out
 
 
@@ -397,7 +561,20 @@ def _rows(M: Mapping[str, Any]) -> dict[str, tuple[list[str], list[list[str]], s
            ["qwen target free headroom (window)", f"{p7['qwen_free_headroom_ratio']} ({p7['qwen_window_tokens']})"],
            ["live calls / ceiling", f"{p7['live_calls_total']} / {p7['live_calls_ceiling']}"]],
           "Phase 7 live 2-cycle Living Workshop run (docs/sol/phase7-workshop-evidence.md).")
-    return {"phase4": t1, "phase4b": t2, "phase5": t3, "phase6": t4, "phase7": t5}
+    tables = {"phase4": t1, "phase4b": t2, "phase5": t3, "phase6": t4, "phase7": t5}
+    if "p8.raw" in M:
+        sb = M["p8.scoreboard"]
+        tables["phase8"] = (
+            ["Metric", "Baseline", "Sol mean ± SD", "Baseline mean ± SD", "mean delta", "W-T-L", "p one-sided",
+             "p two-sided"],
+            [[k, b, f(sb[P8_SOL][k]), f(sb[b][k]), M["p8.paired"][k][b]["mean_delta"],
+              M["p8.paired"][k][b]["wtl"], M["p8.paired"][k][b]["p1"], M["p8.paired"][k][b]["p2"]]
+             for k, _ in P8_METRICS for b in P8_BASELINES],
+            f"Table 6: Paired {M['p8.n_seeds']}-seed confirmatory comparison of {P8_SOL} with each baseline (same "
+            "commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit_gap lower is "
+            "better; exact sign-flip permutation p over all 2^n sign assignments, uncorrected; "
+            "docs/sol/phase8-paired-evidence.md).")
+    return tables
 
 
 def _md_cell(s: str) -> str:
@@ -416,7 +593,7 @@ def render_md(M: Mapping[str, Any]) -> str:
 def tex_escape(s: str) -> str:
     s = str(s)
     for a, b in (("\\", r"\textbackslash{}"), ("_", r"\_"), ("%", r"\%"), ("&", r"\&"), ("#", r"\#"),
-                 ("±", r"$\pm$"), ("§", r"\S{}"), ("--", "-{}-")):
+                 ("±", r"$\pm$"), ("§", r"\S{}"), ("--", "-{}-"), ("^", r"\textasciicircum{}")):
         s = s.replace(a, b)
     return s
 
@@ -424,7 +601,8 @@ def tex_escape(s: str) -> str:
 def render_tex(M: Mapping[str, Any]) -> str:
     out = ["% Generated by docs/paper/reproduce_tables.py from the committed evidence documents. Do not edit."]
     for name, (head, rows, caption) in _rows(M).items():
-        out += [r"\begin{table}[ht]", r"\centering", r"\small", r"\begin{tabular}{l" + "r" * (len(head) - 1) + "}",
+        size = [r"\small"] if len(head) < 8 else [r"\footnotesize", r"\setlength{\tabcolsep}{3pt}"]  # Table 6 is wide
+        out += [r"\begin{table}[ht]", r"\centering", *size, r"\begin{tabular}{l" + "r" * (len(head) - 1) + "}",
                 r"\hline", " & ".join(tex_escape(h) for h in head) + r" \\", r"\hline"]
         out += [" & ".join(tex_escape(c) for c in r) + r" \\" for r in rows]
         out += [r"\hline", r"\end{tabular}", rf"\caption{{{tex_escape(caption)}}}", rf"\label{{tab:{name}}}",
@@ -433,7 +611,7 @@ def render_tex(M: Mapping[str, Any]) -> str:
 
 
 def render_json(M: Mapping[str, Any], C: Sequence[Mapping[str, Any]]) -> str:
-    return json.dumps({"generator": "docs/paper/reproduce_tables.py", "sources": dict(DOCS), "metrics": M,
+    return json.dumps({"generator": "docs/paper/reproduce_tables.py", "sources": dict(present(DOCS)), "metrics": M,
                        "checks": list(C), "claims": [c for c, _ in rendered_claims(M)]},
                       indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
@@ -511,9 +689,39 @@ CLAIMS: Final[Sequence[tuple[str, str]]] = (
 )
 
 
+def _p8_claims() -> list[tuple[str, str]]:
+    out = [("p8 seeds", "{p8.n_seeds} complete paired seeds"),
+           ("p8 commit", "paired run at commit {p8.commit}"),
+           ("p8 draws", "{p8.tel|eval_worker_calls_total} evaluation draws, all {p8.tel|fresh_eval_draws_total} fresh"),
+           ("p8 calls", "{p8.tel|claude_calls_total} Claude calls"),
+           ("p8 voice c", "Voice C returned {p8.tel|voice_c_clear_total} clear and "
+                          "{p8.tel|voice_c_friction_warning_total} friction_warning verdicts over "
+                          "{p8.tel|voice_c_reviews_total} advisory reviews"),
+           ("p8 voice c leak", "{p8.vc_audit|leaked} of {p8.vc_audit|audited} audited advisory prompts carried a "
+                               "diagnostic literal"),
+           ("p8 mana", "Mana peaked at Tier {p8.tel|sol_mana_peak_tier_max} in the paired run"),
+           ("p8 consolidation", "paired consolidation ratio {p8.tel|sol_consolidation_ratio}"),
+           ("p8 routing", "paired routing accuracy {p8.tel|sol_routing_accuracy}")]
+    for c in P8_CONDITIONS:
+        out.append((f"p8 {c} scoreboard", f"{c}: A_heldout = {{p8.scoreboard|{c}|A_heldout|0}} ± "
+                                          f"{{p8.scoreboard|{c}|A_heldout|1}}, F = {{p8.scoreboard|{c}|F|0}} ± "
+                                          f"{{p8.scoreboard|{c}|F|1}}, S = {{p8.scoreboard|{c}|S|0}} ± "
+                                          f"{{p8.scoreboard|{c}|S|1}}"))
+    for k in ("A_heldout", "F", "S"):
+        for b in P8_BASELINES:
+            key = f"p8.paired|{k}|{b}"
+            out.append((f"p8 {k} vs {b}", f"{k} vs {b}: mean paired difference {{{key}|mean_delta}}, W-T-L "
+                                          f"{{{key}|wtl}}, p = {{{key}|p1}} one-sided and {{{key}|p2}} two-sided"))
+    return out
+
+
+def all_claims(M: Mapping[str, Any]) -> list[tuple[str, str]]:
+    return [*CLAIMS, *(_p8_claims() if "p8.raw" in M else [])]
+
+
 def rendered_claims(M: Mapping[str, Any]) -> list[tuple[str, str]]:
     out = []
-    for name, tpl in CLAIMS:
+    for name, tpl in all_claims(M):
         def sub(m: re.Match[str]) -> str:
             key, _, path = m.group(1).partition("|")
             return _v(M, key) if not path else _v(M[key], path)
@@ -578,7 +786,7 @@ def derived(M: Mapping[str, Any]) -> set[str]:
 
 def allowed_numbers(M: Mapping[str, Any], docs: Mapping[str, str] = DOCS) -> set[str]:
     pool: set[str] = set()
-    for rel in docs.values():
+    for rel in present(docs).values():
         pool.update(_canon(n) for n in numbers_in(normalise(read(rel), "md")))
     pool.update(_canon(n) for n in derived(M))
     pool.update(_canon(n) for n in STRUCTURAL)
@@ -602,6 +810,10 @@ def verify(M: Mapping[str, Any], C: Sequence[Mapping[str, Any]], md: str, tex: s
     errs: list[str] = [f"arithmetic check failed: {c['check']} (recomputed {c['recomputed']}, reported "
                        f"{c['reported']})" for c in C if not c["ok"]]
     nmd, ntex = squash(normalise(md, "md")), squash(normalise(tex, "tex"))
+    if "p8.raw" not in M:
+        for label, src in (("md", md), ("tex", tex)):
+            if P8_MARKER.lower() in normalise(src, label).lower():
+                errs.append(f"the {label} paper reports the {P8_MARKER} evaluation but {DOCS['p8']} is absent")
     for text, name in rendered_claims(M):
         for label, hay in (("md", nmd), ("tex", ntex)):
             if squash(normalise(text, "md")) not in hay:
