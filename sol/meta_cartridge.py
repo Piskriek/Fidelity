@@ -26,12 +26,15 @@ if it exists in the live registry *now*: a skill child must resolve through the 
 ``rule:`` for a skill, at least one child for a meta). Any speculative (unregistered), dangling, stale, duplicate,
 self-referential, too-deep or empty reference raises ``MetaCartridgeError`` and nothing is written (fail closed).
 ``verify_meta_hierarchy`` re-applies the lock at mount time: a child that evolved since the Meta-Cartridge was built
-makes the hierarchy *stale* and refuses the mount until it is refreshed.
+makes the hierarchy *stale* and refuses the mount until it is refreshed. Every check runs before anything is written:
+a refused build or refresh writes no cartridge, no index and no ledger row.
 
-**Cold Archive Separation.** Consolidation never mounts a raw failure narrative. A child's Kintsugi scars and audit
-notes (``commentary_log``) are written, canonically and content-addressed, to an exclusive-create cold archive file
-(``<workspace>/pluto/cold/<sha256>.json``, never overwritten, re-hashed when it already exists); the Meta-Cartridge
-records only that hash. ``check_cold_separation`` refuses any summary (built or caller-supplied) that carries a
+**Cold Archive Separation.** Consolidation never mounts a raw failure narrative. A child's failure narratives (its
+``commentary_log`` entries of type ``kintsugi_regression`` and ``empirical_override``; routine ``audit`` notes are not
+narratives and are not copied) are written, canonically and content-addressed, to an exclusive-create cold archive
+file (``<workspace>/pluto/cold/<sha256>.json``, never overwritten, re-hashed when it already exists) once every check
+has passed and just before the cartridge is created; the Meta-Cartridge records only that hash (a blob orphaned by a
+later I/O failure is harmless: it is content-addressed and unreferenced). ``check_cold_separation`` refuses any summary (built or caller-supplied) that carries a
 diagnostic dump marker (``failing_cases``, ``expected:``, ``got=``, ``Traceback``, ``SCAR:``, ``kintsugi``, a JSON
 object, ...).
 
@@ -39,8 +42,11 @@ object, ...).
 Skill Cartridge branch) with ``earth.expand.estimate_tokens`` and the exact-integer ``earth.expand.check_ma_headroom``
 (free headroom >= 30% of the routing window, the window itself never exceeded). With ``auto_prune`` it drops the
 lowest-ranked skills of the branch until the mount fits; a mount that cannot fit even with one skill is refused.
-Recursion depth is capped (``DEFAULT_MAX_DEPTH``) and the hierarchy is walked one level at a time, so no single Indra
-walk exceeds ``sol.planet.MAX_INDRA_NODES``.
+Recursion depth is capped (``DEFAULT_MAX_DEPTH``) and the hierarchy is walked one level at a time. Children are resolved
+one pointer at a time against the verified index bytes (``skill_index``: ``verify_live`` on the index, exactly one
+pointer per relation, ``verify_live`` on the child, child ``core_checksum`` == pointer), never by walking the whole skill
+or meta index, so the registry size is not bounded by ``sol.planet.MAX_INDRA_NODES`` (a Meta-Cartridge's own children
+are capped at ``MAX_META_CHILDREN`` = 32, below that bound).
 
 Standard library only.
 """
@@ -60,7 +66,7 @@ from schemas.saturn_cartridge import (
     Cartridge, Pointer, create_cartridge, evolve_core, parse_cartridge_bytes, serialize_cartridge, validate_cartridge,
 )
 from sol.evolve import INDEX_ID, EvolveError, MountedSkill, SkillKey, SkillWorkspace, parse_route_header
-from sol.planet import IndraError, IndraNet, mount_verified, resolve_pointer_graph
+from sol.planet import IndraError, mount_verified, resolve_pointer_graph
 
 __all__ = [
     "META_DOMAIN", "META_INDEX_ID", "META_CHILD_RELATION", "DEFAULT_MAX_DEPTH", "MAX_META_CHILDREN",
@@ -68,7 +74,7 @@ __all__ = [
     "ColdArchiveError", "ChildRef", "MetaKey", "MetaView", "SkillView", "MountPlan", "check_cold_separation",
     "skill_view", "meta_relation", "build_meta_cartridge", "refresh_meta_cartridge", "load_meta",
     "verify_meta_hierarchy", "registered_metas", "meta_index_text", "skill_branch_text", "plan_mount", "routing_ka",
-    "cold_archive_path", "read_cold_archive", "skill_net",
+    "cold_archive_path", "read_cold_archive", "skill_index", "RegistryIndex",
 ]
 
 META_DOMAIN: Final = "sol.meta"
@@ -186,14 +192,18 @@ def cold_archive_path(ws: SkillWorkspace, digest: str) -> str:
     return os.path.join(_cold_dir(ws), f"{digest}.json")
 
 
-def _archive_cold(ws: SkillWorkspace, child_id: str, cart: Cartridge) -> str | None:
-    """Write the child's commentary (failure narratives) to the content-addressed cold store; return its hash."""
+def _cold_blob(child_id: str, cart: Cartridge) -> tuple[str, bytes] | None:
+    """The child's failure narratives as one canonical cold-archive blob (nothing is written here)."""
     notes = [dict(e) for e in cart["commentary_log"] if e["type"] in ("kintsugi_regression", "empirical_override")]
     if not notes:
         return None
     blob = canonical_json_bytes({"schema": "sol-cold-archive-v1", "cartridge_id": child_id,
                                  "core_checksum": cart["core_checksum"], "commentary": notes}) + b"\n"
-    digest = sha256_hex(blob)
+    return sha256_hex(blob), blob
+
+
+def _write_cold(ws: SkillWorkspace, digest: str, blob: bytes) -> str:
+    """Exclusive-create one content-addressed cold blob (an existing one must hash to ``digest``)."""
     path = cold_archive_path(ws, digest)
     os.makedirs(_cold_dir(ws), exist_ok=True)
     try:
@@ -233,45 +243,67 @@ def _skill_key_of(cartridge_id: str) -> SkillKey:
         raise MetaCartridgeError(str(e)) from e
 
 
-def skill_net(ws: SkillWorkspace) -> IndraNet:
-    """One verified walk of the skill index (``verify_live`` + pointer == core_checksum on every skill)."""
+@dataclass(frozen=True)
+class RegistryIndex:
+    """One ``verify_live``-verified read of an index cartridge (skill or meta index)."""
+    cartridge: Cartridge
+    file_sha256: str
+
+
+def _read_index(ws: SkillWorkspace, path: str, index_id: str) -> RegistryIndex:
     try:
-        net = resolve_pointer_graph(ws.index_path, ledger_path=ws.ledger_path, cartridges_dir=ws.cartridges_dir,
-                                    max_depth=1, lock_timeout=ws.lock_timeout)
+        cart, sha = mount_verified(path, ws.ledger_path, lock_timeout=ws.lock_timeout)
     except (IndraError, IntegrityError, OSError) as e:
-        raise MetaCartridgeError(f"skill index failed verification: {type(e).__name__}: {e}") from e
-    if net.primary.cartridge_id != INDEX_ID:
-        raise MetaCartridgeError(f"the skill index claims id {net.primary.cartridge_id!r}")
-    return net
+        raise MetaCartridgeError(f"{index_id} failed verification: {type(e).__name__}: {e}") from e
+    if cart["ren"]["cartridge_id"] != index_id:
+        raise MetaCartridgeError(f"{path} claims id {cart['ren']['cartridge_id']!r}, not {index_id!r}")
+    return RegistryIndex(cart, sha)
 
 
-def _mount_skill_in(ws: SkillWorkspace, net: IndraNet, key: SkillKey) -> MountedSkill:
-    """``sol.evolve.route_skill_cartridge`` semantics against an already-verified index walk."""
-    links = [lk for lk in net.links if lk.source == INDEX_ID and lk.relation == key.relation]
-    if len(links) != 1 or links[0].target != key.cartridge_id:
-        raise MetaCartridgeError(f"speculative or dangling child {key.cartridge_id!r}: {len(links)} skill index "
-                                 f"pointer(s) carry relation {key.relation!r} (not in the live skill registry)")
+def _resolve_pointer(ws: SkillWorkspace, index: RegistryIndex, relation: str, cartridge_id: str
+                     ) -> tuple[Cartridge, str]:
+    """Exactly one pointer with ``relation`` -> ``cartridge_id``; the child verifies live and its core == pointer."""
+    hits = [p for p in index.cartridge["pointers"] if p["relation"] == relation]
+    if len(hits) != 1 or hits[0]["target_cartridge"] != cartridge_id:
+        raise MetaCartridgeError(f"speculative or dangling child {cartridge_id!r}: {len(hits)} "
+                                 f"{index.cartridge['ren']['cartridge_id']} pointer(s) carry relation {relation!r} "
+                                 "(not in the live registry)")
     try:
-        cart, sha = mount_verified(ws.path_for(key.cartridge_id), ws.ledger_path, lock_timeout=ws.lock_timeout)
+        cart, sha = mount_verified(ws.path_for(cartridge_id), ws.ledger_path, lock_timeout=ws.lock_timeout)
     except IndraError as e:
         raise MetaCartridgeError(str(e)) from e
-    if sha != links[0].live_sha256 or cart["core_checksum"] != links[0].pointer_sha256:
-        raise MetaCartridgeError(f"{key.cartridge_id} changed between the index walk and the mount")
+    if cart["ren"]["cartridge_id"] != cartridge_id:
+        raise MetaCartridgeError(f"{ws.path_for(cartridge_id)} claims id {cart['ren']['cartridge_id']!r}")
+    if cart["core_checksum"] != hits[0]["sha256"]:
+        raise MetaCartridgeError(f"{cartridge_id}: the index pointer {hits[0]['sha256'][:12]}… is not the live core "
+                                 f"{cart['core_checksum'][:12]}… (evolved or swapped since it was bound)")
+    return cart, sha
+
+
+def skill_index(ws: SkillWorkspace) -> RegistryIndex:
+    """The verified skill index (one ``verify_live``); children are then resolved pointer by pointer."""
+    return _read_index(ws, ws.index_path, INDEX_ID)
+
+
+def _mount_skill_in(ws: SkillWorkspace, index: RegistryIndex, key: SkillKey) -> MountedSkill:
+    """``sol.evolve.route_skill_cartridge`` guarantees for one key, without walking the whole index."""
+    cart, sha = _resolve_pointer(ws, index, key.relation, key.cartridge_id)
     try:
         header = parse_route_header(cart["core_invariants"])
     except EvolveError as e:
         raise MetaCartridgeError(str(e)) from e
     if header["contract_family"] != key.contract_family or header["workflow_id"] != key.workflow_id:
         raise MetaCartridgeError(f"{key.cartridge_id} routing header names another key")
-    return MountedSkill(key, cart, sha, ws.path_for(key.cartridge_id), net.primary.file_sha256)
+    return MountedSkill(key, cart, sha, ws.path_for(key.cartridge_id), index.file_sha256)
 
 
-def skill_view(ws: SkillWorkspace, cartridge_id: str, net: IndraNet | None = None) -> tuple[SkillView, MountedSkill]:
+def skill_view(ws: SkillWorkspace, cartridge_id: str, index: RegistryIndex | None = None
+               ) -> tuple[SkillView, MountedSkill]:
     """Present-state read of one skill child: index-bound, ``verify_live`` + checksum verified.
 
-    ``net`` reuses one verified index walk for several children (``skill_net``); ``None`` walks it here."""
+    ``index`` reuses one verified skill-index read for several children; ``None`` reads it here."""
     key = _skill_key_of(cartridge_id)
-    mounted = _mount_skill_in(ws, net if net is not None else skill_net(ws), key)
+    mounted = _mount_skill_in(ws, index if index is not None else skill_index(ws), key)
     domains, cues = _signature(mounted)
     return SkillView(cartridge_id, key, mounted.cartridge["core_checksum"], domains, cues, mounted.rules), mounted
 
@@ -353,24 +385,11 @@ def _parse_meta(cart: Cartridge, key: MetaKey) -> dict[str, Any]:
 
 
 def _mount_meta_raw(ws: SkillWorkspace, key: MetaKey) -> tuple[Cartridge, str]:
-    """Index-bound mount of one Meta-Cartridge (exactly one pointer, live bytes == index-bound core)."""
+    """Index-bound mount of one Meta-Cartridge (exactly one pointer, live core == the index-bound core)."""
     if not os.path.lexists(_meta_index_path(ws)):
         raise MetaCartridgeError(f"speculative or dangling child {key.cartridge_id!r}: no meta index exists")
-    try:
-        net = resolve_pointer_graph(_meta_index_path(ws), ledger_path=ws.ledger_path,
-                                    cartridges_dir=ws.cartridges_dir, max_depth=1, lock_timeout=ws.lock_timeout)
-    except (IndraError, IntegrityError, OSError) as e:
-        raise MetaCartridgeError(f"meta index failed verification: {type(e).__name__}: {e}") from e
-    links = [lk for lk in net.links if lk.source == META_INDEX_ID and lk.relation == key.relation]
-    if len(links) != 1 or links[0].target != key.cartridge_id:
-        raise MetaCartridgeError(f"speculative or dangling child {key.cartridge_id!r}: {len(links)} meta index "
-                                 f"pointer(s) carry relation {key.relation!r}")
-    try:
-        cart, sha = mount_verified(ws.path_for(key.cartridge_id), ws.ledger_path, lock_timeout=ws.lock_timeout)
-    except IndraError as e:
-        raise MetaCartridgeError(str(e)) from e
-    if sha != links[0].live_sha256 or cart["core_checksum"] != links[0].pointer_sha256:
-        raise MetaCartridgeError(f"{key.cartridge_id} changed between the meta index walk and the mount")
+    index = _read_index(ws, _meta_index_path(ws), META_INDEX_ID)
+    cart, sha = _resolve_pointer(ws, index, key.relation, key.cartridge_id)
     if cart["ren"]["domain"] != META_DOMAIN:
         raise MetaCartridgeError(f"{key.cartridge_id} is not a {META_DOMAIN} cartridge")
     return cart, sha
@@ -384,20 +403,23 @@ def _verify_children(ws: SkillWorkspace, owner: str, children: Sequence[ChildRef
         raise MetaCartridgeError(f"{owner}: an empty meta-cluster is refused (no children)")
     if len(children) > MAX_META_CHILDREN:
         raise MetaCartridgeError(f"{owner}: {len(children)} children exceed the {MAX_META_CHILDREN} cap")
+    bad = [c for c in children if not isinstance(c, ChildRef)]
+    if bad:
+        raise MetaCartridgeError(f"{owner}: child reference {bad[0]!r} is not a ChildRef")
     ids = [c.cartridge_id for c in children]
     if len(set(ids)) != len(ids):
         raise MetaCartridgeError(f"{owner}: duplicate child reference(s)")
     out = []
-    net: IndraNet | None = None
+    index: RegistryIndex | None = None
     for ref in children:
         if not isinstance(ref, ChildRef) or not re.fullmatch(r"[0-9a-f]{64}", str(ref.core_checksum)):
             raise MetaCartridgeError(f"{owner}: child reference {ref!r} has no claimed core_checksum")
         if ref.cartridge_id == owner or ref.cartridge_id in seen_path:
             raise MetaCartridgeError(f"{owner}: self-referential or cyclic child {ref.cartridge_id!r}")
         if ref.cartridge_id.startswith("skill."):
-            if net is None:
-                net = skill_net(ws)
-            view, mounted = skill_view(ws, ref.cartridge_id, net)
+            if index is None:
+                index = skill_index(ws)
+            view, mounted = skill_view(ws, ref.cartridge_id, index)
             if view.core_checksum != ref.core_checksum:
                 raise MetaCartridgeError(f"{owner}: child {ref.cartridge_id} claims core {ref.core_checksum[:12]}… "
                                          f"but the live core is {view.core_checksum[:12]}… (stale or speculative)")
@@ -441,8 +463,8 @@ def _auto_summary(verified: Sequence[tuple[ChildRef, int, frozenset[str], frozen
     return text if len(text) <= MAX_SUMMARY_CHARS else text[:MAX_SUMMARY_CHARS - 1].rstrip() + "…"
 
 
-def _meta_invariants(key: MetaKey, verified: Sequence[Any], summary: str | None, ws: SkillWorkspace,
-                     max_depth: int) -> tuple[list[str], int, list[str]]:
+def _meta_invariants(key: MetaKey, verified: Sequence[Any], summary: str | None,
+                     max_depth: int) -> tuple[list[str], int, dict[str, bytes]]:
     depth = 1 + max(v[1] for v in verified)
     if depth > max_depth:
         raise MetaCartridgeError(f"{key.cartridge_id}: depth {depth} exceeds the recursion cap {max_depth}")
@@ -452,17 +474,17 @@ def _meta_invariants(key: MetaKey, verified: Sequence[Any], summary: str | None,
     if not text or len(text) > MAX_SUMMARY_CHARS:
         raise MetaCartridgeError(f"{key.cartridge_id}: summary must be 1..{MAX_SUMMARY_CHARS} chars")
     check_cold_separation(text, f"{key.cartridge_id} summary")
-    cold = []
+    cold: dict[str, bytes] = {}
     for ref, _, _, _, _, cart in verified:
-        digest = _archive_cold(ws, ref.cartridge_id, cart)
-        if digest is not None:
-            cold.append(digest)
+        found = _cold_blob(ref.cartridge_id, cart)
+        if found is not None:
+            cold[found[0]] = found[1]
     inv = [f"meta:name={key.name}", f"meta:depth={depth}", f"meta:domain={'+'.join(domains)}",
            f"meta:cues={','.join(cues)}", f"meta:summary={text}"]
     inv += [f"meta:child={ref.cartridge_id}@{ref.core_checksum}"
             for ref in sorted((v[0] for v in verified), key=lambda r: r.cartridge_id)]
-    inv += [f"meta:cold_archive={d}" for d in sorted(set(cold))]
-    return inv, depth, sorted(set(cold))
+    inv += [f"meta:cold_archive={d}" for d in sorted(cold)]
+    return inv, depth, cold
 
 
 def _pointers(verified: Sequence[Any]) -> list[Pointer]:
@@ -478,16 +500,19 @@ def build_meta_cartridge(ws: SkillWorkspace, key: MetaKey, children: Sequence[Ch
     path = ws.path_for(key.cartridge_id)
     if os.path.lexists(path):
         raise MetaCartridgeError(f"{key.cartridge_id} already exists (use refresh_meta_cartridge)")
-    _ensure_meta_index(ws)
+    # every check first: nothing (index, cold blob, cartridge, ledger row) is written for a refused build
     verified = _verify_children(ws, key.cartridge_id, list(children), max_depth=max_depth, seen_path=())
-    inv, depth, cold = _meta_invariants(key, verified, summary, ws, max_depth)
+    inv, depth, cold = _meta_invariants(key, verified, summary, max_depth)
     cart = create_cartridge(
         ren={"cartridge_id": key.cartridge_id, "domain": META_DOMAIN, "schema_version": "1.0", "long_count": 0},
         isnad=ws.isnad("sol.meta.present-state-lock"), core_invariants=inv,
         state_vector={"flags_8bit": 0, "unknown_slots": []}, pointers=_pointers(verified))
+    for digest, blob in sorted(cold.items()):
+        _write_cold(ws, digest, blob)
+    _ensure_meta_index(ws)
     create_live(path, serialize_cartridge(cart), ws.ledger_path, ws.long_count(),
                 {"stage": "sol.meta.build", "cartridge_id": key.cartridge_id, "depth": depth,
-                 "children": len(verified), "cold_archive_hashes": cold},
+                 "children": len(verified), "cold_archive_hashes": sorted(cold)},
                 validate_new=parse_cartridge_bytes, lock_timeout=ws.lock_timeout)
     _rebind_meta_index(ws, key, cart["core_checksum"])
     return load_meta(ws, key, max_depth=max_depth)
@@ -498,15 +523,17 @@ def refresh_meta_cartridge(ws: SkillWorkspace, key: MetaKey, children: Sequence[
     """Re-bind a Meta-Cartridge to the children's CURRENT live cores (archive-before-replace, compare-and-swap)."""
     cart, sha = _mount_meta_raw(ws, key)
     verified = _verify_children(ws, key.cartridge_id, list(children), max_depth=max_depth, seen_path=())
-    inv, depth, cold = _meta_invariants(key, verified, summary, ws, max_depth)
+    inv, depth, cold = _meta_invariants(key, verified, summary, max_depth)
     if inv == cart["core_invariants"] and _pointers(verified) == cart["pointers"]:
         return load_meta(ws, key, max_depth=max_depth)
     evolved = evolve_core(cart, inv, ws.isnad("sol.meta.present-state-lock"))
     evolved["pointers"] = _pointers(verified)
     validate_cartridge(evolved)
+    for digest, blob in sorted(cold.items()):
+        _write_cold(ws, digest, blob)
     archive_and_replace(ws.path_for(key.cartridge_id), serialize_cartridge(evolved), ws.ledger_path, ws.long_count(),
                         {"stage": "sol.meta.refresh", "cartridge_id": key.cartridge_id, "depth": depth,
-                         "children": len(verified), "cold_archive_hashes": cold},
+                         "children": len(verified), "cold_archive_hashes": sorted(cold)},
                         archive_dir=ws.vault_dir, transition_event="cartridge_evolved",
                         validate_new=parse_cartridge_bytes, lock_timeout=ws.lock_timeout, expected_prior_sha256=sha)
     _rebind_meta_index(ws, key, evolved["core_checksum"])
@@ -549,7 +576,7 @@ def verify_meta_hierarchy(ws: SkillWorkspace, *, max_depth: int = DEFAULT_MAX_DE
 
 # ============================================================================================== mount pricing
 def meta_index_text(metas: Sequence[MetaView]) -> str:
-    """The Stage-1 routing view: one compact line per Meta-Cartridge (opaque name, domains, cues, short summary)."""
+    """The Stage-1 routing view: one compact line per Meta-Cartridge (opaque id, domains, cues, child count)."""
     lines = [f"{m.key.cartridge_id}: domain={'+'.join(sorted(m.domains))}; cues={','.join(sorted(m.cues))}; "
              f"children={len(m.children)}" for m in metas]
     return "\n".join(lines)

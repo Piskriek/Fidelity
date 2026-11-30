@@ -60,8 +60,9 @@ the candidate's own wording, or the failure itself, as "leakage". In ``blind_adv
   the existing invariants, over-specificity.
 * Governance: promotion needs Voice A (Mars PASS, 0 sentinel regressions) AND Voice B approval; Voice C never vetoes.
   A ``friction_warning`` (or an advisory call that could not answer) is a first-class pain signal: it is written to
-  Neptune as ``honest_null`` kind ``chorus_friction_warning`` (never muted, whether or not the promotion proceeds), and
-  ``sol.evolve`` feeds it to the Friction Velocity Brake (``sol.mana``). If Voice B also dissents, or Mars fails, the
+  Neptune as ``honest_null`` kind ``chorus_friction_warning`` (never muted, whether or not the promotion proceeds); with
+  ``friction_brake_mode`` on (opt-in, ``sol.evolve.Phase6Options``) that row engages the Friction Velocity Brake
+  (``sol.mana``). If Voice B also dissents, or Mars fails, the
   promotion is still blocked (``chorus_dissent`` -> HONEST_NULL), exactly as before.
 """
 from __future__ import annotations

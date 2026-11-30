@@ -79,10 +79,11 @@ __all__ = [
     "ContractSignature", "RoutingDecision", "extract_cues", "dominant_domains", "signature_line", "parse_signature_line",
     "classifier_prompt", "parse_classifier_reply", "ClaudeClassifier", "BlindContractRouter",
     "PHASE5_CUE_LEXICON", "CONSOLIDATION_FILE", "consolidation_prompt", "HierarchicalDecision",
-    "HierarchicalMetaRouter", "RoutingSnapshot",
+    "HierarchicalMetaRouter", "RoutingSnapshot", "MA_REFUSED",
 ]
 
 NEW_CARTRIDGE: Final = "NEW_CARTRIDGE"
+MA_REFUSED: Final = "MA_REFUSED"                  # Phase 6: the hierarchical mount did not fit the Ma budget
 AUTO_FAMILY: Final = "auto"
 DEFAULT_MIN_CONFIDENCE: Final = 0.7
 MAX_RULES_SHOWN: Final = 12
@@ -593,13 +594,16 @@ class BlindContractRouter:
 @dataclass(frozen=True)
 class RoutingSnapshot:
     """One verified read of the whole hierarchy (every Meta-Cartridge lock-verified, every skill index-bound), bound to
-    the exact bytes of both index cartridges. ``HierarchicalMetaRouter.route(..., snapshot=)`` refuses a snapshot whose
-    index bytes changed (any skill or meta promotion re-binds an index), so a stale snapshot is never routed on."""
+    the exact bytes of both index cartridges AND of the consolidation sidecar (whose noted cues are part of every
+    signature). ``HierarchicalMetaRouter.route(..., snapshot=)`` refuses a snapshot when any of the three changed (a
+    promotion re-binds an index; ``note_routed`` rewrites the sidecar). A cartridge file edited outside Pluto with no
+    index change is caught by the next full verification (``snapshot()`` / a route without a snapshot)."""
     skill_index_sha256: str
     meta_index_sha256: str
     metas: Mapping[str, Any]                     # meta cartridge id -> sol.meta_cartridge.MetaView
     views: Mapping[str, Any]                     # skill cartridge id -> sol.meta_cartridge.SkillView
     signatures: Mapping[str, ContractSignature]  # skill cartridge id -> consolidated contract signature
+    sidecar_sha256: str = ""                     # "" when no consolidation sidecar exists
 
 
 @dataclass(frozen=True)
@@ -611,6 +615,7 @@ class HierarchicalDecision:
     ambiguous: bool
     mount: Any                                   # sol.meta_cartridge.MountPlan
     stage1_path: tuple[tuple[str, ...], ...] = ()
+    stage1_dropped_ties: tuple[str, ...] = ()    # clusters tied with the selected two but cut by the top-2 rule
 
     @property
     def predicted_cartridge(self) -> str:
@@ -619,7 +624,8 @@ class HierarchicalDecision:
     def as_json(self) -> dict[str, Any]:
         return {"decision": self.decision.as_json(), "selected_metas": list(self.selected_metas),
                 "meta_scores": dict(self.meta_scores), "ambiguous": self.ambiguous, "mount": self.mount.as_json(),
-                "stage1_path": [list(p) for p in self.stage1_path]}
+                "stage1_path": [list(p) for p in self.stage1_path],
+                "stage1_dropped_ties": list(self.stage1_dropped_ties)}
 
 
 class HierarchicalMetaRouter:
@@ -635,7 +641,10 @@ class HierarchicalMetaRouter:
     * **Mount.** The selected clusters' Skill Cartridges are ranked by cue support and priced with
       ``sol.meta_cartridge.plan_mount`` (task + Stage-1 meta index + branch) against the Ma >= 30% headroom guard;
       with ``auto_prune`` the lowest-ranked skills are dropped until it fits, otherwise (or when even one skill does
-      not fit) the route is refused (``method == "ma_refused"``).
+      not fit) the route is refused: ``predicted_cartridge == MA_REFUSED`` (``is_new`` is False and ``key`` is None,
+      so a caller following the ``is_new -> create_cartridge`` protocol never creates a cartridge on a budget refusal).
+      When more than two clusters tie at the top, the two first by id are kept and the cut ones are recorded in
+      ``stage1_dropped_ties``.
     * **Stage 2 (skill level).** The consolidating ``BlindContractRouter`` logic runs restricted to the mounted branch
       (contradiction exclusion, unique structural match, optional blind classifier, fail-closed isolation).
     """
@@ -661,12 +670,12 @@ class HierarchicalMetaRouter:
         return {m.key.cartridge_id: m for m in (self.mc.load_meta(self.ws, k, max_depth=self.max_depth)
                                                 for k in self.mc.registered_metas(self.ws))}
 
-    def _index_hashes(self) -> tuple[str, str]:
+    def _index_hashes(self) -> tuple[str, str, str]:
         from schemas.primitives import read_regular_bytes, sha256_hex
         out = []
-        for path in (self.ws.index_path, self.ws.path_for(self.mc.META_INDEX_ID)):
+        for path in (self.ws.index_path, self.ws.path_for(self.mc.META_INDEX_ID), self.skill_router.sidecar_path):
             out.append(sha256_hex(read_regular_bytes(path, max_bytes=1 << 22)) if os.path.lexists(path) else "")
-        return out[0], out[1]
+        return out[0], out[1], out[2]
 
     def snapshot(self) -> RoutingSnapshot:
         """Verify the hierarchy once (Present-State Lock on every meta, verify_live on every skill)."""
@@ -674,31 +683,38 @@ class HierarchicalMetaRouter:
         metas = self.metas()
         side = self.skill_router._load_sidecar()
         views, sigs = {}, {}
-        net = self.mc.skill_net(self.ws)
+        index = self.mc.skill_index(self.ws)
         for cid in sorted({c for m in metas.values() for c in m.skill_children()}):
-            view, mounted = self.mc.skill_view(self.ws, cid, net)
+            view, mounted = self.mc.skill_view(self.ws, cid, index)
             views[cid] = view
             sigs[cid] = self.skill_router._consolidated_signature(mounted, side)
         if self._index_hashes() != before:
-            raise BlindRouteError("an index changed while the routing snapshot was being verified; retry")
-        return RoutingSnapshot(before[0], before[1], metas, views, sigs)
+            raise BlindRouteError("an index or the sidecar changed while the routing snapshot was being verified; retry")
+        return RoutingSnapshot(before[0], before[1], metas, views, sigs, before[2])
 
-    def _select(self, cues: Mapping[str, int], level: Sequence[Any]) -> tuple[list[Any], dict[str, int], bool]:
+    def _select(self, cues: Mapping[str, int], level: Sequence[Any]
+                ) -> tuple[list[Any], dict[str, int], bool, list[str]]:
         scores = {m.key.cartridge_id: sum(n for c, n in cues.items() if c in m.cues) for m in level}
         ranked = sorted(level, key=lambda m: (-scores[m.key.cartridge_id], m.key.cartridge_id))
         if not ranked or scores[ranked[0].key.cartridge_id] <= 0:
-            return [], scores, False
+            return [], scores, False, []
         top = scores[ranked[0].key.cartridge_id]
         ambiguous = len(ranked) > 1 and scores[ranked[1].key.cartridge_id] >= top - self.ambiguity_margin
-        return (ranked[:2] if ambiguous else ranked[:1]), scores, ambiguous
+        if not ambiguous:
+            return ranked[:1], scores, False, []
+        floor = top - self.ambiguity_margin
+        dropped = [m.key.cartridge_id for m in ranked[2:] if scores[m.key.cartridge_id] >= floor]
+        return ranked[:2], scores, True, dropped
 
     def route(self, task_text: str, *, snapshot: RoutingSnapshot | None = None) -> HierarchicalDecision:
         if not isinstance(task_text, str) or not task_text.strip():
             raise BlindRouteError("task text must be non-empty")
         r = self.skill_router
         cues = r.cues_of(task_text)
-        if snapshot is not None and self._index_hashes() != (snapshot.skill_index_sha256, snapshot.meta_index_sha256):
-            raise BlindRouteError("stale routing snapshot: a skill or meta index changed since it was verified")
+        if snapshot is not None and self._index_hashes() != (snapshot.skill_index_sha256, snapshot.meta_index_sha256,
+                                                             snapshot.sidecar_sha256):
+            raise BlindRouteError("stale routing snapshot: a skill or meta index or the consolidation sidecar changed "
+                                  "since it was verified")
         metas = dict(snapshot.metas) if snapshot is not None else self.metas()
         child_ids = {c.cartridge_id for m in metas.values() for c in m.children}
         level = [m for cid, m in sorted(metas.items()) if cid not in child_ids]
@@ -707,10 +723,12 @@ class HierarchicalMetaRouter:
         path: list[tuple[str, ...]] = []
         chosen_leaves: list[Any] = []
         ambiguous_any = False
+        dropped_ties: list[str] = []
         for _ in range(self.max_depth):
-            picked, scores, ambiguous = self._select(cues, level)
+            picked, scores, ambiguous, dropped = self._select(cues, level)
             all_scores.update(scores)
             ambiguous_any = ambiguous_any or ambiguous
+            dropped_ties.extend(dropped)
             path.append(tuple(m.key.cartridge_id for m in picked))
             if not picked:
                 break
@@ -727,24 +745,24 @@ class HierarchicalMetaRouter:
                                        output_tokens=self.output_tokens)
             return HierarchicalDecision(RoutingDecision(NEW_CARTRIDGE, None, "new", 1.0, "stage 1: no Meta-Cartridge "
                                                         "shares a cue with the task", **base),
-                                        (), all_scores, ambiguous_any, empty, tuple(path))
+                                        (), all_scores, ambiguous_any, empty, tuple(path), tuple(dropped_ties))
         views = []
         seen: set[str] = set()
-        net = self.mc.skill_net(self.ws) if snapshot is None else None
+        index = self.mc.skill_index(self.ws) if snapshot is None else None
         for m in chosen_leaves:
             for cid in m.skill_children():
                 if cid not in seen:
                     seen.add(cid)
                     views.append(snapshot.views[cid] if snapshot is not None else
-                                 self.mc.skill_view(self.ws, cid, net)[0])
+                                 self.mc.skill_view(self.ws, cid, index)[0])
         t_beh = r._beh(cues)
         views.sort(key=lambda v: (-len(t_beh & v.cues), v.cartridge_id))
         plan = self.mc.plan_mount(task_text, views, meta_index=index_text, window_tokens=self.window_tokens,
                                   output_tokens=self.output_tokens, auto_prune=self.auto_prune)
         if not plan.ok:
-            return HierarchicalDecision(RoutingDecision(NEW_CARTRIDGE, None, "ma_refused", 0.0, "mount refused by the "
+            return HierarchicalDecision(RoutingDecision(MA_REFUSED, None, "ma_refused", 0.0, "mount refused by the "
                                                         "Ma headroom guard: " + "; ".join(plan.failures)[:300], **base),
-                                        selected, all_scores, ambiguous_any, plan, tuple(path))
+                                        selected, all_scores, ambiguous_any, plan, tuple(path), tuple(dropped_ties))
         mounted = set(plan.mounted_skills)
         keys = [v.key for v in views if v.cartridge_id in mounted]
         if snapshot is not None:
@@ -754,4 +772,5 @@ class HierarchicalMetaRouter:
                                                                                          k.cartridge_id))})
         else:
             decision = r._route_consolidating(task_text, restrict_to=keys)
-        return HierarchicalDecision(decision, selected, all_scores, ambiguous_any, plan, tuple(path))
+        return HierarchicalDecision(decision, selected, all_scores, ambiguous_any, plan, tuple(path),
+                                    tuple(dropped_ties))

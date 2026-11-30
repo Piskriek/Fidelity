@@ -450,13 +450,23 @@ FrictionPoll = Callable[[], Sequence[tuple[str, str]]]
 
 @dataclass(frozen=True)
 class Phase6Options:
-    """The opt-in Phase 6 knobs, threaded through one step."""
+    """The opt-in Phase 6 knobs, threaded through one step.
+
+    The knobs are independent: a blind-advisory ``chorus_friction_warning`` is always written to Neptune, but it engages
+    the Friction Velocity Brake only when ``friction_brake_mode`` is also on."""
     voice_c_mode: str = "veto"
     task_spec: Callable[[TaskLike], str] | None = None
     friction_brake_mode: bool = False
     count_verified_generalizations: bool = False
     heldout_verify: HeldoutVerify | None = None
     friction_poll: FrictionPoll | None = None
+
+    def __post_init__(self) -> None:
+        if self.voice_c_mode not in ("veto", "blind_advisory"):
+            raise EvolveError(f"voice_c_mode must be 'veto' or 'blind_advisory', got {self.voice_c_mode!r}")
+        for name in ("friction_brake_mode", "count_verified_generalizations"):
+            if type(getattr(self, name)) is not bool:
+                raise EvolveError(f"{name} must be a bool")
 
     @property
     def active(self) -> bool:

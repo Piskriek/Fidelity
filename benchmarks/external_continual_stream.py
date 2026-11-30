@@ -18,7 +18,8 @@ why= learn conventions that are executed, not graded by eye.
 
 Every task has strictly disjoint ``diagnostic_cases`` (drive learning: first attempts, distiller / global /
 Referee feedback, sentinels, Mana) and ``heldout_cases`` (other id and name pools, larger magnitudes, boundary
-inputs). Held-out cases are executed only in evaluation phases; only their pass counts are recorded. Every
+inputs). Held-out cases are executed only in evaluation phases (and, for the opt-in Phase 6 condition only, in one
+held-out verification draw per clean promotion, a pass/fail bit for Mana); only their pass counts are recorded. Every
 convention dimension of a task changes the expected output of at least one case in EACH suite (probe-complete).
 
 **No oracle tags.** No prompt names a block, family or convention set; task ids are opaque hashes; Sol mounts only
@@ -812,7 +813,8 @@ class SeedHarness:
     def attempt(self, condition: str, task: Task, memory: Sequence[str], phase: str, *,
                 heldout: bool = False) -> EvalOutcome:
         """One fresh worker draw. Training (``heldout=False``) shows only diagnostic scenarios; held-out cases are
-        executed only in evaluation phases and only their pass counts are kept."""
+        executed only in evaluation phases (plus the opt-in Phase 6 held-out verification draw) and only their pass
+        counts are kept."""
         splits = ("diagnostic", "heldout") if heldout else ("diagnostic",)
         prompt = render_worker_prompt(task, memory, splits)
         display = {did: sc["id"] for did, _, sc in display_scenarios(task, splits)} if task.domain == "api" else None
@@ -1330,7 +1332,8 @@ class SeedHarness:
 
         out = {"schema": "sol-phase5-seed-v1", "seed": self.seed, "live": self.live, "git_commit": self.git_commit,
                "git_dirty": self.git_dirty, "python_version": sys.version.split()[0], "calls": self.call_log,
-               "sol_variant": self.sol, "voice_c_required": self.require_voice_c, "voice_c_mode": self.voice_c_mode,
+               "sol_variant": self.sol, "voice_c_required": self.require_voice_c,
+               **({"voice_c_mode": self.voice_c_mode} if self.phase6 else {}),
                "model": self.model, "effort": self.effort, "referee_model": self.referee_model,
                "referee_effort": self.referee_effort, "router_model": self.router_model,
                "router_effort": self.router_effort, "ollama_model": self.ollama_model, "max_calls": self.max_calls,

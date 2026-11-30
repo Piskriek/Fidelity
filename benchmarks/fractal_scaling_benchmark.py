@@ -30,7 +30,9 @@ calibration check, never a significance claim.
 object store only; no ref, index or working-tree change, which is re-checked before/after), the stacked commit count
 and the changed-file count.
 
-``--evidence-only`` regenerates ``docs/sol/phase6-evidence.md`` from ``<out>/results.json``; no number is typed by hand.
+``--evidence-only`` regenerates ``docs/sol/phase6-evidence.md`` from ``<out>/results.json`` (Part B re-derived from the
+raw per-seed results file; ``results.json`` itself is never rewritten). ``--reuse-part-b DIR`` carries an earlier
+run's Part B (and its provenance) into a new run of the deterministic Parts A and C. No number is typed by hand.
 """
 from __future__ import annotations
 
@@ -53,6 +55,7 @@ if __package__ in (None, ""):
 from benchmarks.continual_evolution import _git_head, utc_stamps  # noqa: E402
 from earth.expand import MIN_FREE_HEADROOM_RATIO, estimate_tokens  # noqa: E402
 from pluto.archive import archive_and_replace  # noqa: E402
+from schemas.primitives import read_regular_bytes, sha256_hex  # noqa: E402
 from schemas.saturn_cartridge import evolve_core, parse_cartridge_bytes, serialize_cartridge  # noqa: E402
 from schemas.saturn_cartridge import validate_cartridge  # noqa: E402
 from sol import evolve as _evolve  # noqa: E402
@@ -393,8 +396,20 @@ def _stats(values: Sequence[float]) -> dict[str, float | None]:
     return {"mean": round(statistics.fmean(values), 4), "min": round(min(values), 4), "max": round(max(values), 4)}
 
 
+def _state_hash(ws: SkillWorkspace) -> str:
+    from neptune.ledger import verify_chain
+    from sol.meta_cartridge import META_INDEX_ID
+    head = verify_chain(ws.ledger_path)
+    mi = ws.path_for(META_INDEX_ID)
+    mi_sha = sha256_hex(read_regular_bytes(mi, max_bytes=1 << 22)) if os.path.exists(mi) else ""
+    cold = sorted(os.listdir(os.path.join(ws.root, "pluto", "cold"))) if os.path.isdir(
+        os.path.join(ws.root, "pluto", "cold")) else []
+    return hashlib.sha256(f"{head.seq}|{head.event_hash}|{mi_sha}|{cold}".encode()).hexdigest()
+
+
 def _lock_probes(ws: SkillWorkspace, some_child: ChildRef) -> list[dict[str, Any]]:
     """Non-destructive Present-State Lock / Cold Archive refusals (each must raise before anything is written)."""
+    before = _state_hash(ws)
     cases = [
         ("speculative child (never registered)", [ChildRef("skill.k99.main", "0" * 64)], None),
         ("stale checksum claim", [ChildRef(some_child.cartridge_id, "f" * 64)], None),
@@ -409,8 +424,9 @@ def _lock_probes(ws: SkillWorkspace, some_child: ChildRef) -> list[dict[str, Any
             out.append({"probe": name, "refused": True, "error": type(e).__name__, "detail": str(e)[:200]})
         else:                                    # pragma: no cover - would be a lock defect
             out.append({"probe": name, "refused": False})
-    out.append({"probe": "lockprobe cartridge absent afterwards",
-                "refused": not os.path.lexists(ws.path_for("meta.lockprobe"))})
+    out.append({"probe": "nothing written by the refused builds (no meta.lockprobe cartridge; meta index bytes, "
+                         "ledger head and cold store unchanged)", "absent": not os.path.lexists(
+                             ws.path_for("meta.lockprobe")) and _state_hash(ws) == before})
     return out
 
 
@@ -584,6 +600,8 @@ def summarize_part_b(r: Mapping[str, Any], *, out_b: str, seed: int, max_calls: 
         "T_fwd": m.get("T_fwd"), "P": h.get("P"), "I": h.get("I"), "F": h.get("F"), "S": h.get("S"),
         "R_heldout": (r.get("R_heldout") or {}).get(ecs.SOL_PHASE6), "routing_accuracy":
             (g.get("routing_train") or {}).get("accuracy"), "misroutes": (g.get("routing_train") or {}).get("misroutes"),
+        "routing_train_n": (g.get("routing_train") or {}).get("n"),
+        "routing_all": g.get("routing_all"),
         "cartridges_created": g.get("cartridges_created"), "promotions": g.get("promotions"),
         "honest_null": g.get("HONEST_NULL"), "first_pass": g.get("first_pass"),
         "voice_b_dissents": g.get("voice_b_dissents"), "sentinel_rollbacks": g.get("sentinel_rollbacks"),
@@ -711,8 +729,11 @@ def render_evidence(res: Mapping[str, Any]) -> str:
               f"{len(A['cold_archive']['meta_cold_refs'])} cold archive hash reference(s) in metas; "
               f"active summaries carrying a diagnostic marker: {A['cold_archive']['summaries_with_markers']} |"]
         for p in A["lock_probes"]:
-            L.append(f"| Present-State Lock probe: {p['probe']} | refused={p['refused']}"
-                     + (f" (`{p['error']}`)" if p.get("error") else "") + " |")
+            if "absent" in p:
+                L.append(f"| Present-State Lock probe: {p['probe']} | absent={p['absent']} |")
+            else:
+                L.append(f"| Present-State Lock probe: {p['probe']} | refused={p['refused']}"
+                         + (f" (`{p['error']}`)" if p.get("error") else "") + " |")
         L += ["", "Meta-Cartridge core checksums (each seals its children's exact `core_checksum`s):", ""]
         for mid, cs in sorted(A["hierarchy"]["core_checksums"].items()):
             L.append(f"- `{mid}` (`{A['truth_metas'].get(mid, '?')}`, evaluation-side label): `{cs}`")
@@ -724,6 +745,15 @@ def render_evidence(res: Mapping[str, Any]) -> str:
         L.append("")
     if B:
         p6 = B.get("phase6") or {}
+        pb = prov.get("part_b_provenance")
+        if pb:
+            L += ["**Part B was run earlier and carried into this results file** (`--reuse-part-b`):", "",
+                  "| Item | Value |", "| :--- | :--- |"]
+            for k in ("commit_sha", "git_dirty", "argv", "claude_version", "ollama_model", "ollama_digest",
+                      "started_utc", "finished_utc", "finished_sast", "source"):
+                if k in pb:
+                    L.append(f"| `{k}` | `{pb[k]}` |")
+            L.append("")
         L += ["## Part B — live calibrated 3-voice Chorus (Claim strength: single-seed live calibration check, n = 1)",
               "", f"Seed {B['seed']}, condition `{B['condition']}`, live={B['live']}, complete={B['complete']} "
               f"(blocks {B['completed_blocks']}; stopped: {B['stopped']}). Claude calls: {B['live_calls_total']} of "
@@ -731,7 +761,7 @@ def render_evidence(res: Mapping[str, Any]) -> str:
               f"R[0]); fresh evaluation draws {B['fresh_eval_draws']} of {B['eval_worker_calls']} evaluation worker "
               f"calls; resume replays {B['resume_replays']}; local Voice C calls {B['ollama_calls']}; tool_use "
               f"failures {B['tool_use_failures']}.", "",
-              "| A_heldout | A_diagnostic | overfit_gap | T_fwd | P | I | F | S | routing acc. | misroutes | "
+              "| A_heldout | A_diagnostic | overfit_gap | T_fwd | P | I | F | S | train routing acc. | train misroutes | "
               "promotions | HONEST_NULL | first-pass | Voice B dissents | sentinel rollbacks | Mars leakage refusals |",
               "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: "
               "| ---: |",
@@ -739,6 +769,11 @@ def render_evidence(res: Mapping[str, Any]) -> str:
               f"{_f(B['P'])} | {_f(B['I'])} | {_f(B['F'])} | {_f(B['S'])} | {_f(B['routing_accuracy'])} | "
               f"{_f(B['misroutes'])} | {_f(B['promotions'])} | {_f(B['honest_null'])} | {_f(B['first_pass'])} | "
               f"{_f(B['voice_b_dissents'])} | {_f(B['sentinel_rollbacks'])} | {_f(B['mars_leakage_refused'])} |", "",
+              f"Routing: train routes n = {_f(B.get('routing_train_n'))} (the table's columns); all routes "
+              f"including evaluation-time routes of not-yet-trained tasks: accuracy "
+              f"{_f((B.get('routing_all') or {}).get('accuracy'))}, misroutes "
+              f"{_f((B.get('routing_all') or {}).get('misroutes'))}, n = {_f((B.get('routing_all') or {}).get('n'))}.",
+              "",
               f"R_heldout (block pass rates after each block): `{json.dumps(B.get('R_heldout'), sort_keys=True)}`", "",
               "**Blind advisory Voice C (`qwen3.5:9b`).**", "",
               "| Reviews | clear | friction_warning | unavailable | SQL reviews approved | prompts audited | prompts "
@@ -762,9 +797,10 @@ def render_evidence(res: Mapping[str, Any]) -> str:
               f"multi-candidate steps {_f(B.get('tier1_multi_candidate_steps'))}; tier transitions: "
               f"`{json.dumps(p6.get('mana_tier_transitions'))}` (a transition whose `step_friction` is empty is a "
               "streak/run change, not the brake).",
-              f"- Brake engagements while the effective tier was above Tier 0 (a friction-triggered demotion): "
-              f"{_f(B.get('brakes_above_tier0'))} of {_f(B.get('brakes_total'))}; the others clamped at Tier 0 "
-              "(SLOWDOWN state recorded, no tier change possible).",
+              f"- Brake engagements while the effective tier was above Tier 0 (a friction-triggered clamp to a lower "
+              f"tier): {_f(B.get('brakes_above_tier0'))} of {_f(B.get('brakes_total'))}; the others engaged at Tier 0 "
+              "(SLOWDOWN state recorded, no lower tier exists). Friction clamps are not `Mana.demotions` (those are "
+              "fail-closed demotions).",
               f"- SQL rules learned (in cartridges created by SQL tasks): {_f(p6.get('sql_rules_learned'))}.", ""]
         for rule in p6.get("sql_rules") or []:
             L.append(f"  - {rule}")
@@ -810,7 +846,17 @@ def render_evidence(res: Mapping[str, Any]) -> str:
           "- The routing snapshot is verified once and then guarded by the two index files' bytes; a cartridge file "
           "edited outside Pluto without an index change is caught by the next full verification "
           "(`verify_meta_hierarchy` / a non-snapshot route), not by the snapshot route itself.",
-          "- Part C is valid for the recorded `origin/main` sha only; `origin/main` was not fetched by the benchmark.",
+          "- Part C is valid for the recorded `origin/main` sha and HEAD only; `origin/main` was not fetched by the "
+          "benchmark.",
+          "- Part A's six clusters are assigned by the fixture author (one Meta-Cartridge per true domain); Stage-1 "
+          "accuracy measures routing INTO author-assigned clusters, not cluster discovery.",
+          "- The flat baseline mounts all signatures with no pruning; a flat mount pruned by the same cue ranking was "
+          "not evaluated (it would be a hierarchy-free top-k, a different design).",
+          "- Meta-Cartridges resolve each child through one index pointer (no whole-index Indra walk), so the registry "
+          "size is not bounded by `sol.planet.MAX_INDRA_NODES`; the pre-existing `sol.evolve.route_skill_cartridge` "
+          "still walks the whole skill index (a Phase 4 limit, unchanged here).",
+          "- `--evidence-only` re-derives Part B from the raw per-seed file in memory and never rewrites "
+          "`results.json`.",
           ""]
     return "\n".join(L)
 
@@ -859,6 +905,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--ref-ablation", default=r"E:\ClaudeTemp\sol-phase5b-ablation")
     ap.add_argument("--merge-base-ref", default="origin/main")
     ap.add_argument("--allow-dirty", action="store_true")
+    ap.add_argument("--reuse-part-b", default=None, help="carry Part B (and its provenance) from DIR/results.json")
     args = ap.parse_args(argv)
     raw = list(argv if argv is not None else sys.argv[1:])
     out = os.path.abspath(args.out)
@@ -901,6 +948,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         if "C" in parts:
             res["part_c"] = run_part_c(repo, args.merge_base_ref)
             write_results(out, res)
+        if args.reuse_part_b and "B" not in parts:
+            old = _load_json(os.path.join(os.path.abspath(args.reuse_part_b), "results.json"))
+            if not old or not old.get("part_b"):
+                print(f"--reuse-part-b: no part_b in {args.reuse_part_b}", file=sys.stderr)
+                return 2
+            res["part_b"] = old["part_b"]
+            res["provenance"]["part_b_provenance"] = {
+                **{k: v for k, v in (old.get("provenance") or {}).items() if not k.startswith("doc_")},
+                "source": os.path.join(os.path.abspath(args.reuse_part_b), "results.json")}
+            write_results(out, res)
         if "B" in parts:
             from benchmarks import external_continual_stream as ecs
             res["part_b"] = run_part_b(
@@ -911,7 +968,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 ollama_model=args.ollama_model, ollama_host=args.ollama_host)
         done = utc_stamps()
         res["provenance"].update(finished_utc=done["utc"], finished_sast=done["sast"])
-    write_results(out, res)
+        write_results(out, res)
     doc = render_evidence(res)
     if args.doc:
         with open(args.doc, "w", encoding="utf-8", newline="\n") as fh:

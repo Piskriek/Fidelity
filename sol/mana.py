@@ -40,17 +40,19 @@ sentinel still demotes (the regression happened in a trial even though it never 
   healed through the full gate AND the healed memory then passed the task's unseen held-out verification), zero
   sentinel regressions and ``extra.friction_warnings == 0`` counts as a qualifying pass even though its churn is 1.
   The same task's preceding *live* ``HONEST_NULL`` outcome no longer resets the streak at once: the reset is deferred
-  and cancelled by that verified heal; any other next outcome (or the end of the chain) applies it (fail closed). A
-  qualifying pass in this mode also needs ``friction_warnings == 0``; a PASS that carries friction is *neutral* (it
-  neither extends nor resets the run, and settles its own task's deferred live failure), so the brake below is
-  friction's only penalty. A heal whose held-out verification failed is non-qualifying and resets the run. This
-  makes Tier 0 -> 1 -> 2 reachable within 4-task blocks of fail-then-heal tasks.
+  and cancelled ONLY by that verified heal; any other next outcome (or the end of the chain) applies it (fail closed).
+  A qualifying pass in this mode also needs ``friction_warnings == 0``. A PASS that carries friction is *neutral* for
+  the run (it neither extends nor resets it by itself) but it is not verified, so it does NOT cancel its own task's
+  deferred live failure: a friction-tainted heal of a failed task therefore still resets the run when the next outcome
+  arrives. A heal whose held-out verification failed is non-qualifying and resets the run. A negative or non-int
+  ``friction_warnings`` is malformed (fail-closed demotion). This makes Tier 0 -> 1 -> 2 reachable within 4-task blocks
+  of fail-then-heal tasks.
 * ``friction_brake_mode=True``: the friction kinds (``FRICTION_KINDS``: ``chorus_friction_warning``,
   ``adapter_clamp_warning``, ``mars_near_miss``, ``distiller_retry``) are first-class pain signals. Each one engages the
   **Friction Velocity Brake**: Mana enters ``SLOWDOWN`` and the effective tier is clamped one step below the tier held
   when the signal fired (``FrictionBrake`` rows in ``Mana.friction_brake_events``). The streak is kept (friction is
-  not a fail-closed demotion), but the clamp holds until a *clean* qualifying pass (``friction_warnings == 0``) lifts
-  it. A fail-closed demotion still drops to Tier 0 and supersedes the clamp. ``record_friction_event`` writes a
+  not a fail-closed demotion), but the clamp holds until a *clean* qualifying pass (``friction_warnings == 0``; a clean
+  first-pass PASS or a verified heal) lifts it. A fail-closed demotion still drops to Tier 0 and supersedes the clamp. ``record_friction_event`` writes a
   signal row; ``record_friction_brake`` writes the ``friction_brake_engaged`` audit row (ignored by the evaluator).
 """
 from __future__ import annotations
@@ -243,16 +245,14 @@ class _Replay:
             return
         modes = self.count_verified or self.friction_brake
         friction = extra.get("friction_warnings", 0)
-        if modes and type(friction) is not int:
+        if modes and (type(friction) is not int or friction < 0):
             self.demote(seq, "malformed friction_warnings on a task_outcome row (fail closed)")
             return
         qualifying = status == "PASS" and clarity >= MIN_CLARITY and churn == 0
         if self.count_verified:
             if status == "PASS" and friction > 0:
-                # A gate-approved pass that raised friction is neutral: the brake (one step) is its only penalty;
-                # it neither extends nor resets the run, and it does settle its own task's deferred live failure.
-                if self.pending is not None and self.pending[0] == subject:
-                    self.pending = None
+                # A gate-approved pass that raised friction is neutral for the run, but it is NOT a verified heal:
+                # its own task's deferred live failure (if any) stays pending and is applied by the next outcome.
                 return
             if not qualifying and status == "PASS" and extra.get("verified_generalization") is True:
                 qualifying = True
@@ -317,7 +317,7 @@ def _phase6_mana(replay: _Replay, head_seq: int, modes: tuple[str, ...]) -> Mana
            f"{replay.jubilee})")
     if replay.slowdown:
         last = replay.brakes[-1]
-        why = (f"{SLOWDOWN}: clamped to {TIER_NAMES[tier]} by {last.kind} at seq {last.seq} until a clean verified "
+        why = (f"{SLOWDOWN}: clamped to {TIER_NAMES[tier]} by {last.kind} at seq {last.seq} until a clean qualifying "
                f"pass; " + why)
     elif replay.demotions and replay.streak == 0:
         why += f"; last demotion at seq {replay.demotions[-1].seq}: {replay.demotions[-1].reason[:160]}"

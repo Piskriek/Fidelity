@@ -38,7 +38,7 @@ from sol.meta_cartridge import (
     verify_meta_hierarchy,
 )
 from sol.planet import mount_verified
-from sol.router import BlindRouteError, HierarchicalMetaRouter, signature_line
+from sol.router import MA_REFUSED, BlindRouteError, HierarchicalMetaRouter, signature_line
 from tests.janus_support import TempDirCase
 
 LEX = fsb.SCALING_LEXICON
@@ -183,6 +183,31 @@ class MetaCartridgeTests(WsCase):
         with self.assertRaisesRegex(MetaCartridgeError, "self-referential|cyclic"):
             refresh_meta_cartridge(self.ws, MetaKey("m01"), [ChildRef("meta.m01", m1.core_checksum)])
 
+    def test_registry_size_is_not_bounded_by_the_indra_walk(self) -> None:
+        import sol.planet as planet
+        refs = [make_skill(self.ws, n, "sql", n - 1) for n in range(1, 7)]
+        old = planet.MAX_INDRA_NODES
+        planet.MAX_INDRA_NODES = 4                       # a whole-index walk of 6 skills + index would now raise
+        try:
+            view = build_meta_cartridge(self.ws, MetaKey("m01"), refs[:3])
+            self.assertEqual(load_meta(self.ws, MetaKey("m01")).core_checksum, view.core_checksum)
+            snap = HierarchicalMetaRouter(self.ws, lexicon=LEX).snapshot()
+            self.assertEqual(len(snap.views), 3)
+        finally:
+            planet.MAX_INDRA_NODES = old
+
+    def test_refused_first_build_writes_nothing(self) -> None:
+        a = make_skill(self.ws, 1)
+        before = read_regular_bytes(self.ws.ledger_path, max_bytes=1 << 24)
+        for children in ([ChildRef("skill.k77.main", "0" * 64)], [], [a, a], [("skill.k01.main", "x")]):
+            with self.subTest(children), self.assertRaises(MetaCartridgeError):
+                build_meta_cartridge(self.ws, MetaKey("m01"), children)          # type: ignore[arg-type]
+        with self.assertRaises(ColdArchiveError):
+            build_meta_cartridge(self.ws, MetaKey("m01"), [a], summary="cluster; expected: 1")
+        self.assertEqual(read_regular_bytes(self.ws.ledger_path, max_bytes=1 << 24), before)
+        self.assertFalse(os.path.lexists(self.ws.path_for("sol.meta-index")))
+        self.assertFalse(os.path.isdir(self.path("ws", "pluto", "cold")))
+
     def test_child_evolution_makes_meta_stale_until_refresh(self) -> None:
         a = make_skill(self.ws, 1)
         m1 = build_meta_cartridge(self.ws, MetaKey("m01"), [a])
@@ -294,6 +319,10 @@ class HierarchicalRouterTests(WsCase):
         self.assertEqual(set(hd.selected_metas), {names["sql"], names["api"]})
         self.assertEqual(len(hd.mount.mounted_skills), 6)
         self.assertTrue(hd.decision.is_new)                  # 6 compatible skills tie, no classifier: isolate
+        three = router.route("Write a SQLite query for the API endpoint and parse it with the grammar.")
+        self.assertEqual(len(three.selected_metas), 2)                          # sql 2, api 2, parser 2
+        self.assertEqual(len(three.stage1_dropped_ties), 1)
+        self.assertEqual(set(three.selected_metas) | set(three.stage1_dropped_ties), set(names.values()))
         none = router.route("Bake a sourdough loaf at a high oven temperature.")
         self.assertTrue(none.decision.is_new)
         self.assertEqual(none.selected_metas, ())
@@ -303,12 +332,21 @@ class HierarchicalRouterTests(WsCase):
         tiny = HierarchicalMetaRouter(self.ws, lexicon=LEX, window_tokens=300, output_tokens=50)
         hd = tiny.route("Write one read-only SQLite SELECT query over the reporting tables, using pivot.")
         self.assertEqual(hd.decision.method, "ma_refused")
+        self.assertEqual(hd.predicted_cartridge, MA_REFUSED)
+        self.assertFalse(hd.decision.is_new)                 # a budget refusal never reads as "create a cartridge"
+        self.assertIsNone(hd.decision.key)
         self.assertFalse(hd.mount.ok)
         router = HierarchicalMetaRouter(self.ws, lexicon=LEX)
         snap = router.snapshot()
+        text = "Encode frames of the binary wire protocol: crc."
+        router.skill_router.note_routed("skill.k01.main", "pivot and crc")         # rewrites only the sidecar
+        with self.assertRaisesRegex(BlindRouteError, "stale routing snapshot"):
+            router.route(text, snapshot=snap)
+        snap = router.snapshot()
+        router.route(text, snapshot=snap)
         make_skill(self.ws, 30, "wire", 0)                                        # re-binds the skill index
         with self.assertRaisesRegex(BlindRouteError, "stale routing snapshot"):
-            router.route("Encode frames of the binary wire protocol: crc.", snapshot=snap)
+            router.route(text, snapshot=snap)
         with self.assertRaises(BlindRouteError):
             HierarchicalMetaRouter(self.ws, lexicon=LEX, ambiguity_margin=-1)
 
@@ -344,7 +382,7 @@ class SixtyCartridgeScalingTests(unittest.TestCase):
         self.assertEqual(len(r["hierarchy"]["core_checksums"]), 6)
         self.assertGreater(len(r["cold_archive"]["meta_cold_refs"]), 0)
         self.assertEqual(r["cold_archive"]["summaries_with_markers"], 0)
-        self.assertTrue(all(p["refused"] for p in r["lock_probes"]))
+        self.assertTrue(all(p.get("refused", p.get("absent")) for p in r["lock_probes"]))
 
 
 # ============================================================================================== blind advisory Voice C
@@ -515,6 +553,10 @@ class BlindAdvisoryTests(WsCase):
         from sol.evolve import EvolveError
         with self.assertRaises(EvolveError):
             self.step(world, require_voice_c=True)
+        with self.assertRaises(EvolveError):
+            Phase6Options(voice_c_mode="blind")
+        with self.assertRaises(EvolveError):
+            Phase6Options(friction_brake_mode=1)  # type: ignore[arg-type]
 
 
 # ============================================================================================== Mana
@@ -563,19 +605,36 @@ class ManaProgressionTests(WsCase):
         self.assertEqual((m.tier, m.earned_tier, m.state), (SANDBOX_ONLY, LOCAL_EVOLVE, SLOWDOWN))
         self.assertEqual(m.friction_brake_events[0].as_json()["tier_cap"], 0)
         self.assertEqual(self.mana(brake=False).tier, LOCAL_EVOLVE)             # brake is opt-in
-        self.fail_then_heal("t3", friction=1)                                   # friction pass: neutral, still braked
+        self.outcome("t3", "fa", True, phase="live", friction=1)                # first-pass PASS + friction: neutral
         m = self.mana()
         self.assertEqual((m.tier, m.streak, m.slowdown), (SANDBOX_ONLY, 3, True))
-        self.fail_then_heal("t4")                                               # clean verified pass lifts it
+        self.fail_then_heal("t4", friction=1)            # friction heal: NOT verified, so the live failure stands
         m = self.mana()
-        self.assertEqual((m.tier, m.streak, m.slowdown), (LOCAL_EVOLVE, 4, False))
-        before = m
-        record_friction_event(self.ws.ledger_path, "adapter_clamp_warning", task_id="t5", summary="clamped")
+        self.assertEqual((m.tier, m.streak, m.slowdown), (SANDBOX_ONLY, 0, True))
+        self.fail_then_heal("t5")                                               # clean verified heal lifts the brake
+        m = self.mana()
+        self.assertEqual((m.tier, m.streak, m.slowdown), (SANDBOX_ONLY, 1, False))
+        self.fail_then_heal("t6")
+        self.fail_then_heal("t7")
+        before = self.mana()
+        self.assertEqual((before.tier, before.streak), (LOCAL_EVOLVE, 3))
+        record_friction_event(self.ws.ledger_path, "adapter_clamp_warning", task_id="t8", summary="clamped")
         after = self.mana()
-        row = record_friction_brake(self.ws.ledger_path, before, after, context="t5", signals=("adapter_clamp_warning",))
+        self.assertEqual((after.tier, after.earned_tier, after.streak), (SANDBOX_ONLY, LOCAL_EVOLVE, 3))   # one step
+        row = record_friction_brake(self.ws.ledger_path, before, after, context="t8", signals=("adapter_clamp_warning",))
         self.assertIsNotNone(row)
-        self.assertIsNone(record_friction_brake(self.ws.ledger_path, after, after, context="t5"))
+        self.assertIsNone(record_friction_brake(self.ws.ledger_path, after, after, context="t8"))
         self.assertEqual(self.mana().tier, SANDBOX_ONLY)                        # audit rows are ignored
+
+    def test_friction_heal_never_forgives_without_the_brake_either(self) -> None:
+        for i in range(2):
+            self.fail_then_heal(f"t{i}")
+        self.fail_then_heal("t2", friction=1)                                   # cvg on, brake off
+        self.fail_then_heal("t3")
+        m = self.mana(brake=False)
+        self.assertEqual((m.tier, m.streak), (SANDBOX_ONLY, 1))                 # t2's live failure reset the run
+        self.outcome("t4", "fa", True, phase="live", friction=-1)               # negative friction: malformed
+        self.assertTrue(any("malformed" in d.reason for d in self.mana().demotions))
         with self.assertRaises(ManaError):
             record_friction_event(self.ws.ledger_path, "made_up", task_id="t", summary="x")
 
@@ -684,6 +743,14 @@ class HarnessAndEvidenceTests(TempDirCase):
         self.assertGreaterEqual(p6["mana_peak_tier"], 1)
         self.assertEqual(r["stats"][ecs.SOL_PHASE6]["fresh_eval_draws"], r["stats"][ecs.SOL_PHASE6]["eval_worker_calls"])
 
+    def test_default_conditions_keep_the_phase5b_result_keys(self) -> None:
+        h = ecs.SeedHarness(self.path("d"), 0, live=False, conditions=(ecs.SOL_MARS_OPUS,), blocks=1,
+                            brain=ecs.MockBrain(ecs.build_stream(0)), log=lambda m: None)
+        r = h.run()
+        self.assertNotIn("voice_c_mode", r)
+        self.assertNotIn("phase6", r["governance"])
+        self.assertTrue(all("phase6" not in s for s in r["sol_steps"]))
+
     def test_merge_tree_helper_clean_and_conflict(self) -> None:
         repo = self.path("repo")
         os.makedirs(repo)
@@ -733,11 +800,14 @@ class HarnessAndEvidenceTests(TempDirCase):
                          "tree_oid": "t" * 40, "conflicted_files": [], "stderr": "", "commits_ahead": 3,
                          "commits_behind": 0, "changed_files": 5, "git_version": "git", "repo": repo,
                          "refs_index_worktree_unchanged": True}
-        fsb.write_results(out, res)
+        results_path = fsb.write_results(out, res)
+        results_before = read_regular_bytes(results_path, max_bytes=1 << 26)
+        self.assertTrue(res["part_a"]["lock_probes"][-1]["absent"])
         doc_path = self.path("phase6-evidence.md")
         with contextlib.redirect_stdout(io.StringIO()):
             code = fsb.main(["--evidence-only", "--out", out, "--doc", doc_path])
         self.assertEqual(code, 0)
+        self.assertEqual(read_regular_bytes(results_path, max_bytes=1 << 26), results_before)
         doc = read_regular_bytes(doc_path, max_bytes=1 << 22)
         self.assertNotIn(b"\r", doc)
         text = doc.decode("utf-8")
