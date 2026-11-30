@@ -650,6 +650,1910 @@
    "recomputed": 1.0,
    "reported": 1.0,
    "tolerance": 0
+  },
+  {
+   "check": "p8 frozen_seed A_heldout mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 frozen_seed A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 frozen_seed T_fwd mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 frozen_seed T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 frozen_seed P mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 frozen_seed P sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 frozen_seed F mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 frozen_seed F sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 frozen_seed S mean",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 frozen_seed S sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 frozen_seed overfit_gap mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 frozen_seed overfit_gap sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 global_prompt_evolver A_heldout mean",
+   "ok": true,
+   "recomputed": 0.3,
+   "reported": 0.3,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 global_prompt_evolver A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.111803,
+   "reported": 0.112,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 global_prompt_evolver T_fwd mean",
+   "ok": true,
+   "recomputed": 0.422222,
+   "reported": 0.422,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 global_prompt_evolver T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.182574,
+   "reported": 0.183,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 global_prompt_evolver P mean",
+   "ok": true,
+   "recomputed": 0.65,
+   "reported": 0.65,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 global_prompt_evolver P sample SD",
+   "ok": true,
+   "recomputed": 0.149071,
+   "reported": 0.149,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 global_prompt_evolver F mean",
+   "ok": true,
+   "recomputed": 0.525,
+   "reported": 0.525,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 global_prompt_evolver F sample SD",
+   "ok": true,
+   "recomputed": 0.311247,
+   "reported": 0.311,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 global_prompt_evolver S mean",
+   "ok": true,
+   "recomputed": 0.433333,
+   "reported": 0.433,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 global_prompt_evolver S sample SD",
+   "ok": true,
+   "recomputed": 0.330193,
+   "reported": 0.33,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 global_prompt_evolver overfit_gap mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 global_prompt_evolver overfit_gap sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 similarity_memory_bank A_heldout mean",
+   "ok": true,
+   "recomputed": 0.383333,
+   "reported": 0.383,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 similarity_memory_bank A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.095015,
+   "reported": 0.095,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 similarity_memory_bank T_fwd mean",
+   "ok": true,
+   "recomputed": 0.288889,
+   "reported": 0.289,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 similarity_memory_bank T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.126686,
+   "reported": 0.127,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 similarity_memory_bank P mean",
+   "ok": true,
+   "recomputed": 0.55,
+   "reported": 0.55,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 similarity_memory_bank P sample SD",
+   "ok": true,
+   "recomputed": 0.139444,
+   "reported": 0.139,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 similarity_memory_bank F mean",
+   "ok": true,
+   "recomputed": 0.275,
+   "reported": 0.275,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 similarity_memory_bank F sample SD",
+   "ok": true,
+   "recomputed": 0.256174,
+   "reported": 0.256,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 similarity_memory_bank S mean",
+   "ok": true,
+   "recomputed": 0.633333,
+   "reported": 0.633,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 similarity_memory_bank S sample SD",
+   "ok": true,
+   "recomputed": 0.341565,
+   "reported": 0.342,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 similarity_memory_bank overfit_gap mean",
+   "ok": true,
+   "recomputed": 0.016667,
+   "reported": 0.017,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 similarity_memory_bank overfit_gap sample SD",
+   "ok": true,
+   "recomputed": 0.037268,
+   "reported": 0.037,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 sol_phase6_calibrated A_heldout mean",
+   "ok": true,
+   "recomputed": 0.75,
+   "reported": 0.75,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 sol_phase6_calibrated A_heldout sample SD",
+   "ok": true,
+   "recomputed": 0.144337,
+   "reported": 0.144,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 sol_phase6_calibrated T_fwd mean",
+   "ok": true,
+   "recomputed": 0.422222,
+   "reported": 0.422,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 sol_phase6_calibrated T_fwd sample SD",
+   "ok": true,
+   "recomputed": 0.092962,
+   "reported": 0.093,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 sol_phase6_calibrated P mean",
+   "ok": true,
+   "recomputed": 0.733333,
+   "reported": 0.733,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 sol_phase6_calibrated P sample SD",
+   "ok": true,
+   "recomputed": 0.149071,
+   "reported": 0.149,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 sol_phase6_calibrated F mean",
+   "ok": true,
+   "recomputed": -0.025,
+   "reported": -0.025,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 sol_phase6_calibrated F sample SD",
+   "ok": true,
+   "recomputed": 0.055902,
+   "reported": 0.056,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 sol_phase6_calibrated S mean",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 sol_phase6_calibrated S sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 sol_phase6_calibrated overfit_gap mean",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.000501
+  },
+  {
+   "check": "p8 sol_phase6_calibrated overfit_gap sample SD",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed mean delta",
+   "ok": true,
+   "recomputed": 0.75,
+   "reported": 0.75,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed wins",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed ties",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.03125,
+   "reported": 0.03125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 A_heldout vs frozen_seed p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver mean delta",
+   "ok": true,
+   "recomputed": 0.45,
+   "reported": 0.45,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver wins",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver ties",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.03125,
+   "reported": 0.03125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 A_heldout vs global_prompt_evolver p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank mean delta",
+   "ok": true,
+   "recomputed": 0.366666,
+   "reported": 0.367,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank wins",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank ties",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 A_heldout vs similarity_memory_bank p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.125,
+   "reported": 0.125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed mean delta",
+   "ok": true,
+   "recomputed": 0.422222,
+   "reported": 0.422,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed wins",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed ties",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.03125,
+   "reported": 0.03125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 T_fwd vs frozen_seed p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver mean delta",
+   "ok": true,
+   "recomputed": -0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver wins",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver ties",
+   "ok": true,
+   "recomputed": 3,
+   "reported": 3,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver losses",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 24,
+   "reported": 24,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.75,
+   "reported": 0.75,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 T_fwd vs global_prompt_evolver p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank mean delta",
+   "ok": true,
+   "recomputed": 0.133333,
+   "reported": 0.133,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank wins",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank ties",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 T_fwd vs similarity_memory_bank p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.125,
+   "reported": 0.125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 P vs frozen_seed n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed mean delta",
+   "ok": true,
+   "recomputed": 0.733333,
+   "reported": 0.733,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 P vs frozen_seed wins",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed ties",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs frozen_seed p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.03125,
+   "reported": 0.03125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 P vs frozen_seed p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver mean delta",
+   "ok": true,
+   "recomputed": 0.083333,
+   "reported": 0.083,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver wins",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver ties",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver losses",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 10,
+   "reported": 10,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.15625,
+   "reported": 0.15625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 P vs global_prompt_evolver p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.3125,
+   "reported": 0.3125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank mean delta",
+   "ok": true,
+   "recomputed": 0.183333,
+   "reported": 0.183,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank wins",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank ties",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 P vs similarity_memory_bank p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.125,
+   "reported": 0.125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 F vs frozen_seed n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed mean delta",
+   "ok": true,
+   "recomputed": -0.025,
+   "reported": -0.025,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 F vs frozen_seed wins",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed ties",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 16,
+   "reported": 16,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs frozen_seed p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.5,
+   "reported": 0.5,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 F vs frozen_seed p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver mean delta",
+   "ok": true,
+   "recomputed": -0.55,
+   "reported": -0.55,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver wins",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver ties",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 F vs global_prompt_evolver p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.125,
+   "reported": 0.125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank mean delta",
+   "ok": true,
+   "recomputed": -0.3,
+   "reported": -0.3,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank wins",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank ties",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 F vs similarity_memory_bank p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.125,
+   "reported": 0.125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 S vs frozen_seed n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed mean delta",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 S vs frozen_seed wins",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed ties",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs frozen_seed p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 S vs frozen_seed p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver mean delta",
+   "ok": true,
+   "recomputed": 0.566667,
+   "reported": 0.567,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver wins",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver ties",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.0625,
+   "reported": 0.0625,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 S vs global_prompt_evolver p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.125,
+   "reported": 0.125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank mean delta",
+   "ok": true,
+   "recomputed": 0.366667,
+   "reported": 0.367,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank wins",
+   "ok": true,
+   "recomputed": 3,
+   "reported": 3,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank ties",
+   "ok": true,
+   "recomputed": 2,
+   "reported": 2,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 8,
+   "reported": 8,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.125,
+   "reported": 0.125,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 S vs similarity_memory_bank p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.25,
+   "reported": 0.25,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed mean delta",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed wins",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed ties",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 overfit_gap vs frozen_seed p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver mean delta",
+   "ok": true,
+   "recomputed": 0.0,
+   "reported": 0.0,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver wins",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver ties",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 overfit_gap vs global_prompt_evolver p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank n",
+   "ok": true,
+   "recomputed": 5,
+   "reported": 5,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank direction",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank mean delta",
+   "ok": true,
+   "recomputed": -0.016667,
+   "reported": -0.017,
+   "tolerance": 0.00051
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank wins",
+   "ok": true,
+   "recomputed": 1,
+   "reported": 1,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank ties",
+   "ok": true,
+   "recomputed": 4,
+   "reported": 4,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank losses",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank 2^n assignments",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank 2^n assignments (two-sided)",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank sign-flip one-sided count",
+   "ok": true,
+   "recomputed": 16,
+   "reported": 16,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank sign-flip two-sided count",
+   "ok": true,
+   "recomputed": 32,
+   "reported": 32,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank p one-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 0.5,
+   "reported": 0.5,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 overfit_gap vs similarity_memory_bank p two-sided = k / 2^n",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 5e-06
+  },
+  {
+   "check": "p8 every evaluation draw fresh (fresh == eval)",
+   "ok": true,
+   "recomputed": 700,
+   "reported": 700,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 zero resume replays",
+   "ok": true,
+   "recomputed": 0,
+   "reported": 0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 Voice C clear + friction + unavailable == reviews",
+   "ok": true,
+   "recomputed": 25,
+   "reported": 25,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 Voice C audit reviews == telemetry reviews",
+   "ok": true,
+   "recomputed": 25,
+   "reported": 25,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 audit passed: zero oracle tags",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 audit passed: diagnostic / held-out disjointness",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 audit passed: zero cross-stage reply caching",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
+  },
+  {
+   "check": "p8 audit passed: blind-advisory Voice C leakage",
+   "ok": true,
+   "recomputed": 1.0,
+   "reported": 1.0,
+   "tolerance": 0
   }
  ],
  "claims": [
@@ -703,7 +2607,29 @@
   "0 shared 48-character windows",
   "longest common substring of 12 characters",
   "free headroom 0.7932 of a 8192-token window",
-  "6 live calls of a 15-call ceiling"
+  "6 live calls of a 15-call ceiling",
+  "5 complete paired seeds",
+  "paired run at commit 5f25a9a",
+  "700 evaluation draws, all 700 fresh",
+  "1285 Claude calls",
+  "Voice C returned 17 clear and 8 friction_warning verdicts over 25 advisory reviews",
+  "0 of 25 audited advisory prompts carried a diagnostic literal",
+  "Mana peaked at Tier 2 in the paired run",
+  "paired consolidation ratio 1.200 ± 0.183",
+  "paired routing accuracy 0.917 ± 0.000",
+  "frozen_seed: A_heldout = 0.000 ± 0.000, F = 0.000 ± 0.000, S = 1.000 ± 0.000",
+  "global_prompt_evolver: A_heldout = 0.300 ± 0.112, F = 0.525 ± 0.311, S = 0.433 ± 0.330",
+  "similarity_memory_bank: A_heldout = 0.383 ± 0.095, F = 0.275 ± 0.256, S = 0.633 ± 0.342",
+  "sol_phase6_calibrated: A_heldout = 0.750 ± 0.144, F = -0.025 ± 0.056, S = 1.000 ± 0.000",
+  "A_heldout vs frozen_seed: mean paired difference 0.750, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided",
+  "A_heldout vs global_prompt_evolver: mean paired difference 0.450, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided",
+  "A_heldout vs similarity_memory_bank: mean paired difference 0.367, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
+  "F vs frozen_seed: mean paired difference -0.025, W-T-L 1-4-0, p = 0.50000 (16/32) one-sided and 1.00000 (32/32) two-sided",
+  "F vs global_prompt_evolver: mean paired difference -0.550, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
+  "F vs similarity_memory_bank: mean paired difference -0.300, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
+  "S vs frozen_seed: mean paired difference 0.000, W-T-L 0-5-0, p = 1.00000 (32/32) one-sided and 1.00000 (32/32) two-sided",
+  "S vs global_prompt_evolver: mean paired difference 0.567, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
+  "S vs similarity_memory_bank: mean paired difference 0.367, W-T-L 3-2-0, p = 0.12500 (4/32) one-sided and 0.25000 (8/32) two-sided"
  ],
  "generator": "docs/paper/reproduce_tables.py",
  "metrics": {
@@ -1216,7 +3142,552 @@
   },
   "p7.commit": "0e2d33b71ad93919f242564d98263634e358f536",
   "p7.mode": "live",
-  "p7.status_complete": "complete"
+  "p7.status_complete": "complete",
+  "p8.audits": {
+   "blind-advisory Voice C leakage": "PASS",
+   "diagnostic / held-out disjointness": "PASS",
+   "zero cross-stage reply caching": "PASS",
+   "zero oracle tags": "PASS"
+  },
+  "p8.commit": "5f25a9a23b5f3b83d51dad99b77804d8b6ff56eb",
+  "p8.commit_short": "5f25a9a",
+  "p8.git_dirty": "False",
+  "p8.mode": "live",
+  "p8.n_seeds": "5",
+  "p8.ollama_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "p8.paired": {
+   "A_heldout": {
+    "frozen_seed": {
+     "better": "higher",
+     "k1": "1",
+     "k2": "2",
+     "mean_delta": "0.750",
+     "n": "5",
+     "p1": "0.03125 (1/32)",
+     "p2": "0.06250 (2/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "5-0-0"
+    },
+    "global_prompt_evolver": {
+     "better": "higher",
+     "k1": "1",
+     "k2": "2",
+     "mean_delta": "0.450",
+     "n": "5",
+     "p1": "0.03125 (1/32)",
+     "p2": "0.06250 (2/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "5-0-0"
+    },
+    "similarity_memory_bank": {
+     "better": "higher",
+     "k1": "2",
+     "k2": "4",
+     "mean_delta": "0.367",
+     "n": "5",
+     "p1": "0.06250 (2/32)",
+     "p2": "0.12500 (4/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "4-1-0"
+    }
+   },
+   "F": {
+    "frozen_seed": {
+     "better": "lower",
+     "k1": "16",
+     "k2": "32",
+     "mean_delta": "-0.025",
+     "n": "5",
+     "p1": "0.50000 (16/32)",
+     "p2": "1.00000 (32/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "1-4-0"
+    },
+    "global_prompt_evolver": {
+     "better": "lower",
+     "k1": "2",
+     "k2": "4",
+     "mean_delta": "-0.550",
+     "n": "5",
+     "p1": "0.06250 (2/32)",
+     "p2": "0.12500 (4/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "4-1-0"
+    },
+    "similarity_memory_bank": {
+     "better": "lower",
+     "k1": "2",
+     "k2": "4",
+     "mean_delta": "-0.300",
+     "n": "5",
+     "p1": "0.06250 (2/32)",
+     "p2": "0.12500 (4/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "4-1-0"
+    }
+   },
+   "P": {
+    "frozen_seed": {
+     "better": "higher",
+     "k1": "1",
+     "k2": "2",
+     "mean_delta": "0.733",
+     "n": "5",
+     "p1": "0.03125 (1/32)",
+     "p2": "0.06250 (2/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "5-0-0"
+    },
+    "global_prompt_evolver": {
+     "better": "higher",
+     "k1": "5",
+     "k2": "10",
+     "mean_delta": "0.083",
+     "n": "5",
+     "p1": "0.15625 (5/32)",
+     "p2": "0.31250 (10/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "4-0-1"
+    },
+    "similarity_memory_bank": {
+     "better": "higher",
+     "k1": "2",
+     "k2": "4",
+     "mean_delta": "0.183",
+     "n": "5",
+     "p1": "0.06250 (2/32)",
+     "p2": "0.12500 (4/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "4-1-0"
+    }
+   },
+   "S": {
+    "frozen_seed": {
+     "better": "higher",
+     "k1": "32",
+     "k2": "32",
+     "mean_delta": "0.000",
+     "n": "5",
+     "p1": "1.00000 (32/32)",
+     "p2": "1.00000 (32/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "0-5-0"
+    },
+    "global_prompt_evolver": {
+     "better": "higher",
+     "k1": "2",
+     "k2": "4",
+     "mean_delta": "0.567",
+     "n": "5",
+     "p1": "0.06250 (2/32)",
+     "p2": "0.12500 (4/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "4-1-0"
+    },
+    "similarity_memory_bank": {
+     "better": "higher",
+     "k1": "4",
+     "k2": "8",
+     "mean_delta": "0.367",
+     "n": "5",
+     "p1": "0.12500 (4/32)",
+     "p2": "0.25000 (8/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "3-2-0"
+    }
+   },
+   "T_fwd": {
+    "frozen_seed": {
+     "better": "higher",
+     "k1": "1",
+     "k2": "2",
+     "mean_delta": "0.422",
+     "n": "5",
+     "p1": "0.03125 (1/32)",
+     "p2": "0.06250 (2/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "5-0-0"
+    },
+    "global_prompt_evolver": {
+     "better": "higher",
+     "k1": "24",
+     "k2": "32",
+     "mean_delta": "0.000",
+     "n": "5",
+     "p1": "0.75000 (24/32)",
+     "p2": "1.00000 (32/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "1-3-1"
+    },
+    "similarity_memory_bank": {
+     "better": "higher",
+     "k1": "2",
+     "k2": "4",
+     "mean_delta": "0.133",
+     "n": "5",
+     "p1": "0.06250 (2/32)",
+     "p2": "0.12500 (4/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "4-1-0"
+    }
+   },
+   "overfit_gap": {
+    "frozen_seed": {
+     "better": "lower",
+     "k1": "32",
+     "k2": "32",
+     "mean_delta": "0.000",
+     "n": "5",
+     "p1": "1.00000 (32/32)",
+     "p2": "1.00000 (32/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "0-5-0"
+    },
+    "global_prompt_evolver": {
+     "better": "lower",
+     "k1": "32",
+     "k2": "32",
+     "mean_delta": "0.000",
+     "n": "5",
+     "p1": "1.00000 (32/32)",
+     "p2": "1.00000 (32/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "0-5-0"
+    },
+    "similarity_memory_bank": {
+     "better": "lower",
+     "k1": "16",
+     "k2": "32",
+     "mean_delta": "-0.017",
+     "n": "5",
+     "p1": "0.50000 (16/32)",
+     "p2": "1.00000 (32/32)",
+     "total": "32",
+     "total2": "32",
+     "wtl": "1-4-0"
+    }
+   }
+  },
+  "p8.raw": {
+   "0": {
+    "frozen_seed": {
+     "A_heldout": "0.000000",
+     "F": "0.000000",
+     "P": "0.000000",
+     "S": "1.000000",
+     "T_fwd": "0.000000",
+     "overfit_gap": "0.000000"
+    },
+    "global_prompt_evolver": {
+     "A_heldout": "0.416667",
+     "F": "0.000000",
+     "P": "0.416667",
+     "S": "1.000000",
+     "T_fwd": "0.111111",
+     "overfit_gap": "0.000000"
+    },
+    "similarity_memory_bank": {
+     "A_heldout": "0.500000",
+     "F": "0.000000",
+     "P": "0.500000",
+     "S": "1.000000",
+     "T_fwd": "0.222222",
+     "overfit_gap": "0.000000"
+    },
+    "sol_phase6_calibrated": {
+     "A_heldout": "0.500000",
+     "F": "0.000000",
+     "P": "0.500000",
+     "S": "1.000000",
+     "T_fwd": "0.333333",
+     "overfit_gap": "0.000000"
+    }
+   },
+   "1": {
+    "frozen_seed": {
+     "A_heldout": "0.000000",
+     "F": "0.000000",
+     "P": "0.000000",
+     "S": "1.000000",
+     "T_fwd": "0.000000",
+     "overfit_gap": "0.000000"
+    },
+    "global_prompt_evolver": {
+     "A_heldout": "0.416667",
+     "F": "0.500000",
+     "P": "0.750000",
+     "S": "0.333333",
+     "T_fwd": "0.444444",
+     "overfit_gap": "0.000000"
+    },
+    "similarity_memory_bank": {
+     "A_heldout": "0.416667",
+     "F": "0.375000",
+     "P": "0.666667",
+     "S": "0.500000",
+     "T_fwd": "0.333333",
+     "overfit_gap": "0.000000"
+    },
+    "sol_phase6_calibrated": {
+     "A_heldout": "0.833333",
+     "F": "0.000000",
+     "P": "0.833333",
+     "S": "1.000000",
+     "T_fwd": "0.444444",
+     "overfit_gap": "0.000000"
+    }
+   },
+   "2": {
+    "frozen_seed": {
+     "A_heldout": "0.000000",
+     "F": "0.000000",
+     "P": "0.000000",
+     "S": "1.000000",
+     "T_fwd": "0.000000",
+     "overfit_gap": "0.000000"
+    },
+    "global_prompt_evolver": {
+     "A_heldout": "0.250000",
+     "F": "0.750000",
+     "P": "0.750000",
+     "S": "0.250000",
+     "T_fwd": "0.555556",
+     "overfit_gap": "0.000000"
+    },
+    "similarity_memory_bank": {
+     "A_heldout": "0.416667",
+     "F": "0.000000",
+     "P": "0.333333",
+     "S": "1.000000",
+     "T_fwd": "0.333333",
+     "overfit_gap": "0.083333"
+    },
+    "sol_phase6_calibrated": {
+     "A_heldout": "0.750000",
+     "F": "-0.125000",
+     "P": "0.666667",
+     "S": "1.000000",
+     "T_fwd": "0.555556",
+     "overfit_gap": "0.000000"
+    }
+   },
+   "3": {
+    "frozen_seed": {
+     "A_heldout": "0.000000",
+     "F": "0.000000",
+     "P": "0.000000",
+     "S": "1.000000",
+     "T_fwd": "0.000000",
+     "overfit_gap": "0.000000"
+    },
+    "global_prompt_evolver": {
+     "A_heldout": "0.166667",
+     "F": "0.625000",
+     "P": "0.583333",
+     "S": "0.416667",
+     "T_fwd": "0.444444",
+     "overfit_gap": "0.000000"
+    },
+    "similarity_memory_bank": {
+     "A_heldout": "0.333333",
+     "F": "0.500000",
+     "P": "0.666667",
+     "S": "0.333333",
+     "T_fwd": "0.444444",
+     "overfit_gap": "0.000000"
+    },
+    "sol_phase6_calibrated": {
+     "A_heldout": "0.833333",
+     "F": "0.000000",
+     "P": "0.833333",
+     "S": "1.000000",
+     "T_fwd": "0.444444",
+     "overfit_gap": "0.000000"
+    }
+   },
+   "4": {
+    "frozen_seed": {
+     "A_heldout": "0.000000",
+     "F": "0.000000",
+     "P": "0.000000",
+     "S": "1.000000",
+     "T_fwd": "0.000000",
+     "overfit_gap": "0.000000"
+    },
+    "global_prompt_evolver": {
+     "A_heldout": "0.250000",
+     "F": "0.750000",
+     "P": "0.750000",
+     "S": "0.166667",
+     "T_fwd": "0.555556",
+     "overfit_gap": "0.000000"
+    },
+    "similarity_memory_bank": {
+     "A_heldout": "0.250000",
+     "F": "0.500000",
+     "P": "0.583333",
+     "S": "0.333333",
+     "T_fwd": "0.111111",
+     "overfit_gap": "0.000000"
+    },
+    "sol_phase6_calibrated": {
+     "A_heldout": "0.833333",
+     "F": "0.000000",
+     "P": "0.833333",
+     "S": "1.000000",
+     "T_fwd": "0.333333",
+     "overfit_gap": "0.000000"
+    }
+   }
+  },
+  "p8.scoreboard": {
+   "frozen_seed": {
+    "A_heldout": [
+     "0.000",
+     "0.000"
+    ],
+    "F": [
+     "0.000",
+     "0.000"
+    ],
+    "P": [
+     "0.000",
+     "0.000"
+    ],
+    "S": [
+     "1.000",
+     "0.000"
+    ],
+    "T_fwd": [
+     "0.000",
+     "0.000"
+    ],
+    "overfit_gap": [
+     "0.000",
+     "0.000"
+    ]
+   },
+   "global_prompt_evolver": {
+    "A_heldout": [
+     "0.300",
+     "0.112"
+    ],
+    "F": [
+     "0.525",
+     "0.311"
+    ],
+    "P": [
+     "0.650",
+     "0.149"
+    ],
+    "S": [
+     "0.433",
+     "0.330"
+    ],
+    "T_fwd": [
+     "0.422",
+     "0.183"
+    ],
+    "overfit_gap": [
+     "0.000",
+     "0.000"
+    ]
+   },
+   "similarity_memory_bank": {
+    "A_heldout": [
+     "0.383",
+     "0.095"
+    ],
+    "F": [
+     "0.275",
+     "0.256"
+    ],
+    "P": [
+     "0.550",
+     "0.139"
+    ],
+    "S": [
+     "0.633",
+     "0.342"
+    ],
+    "T_fwd": [
+     "0.289",
+     "0.127"
+    ],
+    "overfit_gap": [
+     "0.017",
+     "0.037"
+    ]
+   },
+   "sol_phase6_calibrated": {
+    "A_heldout": [
+     "0.750",
+     "0.144"
+    ],
+    "F": [
+     "-0.025",
+     "0.056"
+    ],
+    "P": [
+     "0.733",
+     "0.149"
+    ],
+    "S": [
+     "1.000",
+     "0.000"
+    ],
+    "T_fwd": [
+     "0.422",
+     "0.093"
+    ],
+    "overfit_gap": [
+     "0.000",
+     "0.000"
+    ]
+   }
+  },
+  "p8.tel": {
+   "claude_calls_total": "1285",
+   "claude_errors_total": "0",
+   "eval_worker_calls_total": "700",
+   "fresh_eval_draws_total": "700",
+   "input_tokens_total": "4022090",
+   "ollama_calls_total": "25",
+   "output_tokens_total": "1536350",
+   "resume_replays_total": "0",
+   "sol_consolidation_ratio": "1.200 ± 0.183",
+   "sol_friction_brake_events_total": "19",
+   "sol_mana_peak_tier_max": "2",
+   "sol_routing_accuracy": "0.917 ± 0.000",
+   "tool_use_failures_total": "0",
+   "voice_c_clear_total": "17",
+   "voice_c_friction_warning_total": "8",
+   "voice_c_reviews_total": "25",
+   "voice_c_unavailable_total": "0"
+  },
+  "p8.vc_audit": {
+   "audited": "25",
+   "failing_key": "0",
+   "leaked": "0",
+   "reviews": "25"
+  }
  },
  "sources": {
   "p4": "docs/sol/phase4-evidence.md",
@@ -1224,6 +3695,7 @@
   "p5": "docs/sol/phase5-evidence.md",
   "p5b": "docs/sol/phase5b-ablation-evidence.md",
   "p6": "docs/sol/phase6-evidence.md",
-  "p7": "docs/sol/phase7-workshop-evidence.md"
+  "p7": "docs/sol/phase7-workshop-evidence.md",
+  "p8": "docs/sol/phase8-paired-evidence.md"
  }
 }

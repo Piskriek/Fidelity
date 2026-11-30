@@ -1,0 +1,24 @@
+{
+ "engine": "pdflatex",
+ "engine_version": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+ "latex_errors": [],
+ "overfull_boxes": 13,
+ "pages": 11,
+ "passes": [
+  0,
+  0
+ ],
+ "pdf": "docs/paper/sol_fractal_continual_learning.pdf",
+ "pdf_bytes": 305037,
+ "pdf_produced": true,
+ "rerun_warning": false,
+ "status": "OK",
+ "undefined_citations": [],
+ "undefined_control_sequences": 0,
+ "undefined_references": [],
+ "undefined_references_warning": false,
+ "unpacked": [
+  "generated_tables.tex",
+  "sol_fractal_continual_learning.tex"
+ ]
+}

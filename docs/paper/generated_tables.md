@@ -49,3 +49,26 @@
 | cycle-2 first attempt (checks) | 7/7 |
 | qwen target free headroom (window) | 0.7932 (8192) |
 | live calls / ceiling | 6 / 15 |
+
+**Table (phase8).** Table 6: Paired 5-seed confirmatory comparison of sol_phase6_calibrated with each baseline (same commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit_gap lower is better; exact sign-flip permutation p over all 2^n sign assignments, uncorrected; docs/sol/phase8-paired-evidence.md).
+
+| Metric | Baseline | Sol mean ± SD | Baseline mean ± SD | mean delta | W-T-L | p one-sided | p two-sided |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A_heldout | frozen_seed | 0.750 ± 0.144 | 0.000 ± 0.000 | 0.750 | 5-0-0 | 0.03125 (1/32) | 0.06250 (2/32) |
+| A_heldout | global_prompt_evolver | 0.750 ± 0.144 | 0.300 ± 0.112 | 0.450 | 5-0-0 | 0.03125 (1/32) | 0.06250 (2/32) |
+| A_heldout | similarity_memory_bank | 0.750 ± 0.144 | 0.383 ± 0.095 | 0.367 | 4-1-0 | 0.06250 (2/32) | 0.12500 (4/32) |
+| T_fwd | frozen_seed | 0.422 ± 0.093 | 0.000 ± 0.000 | 0.422 | 5-0-0 | 0.03125 (1/32) | 0.06250 (2/32) |
+| T_fwd | global_prompt_evolver | 0.422 ± 0.093 | 0.422 ± 0.183 | 0.000 | 1-3-1 | 0.75000 (24/32) | 1.00000 (32/32) |
+| T_fwd | similarity_memory_bank | 0.422 ± 0.093 | 0.289 ± 0.127 | 0.133 | 4-1-0 | 0.06250 (2/32) | 0.12500 (4/32) |
+| P | frozen_seed | 0.733 ± 0.149 | 0.000 ± 0.000 | 0.733 | 5-0-0 | 0.03125 (1/32) | 0.06250 (2/32) |
+| P | global_prompt_evolver | 0.733 ± 0.149 | 0.650 ± 0.149 | 0.083 | 4-0-1 | 0.15625 (5/32) | 0.31250 (10/32) |
+| P | similarity_memory_bank | 0.733 ± 0.149 | 0.550 ± 0.139 | 0.183 | 4-1-0 | 0.06250 (2/32) | 0.12500 (4/32) |
+| F | frozen_seed | -0.025 ± 0.056 | 0.000 ± 0.000 | -0.025 | 1-4-0 | 0.50000 (16/32) | 1.00000 (32/32) |
+| F | global_prompt_evolver | -0.025 ± 0.056 | 0.525 ± 0.311 | -0.550 | 4-1-0 | 0.06250 (2/32) | 0.12500 (4/32) |
+| F | similarity_memory_bank | -0.025 ± 0.056 | 0.275 ± 0.256 | -0.300 | 4-1-0 | 0.06250 (2/32) | 0.12500 (4/32) |
+| S | frozen_seed | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.000 | 0-5-0 | 1.00000 (32/32) | 1.00000 (32/32) |
+| S | global_prompt_evolver | 1.000 ± 0.000 | 0.433 ± 0.330 | 0.567 | 4-1-0 | 0.06250 (2/32) | 0.12500 (4/32) |
+| S | similarity_memory_bank | 1.000 ± 0.000 | 0.633 ± 0.342 | 0.367 | 3-2-0 | 0.12500 (4/32) | 0.25000 (8/32) |
+| overfit_gap | frozen_seed | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 | 0-5-0 | 1.00000 (32/32) | 1.00000 (32/32) |
+| overfit_gap | global_prompt_evolver | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 | 0-5-0 | 1.00000 (32/32) | 1.00000 (32/32) |
+| overfit_gap | similarity_memory_bank | 0.000 ± 0.000 | 0.017 ± 0.037 | -0.017 | 1-4-0 | 0.50000 (16/32) | 1.00000 (32/32) |

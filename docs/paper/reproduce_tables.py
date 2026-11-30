@@ -310,6 +310,7 @@ def extract_p8(text: str) -> dict[str, Any]:
     M: dict[str, Any] = {}
     cols = [k for k, _ in P8_METRICS]
     M["p8.commit"] = grab(r"\| `commit_sha` \| `([0-9a-f]{40})` \|", text, "p8").group(1)
+    M["p8.commit_short"] = M["p8.commit"][:7]
     M["p8.git_dirty"] = grab(r"\| `git_dirty` \| `(True|False)` \|", text, "p8").group(1)
     M["p8.mode"] = grab(r"\| `mode` \| `(live|mock)` \|", text, "p8").group(1)
     M["p8.ollama_digest"] = grab(r"\| `ollama_digest` \| `([^`]*)` \|", text, "p8").group(1)
@@ -691,7 +692,7 @@ CLAIMS: Final[Sequence[tuple[str, str]]] = (
 
 def _p8_claims() -> list[tuple[str, str]]:
     out = [("p8 seeds", "{p8.n_seeds} complete paired seeds"),
-           ("p8 commit", "paired run at commit {p8.commit}"),
+           ("p8 commit", "paired run at commit {p8.commit_short}"),
            ("p8 draws", "{p8.tel|eval_worker_calls_total} evaluation draws, all {p8.tel|fresh_eval_draws_total} fresh"),
            ("p8 calls", "{p8.tel|claude_calls_total} Claude calls"),
            ("p8 voice c", "Voice C returned {p8.tel|voice_c_clear_total} clear and "
