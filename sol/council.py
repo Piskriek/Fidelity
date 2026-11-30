@@ -446,14 +446,24 @@ def _voice_model(v: VoiceVerdict) -> str:
     return "deterministic-mars" if v.voice == "A" else "unknown"
 
 
+def _errored(v: Mapping[str, Any]) -> bool:
+    detail = v.get("detail")
+    return isinstance(detail, Mapping) and bool(detail.get("error"))
+
+
 def voice_agreement(reviews: Iterable[Mapping[str, Any] | ChorusVerdict]) -> dict[str, Any]:
-    """Voice B vs Voice C over the reviews where BOTH executed: agreement rate and who dissented alone."""
-    both = agree = b_only = c_only = both_dissent = both_approve = 0
+    """Voice B vs Voice C over the reviews where BOTH executed AND returned a usable verdict (a voice whose call failed
+    is a conservative dissent for promotion, but it is not a verdict, so it is counted in ``reviews_with_voice_error``
+    instead of as agreement or disagreement)."""
+    both = agree = b_only = c_only = both_dissent = both_approve = errored = 0
     for r in reviews:
         voices = r.as_json()["voices"] if isinstance(r, ChorusVerdict) else r.get("voices", [])
         by = {v.get("voice"): v for v in voices if isinstance(v, Mapping)}
         b, c = by.get("B"), by.get("C")
         if not (b and c and b.get("executed") and c.get("executed")):
+            continue
+        if _errored(b) or _errored(c):
+            errored += 1
             continue
         both += 1
         if b.get("approve") == c.get("approve"):
@@ -466,7 +476,8 @@ def voice_agreement(reviews: Iterable[Mapping[str, Any] | ChorusVerdict]) -> dic
             b_only += 1
     return {"reviews_both_executed": both, "agree": agree, "agreement_rate": (agree / both) if both else None,
             "disagreement_rate": ((both - agree) / both) if both else None, "both_approve": both_approve,
-            "both_dissent": both_dissent, "voice_b_only_dissent": b_only, "voice_c_only_dissent": c_only}
+            "both_dissent": both_dissent, "voice_b_only_dissent": b_only, "voice_c_only_dissent": c_only,
+            "reviews_with_voice_error": errored}
 
 
 def run_chorus_review(context: ReviewContext, *, mars_passed: bool, sentinel_regressions: int,

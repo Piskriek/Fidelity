@@ -107,6 +107,21 @@ class StructuredOutputFixTests(TempDirCase):
         self.assertIn("stop_reason='tool_use'", str(cm.exception))
         self.assertEqual(len(runner.cmds), 2)
 
+    def test_unbounded_schema_is_sent_unchanged_and_property_names_are_kept(self) -> None:
+        schema = {"type": "object", "properties": {"maxLength": {"type": "integer"}, "x": {"type": "string"}},
+                  "required": ["maxLength"]}
+        relaxed = self.adapter(None).build_command(json_schema=schema, cli=FAKE_CLI)
+        strict = self.adapter(None, relax_schema_bounds=False).build_command(json_schema=schema, cli=FAKE_CLI)
+        self.assertEqual(relaxed, strict)                                       # byte-identical to Phase 4B
+        bounded = {"type": "object", "maxProperties": 2,
+                   "properties": {"maxItems": {"type": "array", "maxItems": 2}}}
+        self.assertEqual(wire_schema(bounded), {"type": "object", "maxProperties": 2,
+                                                "properties": {"maxItems": {"type": "array"}}})
+        runner = SeqRunner((MAX_TURNS_FAIL, 1), (MAX_TURNS_FAIL, 1))
+        with self.assertRaises(ClaudeStructuredOutputError) as cm:
+            self.ask(self.adapter(runner), DISTILL_SCHEMA)
+        self.assertEqual(cm.exception.attempts, 2)
+
     def test_no_schema_means_no_retry_and_stop_reason_tool_use_alone_is_success(self) -> None:
         runner = SeqRunner((MAX_TURNS_FAIL, 1))
         with self.assertRaises(MercuryError):
@@ -293,6 +308,15 @@ class ThreeVoiceChorusTests(TempDirCase):
                          (2, 1, 1, 1))
         self.assertAlmostEqual(a["agreement_rate"], 0.5)
         self.assertIsNone(voice_agreement([])["agreement_rate"])
+
+        def broken(_: ReviewContext) -> VoiceVerdict:
+            return VoiceVerdict("C", True, False, "none", "voice C unavailable", {"voice_id": "C", "error": True})
+        errored = run_chorus_review(CTX, mars_passed=True, sentinel_regressions=0,
+                                    referee=voice("B", False, "claude-opus-5-5"), voice_c=broken, require_voice_c=True)
+        self.assertFalse(errored.approved)                                      # still a conservative dissent
+        a = voice_agreement([*reviews, errored])
+        self.assertEqual((a["reviews_both_executed"], a["reviews_with_voice_error"]), (4, 1))
+        self.assertAlmostEqual(a["agreement_rate"], 0.5)                        # an error is not agreement
 
 
 # ================================================================================================= "00" leakage
@@ -557,9 +581,31 @@ class HarnessTests(TempDirCase):
             p5.SeedHarness(self.path("b"), 0, live=False, conditions=("global_prompt_evolver",), blocks=2,
                            resume=True, log=lambda m: None).run()
 
+    def test_adapter_retries_are_charged_to_the_call_ceiling(self) -> None:
+        class FakeAdapter:
+            def __init__(self, **kw: Any) -> None:
+                self.mode = "ok"
+
+            def ask(self, prompt: str, *, json_schema: Any = None) -> Any:
+                if self.mode == "fail":
+                    e = ClaudeStructuredOutputError("subtype='error_max_turns'")
+                    e.attempts = 2
+                    raise e
+                return p5.ClaudeReply("{}", {"rules": ["r"]}, 1, 1, 0.0, 1, 0.0, 2, ("m",), "s",
+                                      {"structured_retries": 1})
+        h = p5.SeedHarness(self.path("live"), 0, live=True, adapter_factory=FakeAdapter, conditions=("frozen_seed",),
+                           log=lambda m: None)
+        h.stage = "train_b1"
+        h.call("frozen_seed", "distiller", "p", "t")
+        self.assertEqual((h.calls_total, h.stats["frozen_seed"].live_calls), (2, 2))
+        h.adapters["distiller"].mode = "fail"
+        entry = h.call("frozen_seed", "distiller", "p", "t")
+        self.assertEqual((h.calls_total, entry["structured_attempts"]), (4, 2))
+        self.assertEqual(h.stats["frozen_seed"].tool_use_failures, 1)
+
     def test_sol_three_voice_chorus_vetoes_on_voice_c_and_nothing_heldout_reaches_learning(self) -> None:
         brain = RecordingBrain(p5.build_stream(0), c_dissent_every=1)
-        h = self.harness(conditions=(p5.SOL,), blocks=1, brain=brain)
+        h = self.harness(conditions=(p5.SOL,), blocks=3, brain=brain)
         r = h.run()
         g = r["governance"]
         self.assertGreater(g["chorus_reviews"], 0)
@@ -569,11 +615,32 @@ class HarnessTests(TempDirCase):
         self.assertEqual(g["inter_voice"]["voice_c_only_dissent"], g["chorus_reviews"])
         self.assertTrue(all(v["voice_id"] == "C" and v["model"] for d in g["chorus_dissents"]
                             for v in d["dissent_voices"]))
-        held_literals = {r_[1] for t in h.tasks if t.block == 1 for c in t.heldout_cases for r_ in c["regions"]}
-        for role, prompt in brain.prompts:
-            if role != "worker":
-                for lit in held_literals:
-                    self.assertNotIn(f'"{lit}"', prompt, role)
+        held: set[str] = set()
+        for t in h.tasks:
+            for c in t.heldout_cases:
+                if t.domain == "sql":
+                    # names only: held-out numeric ids (5001-9999) collide with diagnostic amounts shown in dumps
+                    held |= {r_[1] for r_ in c["regions"]} | {a[1] for a in c["accounts"]}
+                else:
+                    held |= {c["user"], *c["collections"], *([c["target"]] if c["target"] else []),
+                             *(r_["record_id"] for r_ in c["records"])}
+        diag: set[str] = set()
+        for t in h.tasks:
+            for c in t.diagnostic_cases:
+                if t.domain == "api":
+                    diag |= {c["user"], *c["collections"], *(r_["record_id"] for r_ in c["records"])}
+        self.assertFalse(held & diag)
+        texts = [(role, prompt) for role, prompt in brain.prompts if role != "worker"]
+        for root, _, files in os.walk(h.ws.root):                               # ledger, cartridges, sidecar
+            for name in files:
+                if name.endswith((".jsonl", ".json")):
+                    with open(os.path.join(root, name), encoding="utf-8") as fh:
+                        texts.append((name, fh.read()))
+        self.assertTrue(any(n == "ledger.jsonl" for n, _ in texts))
+        self.assertTrue(any(n == "blind-consolidation.json" for n, _ in texts))
+        for where, text in texts:
+            for lit in held:
+                self.assertIsNone(re.search(r"(?<![\w-])" + re.escape(lit) + r"(?![\w-])", text), (where, lit))
 
     def test_sol_consolidates_and_mana_is_evaluated_from_the_ledger(self) -> None:
         r = self.harness(conditions=(p5.SOL,), blocks=3).run()

@@ -30,17 +30,19 @@ Stated limits: the worker's model and effort are what the CLI reports, not indep
 
 **Phase 5 structured-output fix (root cause verified live, ``claude`` 2.1.330).** The CLI delivers ``--json-schema``
 output through an internal ``StructuredOutput`` tool and validates it against the schema. A schema with an upper size
-bound (``maxLength`` / ``maxItems`` / ``maxProperties``) rejects an over-long answer; the model retries the tool until
+bound (``maxLength`` / ``maxItems``) rejects an over-long answer; the model retries the tool until
 ``--max-turns`` is exhausted and the CLI exits 1 with ``subtype: error_max_turns`` (``stop_reason: tool_use``). That is
 exactly the Phase 4B ``global_prompt_evolver`` failure (``GLOBAL_SCHEMA`` caps ``strategy`` at 1800 characters; the
 model wrote ~2,500 output tokens). The same prompt without the bound succeeds even at ``--max-turns 1``;
 ``stop_reason: tool_use`` on its own is normal for every successful structured call. The fix:
 
-* ``wire_schema`` strips upper size bounds from the schema sent to the CLI (``relax_schema_bounds=True``, default);
-  ``enforce_bounds`` re-applies them to the parsed object (strings truncated, arrays cut) and the clamp count is
-  reported in ``meta["bounds_clamped"]``, so callers still receive bounded output.
+* ``wire_schema`` strips the ``maxLength`` / ``maxItems`` keywords (keyword positions only: a property NAMED
+  ``maxLength`` is kept) from the schema sent to the CLI (``relax_schema_bounds=True``, default); an unbounded schema
+  is sent byte-identically to Phase 4B. ``enforce_bounds`` re-applies exactly those two bounds to the parsed object
+  (strings truncated, arrays cut) and the clamp count is reported in ``meta["bounds_clamped"]``.
 * A structured call that still ends in ``error_max_turns`` raises ``ClaudeStructuredOutputError`` and is retried
-  ``structured_retries`` times (default 1); ``meta["structured_retries"]`` / ``meta["first_error"]`` log it.
+  ``structured_retries`` times (default 1); ``meta["structured_retries"]`` / ``meta["first_error"]`` log it, and the
+  error's ``attempts`` attribute counts every CLI invocation, so a caller can charge retries to its call budget.
 * Every CLI failure message now leads with ``subtype`` / ``terminal_reason`` / ``stop_reason`` (Phase 4B clipped the
   subtype away, which hid the root cause).
 """
@@ -97,16 +99,25 @@ class ClaudeAuthError(MercuryError):
 
 class ClaudeStructuredOutputError(MercuryError):
     """The CLI exhausted ``--max-turns`` inside its ``StructuredOutput`` tool (``subtype: error_max_turns``)."""
+    attempts: int = 1
 
 
 # ======================================================================================= schema bounds (Phase 5)
-UPPER_BOUND_KEYS: Final = frozenset({"maxLength", "maxItems", "maxProperties"})
+UPPER_BOUND_KEYS: Final = frozenset({"maxLength", "maxItems"})
+_NAME_MAPS: Final = frozenset({"properties", "patternProperties", "$defs", "definitions"})
 
 
-def wire_schema(schema: Any) -> Any:
-    """A deep copy of ``schema`` without upper size bounds (the CLI's StructuredOutput validator retries on them)."""
+def wire_schema(schema: Any, _names: bool = False) -> Any:
+    """A deep copy of ``schema`` without the ``maxLength`` / ``maxItems`` keywords (the CLI's StructuredOutput validator
+    retries on them). Only keyword positions are stripped: inside ``properties`` (and similar name maps) the keys are
+    property names and are kept."""
     if isinstance(schema, Mapping):
-        return {k: wire_schema(v) for k, v in schema.items() if k not in UPPER_BOUND_KEYS}
+        out = {}
+        for k, v in schema.items():
+            if not _names and k in UPPER_BOUND_KEYS:
+                continue
+            out[k] = wire_schema(v, not _names and k in _NAME_MAPS)
+        return out
     if isinstance(schema, list):
         return [wire_schema(v) for v in schema]
     return schema
@@ -310,6 +321,7 @@ class ClaudeCliAdapter:
             try:
                 reply = self._ask_once(data, schema)
             except ClaudeStructuredOutputError as e:
+                e.attempts = retries + 1
                 if schema is None or retries >= self.structured_retries:
                     raise
                 retries += 1

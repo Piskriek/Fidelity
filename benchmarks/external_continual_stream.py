@@ -78,7 +78,8 @@ from benchmarks.external_sql_api import (  # noqa: E402
 from bob.telemetry import run_jubilee  # noqa: E402
 from earth.expand import estimate_tokens  # noqa: E402
 from mercury.claude_adapter import (  # noqa: E402
-    DEFAULT_SYSTEM_PROMPT, ClaudeAuthError, ClaudeCliAdapter, ClaudeRateLimited, ClaudeReply, resolve_claude_cli,
+    DEFAULT_SYSTEM_PROMPT, ClaudeAuthError, ClaudeCliAdapter, ClaudeRateLimited, ClaudeReply,
+    ClaudeStructuredOutputError, resolve_claude_cli,
 )
 from mercury.ollama_adapter import DEFAULT_OLLAMA_MODEL, OllamaAdapter  # noqa: E402
 from mercury.router import DEFAULT_OLLAMA_HOST, MercuryError, MercuryParseError, MercuryRequest, parse_file_blocks  # noqa: E402
@@ -700,8 +701,13 @@ class SeedHarness:
             stats.errors += 1
             if _TOOL_USE_RE.search(entry["error"]):
                 stats.tool_use_failures += 1
-        self.calls_total += 1
-        stats.live_calls += 1
+            if isinstance(e, ClaudeStructuredOutputError):
+                entry["structured_attempts"] = int(e.attempts)
+        # adapter-level structured retries are real CLI invocations: charge them to the ceiling and the call count
+        extra = int((entry.get("reply") or {}).get("meta", {}).get("structured_retries", 0) or 0) + \
+            max(0, int(entry.get("structured_attempts", 1)) - 1)
+        self.calls_total += 1 + extra
+        stats.live_calls += 1 + extra
         stats.by_role[role] = stats.by_role.get(role, 0) + 1
         if evaluating:
             stats.eval_worker_calls += 1
@@ -1307,19 +1313,55 @@ def _chorus_analysis(per_seed: Sequence[Mapping[str, Any]]) -> list[str]:
 
     def by(rv: Mapping[str, Any]) -> dict[str, Any]:
         return {v["voice"]: v for v in rv["voices"]}
+
+    def err(v: Mapping[str, Any]) -> bool:
+        return bool((v.get("detail") or {}).get("error"))
+    domain = {(r["seed"], t["task_id"]): t["domain"] for r in complete for t in r.get("stream", [])}
     c_only = [(s, rv) for s, rv in reviews if by(rv)["B"]["approve"] and not by(rv)["C"]["approve"]]
     c_leak = [x for x in c_only if by(x[1])["C"]["risk"] == "leakage"]
-    c_err = [x for x in c_only if (by(x[1])["C"].get("detail") or {}).get("error")]
+    c_err = [x for x in c_only if err(by(x[1])["C"])]
     b_only = [(s, rv) for s, rv in reviews if not by(rv)["B"]["approve"] and by(rv)["C"]["approve"]]
     approved = sum(1 for _, rv in reviews if rv["approved"])
     lines = [f"{len(reviews)} Chorus reviews over the complete seeds; every reviewed candidate had already passed "
              "the deterministic Mars gate (leakage check, target FAIL -> PASS, 0 sentinel regressions). "
              f"{approved} were promoted. Voice C alone vetoed {len(c_only)} candidates that Voice B approved "
              f"({len(c_leak)} citing risk `leakage`, {len(c_err)} because Voice C returned no usable verdict); "
-             f"Voice B alone vetoed {len(b_only)} that Voice C approved.",
-             "Because the 3-voice rule is conservative, each Voice-C-only veto kept a Mars-verified, Voice-B-approved "
-             "rule out of Sol's memory. How Sol would score without Voice C was NOT measured in this run; no such "
-             "claim is made."]
+             f"Voice B alone vetoed {len(b_only)} that Voice C approved."]
+    for dom, label in (("sql", "SQL (blocks 1-2)"), ("api", "API (block 3)")):
+        rows = [(s, rv) for s, rv in reviews if domain.get((s, rv.get("task_id"))) == dom]
+        if not rows:
+            continue
+        c_ok = sum(1 for _, rv in rows if by(rv)["C"]["approve"])
+        c_e = sum(1 for _, rv in rows if err(by(rv)["C"]))
+        c_lk = sum(1 for _, rv in rows if not by(rv)["C"]["approve"] and by(rv)["C"]["risk"] == "leakage")
+        b_ok = sum(1 for _, rv in rows if by(rv)["B"]["approve"])
+        prom = sum(1 for _, rv in rows if rv["approved"])
+        lines.append(f"{label} candidates: {len(rows)} reviewed; Voice C approved {c_ok} (rejected {len(rows) - c_ok}: "
+                     f"{c_lk} citing `leakage`, {c_e} with no usable verdict); Voice B approved {b_ok}; promoted "
+                     f"{prom}.")
+    quoting = 0
+    for _, rv in c_leak:
+        rat = str(by(rv)["C"].get("rationale", ""))
+        spans = re.findall(r"'([^']{12,})'", rat)
+        text = " ".join(rv.get("rules") or [])
+        if any(sp.rstrip(".…") and sp.rstrip(".…")[:40] in text for sp in spans):
+            quoting += 1
+    lines.append(f"Of the {len(c_leak)} Voice-C-only `leakage` vetoes, {quoting} quote a span of the candidate rule's "
+                 "own text as the alleged leaked example; every one of them concerned a candidate that the deterministic "
+                 "Mars leakage check had passed and that Voice B (Claude Opus) approved with risk `none`.")
+    sql_rules = [(r["seed"], c["cartridge_id"], len(c["rules"])) for r in complete
+                 for c in (r.get("governance") or {}).get("cartridges", [])
+                 if any(f.startswith("sql_") for f in c.get("families_routed", []))]
+    if sql_rules and all(n == 0 for _, _, n in sql_rules):
+        final = [r["R_heldout"].get(SOL, {}).get(str(r["blocks"]), {}) for r in complete]
+        lines.append(f"Consequence: every SQL cartridge of `{SOL}` ends with 0 rules in every seed, so no SQL "
+                     "convention was ever learned; its final held-out pass rates per block are "
+                     + "; ".join(f"seed {r['seed']}: " + ", ".join(f"block {j} {_f(v, 2)}" for j, v in sorted(f.items()))
+                                 for r, f in zip(complete, final))
+                     + f". Its A_heldout therefore comes entirely from the API block.")
+    lines.append("Because the 3-voice rule is conservative, each Voice-C-only veto kept a Mars-verified, "
+                 "Voice-B-approved rule out of Sol's memory. How Sol would score without Voice C was NOT measured in "
+                 "this run; no such claim is made.")
     return lines
 
 
@@ -1331,7 +1373,8 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     L.append("# Sol Phase 5 — live multi-model Chorus & external SQL / tool-calling continual-learning benchmark")
     L.append("")
     L.append("> Generated programmatically by `benchmarks/external_continual_stream.py` from `results.json`. Every "
-             "number below is read from the run's result files; nothing is typed by hand.")
+             "number about this run is read from the run's result files; the only quoted constants are the Phase 4B "
+             "reference figures in the governance note (marked as quoted).")
     L.append("")
     L.append("## Provenance")
     L.append("")
@@ -1340,7 +1383,7 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     for k in ("commit_sha", "git_dirty", "seed_commits", "argv", "python_version", "claude_version", "worker_model",
               "referee_model", "router_model", "ollama_model", "ollama_digest", "ollama_version", "out_dir",
               "started_utc", "finished_utc", "finished_sast", "evidence_regenerated_utc", "evidence_argv",
-              "evidence_commit"):
+              "evidence_commit", "evidence_git_dirty"):
         if k in provenance:
             L.append(f"| `{k}` | `{_clip(provenance[k], 300)}` |")
     L.append(f"| mode | {'LIVE (real `claude -p` workers + local Ollama Voice C)' if live else 'NON-LIVE MOCK (plumbing only, not evidence about any model)'} |")
@@ -1366,7 +1409,7 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     L.append("## Calls, tokens and cache audit (mean ± SD per seed)")
     L.append("")
     ccols = ("live_calls", "input_tokens", "output_tokens", "tool_use_failures", "structured_retries",
-             "eval_worker_calls", "fresh_eval_draws", "resume_replays")
+             "bounds_clamped", "eval_worker_calls", "fresh_eval_draws", "resume_replays")
     errs = _error_split(per_seed)
     empty = {"claude_errors": {}, "voice_c_errors": {}}
     L.append("| Bucket | " + " | ".join(ccols) + " | claude_errors | voice_c_errors |")
@@ -1379,9 +1422,12 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     L.append(f"| `{SHARED}` (R[0], shared) | " + " | ".join(_ms(agg["shared_seed_eval"][k], 1) for k in ccols)
              + f" | {_ms(e['claude_errors'], 1)} | {_ms(e['voice_c_errors'], 1)} |")
     L.append("")
-    L.append("`live_calls` counts Claude CLI calls only (the per-seed ceiling); local Voice C calls are counted "
-             "separately below. `claude_errors` = failed Claude CLI calls; `voice_c_errors` = Voice C calls that "
-             "returned no usable verdict (each one a conservative dissent).")
+    L.append("`live_calls` counts Claude CLI calls only (the per-seed ceiling; adapter-level structured retries are "
+             "charged to it); local Voice C calls are counted separately below. `claude_errors` = failed Claude CLI "
+             "calls; `voice_c_errors` = Voice C calls that returned no usable verdict (each one a conservative dissent). "
+             "`bounds_clamped` = schema bounds re-applied client-side (strings cut to `maxLength`, lists to "
+             "`maxItems`); for `global_prompt_evolver` this is the 1800-character strategy cap, which Phase 4B also "
+             "applied by truncation after its call.")
     tot = agg["totals"]
     all_eval = sum(v["eval_worker_calls"] for v in tot["by_bucket"].values())
     all_fresh = sum(v["fresh_eval_draws"] for v in tot["by_bucket"].values())
@@ -1415,9 +1461,10 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         for k in GOV_KEYS:
             L.append(f"| `{k}` | {_ms(gov[k])} |")
         L.append("")
-        L.append("`consolidation_ratio = cartridges created / true families` (ideal 1.0). For reference, the Phase 4B "
-                 "live run (a different 16-task stream, `E:\\ClaudeTemp\\sol-phase4b-bench`) created 12 and 13 "
-                 "cartridges for 4 families on its two complete seeds (ratios 3.0 and 3.25). "
+        L.append("`consolidation_ratio = cartridges created / true families` (ideal 1.0). Quoted reference (not "
+                 "from this run; `docs/sol/phase4b-evidence.md`): the Phase 4B live run created 12 and 13 cartridges for "
+                 "4 families on its two complete seeds (3.0, 3.25). It used a different stream, cue lexicon and router "
+                 "mode, so this is not a controlled comparison. "
                  "`inter_voice_agreement` = share of Chorus reviews where Voice B (Claude Opus) and Voice C (local "
                  "open-weight) both executed and gave the same approve / reject verdict.")
         L.append("")
@@ -1498,12 +1545,21 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
             disc.append(f"`{b}`: {e['voice_c_total']} Voice C call(s) returned no usable verdict (each a conservative "
                         "dissent).")
     disc.extend(_vacuity(agg, per_seed))
+    gaps = [r["metrics"][c]["overfit_gap"] for r in per_seed if r.get("complete") for c in agg["conditions"]]
+    if gaps and all(g == 0 for g in gaps):
+        disc.append("`overfit_gap` is 0 in every condition x seed cell. `A_diagnostic` is scored on the same evaluation "
+                    "draw as `A_heldout` (one SQL query is run on both suites; an API evaluation prompt carries both "
+                    "suites' scenarios, unlabelled), so the gap measures memory that fits the diagnostic cases but not "
+                    "the held-out ones; with little or no learned memory there was nothing to overfit.")
     if gov and (gov.get("mana_peak_tier", {}).get("mean") or 0) == 0:
         disc.append("Earned Mana never left Tier 0 (`SANDBOX_ONLY`): Tier 1 needs 3 consecutive qualifying first-try "
                     "passes and a healed task does not qualify (churn > 0), so every Sol failure got one candidate.")
-    disc.append("The structural cue lexicon (`sol.router.PHASE5_CUE_LEXICON`) is hand-written by the benchmark author "
-                "(a structural prior); one cue phrasing per block is invisible to it, so the blind classifier decides "
-                "those routes.")
+    disc.append("The structural cue lexicon (`sol.router.PHASE5_CUE_LEXICON`) was hand-written by the benchmark author "
+                "from this stream's own cue sentences, so its two behavioural categories (accounting basis, period "
+                "calendar) mirror the Convention A / B partition, and its cue labels are shown to the blind "
+                "classifier. In each SQL block one of the four cue phrasings matches no behavioural cue; the API "
+                "block's cues carry no behavioural cue at all. Routes the lexicon could not settle went to the blind "
+                "classifier (per-seed `methods` above).")
     disc.append("Routing accuracy and misroutes use the evaluation-only true family of each task; no prompt sees it.")
     disc.append("Conventions are synthetic house conventions modelled on BIRD (SQL drift) and BFCL (stateful tool "
                 "calling); no BIRD / BFCL data is used.")
@@ -1687,7 +1743,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             run_prov = json.load(fh).get("provenance") or {}
         if run_prov:                             # keep the RUN's provenance; record the regeneration separately
             prov = {**run_prov, "git_dirty": prov["git_dirty"], "seed_commits": prov["seed_commits"],
-                    "evidence_regenerated_utc": started["utc"], "evidence_argv": prov["argv"], "evidence_commit": sha}
+                    "evidence_regenerated_utc": started["utc"], "evidence_argv": prov["argv"], "evidence_commit": sha,
+                    "evidence_git_dirty": dirty}
     write_top(out, agg, per_seed, prov)
     doc = render_evidence(agg, per_seed, provenance=prov)
     if args.evidence_doc:
