@@ -42,9 +42,17 @@ def state_hash() -> str:
 
 
 def commands(branch: str, tag: str, ff: bool) -> str:
-    """Copy-paste PowerShell for the human (one command per line; nothing here is run by this script)."""
-    merge = (f"git merge --ff-only origin/{branch}" if ff else
-             f"git merge --no-ff origin/{branch}   # origin/main moved: a fast-forward is not possible")
+    """Copy-paste PowerShell for the human (one command per line; nothing here is run by this script). Without a
+    possible fast-forward no merge, push or tag line is emitted: a reviewed merge is a human decision."""
+    if not ff:
+        return "\n".join([
+            "# STOP: origin/main is not an ancestor of the branch, so a fast-forward is not possible.",
+            "# A reviewed merge (or a rebase of the branch onto origin/main) is required first; then regenerate this",
+            "# document with benchmarks/release_readiness.py before merging or tagging.",
+            "git fetch origin",
+            f"git log --oneline --left-right origin/main...origin/{branch}",
+        ])
+    merge = f"git merge --ff-only origin/{branch}"
     return "\n".join([
         "git fetch origin",
         "git switch main",
@@ -107,7 +115,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 | `origin/main` (as last fetched) | `{main_sha}` |
 | HEAD (branch `{branch}`) | `{head}` |
 | merge-base | `{base}` |
-| exit status | `{mt.returncode}` ({'clean, no conflicts' if mt.returncode == 0 else 'CONFLICTS'}) |
+| exit status | `{mt.returncode}` ({'clean, no conflicts' if mt.returncode == 0 else 'CONFLICTS' if mt.returncode == 1 else f'ERROR (exit {mt.returncode}): {mt.stderr.strip()[:200]}'}) |
 | merged tree oid | `{tree}` |
 | HEAD tree oid | `{head_tree}` |
 | merged tree == HEAD tree (what a fast-forward yields) | {tree == head_tree} |
@@ -138,7 +146,8 @@ The branch stacks Janus Phases 1-2B and Sol Phases 3-{a.phase} on `origin/main`.
 
 This pre-flight is valid only for `origin/main` = `{main_sha[:12]}` and HEAD = `{head[:12]}`; the commit that adds
 this document is one commit later than the HEAD it records. If `origin/main` moved, repeat the re-check line; if it is
-no longer an ancestor of the branch, `git merge --ff-only` refuses and a reviewed merge commit is needed instead.
+no longer an ancestor of the branch, `git merge --ff-only` refuses: stop, and regenerate this document after a reviewed
+merge or rebase.
 """
     with open(a.doc, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(doc)

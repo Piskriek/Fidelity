@@ -13,7 +13,8 @@ metadata (mtime 0, uid / gid 0, mode 0644, sorted names) inside a gzip stream wi
 the same bytes. ``--compile`` unpacks the committed (or freshly built) tarball into a new scratch directory under
 ``TEMP``, runs the engine twice (``pdflatex`` from ``PATH`` or a user-scope MiKTeX, else ``tectonic``) with
 ``SOURCE_DATE_EPOCH`` fixed, and records in a JSON report: each pass's exit code, LaTeX errors, undefined control
-sequences, undefined citations / references, overfull boxes and the exact page count. Without an engine the report says
+sequences, undefined citations / references, overfull boxes (the gate fails on a rerun warning or on any overfull box
+wider than ``OVERFULL_LIMIT_PT``) and the exact page count. Without an engine the report says
 ``UNEXECUTED`` and the exit code is 4. Nothing outside the scratch directory, the tarball, the PDF and the report is
 written.
 """
@@ -40,6 +41,7 @@ TARBALL: Final = os.path.join(HERE, "arxiv_submission.tar.gz")
 PDF: Final = os.path.join(HERE, "sol_fractal_continual_learning.pdf")
 REPORT: Final = os.path.join(HERE, "pdf_build_report.json")
 SOURCE_DATE_EPOCH: Final = "1767225600"          # 2026-01-01T00:00:00Z: a fixed PDF timestamp (reproducible bytes)
+OVERFULL_LIMIT_PT: Final = 20.0                  # an overfull box wider than this is visible on the page: the gate fails
 
 
 def bundle_bytes(src_dir: str = HERE) -> bytes:
@@ -101,6 +103,7 @@ _ERR_RE: Final = re.compile(r"^! (.*)$", re.MULTILINE)
 _UNDEF_CITE_RE: Final = re.compile(r"Citation `([^']+)' (?:on page \d+ )?undefined")
 _UNDEF_REF_RE: Final = re.compile(r"Reference `([^']+)' (?:on page \d+ )?undefined")
 _PAGES_RE: Final = re.compile(r"Output written on .*? \((\d+) pages?, (\d+) bytes\)", re.DOTALL)
+_OVERFULL_RE: Final = re.compile(r"Overfull \\hbox \(([\d.]+)pt too wide\)")
 
 
 def scan_log(log: str) -> dict[str, Any]:
@@ -111,6 +114,8 @@ def scan_log(log: str) -> dict[str, Any]:
             "undefined_references": sorted(set(_UNDEF_REF_RE.findall(joined))),
             "undefined_references_warning": "There were undefined references" in joined,
             "rerun_warning": "Rerun to get" in joined, "overfull_boxes": log.count("Overfull \\hbox"),
+            "overfull_max_pt": max((float(w) for w in _OVERFULL_RE.findall(log)), default=0.0),
+            "overfull_over_limit": sum(1 for w in _OVERFULL_RE.findall(log) if float(w) > OVERFULL_LIMIT_PT),
             "pages": int(pages.group(1)) if pages else None, "pdf_bytes": int(pages.group(2)) if pages else None}
 
 
@@ -134,6 +139,8 @@ def compile_bundle(tar_bytes: bytes, pdf_out: str | None, engine: tuple[str, str
             p = subprocess.run(cmd, cwd=scratch, capture_output=True, timeout=900, check=False, env=env)
             rep["passes"].append(p.returncode)
         log_path = os.path.join(scratch, MAIN_TEX[:-4] + ".log")
+        if not os.path.isfile(log_path):
+            return {**rep, "status": "FAILED", "reason": "the engine wrote no log file"}
         with open(log_path, encoding="utf-8", errors="replace") as fh:
             rep.update(scan_log(fh.read()))
         pdf = os.path.join(scratch, MAIN_TEX[:-4] + ".pdf")
@@ -143,7 +150,9 @@ def compile_bundle(tar_bytes: bytes, pdf_out: str | None, engine: tuple[str, str
             rep["pdf"] = os.path.relpath(pdf_out, os.path.dirname(os.path.dirname(HERE))).replace("\\", "/")
     ok = all(c == 0 for c in rep["passes"]) and rep["pdf_produced"] and not rep["latex_errors"] and \
         not rep["undefined_control_sequences"] and not rep["undefined_citations"] and \
-        not rep["undefined_references"] and not rep["undefined_references_warning"]
+        not rep["undefined_references"] and not rep["undefined_references_warning"] and not rep["rerun_warning"] and \
+        rep["overfull_over_limit"] == 0
+    rep["overfull_limit_pt"] = OVERFULL_LIMIT_PT
     rep["status"] = "OK" if ok else "FAILED"
     return rep
 
@@ -187,7 +196,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         write_report(rep, a.report)
         print(json.dumps({k: rep.get(k) for k in ("status", "engine", "engine_version", "passes", "pages",
                                                    "latex_errors", "undefined_citations", "undefined_references",
-                                                   "overfull_boxes")}))
+                                                   "overfull_boxes", "overfull_max_pt", "overfull_over_limit")}))
         return {"OK": 0, "UNEXECUTED": 4}.get(rep["status"], 1)
     return 0
 

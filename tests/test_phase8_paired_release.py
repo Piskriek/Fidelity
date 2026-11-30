@@ -283,6 +283,18 @@ class MockPairedRunTests(unittest.TestCase):
         self.assertTrue(any(ln.startswith("Block 3: every learning condition") for ln in lines))
         self.assertFalse(any(ln.startswith("Block 2: every learning condition") for ln in lines))
 
+    def test_heldout_channel_and_post_run_rendering_are_disclosed(self) -> None:
+        self.assertIn("Held-out channel into Sol's training and training misroutes", self.text)
+        self.assertIn("Held-out outcomes reached `sol_phase6_calibrated`'s training, though no prompt", self.text)
+        res = json.loads(json.dumps(self.res))
+        res["provenance"].update(git_dirty=False, seed_commits=["a" * 40], commit_sha="a" * 40,
+                                 evidence_commit="b" * 40)
+        lines = pc.disclosures(res, [])
+        self.assertTrue(any("re-rendered after the run" in ln and "per-block final pass-rate table" in ln
+                            for ln in lines))
+        res["provenance"]["evidence_commit"] = "a" * 40
+        self.assertFalse(any("re-rendered after the run" in ln for ln in pc.disclosures(res, [])))
+
     def test_evidence_only_keeps_the_run_provenance(self) -> None:
         doc2 = os.path.join(self.tmp.name, "regen.md")
         with contextlib.redirect_stdout(io.StringIO()):
@@ -302,7 +314,12 @@ class MockPairedRunTests(unittest.TestCase):
         self.assertEqual([c["check"] for c in C if not c["ok"]], [])
         self.assertGreaterEqual(len(p8), 18 * 12 + 4 * 6 * 2)
         self.assertEqual(M["p8.n_seeds"], "5")
-        self.assertIn("**Table (phase8).** Table 6: Paired 5-seed confirmatory comparison", gen[R.OUT_MD])
+        self.assertIn("**Table (phase8).** Paired 5-seed confirmatory comparison", gen[R.OUT_MD])
+        self.assertNotIn("Table 6:", gen[R.OUT_TEX])                       # LaTeX numbers the table itself
+        self.assertEqual(gen[R.OUT_TEX].count(r"\begin{adjustbox}{max width=\textwidth}"),
+                         gen[R.OUT_TEX].count(r"\begin{table}"))
+        for k in ("p8.bucket", "p8.block_mean", "p8.heldout_channel", "p8.api_block_seeds", "p8.best_baseline_A"):
+            self.assertIn(k, M)
         self.assertIn(r"\label{tab:phase8}", gen[R.OUT_TEX])
         self.assertNotIn("^", gen[R.OUT_TEX].replace(r"\textasciicircum{}", ""))
         self.assertEqual(R.generate(self.docs())[2], gen)                  # byte-deterministic
@@ -409,7 +426,10 @@ class WorkshopFixTests(WorkshopCase):
         W._validate_session(session_log(b1["packet_sha256"], transcript="x" * cap))   # ASCII unchanged
         with self.assertRaises(W.WorkshopError):
             W._validate_session(session_log(b1["packet_sha256"], transcript="x" * (cap + 1)))
-        self.assertEqual(W._utf8_len("\ud800"), 3)                      # a lone surrogate is counted, not a crash
+        with self.assertRaisesRegex(W.WorkshopError, "not valid UTF-8"):    # refused during validation, not later
+            W._validate_session(session_log(b1["packet_sha256"], transcript="ok \ud800 text"))
+        with self.assertRaisesRegex(W.WorkshopError, "not valid UTF-8"):
+            W._validate_session(session_log(b1["packet_sha256"], failure_transcripts=["\udfff"]))
 
     def test_debrief_refuses_a_multibyte_transcript_over_the_byte_cap(self) -> None:
         self.init()
@@ -418,17 +438,31 @@ class WorkshopFixTests(WorkshopCase):
             W.debrief(self.ws, session_log(b1["packet_sha256"], transcript="ü" * (W.MAX_TRANSCRIPT_BYTES // 2 + 1)),
                       out_dir=self.path("d"))
 
+    def test_lone_surrogate_is_refused_before_the_start_marker(self) -> None:
+        self.init()
+        b1 = self.boot(session_id="u3")
+        with self.assertRaisesRegex(W.WorkshopError, "not valid UTF-8"):
+            W.debrief(self.ws, session_log(b1["packet_sha256"], transcript="bad \ud800"), out_dir=self.path("d"))
+        debriefs = os.path.join(self.ws.root, "workshop", "debriefs")
+        names = os.listdir(debriefs) if os.path.isdir(debriefs) else []
+        self.assertFalse([n for n in names if n.startswith(b1["packet_sha256"])], names)
+        d = W.debrief(self.ws, session_log(b1["packet_sha256"]), out_dir=self.path("d2"))   # still debriefable
+        self.assertEqual(d["record"]["boot_packet_sha256"], b1["packet_sha256"])
+
     def test_card_diff_shows_a_pure_reorder(self) -> None:
         reordered = {**CARD, "guardrails": list(reversed(CARD["guardrails"]))}
         diff = W.card_diff(CARD, reordered)
-        self.assertEqual(diff, ["~ guardrails: never delete ledger rows (position 2 -> 1)",
-                                "~ guardrails: never mutate main (position 1 -> 2)"])
+        self.assertEqual(diff, ["~ guardrails: never delete ledger rows (order 2 -> 1 among kept lines)",
+                                "~ guardrails: never mutate main (order 1 -> 2 among kept lines)"])
         self.assertNotEqual(W.card_invariants(CARD), W.card_invariants(reordered))   # a real change to the card
         self.assertEqual(W.card_diff(CARD, CARD), [])
         mixed = {**CARD, "guardrails": ["new rule", "never delete ledger rows", "never mutate main"]}
-        self.assertEqual(W.card_diff(CARD, mixed), ["+ guardrails: new rule",
-                                                    "~ guardrails: never delete ledger rows (position 2 -> 2)",
-                                                    "~ guardrails: never mutate main (position 1 -> 3)"])
+        self.assertEqual(W.card_diff(CARD, mixed), [
+            "+ guardrails: new rule", "~ guardrails: never delete ledger rows (order 2 -> 1 among kept lines)",
+            "~ guardrails: never mutate main (order 1 -> 2 among kept lines)"])
+        for line in W.card_diff(CARD, mixed):                                     # a marked line never shows n -> n
+            m = re.search(r"order (\d+) -> (\d+)", line)
+            self.assertTrue(m is None or m.group(1) != m.group(2), line)
         kept_order = {**CARD, "guardrails": ["never mutate main", "x", "never delete ledger rows"]}
         self.assertEqual(W.card_diff(CARD, kept_order), ["+ guardrails: x"])        # relative order unchanged
 
@@ -449,7 +483,7 @@ class WorkshopFixTests(WorkshopCase):
         sug = {"card": {**CARD, "guardrails": list(reversed(CARD["guardrails"]))}, "reason": "reorder only"}
         d = W.debrief(self.ws, session_log(b1["packet_sha256"], orientation_suggestion=sug), out_dir=self.path("d"))
         self.assertNotIn("(no change)", d["report"])
-        self.assertIn("~ guardrails: never mutate main (position 1 -> 2)", d["report"])
+        self.assertIn("~ guardrails: never mutate main (order 1 -> 2 among kept lines)", d["report"])
         self.assertIn("`~` reordered", d["report"])
 
 
@@ -493,13 +527,19 @@ class BundleTests(unittest.TestCase):
                "line 9.\nLaTeX Warning: Reference `tab:x' on page 3 undefined on input line 4.\nOverfull \\hbox (1pt "
                "too wide)\nLaTeX Warning: There were undefined references.\nOutput written on a.pdf (12 pa\nges, 4567 "
                "bytes).\n")
-        r = B.scan_log(log)
+        r = B.scan_log(log + "Overfull \\hbox (25.5pt too wide) in paragraph\n")
         self.assertEqual(r["latex_errors"], ["LaTeX Error: File `x.sty' not found."])
         self.assertEqual((r["undefined_citations"], r["undefined_references"]), (["foo"], ["tab:x"]))
         self.assertTrue(r["undefined_references_warning"])
-        self.assertEqual((r["pages"], r["pdf_bytes"], r["overfull_boxes"]), (12, 4567, 1))
+        self.assertEqual((r["pages"], r["pdf_bytes"], r["overfull_boxes"]), (12, 4567, 2))
+        self.assertEqual((r["overfull_max_pt"], r["overfull_over_limit"]), (25.5, 1))
         clean = B.scan_log("Output written on a.pdf (1 page, 10 bytes).\n")
         self.assertEqual((clean["latex_errors"], clean["pages"], clean["undefined_references_warning"]), ([], 1, False))
+
+    def test_an_engine_that_writes_no_log_is_a_failed_build_not_a_crash(self) -> None:
+        rep = B.compile_bundle(B.bundle_bytes(), None, engine=("pdflatex", sys.executable))
+        self.assertEqual(rep["status"], "FAILED")
+        self.assertIn("no log", rep["reason"])
 
     def test_compile_from_the_unpacked_bundle_or_disclose_unexecuted(self) -> None:
         with mock.patch.object(B, "find_engine", return_value=None):
@@ -513,6 +553,8 @@ class BundleTests(unittest.TestCase):
                                                                            "undefined_references")})
             self.assertEqual(rep["unpacked"], sorted(B.BUNDLE_FILES))
             self.assertGreater(rep["pages"], 0)
+            self.assertEqual(rep["overfull_over_limit"], 0, rep["overfull_max_pt"])
+            self.assertFalse(rep["rerun_warning"])
             with open(pdf, "rb") as fh:
                 self.assertEqual(fh.read(5), b"%PDF-")
 
@@ -528,7 +570,10 @@ class ReleaseCommandTests(unittest.TestCase):
         self.assertIn("build_arxiv_bundle.py --check", cmds)
         self.assertNotIn("--force", cmds)
         self.assertNotIn("&&", cmds)                 # one PowerShell command per line
-        self.assertIn("--no-ff", rr.commands("b", "v1.0.0", False))
+        stop = rr.commands("b", "v1.0.0", False)
+        self.assertIn("STOP", stop)
+        for forbidden in ("git merge", "git push", "git tag"):
+            self.assertNotIn(forbidden, stop)
 
 
 if __name__ == "__main__":

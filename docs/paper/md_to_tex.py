@@ -47,7 +47,9 @@ PREAMBLE: Final = r"""\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
+\usepackage{adjustbox}
 \setlength{\parskip}{0.4em}
+\setlength{\emergencystretch}{3em}
 """
 
 

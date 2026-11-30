@@ -352,15 +352,20 @@ def _approval_path(ws: SkillWorkspace, pid: str) -> str:
     return _wdir(ws, "approvals", f"{pid}.json")
 
 
-def _utf8_len(text: str) -> int:
-    """UTF-8 encoded length in bytes (a lone surrogate counts its 3 ``surrogatepass`` bytes instead of raising)."""
-    return len(text.encode("utf-8", "surrogatepass"))
+def _utf8_len(text: str, where: str = "text") -> int:
+    """UTF-8 encoded length in bytes. Text that is not strictly UTF-8 encodable (a lone surrogate) is refused here,
+    during validation, because every later write (``canonical_json_bytes``) would refuse it after the start marker."""
+    try:
+        return len(text.encode("utf-8"))
+    except UnicodeEncodeError as e:
+        raise WorkshopError(f"{where} is not valid UTF-8 text ({e.reason})") from None
 
 
 def card_diff(old: Mapping[str, Any], new: Mapping[str, Any]) -> list[str]:
     """Line-level change between two cards: ``- field: line`` removed, ``+ field: line`` added (in card order), and
-    ``~ field: line (position i -> j)`` for every kept line whose order among the kept lines changed (Phase 8: a
-    proposal that only reorders lines changes the card's checksum, so it must not render as "no change")."""
+    ``~ field: line (order i -> j among kept lines)`` for every kept line whose rank among the lines present in both
+    cards changed (Phase 8: a proposal that only reorders lines changes the card's checksum, so it must not render as
+    "no change"; the rank is counted among kept lines, so a marked line never shows ``n -> n``)."""
     out: list[str] = []
     for name in ("focus", *CARD_LIMITS):
         a = [old[name]] if name == "focus" else list(old[name])
@@ -369,7 +374,7 @@ def card_diff(old: Mapping[str, Any], new: Mapping[str, Any]) -> list[str]:
         kept_a = [v for v in a if v in b]
         kept_b = [v for v in b if v in a]
         if kept_a != kept_b:                     # card lines are unique per field (validate_card), so index() is exact
-            out += [f"~ {name}: {v} (position {a.index(v) + 1} -> {b.index(v) + 1})"
+            out += [f"~ {name}: {v} (order {kept_a.index(v) + 1} -> {i + 1} among kept lines)"
                     for i, v in enumerate(kept_b) if kept_a[i] != v]
     return out
 
@@ -803,7 +808,7 @@ def _validate_session(log: object) -> dict[str, Any]:
         _int(a.get("checks_passed"), f"attempts[{i}].checks_passed", 0, total)
         if not isinstance(a.get("transcript", ""), str) or not isinstance(a.get("failures", []), list):
             raise WorkshopError(f"attempts[{i}]: transcript must be text and failures a list")
-        if _utf8_len(a.get("transcript", "")) > MAX_TRANSCRIPT_BYTES:
+        if _utf8_len(a.get("transcript", ""), f"attempts[{i}].transcript") > MAX_TRANSCRIPT_BYTES:
             raise WorkshopError(f"attempts[{i}].transcript is longer than {MAX_TRANSCRIPT_BYTES} UTF-8 bytes")
     groups = log.get("candidate_invariants", [])
     if not isinstance(groups, list) or len(groups) > MAX_CANDIDATE_GROUPS:
@@ -813,7 +818,8 @@ def _validate_session(log: object) -> dict[str, Any]:
             raise WorkshopError(f"candidate_invariants[{i}] needs a 'rules' list")
         _int(g.get("evidence_attempt"), f"candidate_invariants[{i}].evidence_attempt", 1, MAX_ATTEMPTS)
     ft = log.get("failure_transcripts", [])
-    if not isinstance(ft, list) or not all(isinstance(t, str) and _utf8_len(t) <= MAX_TRANSCRIPT_BYTES for t in ft):
+    if not isinstance(ft, list) or not all(isinstance(t, str) and _utf8_len(t, "failure_transcripts[]")
+                                           <= MAX_TRANSCRIPT_BYTES for t in ft):
         raise WorkshopError(f"failure_transcripts must be a list of text of at most {MAX_TRANSCRIPT_BYTES} UTF-8 bytes")
     sug = log.get("orientation_suggestion")
     if sug is not None:

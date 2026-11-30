@@ -78,6 +78,9 @@ PAIRED_METRICS: Final[tuple[tuple[str, str], ...]] = (("A_heldout", "higher"), (
 TOL: Final = 1e-9            # metric values are rationals with small denominators (>= 1/72 apart); this is far below
 ALPHA: Final = 0.05
 SCHEMA: Final = "sol-phase8-paired-v1"
+# descriptive sections added to the evidence renderer after the live run at 5f25a9a had been seen (disclosed in the doc)
+POST_RUN_SECTIONS: Final = ("the per-block final pass-rate table", "the identical-block disclosure",
+                            "the held-out channel and training-misroute table", "the held-out channel disclosure")
 
 
 # ============================================================================================== statistics
@@ -288,6 +291,11 @@ def sol_telemetry(per_seed: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             "friction_brake_events": p6.get("friction_brake_events"),
             "verified_generalizations": p6.get("verified_generalizations"),
             "heldout_verification_draws": len(p6.get("heldout_checks", [])),
+            "heldout_verification_passed": sum(1 for h in p6.get("heldout_checks", []) if h.get("passed")),
+            "tier1_multi_candidate_steps": g.get("tier1_multi_candidate_steps"),
+            "training_misroutes": [{"task_id": x.get("task_id"), "true_family": x.get("true_family"),
+                                    "predicted_owner": x.get("predicted_owner"), "block": x.get("block")}
+                                   for x in r.get("routing", []) if x.get("phase") == "train" and x.get("misroute")],
             "sql_rules_learned": p6.get("sql_rules_learned")}
     return rows
 
@@ -467,6 +475,17 @@ def render_evidence(res: Mapping[str, Any]) -> str:
                  f"{t['HONEST_NULL']} | {t['voice_b_dissents']} | {v.get('clear', 0)} / {v.get('friction_warning', 0)} / "
                  f"{v.get('unavailable', 0)} | {t['mana_peak_tier']} / {t['mana_final_tier']} | "
                  f"{t['friction_brake_events']} | {t['verified_generalizations']} | {t['sql_rules_learned']} |")
+    L += ["", "Held-out channel into Sol's training and training misroutes. A held-out verification draw re-runs the "
+          "worker on a promoted task's held-out cases during training; its pass/fail bit reaches no prompt, but each pass "
+          "counts toward Mana's tier, and the tier sets Sol's candidates per failure (1 at Tier 0, 2 above), so "
+          "held-out outcomes can change Sol's training path. The baselines have no such channel.", "",
+          "| Seed | held-out verification draws | passed | Tier-1 multi-candidate steps | training misroutes (task: true "
+          "family -> cartridge owner) |", "| :--- | ---: | ---: | ---: | :--- |"]
+    for s_, t in tel.items():
+        mis = "; ".join(f"`{m['task_id']}` block {m['block']}: {m['true_family']} -> {m['predicted_owner']}"
+                        for m in t.get("training_misroutes", [])) or "none"
+        L.append(f"| {s_} | {t.get('heldout_verification_draws')} | {t.get('heldout_verification_passed')} | "
+                 f"{t.get('tier1_multi_candidate_steps')} | {mis} |")
     L += ["", "Mana tier trajectory per seed (one entry per Sol training step and per end-of-block jubilee):", ""]
     for s, t in tel.items():
         L.append(f"- seed {s}: tiers {t['mana_tiers']}; tier transitions "
@@ -549,14 +568,26 @@ def disclosures(res: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]]) -
                "so the variance of each paired difference still contains worker sampling noise.")
     out.append(f"`{SOL}` makes more Claude calls than the baselines (router, distiller, Opus Voice B, held-out "
                "verification draws for Mana); the comparison is of learning outcomes, not of cost.")
-    out.append("Mana's held-out verification draw re-runs the worker on the task's held-out cases during training (a "
-               "pass/fail bit used only by Mana, never shown to any prompt); it shares the held-out pool with the final "
-               "evaluation, as in Phase 6.")
+    tel = res.get("sol_telemetry") or {}
+    draws = sum(int(t.get("heldout_verification_draws") or 0) for t in tel.values())
+    passed = sum(int(t.get("heldout_verification_passed") or 0) for t in tel.values())
+    multi = {s_: t.get("tier1_multi_candidate_steps") for s_, t in tel.items() if t.get("tier1_multi_candidate_steps")}
+    out.append(f"Held-out outcomes reached `{SOL}`'s training, though no prompt: Mana's held-out verification draws "
+               f"({draws} over the seeds, {passed} passed) re-run the worker on a promoted task's held-out cases, each "
+               "pass counts toward Mana's tier, and the tier sets the candidates per failure (1 at Tier 0, 2 above). "
+               f"Tier-1 multi-candidate steps per seed: {multi or 'none'}. The draw shares the held-out pool with the "
+               "final evaluation (as in Phase 6), so for this condition the held-out suite is not untouched by learning; "
+               "the baselines have no such channel.")
     prov = res["provenance"]
     if prov.get("git_dirty") is False and len(prov.get("seed_commits") or []) == 1:
         out.append("The metrics, the direction of each test, the baselines and the sign-flip test were fixed in code "
-                   "committed before the run (the `commit_sha` above, clean tree); nothing was chosen after seeing the "
-                   "results.")
+                   "committed before the run (the `commit_sha` above, clean tree); none of them was changed after the "
+                   "results were seen.")
+        ev = prov.get("evidence_commit")
+        if ev and ev != prov.get("commit_sha"):
+            out.append(f"This document was re-rendered after the run (`evidence_commit` {str(ev)[:7]}, numbers read from "
+                       f"the same per-seed files). Descriptive sections added by rendering changes after the run "
+                       f"was seen: {', '.join(POST_RUN_SECTIONS)}. They change no metric, test, direction or baseline.")
     else:
         out.append("This run was NOT made from one clean commit (`git_dirty` or several `seed_commits`), so it cannot "
                    "show that the analysis was fixed before the results were seen.")
