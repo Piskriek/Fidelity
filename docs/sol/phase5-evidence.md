@@ -199,3 +199,18 @@ Held-out task pass matrix `R_heldout[i][j]` (row i = after block i, 0 = before l
 - The structural cue lexicon (`sol.router.PHASE5_CUE_LEXICON`) was hand-written by the benchmark author from this stream's own cue sentences, so its two behavioural categories (accounting basis, period calendar) mirror the Convention A / B partition, and its cue labels are shown to the blind classifier. In each SQL block one of the four cue phrasings matches no behavioural cue; the API block's cues carry no behavioural cue at all. Routes the lexicon could not settle went to the blind classifier (per-seed `methods` above).
 - Routing accuracy and misroutes use the evaluation-only true family of each task; no prompt sees it.
 - Conventions are synthetic house conventions modelled on BIRD (SQL drift) and BFCL (stateful tool calling); no BIRD / BFCL data is used.
+
+## Lock record (hand-appended after the Referee re-check PASS; not produced by `--evidence-only`)
+
+| Item | Value |
+| :--- | :--- |
+| Branch | `claude/sol-phase5-chorus-external` (from locked Phase 4B `8e5690f171dfcf64853b16342f62d21cc7227bfd`) |
+| Live experiment commit | `6931a648962e739d89e064b992e10d892f357c71` (clean tree; 3/3 seeds complete, 2026-11-30 08:07:31Z-08:57:49Z) |
+| Step 0 root cause (`tool_use`) | a `maxLength` bound in `--json-schema` makes the CLI's `StructuredOutput` tool retry until `error_max_turns` (exit 1, `stop_reason: tool_use`); verified live with 1 call per arm (`maxLength` 1800: 2/2 failed at `--max-turns` 3 and 1; no bound: 2/2 succeeded); post-fix live smoke 3/3 succeeded, 0 retries |
+| Check 12 (full `unittest`, Windows Python 3.12.10, `-X utf8 -Werror::ResourceWarning`) | 413 tests, OK (2 environment skips), 0 warnings, exit 0, 244.8 s, on the fix-pass code (`ca61d32`; code unchanged through HEAD); 376 pre-existing tests included |
+| Referee 1 (fresh, zero-history, read-only `claude -p --model opus --effort high`, tools Read/Grep/Glob) | audit of `8e5690f..2d6388a` + evidence + raw results: **FAIL, 0 High / 1 Medium / 7 Low** (M1: Voice C rejected every SQL candidate, omitted from the doc), 54 turns, 494.5 s |
+| Fix pass (one cycle) | `42595de` (M1 + L1-L7), `ca61d32` (agreement recomputed from raw reviews), evidence regenerated from a clean tree at `903642c` / `a4b1f2d`; no experiment re-run needed (the re-check confirmed no changed code path fired in the live run) |
+| Referee re-check (fresh, diff-only, same flags) | `2d6388a..a4b1f2d` + `6931a64..HEAD` code diff: **PASS, 0 High / 0 Medium / 6 Low**, 32 turns, 219.4 s |
+| Open Lows (documented, not fixed after review) | N1 the "quote the candidate rule's own text" count (5) is a lower bound (spans with an inner ellipsis never match; the Referee found at least 7); N2 the "Mars passed and Voice B approved with risk `none`" clause is fixed text (true for all 13 vetoes per the Referee); N3 the `overfit_gap` note's "nothing to overfit" clause does not fit `global_prompt_evolver` / `similarity_memory_bank` (the gap is structurally ~0 because one answer is scored on both suites); N4 the call ceiling is soft by one call per adapter retry (0 retries occurred); N5 the new M1 disclosure branches have no unit test; N6 the `sol/council.py` module docstring still says agreement is over reviews where both voices "executed" |
+| Not checked by either Referee | per-commit byte identity of `903642c` vs `a4b1f2d` code (no git in the Referee sandbox); per-call Ollama digest (probed once via `/api/tags`); raw prompt texts (checkpoints store hashes; leakage checked via code paths, replies, ledgers, cartridges and sidecars) |
+| Locked | 2026-11-30T09:29:31Z UTC / 2026-11-30 11:29:31 SAST (UTC+2) |
