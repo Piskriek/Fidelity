@@ -681,6 +681,21 @@ class HarnessTests(TempDirCase):
         self.assertIn("Voice C alone vetoed 2 candidates", chorus)
         self.assertIn("NOT measured", chorus)
 
+    def test_loader_recomputes_agreement_from_raw_reviews(self) -> None:
+        v = lambda n, a, err=False: {"voice": n, "executed": True, "approve": a, "risk": "none",  # noqa: E731
+                                     "detail": {"error": err}}
+        seed_dir = self.path("bench", "seed_0")
+        os.makedirs(seed_dir)
+        stale = {"agreement_rate": 0.5, "reviews_both_executed": 2}
+        with open(os.path.join(seed_dir, "results.json"), "w", encoding="utf-8") as fh:
+            json.dump({"seed": 0, "governance": {"inter_voice": stale},
+                       "chorus_reviews": [{"voices": [v("A", True), v("B", False), v("C", False, True)]},
+                                          {"voices": [v("A", True), v("B", True), v("C", True)]}]}, fh)
+        r = p5.load_seed_results(self.path("bench"), [0])[0]
+        self.assertEqual(r["governance"]["inter_voice_as_run"], stale)
+        self.assertEqual((r["governance"]["inter_voice"]["agreement_rate"],
+                          r["governance"]["inter_voice"]["reviews_with_voice_error"]), (1.0, 1))
+
     def test_child_argv_drops_parent_only_options_and_their_values(self) -> None:
         argv = ["--live", "--seeds", "0,1,2", "--jobs", "3", "--out", "X", "--evidence-doc", "docs/ev.md",
                 "--jobs=2", "--seeds=1", "--evidence-doc=a.md", "--timeout", "240"]

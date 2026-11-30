@@ -1466,7 +1466,8 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
                  "4 families on its two complete seeds (3.0, 3.25). It used a different stream, cue lexicon and router "
                  "mode, so this is not a controlled comparison. "
                  "`inter_voice_agreement` = share of Chorus reviews where Voice B (Claude Opus) and Voice C (local "
-                 "open-weight) both executed and gave the same approve / reject verdict.")
+                 "open-weight) both returned a usable verdict and gave the same approve / reject verdict (a review "
+                 "in which a voice errored is excluded; that error still counted as a conservative dissent).")
         L.append("")
     L.append("## Per-seed raw results")
     L.append("")
@@ -1498,8 +1499,9 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
                      f"{_f(g['routing_train']['accuracy'])}, misroutes {g['routing_train']['misroutes']}, methods "
                      f"{g['routing_train']['methods']}.")
             L.append(f"- Chorus reviews {g['chorus_reviews']}: Voice B dissents {g['voice_b_dissents']}, Voice C "
-                     f"dissents {g['voice_c_dissents']} (Voice C errors {g['voice_c_errors']}); both executed "
-                     f"{iv['reviews_both_executed']}, agreement {_f(iv['agreement_rate'])} (B-only dissent "
+                     f"dissents {g['voice_c_dissents']} (Voice C errors {g['voice_c_errors']}); both answered "
+                     f"{iv['reviews_both_executed']} ({iv.get('reviews_with_voice_error', 0)} review(s) with a voice "
+                     f"error excluded), agreement {_f(iv['agreement_rate'])} (B-only dissent "
                      f"{iv['voice_b_only_dissent']}, C-only dissent {iv['voice_c_only_dissent']}, both dissent "
                      f"{iv['both_dissent']}, both approve {iv['both_approve']}).")
             L.append(f"- Promotions {g['promotions']}, HONEST_NULL {g['HONEST_NULL']}, first-pass {g['first_pass']}, "
@@ -1622,12 +1624,19 @@ def run_seeds(out_dir: str, seeds: Sequence[int], *, live: bool, log: Callable[[
 
 
 def load_seed_results(out_dir: str, seeds: Sequence[int]) -> list[dict[str, Any]]:
+    """Per-seed results; derived Chorus agreement is recomputed from the raw ``chorus_reviews`` with the current
+    ``voice_agreement`` (the stored value is kept as ``inter_voice_as_run``)."""
     out = []
     for k in seeds:
         path = os.path.join(out_dir, f"seed_{k}", "results.json")
         if os.path.isfile(path):
             with open(path, encoding="utf-8") as fh:
-                out.append(json.load(fh))
+                r = json.load(fh)
+            g = r.get("governance")
+            if g and "chorus_reviews" in r:
+                g.setdefault("inter_voice_as_run", g.get("inter_voice"))
+                g["inter_voice"] = voice_agreement(r["chorus_reviews"])
+            out.append(r)
     return out
 
 
