@@ -1258,6 +1258,71 @@ def _clip(text: Any, n: int = 220) -> str:
     return s if len(s) <= n else s[:n - 1] + "…"
 
 
+def _error_split(per_seed: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Per bucket: failed Claude CLI calls vs failed Voice C (Ollama) calls, mean +- SD over complete seeds."""
+    complete = [r for r in per_seed if r.get("complete")]
+    buckets = sorted({c["condition"] for r in complete for c in r.get("calls", [])})
+    out = {}
+    for b in buckets:
+        cl = [sum(1 for c in r.get("calls", []) if c["condition"] == b and c["error"] and c["role"] != "voice_c")
+              for r in complete]
+        vc = [sum(1 for c in r.get("calls", []) if c["condition"] == b and c["error"] and c["role"] == "voice_c")
+              for r in complete]
+        out[b] = {"claude_errors": mean_sd(cl), "voice_c_errors": mean_sd(vc), "claude_total": sum(cl),
+                  "voice_c_total": sum(vc)}
+    return out
+
+
+def _vacuity(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]]) -> list[str]:
+    """Plain statements when F / S / I cannot carry information (nothing learned, or R[0] = 0 everywhere)."""
+    complete = [r for r in per_seed if r.get("complete")]
+    out: list[str] = []
+    if not complete:
+        return out
+    blocks = complete[0]["blocks"]
+    for c in (agg["conditions"] if blocks >= 2 else ()):
+        zero = []
+        for r in complete:
+            R = r["R_heldout"].get(c, {})
+            zero.append([j for j in range(1, blocks) if R.get(str(j), {}).get(str(j)) == 0.0])
+        if all(len(z) == blocks - 1 for z in zero):
+            out.append(f"`{c}`: its held-out plasticity `R[j][j]` was 0 on every block before the last in every seed, "
+                       "so there was nothing to forget: its `F = 0` / `S = 1` are vacuous, not evidence of retention.")
+        elif any(zero):
+            detail = "; ".join(f"seed {r['seed']}: blocks {z}" for r, z in zip(complete, zero) if z)
+            out.append(f"`{c}`: `R[j][j] = 0` (nothing learned on that block) in {detail}; the F / S terms of those "
+                       "blocks are vacuous.")
+    if all(all(v == 0.0 for v in r["R_heldout"][c].get("0", {}).values()) for r in complete for c in agg["conditions"]):
+        out.append("`R[0][j] = 0` for every block in every seed (no task passes its held-out suite with empty memory), "
+                   "so `I = R[0][j] - R[j-1][j]` cannot be positive; `I = 0` only says the previous block's learning "
+                   "did not raise the next block's held-out pass rate before training on it.")
+    return out
+
+
+def _chorus_analysis(per_seed: Sequence[Mapping[str, Any]]) -> list[str]:
+    complete = [r for r in per_seed if r.get("complete")]
+    reviews = [(r["seed"], rv) for r in complete for rv in r.get("chorus_reviews", [])]
+    if not reviews:
+        return []
+
+    def by(rv: Mapping[str, Any]) -> dict[str, Any]:
+        return {v["voice"]: v for v in rv["voices"]}
+    c_only = [(s, rv) for s, rv in reviews if by(rv)["B"]["approve"] and not by(rv)["C"]["approve"]]
+    c_leak = [x for x in c_only if by(x[1])["C"]["risk"] == "leakage"]
+    c_err = [x for x in c_only if (by(x[1])["C"].get("detail") or {}).get("error")]
+    b_only = [(s, rv) for s, rv in reviews if not by(rv)["B"]["approve"] and by(rv)["C"]["approve"]]
+    approved = sum(1 for _, rv in reviews if rv["approved"])
+    lines = [f"{len(reviews)} Chorus reviews over the complete seeds; every reviewed candidate had already passed "
+             "the deterministic Mars gate (leakage check, target FAIL -> PASS, 0 sentinel regressions). "
+             f"{approved} were promoted. Voice C alone vetoed {len(c_only)} candidates that Voice B approved "
+             f"({len(c_leak)} citing risk `leakage`, {len(c_err)} because Voice C returned no usable verdict); "
+             f"Voice B alone vetoed {len(b_only)} that Voice C approved.",
+             "Because the 3-voice rule is conservative, each Voice-C-only veto kept a Mars-verified, Voice-B-approved "
+             "rule out of Sol's memory. How Sol would score without Voice C was NOT measured in this run; no such "
+             "claim is made."]
+    return lines
+
+
 def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]], *,
                     provenance: Mapping[str, Any]) -> str:
     """The Phase 5 evidence document, generated from results only (no hand-written numbers)."""
@@ -1274,7 +1339,8 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     L.append("| :--- | :--- |")
     for k in ("commit_sha", "git_dirty", "seed_commits", "argv", "python_version", "claude_version", "worker_model",
               "referee_model", "router_model", "ollama_model", "ollama_digest", "ollama_version", "out_dir",
-              "started_utc", "finished_utc", "finished_sast"):
+              "started_utc", "finished_utc", "finished_sast", "evidence_regenerated_utc", "evidence_argv",
+              "evidence_commit"):
         if k in provenance:
             L.append(f"| `{k}` | `{_clip(provenance[k], 300)}` |")
     L.append(f"| mode | {'LIVE (real `claude -p` workers + local Ollama Voice C)' if live else 'NON-LIVE MOCK (plumbing only, not evidence about any model)'} |")
@@ -1288,6 +1354,11 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     for c in agg["conditions"]:
         L.append(f"| `{c}` | " + " | ".join(_ms(agg["summary"][c][k]) for k in cols) + " |")
     L.append("")
+    ranked = sorted(agg["conditions"], key=lambda c: -(agg["summary"][c]["A_heldout"]["mean"] or 0.0))
+    L.append("Ranking by mean `A_heldout`: " + " > ".join(
+        f"`{c}` ({_f(agg['summary'][c]['A_heldout']['mean'])})" for c in ranked)
+        + ". With 3 seeds the SDs are wide; no ranking is claimed as statistically significant.")
+    L.append("")
     L.append("`T_fwd` = share of tasks 2-4 of each block that passed their FIRST training attempt (diagnostic) before "
              "any evolution on that task. `P`, `I`, `F`, `S` are computed on held-out task pass rates "
              "`R_heldout[i][j]` (Phase 4 `compute_metrics`); `overfit_gap = A_diagnostic - A_heldout`.")
@@ -1295,12 +1366,22 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     L.append("## Calls, tokens and cache audit (mean ± SD per seed)")
     L.append("")
     ccols = ("live_calls", "input_tokens", "output_tokens", "tool_use_failures", "structured_retries",
-             "eval_worker_calls", "fresh_eval_draws", "resume_replays", "errors")
-    L.append("| Bucket | " + " | ".join(ccols) + " |")
-    L.append("| :--- | " + " | ".join("---:" for _ in ccols) + " |")
+             "eval_worker_calls", "fresh_eval_draws", "resume_replays")
+    errs = _error_split(per_seed)
+    empty = {"claude_errors": {}, "voice_c_errors": {}}
+    L.append("| Bucket | " + " | ".join(ccols) + " | claude_errors | voice_c_errors |")
+    L.append("| :--- | " + " | ".join("---:" for _ in ccols) + " | ---: | ---: |")
     for c in agg["conditions"]:
-        L.append(f"| `{c}` | " + " | ".join(_ms(agg["summary"][c][k], 1) for k in ccols) + " |")
-    L.append(f"| `{SHARED}` (R[0], shared) | " + " | ".join(_ms(agg["shared_seed_eval"][k], 1) for k in ccols) + " |")
+        e = errs.get(c, empty)
+        L.append(f"| `{c}` | " + " | ".join(_ms(agg["summary"][c][k], 1) for k in ccols)
+                 + f" | {_ms(e['claude_errors'], 1)} | {_ms(e['voice_c_errors'], 1)} |")
+    e = errs.get(SHARED, empty)
+    L.append(f"| `{SHARED}` (R[0], shared) | " + " | ".join(_ms(agg["shared_seed_eval"][k], 1) for k in ccols)
+             + f" | {_ms(e['claude_errors'], 1)} | {_ms(e['voice_c_errors'], 1)} |")
+    L.append("")
+    L.append("`live_calls` counts Claude CLI calls only (the per-seed ceiling); local Voice C calls are counted "
+             "separately below. `claude_errors` = failed Claude CLI calls; `voice_c_errors` = Voice C calls that "
+             "returned no usable verdict (each one a conservative dissent).")
     tot = agg["totals"]
     all_eval = sum(v["eval_worker_calls"] for v in tot["by_bucket"].values())
     all_fresh = sum(v["fresh_eval_draws"] for v in tot["by_bucket"].values())
@@ -1318,6 +1399,12 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
     L.append(f"- Unretried `tool_use` / `error_max_turns` failures across all roles: **{all_tool}**; adapter-level "
              f"structured retries: **{sum(v['structured_retries'] for v in tot['by_bucket'].values())}**; schema "
              f"bound clamps: **{sum(v['bounds_clamped'] for v in tot['by_bucket'].values())}**.")
+    vc_calls = [c for r in per_seed for c in r.get("calls", []) if c["role"] == "voice_c"]
+    vc_models = sorted({str(c.get("models")) for c in vc_calls if not c["error"]})
+    L.append(f"- Voice C calls: **{len(vc_calls)}** ({sum(1 for c in vc_calls if c['error'])} without a usable "
+             f"verdict); models reported by Ollama on the answered calls: {vc_models}; Ollama prompt / output tokens: "
+             f"{sum(int(c.get('input_tokens') or 0) for c in vc_calls)} / "
+             f"{sum(int(c.get('output_tokens') or 0) for c in vc_calls)}.")
     L.append("")
     gov = agg.get("sol_governance") or {}
     if gov:
@@ -1328,7 +1415,9 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         for k in GOV_KEYS:
             L.append(f"| `{k}` | {_ms(gov[k])} |")
         L.append("")
-        L.append("`consolidation_ratio = cartridges created / true families` (ideal 1.0; Phase 4B was > 2.5). "
+        L.append("`consolidation_ratio = cartridges created / true families` (ideal 1.0). For reference, the Phase 4B "
+                 "live run (a different 16-task stream, `E:\\ClaudeTemp\\sol-phase4b-bench`) created 12 and 13 "
+                 "cartridges for 4 families on its two complete seeds (ratios 3.0 and 3.25). "
                  "`inter_voice_agreement` = share of Chorus reviews where Voice B (Claude Opus) and Voice C (local "
                  "open-weight) both executed and gave the same approve / reject verdict.")
         L.append("")
@@ -1374,6 +1463,13 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
                 L.append(f"  - `{cart['cartridge_id']}` (created by a `{cart['owner_family']}` task; families routed "
                          f"here {cart['families_routed']}; {len(cart['tasks'])} task(s); {len(cart['rules'])} rule(s))")
         L.append("")
+    chorus_lines = _chorus_analysis(per_seed)
+    if chorus_lines:
+        L.append("## Multi-model Chorus: what the voices did")
+        L.append("")
+        for line in chorus_lines:
+            L.append(f"- {line}")
+        L.append("")
     dissent_rows = [(r["seed"], d) for r in per_seed for d in (r.get("governance") or {}).get("chorus_dissents", [])]
     if dissent_rows:
         L.append("## Chorus dissent log (verbatim from Neptune `chorus_dissent` rows, clipped)")
@@ -1394,12 +1490,17 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         disc.append(f"{all_tool} call(s) still ended in `tool_use` / `error_max_turns` after the adapter retry.")
     if all_replay:
         disc.append(f"{all_replay} call(s) were crash-resume replays of the same slot (not fresh draws).")
-    for c in agg["conditions"]:
-        e = agg["summary"][c]["errors"]["mean"]
-        if e:
-            disc.append(f"`{c}` had a mean of {e:.1f} failed CLI call(s) per seed (counted as failed attempts).")
-    if gov and (gov.get("voice_c_errors", {}).get("mean") or 0) > 0:
-        disc.append("Voice C failed to answer in some reviews; each failure was a conservative dissent.")
+    for b, e in errs.items():
+        if e["claude_total"]:
+            disc.append(f"`{b}`: {e['claude_total']} failed Claude CLI call(s) over the complete seeds (each counted "
+                        "as a failed attempt).")
+        if e["voice_c_total"]:
+            disc.append(f"`{b}`: {e['voice_c_total']} Voice C call(s) returned no usable verdict (each a conservative "
+                        "dissent).")
+    disc.extend(_vacuity(agg, per_seed))
+    if gov and (gov.get("mana_peak_tier", {}).get("mean") or 0) == 0:
+        disc.append("Earned Mana never left Tier 0 (`SANDBOX_ONLY`): Tier 1 needs 3 consecutive qualifying first-try "
+                    "passes and a healed task does not qualify (churn > 0), so every Sol failure got one candidate.")
     disc.append("The structural cue lexicon (`sol.router.PHASE5_CUE_LEXICON`) is hand-written by the benchmark author "
                 "(a structural prior); one cue phrasing per block is invisible to it, so the blind classifier decides "
                 "those routes.")
@@ -1580,6 +1681,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         "finished_utc": max((r["finished"]["utc"] for r in per_seed), default=started["utc"]),
         "finished_sast": max((r["finished"]["sast"] for r in per_seed), default=started["sast"]),
     }
+    top_path = os.path.join(out, "results.json")
+    if args.evidence_only and os.path.isfile(top_path):
+        with open(top_path, encoding="utf-8") as fh:
+            run_prov = json.load(fh).get("provenance") or {}
+        if run_prov:                             # keep the RUN's provenance; record the regeneration separately
+            prov = {**run_prov, "git_dirty": prov["git_dirty"], "seed_commits": prov["seed_commits"],
+                    "evidence_regenerated_utc": started["utc"], "evidence_argv": prov["argv"], "evidence_commit": sha}
     write_top(out, agg, per_seed, prov)
     doc = render_evidence(agg, per_seed, provenance=prov)
     if args.evidence_doc:

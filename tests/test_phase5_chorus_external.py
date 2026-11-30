@@ -587,6 +587,33 @@ class HarnessTests(TempDirCase):
         self.assertIn(g["mana_final_tier"], (0, 1, 2))
         self.assertIsNotNone(r["metrics"][p5.SOL]["T_fwd"])
 
+    def test_evidence_disclosures_are_data_driven(self) -> None:
+        def seed(k: int, rjj: float) -> dict[str, Any]:
+            R = {"0": {"1": 0.0, "2": 0.0, "3": 0.0}, "1": {"1": rjj, "2": 0.0}, "2": {"1": rjj, "2": rjj, "3": 0.0},
+                 "3": {"1": rjj, "2": rjj, "3": 0.5}}
+            v = lambda n, a, risk="none", err=False: {"voice": n, "executed": True, "approve": a,  # noqa: E731
+                                                      "risk": risk, "detail": {"error": err}}
+            return {"seed": k, "complete": True, "blocks": 3, "R_heldout": {"a": R, "b": {**R, "1": {"1": 0.0, "2": 0}}},
+                    "calls": [{"condition": "b", "role": "voice_c", "error": True},
+                              {"condition": "b", "role": "worker", "error": True},
+                              {"condition": "a", "role": "worker", "error": False}],
+                    "chorus_reviews": [{"approved": False, "voices": [v("A", True), v("B", True),
+                                                                      v("C", False, "leakage")]},
+                                       {"approved": True, "voices": [v("A", True), v("B", True), v("C", True)]}]}
+        per_seed = [seed(0, 0.0), seed(1, 0.0)]
+        agg = {"conditions": ["a", "b"]}
+        vac = " ".join(p5._vacuity(agg, per_seed))
+        self.assertIn("`a`: its held-out plasticity", vac)
+        self.assertIn("cannot be positive", vac)
+        self.assertEqual(p5._vacuity(agg, [{**per_seed[0], "blocks": 1}])[:1],
+                         [x for x in p5._vacuity(agg, [{**per_seed[0], "blocks": 1}]) if "R[0][j]" in x][:1])
+        errs = p5._error_split(per_seed)
+        self.assertEqual((errs["b"]["claude_total"], errs["b"]["voice_c_total"], errs["a"]["claude_total"]), (2, 2, 0))
+        chorus = " ".join(p5._chorus_analysis(per_seed))
+        self.assertIn("4 Chorus reviews", chorus)
+        self.assertIn("Voice C alone vetoed 2 candidates", chorus)
+        self.assertIn("NOT measured", chorus)
+
     def test_child_argv_drops_parent_only_options_and_their_values(self) -> None:
         argv = ["--live", "--seeds", "0,1,2", "--jobs", "3", "--out", "X", "--evidence-doc", "docs/ev.md",
                 "--jobs=2", "--seeds=1", "--evidence-doc=a.md", "--timeout", "240"]
