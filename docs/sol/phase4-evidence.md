@@ -207,3 +207,13 @@ live run. The fix changes only the second-candidate path, which Tier 0 never rea
 Unexecuted by the Referee (its own disclosure): it ran no tests (read-only tools), did not re-derive per-event ledger
 counts from `ledger.jsonl`, and did not verify what the CLI's `--setting-sources ""` / `--system-prompt` load at
 runtime beyond the 995-token smoke call.
+
+**Diff-only re-check** (measured; fresh zero-history opus, `--effort high`, read-only, 18 turns, 86.7 s, scope
+`git diff 6b3a7c2..c7f00a6`). **Verdict: FAIL, 1 Medium, 1 Low.** Findings 1–4 and 6–8 were accepted as resolved.
+Both new findings were verified at file:line. Per the brief ("at most ONE surgical fix pass … If anything still
+fails after 1 fix cycle, STOP honestly"), **they are recorded as open blockers, not fixed:**
+
+| Open | Sev. | Blocker | Where |
+|:--|:--|:--|:--|
+| B1 | Medium | Finding 5 is only partly fixed. When the distiller's output is refused (`validate_rules` rejects it, or the distiller call errored), nothing is appended to `refused`. The next candidate then sends byte-identical prompt bytes and gets the cached refusal or error back. The `distill_prompt` docstring ("a later candidate never replays the first one from the cache"), the matching test comment, §4.6 and §9 row 5 overstate the fix. No effect on this run (Tier 0, one candidate) or on the identical replay. | `sol/evolve.py:427-431`; `benchmarks/continual_evolution.py:766-767`; `tests/test_continual_evolution.py` (refusal-channel comment) |
+| B2 | Low | The refusal channel is tested only on the `candidate_failed_target` path. The `sentinel_regression`, `chorus_dissent` and `distill_refused` paths have no loop-level test of what the second candidate receives. | `tests/test_sol_evolve.py` (second-candidate test) |
