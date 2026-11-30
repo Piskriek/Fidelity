@@ -1744,6 +1744,31 @@ def _ms(d: Mapping[str, Any], nd: int = 3) -> str:
     return f"{d['mean']:.{nd}f} ± {_f(d['sd'], nd)}" if d["sd"] is not None else f"{d['mean']:.{nd}f} (n=1)"
 
 
+def _partial_text(partial: Sequence[Mapping[str, Any]]) -> str:
+    return "; ".join(f"seed {p['seed']}: {p['completed_blocks']} block(s) complete, stopped by {p['stopped']}"
+                     for p in partial) or "none"
+
+
+_LEAK_NUM_RE = re.compile(r"repeats the diagnostic test number (\S+)$")
+
+
+def _leak_rows(r: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Each live Mars refusal of a seed's Sol steps, with whether it fired only on a zero-padded single digit."""
+    out: list[dict[str, Any]] = []
+    for st in r.get("sol_steps") or []:
+        for cand in st.get("candidates", []):
+            for lv in cand.get("leakage", []) or []:
+                if not lv.get("leaked"):
+                    continue
+                nums = [_LEAK_NUM_RE.search(x) for x in lv["reasons"]]
+                padded = bool(nums) and all(m is not None and sum(ch.isdigit() for ch in m.group(1)) == 1 and
+                                            re.search(r"(?<![\d.])0+" + re.escape(m.group(1)) + r"(?!\.?\d)", lv["rule"])
+                                            for m in nums)
+                out.append({"task_id": st["task_id"], "rule": lv["rule"], "reasons": lv["reasons"],
+                            "padded_single_digit_only": padded})
+    return out
+
+
 def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]], *, command: str = "",
                     out_dir: str = "") -> str:
     """The Phase 4B evidence document, generated only from the results dicts (no hand-typed numbers)."""
@@ -1766,7 +1791,7 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         f"| Chorus Voice B (hardened Referee) | `--model {first.get('referee_model')} --effort "
         f"{first.get('referee_effort')}`, risks {list(HARDENED_RISKS)} |",
         f"| Seeds requested / complete | {agg['seeds']} / {agg['seeds_complete']} |",
-        f"| Seeds partial (excluded from mean ± SD) | {agg['seeds_partial'] or 'none'} |",
+        f"| Seeds partial (excluded from mean ± SD) | {_partial_text(agg['seeds_partial'])} |",
         f"| Live calls (all seeds) | {agg['totals']['live_calls']} (ceiling {first.get('max_calls')} per seed) |",
         f"| Seed results finished (UTC) | {', '.join(starts)} |", "",
         "## 2. Design (what is and is not shown to whom)", "",
@@ -1783,7 +1808,8 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
         "Sol no longer has the extra memory channel the Phase 4 Referee flagged.",
         "- Same caveat as Phase 4: a prompt-hash cache shares byte-identical answers across conditions within a seed, "
         "charged to the condition that asked first, so calls/tokens are not a like-for-like cost comparison.", "",
-        "## 3. Three-seed summary (mean ± sample SD over complete seeds; held-out unless named)", "",
+        f"## 3. Summary over {len(agg['seeds_complete'])} complete seed(s) {agg['seeds_complete']} "
+        "(mean ± sample SD; held-out unless named)", "",
         "| condition | P | I | F | S | A_heldout | A_diagnostic | overfit_gap | A_heldout (case-level) | live calls |",
         "|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|"]
     for c in agg["conditions"]:
@@ -1839,13 +1865,16 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
                                                     for x in mis)]
             for lk in gv["leakage_refusals"]:
                 L.append(f"- Mars leakage refusal (seq {lk['seq']}, {lk['task_id']}): {str(lk['summary'])[:240]}")
+            for lr in _leak_rows(r):
+                L.append(f"  - refused rule ({lr['task_id']}): {lr['rule'][:240]} — reasons {list(lr['reasons'])}")
             for d in gv["chorus_dissents"]:
                 L.append(f"- Chorus dissent (seq {d['seq']}, {d['task_id']}): {str(d['dissent'])[:240]}")
         L.append("")
     L += ["## 5. Honest limitations (stated, partly data-driven)", ""]
+    n_done = len(agg["seeds_complete"])
     lim = [
-        "Three seeds of 16 tasks each are small samples: one task moves a block's pass rate by 0.25 and `A_heldout` "
-        "by 0.0625; mean ± SD over 3 seeds is descriptive, not a significance test.",
+        f"{n_done} complete seed(s) of 16 tasks each are small samples: one task moves a block's pass rate by 0.25 and "
+        f"`A_heldout` by 0.0625; mean ± SD over {n_done} seed(s) is descriptive, not a significance test.",
         "The structural cue lexicon (`sol.router.CUE_LEXICON`) and the cue sentences were written by the same author; "
         "phrasing 1 of every cue is deliberately outside the lexicon, but the structural prior is still hand-made.",
         "Routing accuracy uses evaluation-only ground truth: a cartridge's owner is the family of the task that "
@@ -1862,9 +1891,51 @@ def render_evidence(agg: Mapping[str, Any], per_seed: Sequence[Mapping[str, Any]
             lim.append(f"`I` for `{c}` is 0 in every complete seed, which can be a floor effect (empty-memory seed "
                        "and pre-block accuracy both 0) rather than evidence of no interference.")
     if agg["seeds_partial"]:
-        lim.append(f"Partial seeds {agg['seeds_partial']} are excluded from every mean ± SD.")
+        lim.append(f"Partial seeds ({_partial_text(agg['seeds_partial'])}) are excluded from every mean ± SD; the "
+                   "3-seed design was not completed within the per-seed live-call ceiling.")
+        part = [r for r in per_seed if not r["complete"] and r.get("governance")]
+        for r in part:
+            gv = r["governance"]
+            ev = {k: gv[k] for k in ("chorus_dissent", "sentinel_regression_rollback", "mars_leakage_refused")}
+            lim.append(f"Partial seed {r['seed']} (excluded) recorded Sol governance events {ev} and "
+                       f"{gv['mana_final']['demotions']} Mana demoting event(s); they are reported in §4 only.")
+    sol_means = {c: agg["summary"][c]["A_heldout"] for c in agg["conditions"]}
+    if SOL in sol_means and sol_means[SOL]["mean"] is not None:
+        rivals = [c for c in agg["conditions"] if c != SOL and sol_means[c]["mean"] is not None]
+        if rivals:
+            best = max(rivals, key=lambda c: sol_means[c]["mean"])
+            d = sol_means[SOL]["mean"] - sol_means[best]["mean"]
+            sds = [x for x in (sol_means[SOL]["sd"], sol_means[best]["sd"]) if x is not None]
+            if sds and abs(d) <= max(sds):
+                lim.append(f"`A_heldout` of `{SOL}` differs from the best other condition (`{best}`) by {d:+.3f}, "
+                           f"which is within one SD (max SD {max(sds):.3f}); no ranking between them is claimed.")
+    leaks = [lr for r in per_seed for lr in _leak_rows(r)]
+    if leaks:
+        fp = [lr for lr in leaks if lr["padded_single_digit_only"]]
+        if fp:
+            lim.append(f"{len(fp)} of {len(leaks)} live Mars leakage refusal(s) (all seeds) fired only on a zero-padded "
+                       "single-digit number (e.g. `00`, normalised to 0, which is not in `GENERIC_NUMBERS`) inside an "
+                       "otherwise general rule: detector false positives. The check fails closed, so they cannot admit "
+                       "leakage, but each ended its task HONEST_NULL without its candidate being trialled.")
+    tiers = [r["governance"]["mana_peak_tier"] for r in per_seed if r.get("governance")]
+    if tiers and max(tiers) == 0:
+        lim.append("Mana never left tier 0 (SANDBOX_ONLY) in any seed, which allows 1 candidate per failure: a Mars "
+                   "refusal or Chorus dissent therefore ended its task HONEST_NULL with no retry, so the "
+                   "feed-back-to-distiller path and tiers 1–2 were exercised only by unit tests, not live.")
+    if g and (g["fragmentation"]["mean"] or 0) >= 1:
+        lim.append(f"The blind router fragmented: on average {_ms(g['fragmentation'], 2)} of 16 training routes per "
+                   f"seed isolated a task of an already-seen family in a new cartridge (misroutes {_ms(g['misroutes'], 2)}"
+                   "). Sol's held-out accuracy therefore largely reflects small cartridges learned from few tasks' own "
+                   "diagnostic feedback, not cross-task transfer inside one contract: the conservative policy traded "
+                   "transfer (and routing accuracy) for zero misroutes.")
+    for c in agg["conditions"]:
+        per = {r["seed"]: r["stats"].get(c, {}).get("errors", 0) for r in per_seed}
+        if sum(per.values()):
+            lim.append(f"{sum(per.values())} live call(s) of `{c}` failed across all seeds incl. partial (per seed "
+                       f"{per}; recorded as failed attempts / HONEST_NULL, not retried; their tokens are not counted).")
     if g and g["chorus_dissent"]["mean"] == 0:
-        lim.append("No live Chorus dissent occurred in the complete seeds; dissent handling is proven by unit tests.")
+        lim.append("No live Chorus dissent occurred in the complete seeds (see the partial-seed note); dissent "
+                   "handling in the complete seeds is covered by unit tests only.")
     if g and g["mars_leakage_refused"]["mean"] == 0:
         lim.append("No live Mars leakage refusal occurred in the complete seeds; the detector is proven by unit tests.")
     L += [f"{i}. {x}" for i, x in enumerate(lim, start=1)]

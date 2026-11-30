@@ -537,7 +537,7 @@ class MockRunTests(TempDirCase):
         for k in v2.GOV_KEYS:
             self.assertEqual(g[k]["n"], 3, k)
         doc = v2.render_evidence(agg, res["per_seed"], command="mock", out_dir=out)
-        for section in ("## 1. Provenance", "## 3. Three-seed summary", "## 4. Per-seed raw tables",
+        for section in ("## 1. Provenance", "## 3. Summary over 3 complete seed(s)", "## 4. Per-seed raw tables",
                         "## 5. Honest limitations", "MOCK, NON-LIVE", "overfit_gap", "routing_accuracy"):
             self.assertIn(section, doc)
         self.assertNotIn("\r", doc)
