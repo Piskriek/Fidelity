@@ -45,6 +45,24 @@ in Neptune as ``honest_null`` kind ``chorus_dissent`` and resolves to HONEST_NUL
   a silent pass). The ``chorus_dissent`` Neptune row then also carries ``dissent_voices`` (``voice_id``, ``model``,
   ``risk``, ``rationale`` verbatim per dissenting voice).
 * ``voice_agreement`` measures Voice B vs Voice C agreement over the reviews where both executed.
+
+**Phase 6: a calibrated Voice C (``voice_c_mode="blind_advisory"``; ``"veto"`` stays the default).** Phase 5B traced
+the 0/15 SQL veto collapse to prompt contamination: Voice C was shown the failing diagnostic cases and then flagged
+the candidate's own wording, or the failure itself, as "leakage". In ``blind_advisory`` mode:
+
+* Voice C receives an ``AdvisoryContext`` built by ``advisory_context_from``, which carries ONLY the general task
+  specification, the target cartridge's existing invariants and the candidate rule text. It has no field that can hold
+  a failing case, a test value or a sibling list; deterministic Mars already owns literal-leakage checking.
+  ``diagnostic_leak_audit`` re-checks any rendered prompt against the failure diagnostics (used by the tests' spy and
+  by the live harness, which records the audit per call).
+* Voice C answers only ``{status: "clear" | "friction_warning", concern: "none" | "semantic_ambiguity" |
+  "contradiction" | "over_specific", rationale}`` (``ADVISORY_SCHEMA``): semantic clarity, contradiction risk against
+  the existing invariants, over-specificity.
+* Governance: promotion needs Voice A (Mars PASS, 0 sentinel regressions) AND Voice B approval; Voice C never vetoes.
+  A ``friction_warning`` (or an advisory call that could not answer) is a first-class pain signal: it is written to
+  Neptune as ``honest_null`` kind ``chorus_friction_warning`` (never muted, whether or not the promotion proceeds), and
+  ``sol.evolve`` feeds it to the Friction Velocity Brake (``sol.mana``). If Voice B also dissents, or Mars fails, the
+  promotion is still blocked (``chorus_dissent`` -> HONEST_NULL), exactly as before.
 """
 from __future__ import annotations
 
@@ -68,7 +86,9 @@ __all__ = [
     "ChorusVerdict", "referee_prompt", "parse_verdict", "ClaudeReferee", "OllamaVoice", "probe_ollama_models",
     "run_chorus_review", "HARDENED_RISKS", "HARDENED_REFEREE_SCHEMA", "HARDENED_REFEREE_SYSTEM_PROMPT",
     "hardened_referee_prompt", "LeakageVerdict", "check_invariant_leakage", "diagnostic_literals",
-    "significant_digits", "OllamaReferee", "voice_agreement",
+    "significant_digits", "OllamaReferee", "voice_agreement", "VOICE_C_MODES", "ADVISORY_STATUSES",
+    "ADVISORY_CONCERNS", "ADVISORY_SCHEMA", "ADVISORY_SYSTEM_PROMPT", "AdvisoryContext", "advisory_context_from",
+    "advisory_prompt", "parse_advisory", "OllamaAdvisor", "diagnostic_leak_audit",
 ]
 
 RISKS: Final = ("none", "overfit", "collision", "bloat")
@@ -303,11 +323,21 @@ class ChorusVerdict:
     voices: tuple[VoiceVerdict, ...]
     dissent: tuple[str, ...]
     ledger_event: LedgerRow | None = None
+    advisory: Mapping[str, Any] | None = None    # Phase 6 blind advisory Voice C only (None keeps Phase 5 bytes)
+    friction_event: LedgerRow | None = None
+
+    @property
+    def friction_warning(self) -> bool:
+        return bool(self.advisory and self.advisory.get("friction_warning"))
 
     def as_json(self) -> dict[str, Any]:
-        return {"approved": self.approved, "voices": [v.as_json() for v in self.voices],
-                "dissent": list(self.dissent),
-                "dissent_event_hash": self.ledger_event["event_hash"] if self.ledger_event else None}
+        out = {"approved": self.approved, "voices": [v.as_json() for v in self.voices],
+               "dissent": list(self.dissent),
+               "dissent_event_hash": self.ledger_event["event_hash"] if self.ledger_event else None}
+        if self.advisory is not None:
+            out["advisory"] = dict(self.advisory)
+            out["friction_event_hash"] = self.friction_event["event_hash"] if self.friction_event else None
+        return out
 
 
 def referee_prompt(context: ReviewContext) -> str:
@@ -436,6 +466,122 @@ class OllamaReferee:
         return VoiceVerdict("C", True, verdict.approve, verdict.risk, verdict.rationale, detail)
 
 
+# ============================================================================== Phase 6: blind advisory Voice C
+VOICE_C_MODES: Final = ("veto", "blind_advisory")
+ADVISORY_STATUSES: Final = ("clear", "friction_warning")
+ADVISORY_CONCERNS: Final = ("none", "semantic_ambiguity", "contradiction", "over_specific")
+ADVISORY_SCHEMA: Final[Mapping[str, Any]] = {
+    "type": "object", "additionalProperties": False, "required": ["status", "concern", "rationale"],
+    "properties": {"status": {"type": "string", "enum": list(ADVISORY_STATUSES)},
+                   "concern": {"type": "string", "enum": list(ADVISORY_CONCERNS)},
+                   "rationale": {"type": "string"}},
+}
+ADVISORY_SYSTEM_PROMPT: Final = (
+    "You are a semantic clarity advisor with no tools, no files and no prior conversation. A learning system wants to "
+    "add a candidate procedural rule to the memory of ONE skill. You see only the general task specification, the "
+    "skill's existing rules and the candidate rule. You are NOT shown any test, failure or example value, and you do "
+    "not judge leakage (a deterministic checker already does). Judge only: is the candidate rule semantically clear "
+    "and unambiguous; does it contradict an existing rule or the task specification; is it over-specific (a narrow "
+    "special case instead of a general convention)? Reply 'clear' (concern 'none') when it is a clear, general, "
+    "consistent convention; otherwise 'friction_warning' with the matching concern. Reply with the JSON object only.")
+
+
+@dataclass(frozen=True)
+class AdvisoryContext:
+    """Everything blind advisory Voice C may see. There is deliberately no field for failures or test values."""
+    task_id: str
+    workflow: str
+    task_specification: str
+    existing_invariants: tuple[str, ...]
+    candidate_rules: tuple[str, ...]
+
+    def as_json(self) -> dict[str, Any]:
+        return {"task_specification": self.task_specification, "existing_invariants": list(self.existing_invariants),
+                "candidate_rules": list(self.candidate_rules)}
+
+
+def advisory_context_from(context: ReviewContext, task_specification: str) -> AdvisoryContext:
+    """Project a ``ReviewContext`` onto the blind advisory view: failing cases and sibling names are dropped."""
+    if not isinstance(context, ReviewContext):
+        raise CouncilError("context must be a ReviewContext")
+    if not isinstance(task_specification, str):
+        raise CouncilError("task_specification must be text")
+    return AdvisoryContext(context.task_id, f"{context.contract_family}/{context.workflow_id}",
+                           task_specification.strip(), tuple(context.current_rules), tuple(context.candidate_rules))
+
+
+def advisory_prompt(context: AdvisoryContext) -> str:
+    if not isinstance(context, AdvisoryContext):
+        raise CouncilError("blind advisory Voice C takes an AdvisoryContext (no diagnostic fields)")
+    body = json.dumps(context.as_json(), indent=2, sort_keys=True, ensure_ascii=False)
+    return ("Review this candidate memory update for semantic clarity only. 'existing_invariants' are the skill's "
+            "current rules; 'candidate_rules' would be added to them.\n\n"
+            f"{body}\n\nReturn {{\"status\": one of {list(ADVISORY_STATUSES)}, \"concern\": one of "
+            f"{list(ADVISORY_CONCERNS)}, \"rationale\": short text}}.")
+
+
+def parse_advisory(obj: object, voice: str = "C") -> VoiceVerdict:
+    """Strict advisory verdict -> ``VoiceVerdict`` (``approve`` == status ``clear``; ``risk`` == the concern).
+
+    ``clear`` with a non-``none`` concern is self-contradictory and is read as a ``friction_warning``."""
+    if not isinstance(obj, Mapping) or set(obj) != {"status", "concern", "rationale"}:
+        raise CouncilError(f"voice {voice}: advisory must have exactly status/concern/rationale, got {obj!r}"[:300])
+    status, concern, rationale = obj["status"], obj["concern"], obj["rationale"]
+    if status not in ADVISORY_STATUSES or concern not in ADVISORY_CONCERNS or not isinstance(rationale, str):
+        raise CouncilError(f"voice {voice}: advisory has wrong types or unknown values ({status!r}, {concern!r})")
+    text = rationale.strip()[:_MAX_RATIONALE]
+    if status == "clear" and concern != "none":
+        return VoiceVerdict(voice, True, False, concern, f"self-contradictory advisory (clear with concern "
+                                                         f"{concern}): {text}", {"advisory_status": "friction_warning"})
+    if status == "clear":
+        return VoiceVerdict(voice, True, True, "none", text, {"advisory_status": "clear"})
+    return VoiceVerdict(voice, True, False, concern, text, {"advisory_status": "friction_warning"})
+
+
+class OllamaAdvisor:
+    """Blind advisory Voice C (Phase 6): one stateless local call on an ``AdvisoryContext``."""
+
+    def __init__(self, adapter: Any) -> None:
+        self.adapter = adapter
+        self.model = str(getattr(adapter, "model", "unknown"))
+        self.last_prompt: str | None = None
+
+    def __call__(self, context: AdvisoryContext) -> VoiceVerdict:
+        base = {"voice_id": "C", "model": self.model, "mode": "blind_advisory"}
+        prompt = advisory_prompt(context)
+        self.last_prompt = prompt
+        try:
+            reply = self.adapter.ask(prompt, system=ADVISORY_SYSTEM_PROMPT, json_format=dict(ADVISORY_SCHEMA))
+        except MercuryError as e:
+            return VoiceVerdict("C", True, False, "none", f"advisory voice C unavailable: {e}"[:600],
+                                {**base, "advisory_status": "unavailable", "error": True})
+        try:
+            v = parse_advisory(reply.structured, "C")
+        except CouncilError as e:
+            return VoiceVerdict("C", True, False, "none", f"malformed advisory verdict: {e}",
+                                {**base, "advisory_status": "unavailable", "error": True})
+        return VoiceVerdict("C", True, v.approve, v.risk, v.rationale, {**base, **dict(v.detail or {})})
+
+
+def diagnostic_leak_audit(prompt: str, failure_diagnostics: Sequence[object] | object, *,
+                          allowed_text: str = "") -> tuple[str, ...]:
+    """Diagnostic literals (strings of >= 3 chars that are not generic, numbers with >= 2 significant digits) that
+    occur in ``prompt`` but not in ``allowed_text`` (the task specification + rules the prompt may legitimately
+    quote). An empty tuple means no failure value reached the prompt."""
+    strings, numbers = _literals_from(failure_diagnostics)
+    found: list[str] = []
+    for n in sorted(numbers):
+        if significant_digits(n) >= 2 and n not in GENERIC_NUMBERS and _word_in(n, prompt) \
+                and not _word_in(n, allowed_text):
+            found.append(n)
+    for lit in sorted(strings):
+        if len(lit) < 3 or lit.casefold() in GENERIC_WORDS or _NUM_RE.fullmatch(lit):
+            continue
+        if lit in prompt and lit not in allowed_text:
+            found.append(lit[:80])
+    return tuple(found)
+
+
 def _voice_model(v: VoiceVerdict) -> str:
     d = dict(v.detail or {})
     if isinstance(d.get("model"), str):
@@ -482,17 +628,28 @@ def voice_agreement(reviews: Iterable[Mapping[str, Any] | ChorusVerdict]) -> dic
 
 def run_chorus_review(context: ReviewContext, *, mars_passed: bool, sentinel_regressions: int,
                       referee: Callable[[ReviewContext], VoiceVerdict],
-                      voice_c: Callable[[ReviewContext], VoiceVerdict] | None = None,
+                      voice_c: Callable[[Any], VoiceVerdict] | None = None,
                       ledger_path: str | os.PathLike[str] | None = None,
-                      lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S, require_voice_c: bool = False) -> ChorusVerdict:
+                      lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S, require_voice_c: bool = False,
+                      voice_c_mode: str = "veto", advisory_context: AdvisoryContext | None = None) -> ChorusVerdict:
     """Run the Chorus; any dissent is logged verbatim (``chorus_dissent``) and resolves to not approved.
 
     ``require_voice_c`` (Phase 5): Voice C must execute and approve; a missing Voice C is a dissent, and the dissent
-    row names every dissenting voice's ``voice_id`` and ``model``."""
+    row names every dissenting voice's ``voice_id`` and ``model``.
+
+    ``voice_c_mode="blind_advisory"`` (Phase 6): ``voice_c`` is called with ``advisory_context`` (never with the
+    ``ReviewContext``), cannot veto, and a ``friction_warning`` is logged as ``chorus_friction_warning``."""
     if not isinstance(context, ReviewContext):
         raise CouncilError("context must be a ReviewContext")
     if type(mars_passed) is not bool or type(sentinel_regressions) is not int or sentinel_regressions < 0:
         raise CouncilError("mars_passed must be a bool and sentinel_regressions a non-negative int")
+    if voice_c_mode not in VOICE_C_MODES:
+        raise CouncilError(f"voice_c_mode must be one of {VOICE_C_MODES}, got {voice_c_mode!r}")
+    if voice_c_mode == "blind_advisory":
+        return _run_advisory_chorus(context, mars_passed=mars_passed, sentinel_regressions=sentinel_regressions,
+                                    referee=referee, voice_c=voice_c, ledger_path=ledger_path,
+                                    lock_timeout=lock_timeout, require_voice_c=require_voice_c,
+                                    advisory_context=advisory_context)
     a_ok = mars_passed and sentinel_regressions == 0
     voice_a = VoiceVerdict("A", True, a_ok, "none" if a_ok else "overfit" if not mars_passed else "collision",
                            "target flipped FAIL->PASS with 0 sentinel regressions" if a_ok else
@@ -532,3 +689,71 @@ def run_chorus_review(context: ReviewContext, *, mars_passed: bool, sentinel_reg
         with open_ledger(ledger_path, lock_timeout=lock_timeout) as writer:
             row = writer.append("honest_null", payload, long_count=writer.head.long_count)
     return ChorusVerdict(approved and not dissent, tuple(voices), dissent, row)
+
+
+def _run_advisory_chorus(context: ReviewContext, *, mars_passed: bool, sentinel_regressions: int,
+                         referee: Callable[[ReviewContext], VoiceVerdict],
+                         voice_c: Callable[[AdvisoryContext], VoiceVerdict] | None,
+                         ledger_path: str | os.PathLike[str] | None, lock_timeout: float, require_voice_c: bool,
+                         advisory_context: AdvisoryContext | None) -> ChorusVerdict:
+    """Phase 6 governance: A and B decide; blind advisory C raises friction, never a veto."""
+    if require_voice_c:
+        raise CouncilError("require_voice_c (veto) and voice_c_mode='blind_advisory' are mutually exclusive")
+    if voice_c is not None and not isinstance(advisory_context, AdvisoryContext):
+        raise CouncilError("blind advisory Voice C needs an AdvisoryContext (built by advisory_context_from)")
+    if advisory_context is not None and tuple(advisory_context.candidate_rules) != tuple(context.candidate_rules):
+        raise CouncilError("the advisory context reviews different candidate rules than the Chorus")
+    a_ok = mars_passed and sentinel_regressions == 0
+    voice_a = VoiceVerdict("A", True, a_ok, "none" if a_ok else "overfit" if not mars_passed else "collision",
+                           "target flipped FAIL->PASS with 0 sentinel regressions" if a_ok else
+                           f"executable verdict refused: target_pass={mars_passed}, "
+                           f"sentinel_regressions={sentinel_regressions}")
+    voices: list[VoiceVerdict] = [voice_a]
+    if a_ok:
+        voices.append(referee(context))
+        if voice_c is not None:
+            assert advisory_context is not None
+            voices.append(voice_c(advisory_context))
+        else:
+            voices.append(VoiceVerdict("C", False, True, "none", "UNEXECUTED (no blind advisory voice configured)"))
+    else:
+        voices.append(VoiceVerdict("B", False, False, "none", "not called: Voice A already refused"))
+        voices.append(VoiceVerdict("C", False, False, "none", "not called: Voice A already refused"))
+    for v in voices:
+        if not isinstance(v, VoiceVerdict):
+            raise CouncilError(f"a voice returned {type(v).__name__}, not a VoiceVerdict")
+    vb, vc = voices[1], voices[2]
+    approved = voice_a.approve and vb.executed and vb.approve
+    dissent = tuple(f"voice {v.voice} ({v.risk}): {v.rationale}" for v in (voice_a, vb) if v.executed and not v.approve)
+    c_detail = dict(vc.detail or {})
+    status = ("unexecuted" if not vc.executed else
+              "unavailable" if c_detail.get("error") else
+              "clear" if vc.approve else "friction_warning")
+    friction = status in ("friction_warning", "unavailable")
+    advisory = {"voice_c_mode": "blind_advisory", "status": status, "concern": vc.risk if vc.executed else "none",
+                "friction_warning": friction, "rationale": vc.rationale if vc.executed else "",
+                "model": _voice_model(vc) if vc.executed else None}
+    row: LedgerRow | None = None
+    friction_row: LedgerRow | None = None
+    if ledger_path is not None and (friction or dissent):
+        with open_ledger(ledger_path, lock_timeout=lock_timeout) as writer:
+            if friction:
+                friction_row = writer.append("honest_null", {
+                    "stage": "sol.evolve", "kind": "chorus_friction_warning", "status": "HONEST_NULL",
+                    "task_id": context.task_id, "workflow": f"{context.contract_family}/{context.workflow_id}",
+                    "candidate_rules": list(context.candidate_rules), "advisory": advisory,
+                    "promotion_blocked": not approved,
+                    "summary": f"blind advisory Voice C {status} ({advisory['concern']}): {vc.rationale}"[:500],
+                }, long_count=writer.head.long_count)
+            if dissent:
+                row = writer.append("honest_null", {
+                    "stage": "sol.evolve", "kind": "chorus_dissent", "status": "HONEST_NULL",
+                    "task_id": context.task_id, "workflow": f"{context.contract_family}/{context.workflow_id}",
+                    "candidate_rules": list(context.candidate_rules), "dissent": list(dissent),
+                    "voices": [v.as_json() for v in voices], "summary": " | ".join(dissent)[:500],
+                    "voice_c_mode": "blind_advisory",
+                    "dissent_voices": [{"voice_id": v.voice, "model": _voice_model(v), "risk": v.risk,
+                                        "rationale": v.rationale} for v in (voice_a, vb)
+                                       if v.executed and not v.approve],
+                }, long_count=writer.head.long_count)
+    return ChorusVerdict(approved and not dissent, tuple(voices), dissent, row, advisory, friction_row)

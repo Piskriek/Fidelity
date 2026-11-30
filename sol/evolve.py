@@ -43,6 +43,21 @@ Phase 4B additions (opt-in keyword arguments; the defaults keep Phase 4 behaviou
 ``leakage_guard`` runs the deterministic Mars anti-leakage check (``sol.council.check_invariant_leakage``) on every
 candidate before any trial or Referee call (refusal: ``mars_leakage_refused``, fed back to the distiller, text redacted
 from the scar); ``mount_scars=False`` mounts only gated rules into worker memory (scars stay on the cartridge).
+
+Phase 6 additions (opt-in keyword arguments; the defaults keep Phase 4 / 4B / 5 behaviour byte-for-byte):
+
+* ``voice_c_mode="blind_advisory"`` + ``task_spec``: Voice C is called on ``council.advisory_context_from(context,
+  task_spec(task))`` (task specification, existing invariants, candidate rules; never a failing case) and cannot veto.
+  ``require_voice_c`` must stay ``False`` in this mode.
+* ``friction_brake_mode=True``: friction signals are first-class and recorded on Neptune (``sol.mana.FRICTION_KINDS``):
+  a blind-advisory ``chorus_friction_warning``, a ``mars_near_miss`` (a candidate fails its target by exactly one
+  hidden check), a ``distiller_retry`` (two or more unusable distiller outputs for one failure) and whatever
+  ``friction_poll()`` reports from the caller's adapters (``adapter_clamp_warning``, adapter-level retries). Mana is
+  then read with ``friction_brake_mode`` and a newly engaged brake is audited (``friction_brake_engaged``).
+* ``count_verified_generalizations=True`` + ``heldout_verify``: after a promotion with zero friction, the healed memory
+  is re-run once on the task's unseen held-out verification; the healed outcome row records
+  ``verified_generalization`` and ``friction_warnings`` so ``sol.mana`` can count it toward the earned streak. Held-out
+  results are a pass/fail bit for Mana only: they never enter a distiller, Referee or Voice C prompt.
 """
 from __future__ import annotations
 
@@ -61,8 +76,10 @@ from schemas.saturn_cartridge import (
     Cartridge, CommentaryEntry, Isnad, Pointer, create_cartridge, evolve_core, parse_cartridge_bytes,
     serialize_cartridge, validate_cartridge,
 )
-from sol.council import LeakageVerdict, ReviewContext, VoiceVerdict, run_chorus_review
-from sol.mana import Mana, capabilities, evaluate_mana, record_demotion
+from sol.council import LeakageVerdict, ReviewContext, VoiceVerdict, advisory_context_from, run_chorus_review
+from sol.mana import (
+    Mana, capabilities, evaluate_mana, record_demotion, record_friction_brake, record_friction_event,
+)
 from sol.planet import IndraError, cartridge_file_name, mount_verified, resolve_pointer_graph
 
 __all__ = [
@@ -70,6 +87,7 @@ __all__ = [
     "EvolveError", "RouteError", "SkillKey", "TaskLike", "Attempt", "MountedSkill", "SkillWorkspace", "StepResult",
     "route_header", "parse_route_header", "validate_rules", "route_skill_cartridge", "ensure_skill",
     "registered_sentinels", "record_outcome", "evolve_from_failure", "train_step", "LeakageGuard", "LEAKAGE_SCAR",
+    "Phase6Options",
 ]
 
 SKILL_DOMAIN: Final = "sol.skill"
@@ -413,20 +431,59 @@ class StepResult:
     mana_before: Mana | None = None
     mana_after: Mana | None = None
     promoted_rules: tuple[str, ...] = ()
+    phase6: dict[str, Any] | None = None         # friction / verified-generalization record (Phase 6 modes only)
 
     def as_json(self) -> dict[str, Any]:
-        return {"task_id": self.task_id, "status": self.status, "first_passed": self.first.passed,
-                "first_summary": self.first.summary(), "final_passed": self.final_passed,
-                "candidates": self.candidates, "promoted_rules": list(self.promoted_rules),
-                "mana_before": self.mana_before.as_json() if self.mana_before else None,
-                "mana_after": self.mana_after.as_json() if self.mana_after else None}
+        out = {"task_id": self.task_id, "status": self.status, "first_passed": self.first.passed,
+               "first_summary": self.first.summary(), "final_passed": self.final_passed,
+               "candidates": self.candidates, "promoted_rules": list(self.promoted_rules),
+               "mana_before": self.mana_before.as_json() if self.mana_before else None,
+               "mana_after": self.mana_after.as_json() if self.mana_after else None}
+        if self.phase6 is not None:
+            out["phase6"] = dict(self.phase6)
+        return out
+
+
+HeldoutVerify = Callable[[TaskLike, tuple[str, ...]], Attempt]
+FrictionPoll = Callable[[], Sequence[tuple[str, str]]]
+
+
+@dataclass(frozen=True)
+class Phase6Options:
+    """The opt-in Phase 6 knobs, threaded through one step."""
+    voice_c_mode: str = "veto"
+    task_spec: Callable[[TaskLike], str] | None = None
+    friction_brake_mode: bool = False
+    count_verified_generalizations: bool = False
+    heldout_verify: HeldoutVerify | None = None
+    friction_poll: FrictionPoll | None = None
+
+    @property
+    def active(self) -> bool:
+        return (self.voice_c_mode != "veto" or self.friction_brake_mode or self.count_verified_generalizations)
+
+    def mana(self, ws: SkillWorkspace) -> Mana:
+        return evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout,
+                             count_verified_generalizations=self.count_verified_generalizations,
+                             friction_brake_mode=self.friction_brake_mode)
+
+
+def _poll_friction(ws: SkillWorkspace, opts: Phase6Options, task: TaskLike, signals: list[str]) -> None:
+    """Record every adapter-level friction signal the caller observed since its last poll (brake mode only)."""
+    if not opts.friction_brake_mode or opts.friction_poll is None:
+        return
+    for kind, summary in opts.friction_poll():
+        record_friction_event(ws.ledger_path, kind, task_id=task.task_id, summary=summary,
+                              lock_timeout=ws.lock_timeout)
+        signals.append(kind)
 
 
 def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, trial: Trial, distill: Distill,
                         referee: Referee, task_lookup: Callable[[str], TaskLike], mana: Mana,
-                        voice_c: Referee | None = None, sibling_keys: Sequence[str] = (),
+                        voice_c: Callable[[Any], VoiceVerdict] | None = None, sibling_keys: Sequence[str] = (),
                         leakage_guard: LeakageGuard | None = None, mount_scars: bool = True,
-                        require_voice_c: bool = False) -> StepResult:
+                        require_voice_c: bool = False, phase6: Phase6Options | None = None,
+                        friction_seen: Sequence[str] = ()) -> StepResult:
     """Steps 3-5 of the loop for one HONEST_NULL. Never edits another cartridge's core (localized by key).
 
     With ``leakage_guard`` (Phase 4B), a candidate whose rules quote diagnostic literals is refused before any trial:
@@ -437,6 +494,12 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
     mounted = route_skill_cartridge(ws, key)
     caps = capabilities(mana.tier)
     result = StepResult(task.task_id, "HONEST_NULL", failed, False, mana_before=mana)
+    opts = phase6 if phase6 is not None else Phase6Options()
+    signals: list[str] = list(friction_seen)     # friction signals of THIS step (Phase 6)
+    distill_failures = 0
+    if opts.active:
+        result.phase6 = {"friction_signals": signals, "verified_generalization": None, "heldout": None,
+                         "voice_c_mode": opts.voice_c_mode}
     rejected: list[str] = []
     refused: list[str] = []                      # earlier candidates for THIS failure, with why
     last_candidate: list[str] = []
@@ -451,6 +514,12 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
             record.update(outcome="distill_refused", detail=str(e)[:300])
             ws.append_event("promotion_refused", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
                                                   "summary": f"distiller output refused: {e}"[:500]})
+            distill_failures += 1
+            if opts.friction_brake_mode and distill_failures == 2:
+                record_friction_event(ws.ledger_path, "distiller_retry", task_id=task.task_id,
+                                      summary=f"{distill_failures} unusable distiller outputs for one failure",
+                                      lock_timeout=ws.lock_timeout)
+                signals.append("distiller_retry")
             # Fed back like every other refusal, so the next candidate's distiller prompt is never a byte-identical
             # (cache-replayable) copy of this one.
             shown = (" | ".join(proposed) if isinstance(proposed, (list, tuple))
@@ -475,6 +544,12 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
         target = trial(task, memory)
         record["target"] = target.summary()
         if not target.passed:
+            if (opts.friction_brake_mode and target.checks_total >= 2
+                    and target.checks_total - target.checks_passed == 1):
+                record_friction_event(ws.ledger_path, "mars_near_miss", task_id=task.task_id,
+                                      summary=f"candidate missed its target by one hidden check "
+                                              f"({target.summary()})", lock_timeout=ws.lock_timeout)
+                signals.append("mars_near_miss")
             record["outcome"] = "candidate_failed_target"
             rejected.append("target did not flip")
             refused.append(f"{' | '.join(candidate)} -> refused: the failed task still fails ({target.summary()})")
@@ -511,10 +586,16 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
         context = ReviewContext(task_id=task.task_id, contract_family=key.contract_family,
                                 workflow_id=key.workflow_id, current_rules=mounted.rules, candidate_rules=tuple(candidate),
                                 failure_summary=tuple(failed.failures), sibling_workflows=tuple(sibling_keys))
+        advisory = None
+        if opts.voice_c_mode == "blind_advisory" and voice_c is not None:
+            advisory = advisory_context_from(context, opts.task_spec(task) if opts.task_spec is not None else "")
         chorus = run_chorus_review(context, mars_passed=True, sentinel_regressions=0, referee=referee,
                                    voice_c=voice_c, ledger_path=ws.ledger_path, lock_timeout=ws.lock_timeout,
-                                   require_voice_c=require_voice_c)
+                                   require_voice_c=require_voice_c, voice_c_mode=opts.voice_c_mode,
+                                   advisory_context=advisory)
         record["chorus"] = chorus.as_json()
+        if chorus.friction_warning:
+            signals.append("chorus_friction_warning")    # the council already wrote the Neptune row
         if not chorus.approved:
             record["outcome"] = "chorus_dissent"
             rejected.append("chorus dissent")
@@ -536,37 +617,84 @@ def evolve_from_failure(ws: SkillWorkspace, task: TaskLike, failed: Attempt, *, 
                             expected_prior_sha256=mounted.file_sha256)
         _rebind_index(ws, key, evolved["core_checksum"])
         record["outcome"] = "promoted"
-        record_outcome(ws, task, target, phase="healed")
+        if not opts.active:
+            record_outcome(ws, task, target, phase="healed")
+        else:
+            _poll_friction(ws, opts, task, signals)
+            extra: dict[str, Any] = {"friction_warnings": len(signals)}
+            if opts.count_verified_generalizations:
+                verified = False
+                if signals:
+                    held_info: dict[str, Any] = {"skipped": "friction signal(s) this step: not a clean pass"}
+                elif opts.heldout_verify is None:
+                    held_info = {"skipped": "no held-out verifier configured"}
+                else:
+                    held = opts.heldout_verify(task, memory)
+                    verified = bool(held.passed)
+                    held_info = {"passed": verified, "summary": held.summary()}
+                    _poll_friction(ws, opts, task, signals)
+                    if signals:                  # friction during the held-out draw itself: not clean
+                        verified = False
+                        extra["friction_warnings"] = len(signals)
+                extra.update(verified_generalization=verified, heldout=held_info)
+                assert result.phase6 is not None
+                result.phase6.update(verified_generalization=verified, heldout=held_info)
+            record_outcome(ws, task, target, phase="healed", extra=extra)
         result.status, result.final_passed, result.promoted_rules = "PROMOTED", True, tuple(candidate)
-        result.mana_after = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+        result.mana_after = opts.mana(ws)
+        _audit_brake(ws, opts, mana, result.mana_after, task, signals)
         return result
     _append_scar(ws, mounted, _scar_note(task, failed, last_candidate,
                                          "HONEST_NULL (" + (", ".join(rejected) or "no valid candidate") + ")"))
-    result.mana_after = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+    _poll_friction(ws, opts, task, signals)
+    result.mana_after = opts.mana(ws)
+    _audit_brake(ws, opts, mana, result.mana_after, task, signals)
     return result
 
 
+def _audit_brake(ws: SkillWorkspace, opts: Phase6Options, before: Mana, after: Mana, task: TaskLike,
+                 signals: Sequence[str]) -> None:
+    if opts.friction_brake_mode and signals:
+        record_friction_brake(ws.ledger_path, before, after, context=f"{task.task_id}", signals=tuple(signals),
+                              lock_timeout=ws.lock_timeout)
+
+
 def train_step(ws: SkillWorkspace, task: TaskLike, *, preconditions: str, trial: Trial, distill: Distill,
-               referee: Referee, task_lookup: Callable[[str], TaskLike], voice_c: Referee | None = None,
+               referee: Referee, task_lookup: Callable[[str], TaskLike], voice_c: Callable[[Any], VoiceVerdict] | None = None,
                sibling_keys: Sequence[str] = (), leakage_guard: LeakageGuard | None = None,
-               mount_scars: bool = True, require_voice_c: bool = False) -> StepResult:
+               mount_scars: bool = True, require_voice_c: bool = False,
+               phase6: Phase6Options | None = None) -> StepResult:
     """Mount by key, run Mars with the live memory, record the outcome, and evolve on HONEST_NULL."""
+    opts = phase6 if phase6 is not None else Phase6Options()
+    if opts.voice_c_mode == "blind_advisory" and require_voice_c:
+        raise EvolveError("require_voice_c (veto) and voice_c_mode='blind_advisory' are mutually exclusive")
     key = task_key(task)
     ensure_skill(ws, key, preconditions)
-    mana = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+    mana = opts.mana(ws)
     mounted = route_skill_cartridge(ws, key)
     first = trial(task, mounted.memory(scars=mount_scars))
-    record_outcome(ws, task, first, phase="live")
+    signals: list[str] = []
+    if not opts.active:
+        record_outcome(ws, task, first, phase="live")
+    else:
+        _poll_friction(ws, opts, task, signals)
+        record_outcome(ws, task, first, phase="live", extra={"friction_warnings": len(signals)})
     if first.passed:
-        after = evaluate_mana(ws.ledger_path, lock_timeout=ws.lock_timeout)
+        after = opts.mana(ws)
         record_demotion(ws.ledger_path, mana, after, context=f"{task.task_id} live PASS")
-        return StepResult(task.task_id, "PASS", first, True, mana_before=mana, mana_after=after)
+        _audit_brake(ws, opts, mana, after, task, signals)
+        step = StepResult(task.task_id, "PASS", first, True, mana_before=mana, mana_after=after)
+        if opts.active:
+            step.phase6 = {"friction_signals": signals, "verified_generalization": None, "heldout": None,
+                           "voice_c_mode": opts.voice_c_mode}
+        return step
     ws.append_event("task_failed", {"task_id": task.task_id, "cartridge_id": key.cartridge_id,
                                     "summary": first.summary(), "failures": [dict(f) for f in first.failures[:3]]})
     result = evolve_from_failure(ws, task, first, trial=trial, distill=distill, referee=referee,
                                  task_lookup=task_lookup, mana=mana, voice_c=voice_c, sibling_keys=sibling_keys,
                                  leakage_guard=leakage_guard, mount_scars=mount_scars,
-                                 require_voice_c=require_voice_c)
+                                 require_voice_c=require_voice_c, phase6=phase6 if opts.active else None,
+                                 friction_seen=tuple(signals))
     if result.mana_after is not None:
         record_demotion(ws.ledger_path, mana, result.mana_after, context=f"{task.task_id} {result.status}")
     return result

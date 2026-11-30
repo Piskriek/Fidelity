@@ -33,6 +33,25 @@ caller observes a tier drop; those rows are themselves ignored by the evaluator.
 
 ``[reading]``: "any sentinel regression" is read literally: a candidate that the gate *blocks* because it broke a
 sentinel still demotes (the regression happened in a trial even though it never reached live memory).
+
+**Phase 6 (both opt-in keyword arguments of ``evaluate_mana``; the defaults replay exactly as Phase 4/5).**
+
+* ``count_verified_generalizations=True``: a task outcome row with ``extra.verified_generalization is True`` (the task
+  healed through the full gate AND the healed memory then passed the task's unseen held-out verification), zero
+  sentinel regressions and ``extra.friction_warnings == 0`` counts as a qualifying pass even though its churn is 1.
+  The same task's preceding *live* ``HONEST_NULL`` outcome no longer resets the streak at once: the reset is deferred
+  and cancelled by that verified heal; any other next outcome (or the end of the chain) applies it (fail closed). A
+  qualifying pass in this mode also needs ``friction_warnings == 0``; a PASS that carries friction is *neutral* (it
+  neither extends nor resets the run, and settles its own task's deferred live failure), so the brake below is
+  friction's only penalty. A heal whose held-out verification failed is non-qualifying and resets the run. This
+  makes Tier 0 -> 1 -> 2 reachable within 4-task blocks of fail-then-heal tasks.
+* ``friction_brake_mode=True``: the friction kinds (``FRICTION_KINDS``: ``chorus_friction_warning``,
+  ``adapter_clamp_warning``, ``mars_near_miss``, ``distiller_retry``) are first-class pain signals. Each one engages the
+  **Friction Velocity Brake**: Mana enters ``SLOWDOWN`` and the effective tier is clamped one step below the tier held
+  when the signal fired (``FrictionBrake`` rows in ``Mana.friction_brake_events``). The streak is kept (friction is
+  not a fail-closed demotion), but the clamp holds until a *clean* qualifying pass (``friction_warnings == 0``) lifts
+  it. A fail-closed demotion still drops to Tier 0 and supersedes the clamp. ``record_friction_event`` writes a
+  signal row; ``record_friction_brake`` writes the ``friction_brake_engaged`` audit row (ignored by the evaluator).
 """
 from __future__ import annotations
 
@@ -47,7 +66,8 @@ from schemas.primitives import IntegrityError
 __all__ = [
     "SANDBOX_ONLY", "LOCAL_EVOLVE", "CHORUS_EVOLVE", "TIER_NAMES", "TIER1_STREAK", "TIER2_PASSES", "TIER2_FAMILIES",
     "MIN_CLARITY", "DEMOTING_KINDS", "TASK_SUBJECT_PREFIX", "ManaError", "Demotion", "Mana", "evaluate_mana",
-    "capabilities", "record_demotion",
+    "capabilities", "record_demotion", "FRICTION_KINDS", "SLOWDOWN", "FrictionBrake", "record_friction_event",
+    "record_friction_brake",
 ]
 
 SANDBOX_ONLY: Final = 0
@@ -61,6 +81,9 @@ MIN_CLARITY: Final = 0.85
 DEMOTING_KINDS: Final = frozenset({"sentinel_regression", "chorus_dissent"})
 TASK_SUBJECT_PREFIX: Final = "sol.task:"
 EVOLVE_STAGE: Final = "sol.evolve"
+FRICTION_KINDS: Final = frozenset({"chorus_friction_warning", "adapter_clamp_warning", "mars_near_miss",
+                                   "distiller_retry"})
+SLOWDOWN: Final = "SLOWDOWN"
 
 
 class ManaError(IntegrityError):
@@ -77,6 +100,20 @@ class Demotion:
 
 
 @dataclass(frozen=True)
+class FrictionBrake:
+    """One engagement of the Friction Velocity Brake (Phase 6)."""
+    seq: int
+    kind: str
+    tier_before: int
+    tier_cap: int
+    summary: str = ""
+
+    def as_json(self) -> dict[str, Any]:
+        return {"seq": self.seq, "kind": self.kind, "tier_before": self.tier_before, "tier_cap": self.tier_cap,
+                "summary": self.summary}
+
+
+@dataclass(frozen=True)
 class Mana:
     tier: int
     streak: int                                  # current run of consecutive qualifying passes
@@ -87,17 +124,32 @@ class Mana:
     head_seq: int
     demotions: tuple[Demotion, ...] = field(default_factory=tuple)
     rationale: str = ""
+    # Phase 6 (only populated, and only serialised, when an opt-in mode is on)
+    modes: tuple[str, ...] = ()
+    earned_tier: int | None = None               # the tier before any SLOWDOWN clamp
+    slowdown: bool = False
+    friction_brake_events: tuple[FrictionBrake, ...] = ()
+    verified_generalizations: int = 0
 
     @property
     def name(self) -> str:
         return TIER_NAMES[self.tier]
 
+    @property
+    def state(self) -> str:
+        return SLOWDOWN if self.slowdown else self.name
+
     def as_json(self) -> dict[str, Any]:
-        return {"tier": self.tier, "name": self.name, "streak": self.streak,
-                "passes_since_demotion": self.passes_since_demotion,
-                "families_since_demotion": list(self.families_since_demotion), "jubilee_ok": self.jubilee_ok,
-                "ledger_ok": self.ledger_ok, "head_seq": self.head_seq,
-                "demotions": [d.as_json() for d in self.demotions], "rationale": self.rationale}
+        out = {"tier": self.tier, "name": self.name, "streak": self.streak,
+               "passes_since_demotion": self.passes_since_demotion,
+               "families_since_demotion": list(self.families_since_demotion), "jubilee_ok": self.jubilee_ok,
+               "ledger_ok": self.ledger_ok, "head_seq": self.head_seq,
+               "demotions": [d.as_json() for d in self.demotions], "rationale": self.rationale}
+        if self.modes:
+            out.update(modes=list(self.modes), earned_tier=self.earned_tier, slowdown=self.slowdown,
+                       state=self.state, friction_brake_events=[f.as_json() for f in self.friction_brake_events],
+                       verified_generalizations=self.verified_generalizations)
+        return out
 
 
 def capabilities(tier: int) -> dict[str, Any]:
@@ -109,18 +161,43 @@ def capabilities(tier: int) -> dict[str, Any]:
 
 
 class _Replay:
-    def __init__(self) -> None:
+    def __init__(self, *, count_verified: bool = False, friction_brake: bool = False) -> None:
         self.streak = 0
         self.passes = 0
         self.families: set[str] = set()
         self.jubilee: str | None = None
         self.demotions: list[Demotion] = []
+        self.count_verified, self.friction_brake = count_verified, friction_brake
+        self.pending: tuple[str, int] | None = None      # (subject, seq) of a deferred live-failure reset
+        self.slowdown = False
+        self.cap = CHORUS_EVOLVE
+        self.brakes: list[FrictionBrake] = []
+        self.verified = 0
 
     def demote(self, seq: int, reason: str) -> None:
         self.streak = 0
         self.passes = 0
         self.families = set()
         self.demotions.append(Demotion(seq, reason))
+        self.pending = None
+        self.slowdown, self.cap = False, CHORUS_EVOLVE   # a fail-closed demotion supersedes the clamp
+
+    def earned_tier(self) -> int:
+        tier = SANDBOX_ONLY
+        if self.streak >= TIER1_STREAK:
+            tier = LOCAL_EVOLVE
+            if self.passes >= TIER2_PASSES and len(self.families) >= TIER2_FAMILIES and self.jubilee == "OK":
+                tier = CHORUS_EVOLVE
+        return tier
+
+    def effective_tier(self) -> int:
+        earned = self.earned_tier()
+        return min(earned, self.cap) if self.slowdown else earned
+
+    def resolve_pending(self) -> None:
+        if self.pending is not None:
+            self.streak = 0
+            self.pending = None
 
     def __call__(self, row: LedgerRow) -> None:
         event, payload, seq = row["event_type"], row["payload"], row["seq"]
@@ -137,6 +214,12 @@ class _Replay:
         elif event == "honest_null":
             if payload.get("stage") == EVOLVE_STAGE and payload.get("kind") in DEMOTING_KINDS:
                 self.demote(seq, f"{payload.get('kind')}: {str(payload.get('summary', ''))[:200]}")
+            elif self.friction_brake and payload.get("stage") == EVOLVE_STAGE and payload.get("kind") in FRICTION_KINDS:
+                before = self.effective_tier()
+                self.cap = max(SANDBOX_ONLY, before - 1)
+                self.slowdown = True
+                self.brakes.append(FrictionBrake(seq, str(payload.get("kind")), before, self.cap,
+                                                 str(payload.get("summary", ""))[:200]))
         elif event == "jubilee_completed":
             status = payload.get("status")
             self.jubilee = status if isinstance(status, str) else "DEGRADED"
@@ -152,28 +235,60 @@ class _Replay:
                 or not isinstance(family, str) or status not in ("PASS", "HONEST_NULL")):
             self.demote(seq, "malformed task_outcome telemetry row (fail closed)")
             return
+        subject = str(payload.get("subject"))
+        if self.count_verified and self.pending is not None and self.pending[0] != subject:
+            self.resolve_pending()               # the deferred live failure was never healed+verified
         if regressions > 0:
             self.demote(seq, f"task outcome reports {regressions} sentinel regression(s)")
             return
+        modes = self.count_verified or self.friction_brake
+        friction = extra.get("friction_warnings", 0)
+        if modes and type(friction) is not int:
+            self.demote(seq, "malformed friction_warnings on a task_outcome row (fail closed)")
+            return
         qualifying = status == "PASS" and clarity >= MIN_CLARITY and churn == 0
+        if self.count_verified:
+            if status == "PASS" and friction > 0:
+                # A gate-approved pass that raised friction is neutral: the brake (one step) is its only penalty;
+                # it neither extends nor resets the run, and it does settle its own task's deferred live failure.
+                if self.pending is not None and self.pending[0] == subject:
+                    self.pending = None
+                return
+            if not qualifying and status == "PASS" and extra.get("verified_generalization") is True:
+                qualifying = True
+                self.verified += 1
         if qualifying:
+            if self.pending is not None and self.pending[0] == subject:
+                self.pending = None              # healed and verified: the live failure is forgiven
             self.streak += 1
             self.passes += 1
             self.families.add(family)
+            if self.friction_brake and self.slowdown and friction == 0:
+                self.slowdown, self.cap = False, CHORUS_EVOLVE   # a clean verified pass lifts the brake
+        elif self.count_verified and status == "HONEST_NULL" and extra.get("phase") == "live":
+            self.pending = (subject, seq)        # deferred: a verified heal of this task cancels the reset
         else:
+            self.pending = None
             self.streak = 0
 
 
 def evaluate_mana(ledger_path: str | os.PathLike[str], *, anchor: ChainAnchor | None = None,
-                  lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S) -> Mana:
+                  lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S, count_verified_generalizations: bool = False,
+                  friction_brake_mode: bool = False) -> Mana:
     """Read-only: verify the chain and derive the effective tier. Never raises on a broken chain (Tier 0 instead)."""
-    replay = _Replay()
+    modes = tuple(m for m, on in (("count_verified_generalizations", count_verified_generalizations),
+                                  ("friction_brake_mode", friction_brake_mode)) if on)
+    replay = _Replay(count_verified=bool(count_verified_generalizations), friction_brake=bool(friction_brake_mode))
     try:
         head = verify_chain(ledger_path, anchor=anchor, lock_timeout=lock_timeout, visit=replay)
     except (LedgerError, IntegrityError, OSError) as e:
         return Mana(SANDBOX_ONLY, 0, 0, (), False, False, -1, (Demotion(-1, f"ledger_tamper: {type(e).__name__}: "
                                                                     f"{str(e)[:300]}"),),
-                    "ledger chain failed verification: fail closed to SANDBOX_ONLY")
+                    "ledger chain failed verification: fail closed to SANDBOX_ONLY", modes, SANDBOX_ONLY if modes
+                    else None)
+    if modes:
+        replay.resolve_pending()                 # an unhealed live failure at the head resets the run (fail closed)
+        return _phase6_mana(replay, head.seq, modes)
     jubilee_ok = replay.jubilee == "OK"
     tier = SANDBOX_ONLY
     if replay.streak >= TIER1_STREAK:
@@ -193,6 +308,52 @@ def evaluate_mana(ledger_path: str | os.PathLike[str], *, anchor: ChainAnchor | 
             why += f"; last demotion at seq {replay.demotions[-1].seq}: {replay.demotions[-1].reason[:160]}"
     return Mana(tier, replay.streak, replay.passes, tuple(sorted(replay.families)), jubilee_ok, True, head.seq,
                 tuple(replay.demotions), why)
+
+
+def _phase6_mana(replay: _Replay, head_seq: int, modes: tuple[str, ...]) -> Mana:
+    earned, tier = replay.earned_tier(), replay.effective_tier()
+    why = (f"earned {TIER_NAMES[earned]} (streak {replay.streak}, {replay.passes} qualifying passes over "
+           f"{len(replay.families)} families, {replay.verified} verified generalizations, Jubilee "
+           f"{replay.jubilee})")
+    if replay.slowdown:
+        last = replay.brakes[-1]
+        why = (f"{SLOWDOWN}: clamped to {TIER_NAMES[tier]} by {last.kind} at seq {last.seq} until a clean verified "
+               f"pass; " + why)
+    elif replay.demotions and replay.streak == 0:
+        why += f"; last demotion at seq {replay.demotions[-1].seq}: {replay.demotions[-1].reason[:160]}"
+    return Mana(tier, replay.streak, replay.passes, tuple(sorted(replay.families)), replay.jubilee == "OK", True,
+                head_seq, tuple(replay.demotions), why, modes, earned, replay.slowdown, tuple(replay.brakes),
+                replay.verified)
+
+
+def record_friction_event(ledger_path: str | os.PathLike[str], kind: str, *, task_id: str, summary: str,
+                          detail: Mapping[str, Any] | None = None,
+                          lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S) -> LedgerRow:
+    """Append one first-class friction signal (``honest_null`` kind in ``FRICTION_KINDS``); never muted."""
+    if kind not in FRICTION_KINDS:
+        raise ManaError(f"unknown friction kind {kind!r}")
+    payload = {"stage": EVOLVE_STAGE, "kind": kind, "status": "HONEST_NULL", "task_id": str(task_id),
+               "summary": str(summary)[:500], **({"detail": dict(detail)} if detail else {})}
+    with open_ledger(ledger_path, lock_timeout=lock_timeout) as writer:
+        return writer.append("honest_null", payload, long_count=writer.head.long_count)
+
+
+def record_friction_brake(ledger_path: str | os.PathLike[str], before: Mana, after: Mana, *, context: str,
+                          signals: tuple[str, ...] = (), lock_timeout: float = DEFAULT_LOCK_TIMEOUT_S
+                          ) -> LedgerRow | None:
+    """Append a ``friction_brake_engaged`` audit row when ``after`` holds brake engagements ``before`` did not."""
+    if not isinstance(before, Mana) or not isinstance(after, Mana):
+        raise ManaError("record_friction_brake needs two Mana readings")
+    new = [b for b in after.friction_brake_events if b.seq not in {x.seq for x in before.friction_brake_events}]
+    if not new:
+        return None
+    payload = {"stage": EVOLVE_STAGE, "kind": "friction_brake_engaged", "status": "HONEST_NULL",
+               "summary": f"Friction Velocity Brake: {before.name} -> {after.state} ({after.name}) after "
+                          f"{', '.join(b.kind for b in new)}"[:500],
+               "context": context[:300], "signals": list(signals), "brakes": [b.as_json() for b in new],
+               "tier_before": before.tier, "tier_after": after.tier, "slowdown": after.slowdown}
+    with open_ledger(ledger_path, lock_timeout=lock_timeout) as writer:
+        return writer.append("honest_null", payload, long_count=writer.head.long_count)
 
 
 def record_demotion(ledger_path: str | os.PathLike[str], before: Mana, after: Mana, *, context: str,

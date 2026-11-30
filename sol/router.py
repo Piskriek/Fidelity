@@ -51,6 +51,11 @@ consolidation mode the router treats a cartridge as one *contract family that gr
   answer still isolate (fail closed).
 * ``lexicon`` selects the cue predicates (``PHASE5_CUE_LEXICON`` for the external SQL / API stream; same stated
   limitation as Phase 4B: the lexicon is hand-written, a structural prior, not learned).
+
+**Phase 6: hierarchical routing (opt-in ``HierarchicalMetaRouter``; ``BlindContractRouter`` is unchanged).** Stage 1
+routes the raw prompt to the top-1 (top-2 on a tie) Meta-Cartridge cluster (``sol.meta_cartridge``) using only the
+clusters' compact structural summaries; the selected branch is priced against the Earth Ma >= 30% headroom guard;
+Stage 2 runs the consolidating logic restricted to that branch (``_route_consolidating(restrict_to=...)``).
 """
 from __future__ import annotations
 
@@ -73,7 +78,8 @@ __all__ = [
     "NEW_CARTRIDGE", "AUTO_FAMILY", "CUE_LEXICON", "ROUTER_SCHEMA", "ROUTER_SYSTEM_PROMPT", "BlindRouteError",
     "ContractSignature", "RoutingDecision", "extract_cues", "dominant_domains", "signature_line", "parse_signature_line",
     "classifier_prompt", "parse_classifier_reply", "ClaudeClassifier", "BlindContractRouter",
-    "PHASE5_CUE_LEXICON", "CONSOLIDATION_FILE", "consolidation_prompt",
+    "PHASE5_CUE_LEXICON", "CONSOLIDATION_FILE", "consolidation_prompt", "HierarchicalDecision",
+    "HierarchicalMetaRouter", "RoutingSnapshot",
 ]
 
 NEW_CARTRIDGE: Final = "NEW_CARTRIDGE"
@@ -383,17 +389,26 @@ class BlindContractRouter:
             out.setdefault(c.split(":", 1)[0], set()).add(c)
         return out
 
-    def _route_consolidating(self, task_text: str) -> RoutingDecision:
-        cues = self.cues_of(task_text)
-        t_beh, t_dom = self._beh(cues), self._domains(cues)
-        t_by_cat = self._by_cat(t_beh)
+    def _route_consolidating(self, task_text: str, restrict_to: Sequence[SkillKey] | None = None) -> RoutingDecision:
         side = self._load_sidecar()
         sigs = []
-        for key in self.registered_keys():
+        # Phase 6: ``restrict_to`` (Stage 2 of ``HierarchicalMetaRouter``) limits the candidates to one mounted branch;
+        # ``None`` keeps the Phase 5 behaviour byte-for-byte.
+        for key in (self.registered_keys() if restrict_to is None else tuple(restrict_to)):
             try:
                 sigs.append(self._consolidated_signature(route_skill_cartridge(self.ws, key), side))
             except BlindRouteError:
                 continue
+        return self.decide_consolidating(task_text, sigs, side)
+
+    def decide_consolidating(self, task_text: str, sigs: Sequence[ContractSignature], side: Mapping[str, Any],
+                             order: Mapping[str, int] | None = None) -> RoutingDecision:
+        """The consolidating decision over already-verified signatures (pure apart from the optional classifier).
+
+        ``order`` ranks equal-support candidates (default: the registered-key order, i.e. sorted cartridge ids)."""
+        cues = self.cues_of(task_text)
+        t_beh, t_dom = self._beh(cues), self._domains(cues)
+        t_by_cat = self._by_cat(t_beh)
         base: dict[str, Any] = dict(task_cues=tuple(sorted(cues)), task_domains=tuple(sorted(t_dom)))
         same = [s for s in sigs if s.domains & t_dom]
         if not same:
@@ -412,7 +427,8 @@ class BlindContractRouter:
         if not candidates:
             return RoutingDecision(NEW_CARTRIDGE, None, "new", 1.0, "the task's explicit cues contradict every "
                                    "same-domain cartridge's contract: new cartridge", **base)
-        order = {k.cartridge_id: i for i, k in enumerate(self.registered_keys())}
+        if order is None:
+            order = {k.cartridge_id: i for i, k in enumerate(self.registered_keys())}
         ranked = sorted(candidates, key=lambda s: (-support[s.cartridge_id], order.get(s.cartridge_id, 0)))
         top = support[ranked[0].cartridge_id]
         if top >= 1 and (len(ranked) == 1 or support[ranked[1].cartridge_id] < top):
@@ -571,3 +587,171 @@ class BlindContractRouter:
         key = self.next_key()
         ensure_skill(self.ws, key, preconditions)
         return key, preconditions
+
+
+# ================================================================================ Phase 6: hierarchical router
+@dataclass(frozen=True)
+class RoutingSnapshot:
+    """One verified read of the whole hierarchy (every Meta-Cartridge lock-verified, every skill index-bound), bound to
+    the exact bytes of both index cartridges. ``HierarchicalMetaRouter.route(..., snapshot=)`` refuses a snapshot whose
+    index bytes changed (any skill or meta promotion re-binds an index), so a stale snapshot is never routed on."""
+    skill_index_sha256: str
+    meta_index_sha256: str
+    metas: Mapping[str, Any]                     # meta cartridge id -> sol.meta_cartridge.MetaView
+    views: Mapping[str, Any]                     # skill cartridge id -> sol.meta_cartridge.SkillView
+    signatures: Mapping[str, ContractSignature]  # skill cartridge id -> consolidated contract signature
+
+
+@dataclass(frozen=True)
+class HierarchicalDecision:
+    """Stage 1 (Meta-Cartridge cluster) + Stage 2 (skill) routing, with the mount priced against Ma headroom."""
+    decision: RoutingDecision
+    selected_metas: tuple[str, ...]
+    meta_scores: Mapping[str, int]
+    ambiguous: bool
+    mount: Any                                   # sol.meta_cartridge.MountPlan
+    stage1_path: tuple[tuple[str, ...], ...] = ()
+
+    @property
+    def predicted_cartridge(self) -> str:
+        return self.decision.predicted_cartridge
+
+    def as_json(self) -> dict[str, Any]:
+        return {"decision": self.decision.as_json(), "selected_metas": list(self.selected_metas),
+                "meta_scores": dict(self.meta_scores), "ambiguous": self.ambiguous, "mount": self.mount.as_json(),
+                "stage1_path": [list(p) for p in self.stage1_path]}
+
+
+class HierarchicalMetaRouter:
+    """Opt-in two-stage blind router over verified Meta-Cartridges (Sol Phase 6).
+
+    It sees only the raw task text (ZERO oracle tags) and verified cartridge bytes.
+
+    * **Stage 1 (meta level).** Each top-level Meta-Cartridge (one no other Meta-Cartridge lists as a child) is scored
+      by the task's cue matches that fall inside its compact structural summary (``meta:cues``). The top-1 cluster is
+      selected, or the top-2 when the runner-up is within ``ambiguity_margin`` of the best (a tie by default). A chosen
+      cluster that itself holds Meta-Cartridges is descended the same way, level by level (depth-capped). No cue match
+      at all -> ``NEW_CARTRIDGE`` (fail closed).
+    * **Mount.** The selected clusters' Skill Cartridges are ranked by cue support and priced with
+      ``sol.meta_cartridge.plan_mount`` (task + Stage-1 meta index + branch) against the Ma >= 30% headroom guard;
+      with ``auto_prune`` the lowest-ranked skills are dropped until it fits, otherwise (or when even one skill does
+      not fit) the route is refused (``method == "ma_refused"``).
+    * **Stage 2 (skill level).** The consolidating ``BlindContractRouter`` logic runs restricted to the mounted branch
+      (contradiction exclusion, unique structural match, optional blind classifier, fail-closed isolation).
+    """
+
+    def __init__(self, ws: SkillWorkspace, *, lexicon: Mapping[str, tuple[str, str]] | None = None,
+                 classifier: Classifier | None = None, min_confidence: float | None = None,
+                 ambiguity_margin: int = 0, window_tokens: int | None = None, output_tokens: int | None = None,
+                 auto_prune: bool = True, max_depth: int | None = None) -> None:
+        from sol import meta_cartridge as mc
+        if type(ambiguity_margin) is not int or ambiguity_margin < 0:
+            raise BlindRouteError("ambiguity_margin must be a non-negative int")
+        self.ws, self.mc = ws, mc
+        self.skill_router = BlindContractRouter(ws, classifier=classifier, min_confidence=min_confidence,
+                                                consolidation_mode=True, lexicon=lexicon)
+        self.ambiguity_margin = ambiguity_margin
+        self.window_tokens = mc.DEFAULT_ROUTING_WINDOW_TOKENS if window_tokens is None else window_tokens
+        self.output_tokens = mc.DEFAULT_ROUTING_OUTPUT_TOKENS if output_tokens is None else output_tokens
+        self.auto_prune = bool(auto_prune)
+        self.max_depth = mc.DEFAULT_MAX_DEPTH if max_depth is None else max_depth
+
+    def metas(self) -> dict[str, Any]:
+        """Every registered Meta-Cartridge, loaded (and so Present-State-Lock verified)."""
+        return {m.key.cartridge_id: m for m in (self.mc.load_meta(self.ws, k, max_depth=self.max_depth)
+                                                for k in self.mc.registered_metas(self.ws))}
+
+    def _index_hashes(self) -> tuple[str, str]:
+        from schemas.primitives import read_regular_bytes, sha256_hex
+        out = []
+        for path in (self.ws.index_path, self.ws.path_for(self.mc.META_INDEX_ID)):
+            out.append(sha256_hex(read_regular_bytes(path, max_bytes=1 << 22)) if os.path.lexists(path) else "")
+        return out[0], out[1]
+
+    def snapshot(self) -> RoutingSnapshot:
+        """Verify the hierarchy once (Present-State Lock on every meta, verify_live on every skill)."""
+        before = self._index_hashes()
+        metas = self.metas()
+        side = self.skill_router._load_sidecar()
+        views, sigs = {}, {}
+        net = self.mc.skill_net(self.ws)
+        for cid in sorted({c for m in metas.values() for c in m.skill_children()}):
+            view, mounted = self.mc.skill_view(self.ws, cid, net)
+            views[cid] = view
+            sigs[cid] = self.skill_router._consolidated_signature(mounted, side)
+        if self._index_hashes() != before:
+            raise BlindRouteError("an index changed while the routing snapshot was being verified; retry")
+        return RoutingSnapshot(before[0], before[1], metas, views, sigs)
+
+    def _select(self, cues: Mapping[str, int], level: Sequence[Any]) -> tuple[list[Any], dict[str, int], bool]:
+        scores = {m.key.cartridge_id: sum(n for c, n in cues.items() if c in m.cues) for m in level}
+        ranked = sorted(level, key=lambda m: (-scores[m.key.cartridge_id], m.key.cartridge_id))
+        if not ranked or scores[ranked[0].key.cartridge_id] <= 0:
+            return [], scores, False
+        top = scores[ranked[0].key.cartridge_id]
+        ambiguous = len(ranked) > 1 and scores[ranked[1].key.cartridge_id] >= top - self.ambiguity_margin
+        return (ranked[:2] if ambiguous else ranked[:1]), scores, ambiguous
+
+    def route(self, task_text: str, *, snapshot: RoutingSnapshot | None = None) -> HierarchicalDecision:
+        if not isinstance(task_text, str) or not task_text.strip():
+            raise BlindRouteError("task text must be non-empty")
+        r = self.skill_router
+        cues = r.cues_of(task_text)
+        if snapshot is not None and self._index_hashes() != (snapshot.skill_index_sha256, snapshot.meta_index_sha256):
+            raise BlindRouteError("stale routing snapshot: a skill or meta index changed since it was verified")
+        metas = dict(snapshot.metas) if snapshot is not None else self.metas()
+        child_ids = {c.cartridge_id for m in metas.values() for c in m.children}
+        level = [m for cid, m in sorted(metas.items()) if cid not in child_ids]
+        index_text = self.mc.meta_index_text(level)
+        all_scores: dict[str, int] = {}
+        path: list[tuple[str, ...]] = []
+        chosen_leaves: list[Any] = []
+        ambiguous_any = False
+        for _ in range(self.max_depth):
+            picked, scores, ambiguous = self._select(cues, level)
+            all_scores.update(scores)
+            ambiguous_any = ambiguous_any or ambiguous
+            path.append(tuple(m.key.cartridge_id for m in picked))
+            if not picked:
+                break
+            chosen_leaves.extend(m for m in picked if m.skill_children())
+            deeper = [metas[c] for m in picked for c in m.meta_children() if c in metas]
+            if not deeper:
+                break
+            index_text += "\n" + self.mc.meta_index_text(deeper)
+            level = deeper
+        base: dict[str, Any] = dict(task_cues=tuple(sorted(cues)), task_domains=tuple(sorted(r._domains(cues))))
+        selected = tuple(m.key.cartridge_id for m in chosen_leaves)
+        if not chosen_leaves:
+            empty = self.mc.plan_mount(task_text, (), meta_index=index_text, window_tokens=self.window_tokens,
+                                       output_tokens=self.output_tokens)
+            return HierarchicalDecision(RoutingDecision(NEW_CARTRIDGE, None, "new", 1.0, "stage 1: no Meta-Cartridge "
+                                                        "shares a cue with the task", **base),
+                                        (), all_scores, ambiguous_any, empty, tuple(path))
+        views = []
+        seen: set[str] = set()
+        net = self.mc.skill_net(self.ws) if snapshot is None else None
+        for m in chosen_leaves:
+            for cid in m.skill_children():
+                if cid not in seen:
+                    seen.add(cid)
+                    views.append(snapshot.views[cid] if snapshot is not None else
+                                 self.mc.skill_view(self.ws, cid, net)[0])
+        t_beh = r._beh(cues)
+        views.sort(key=lambda v: (-len(t_beh & v.cues), v.cartridge_id))
+        plan = self.mc.plan_mount(task_text, views, meta_index=index_text, window_tokens=self.window_tokens,
+                                  output_tokens=self.output_tokens, auto_prune=self.auto_prune)
+        if not plan.ok:
+            return HierarchicalDecision(RoutingDecision(NEW_CARTRIDGE, None, "ma_refused", 0.0, "mount refused by the "
+                                                        "Ma headroom guard: " + "; ".join(plan.failures)[:300], **base),
+                                        selected, all_scores, ambiguous_any, plan, tuple(path))
+        mounted = set(plan.mounted_skills)
+        keys = [v.key for v in views if v.cartridge_id in mounted]
+        if snapshot is not None:
+            decision = r.decide_consolidating(task_text, [snapshot.signatures[k.cartridge_id] for k in keys],
+                                              r._load_sidecar(), order={k.cartridge_id: i for i, k in
+                                                                        enumerate(sorted(keys, key=lambda k:
+                                                                                         k.cartridge_id))})
+        else:
+            decision = r._route_consolidating(task_text, restrict_to=keys)
+        return HierarchicalDecision(decision, selected, all_scores, ambiguous_any, plan, tuple(path))

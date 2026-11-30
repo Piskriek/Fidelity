@@ -41,6 +41,14 @@ pipeline (same tasks, verifiers, prompts, consolidating router, Mars anti-leakag
 fresh uncached draws) with ONE change: ``require_voice_c=False`` and no Voice C call (2-voice Chorus: Mars + Voice B).
 At most one Sol variant runs per seed harness (they would otherwise share one Skill workspace).
 
+**Phase 6 calibration (opt-in, never in the default ``CONDITIONS``):** ``sol_phase6_calibrated`` is the same Sol pipeline
+(consolidating router, Mars anti-leakage, sentinels, Opus Voice B, fresh uncached draws) with the Phase 6 knobs:
+Voice C in ``blind_advisory`` mode (sees only the task statement, the cartridge's rules and the candidate; advises,
+never vetoes; every advisory prompt is audited for diagnostic literals), the Friction Velocity Brake
+(``friction_brake_mode``: adapter clamps / distiller structured retries reported per step) and reachable Mana
+(``count_verified_generalizations``: a promoted heal is re-run once on the task's held-out cases, a training-time
+pass/fail bit used only by Mana; it never enters any prompt).
+
 **Metrics** (``compute_metrics`` on held-out task pass rates): ``P``, ``I``, ``F``, ``S``, ``A_heldout``;
 ``A_diagnostic``, ``overfit_gap``; ``T_fwd`` = share of tasks 2-4 of a block that pass their FIRST training
 attempt (diagnostic) before any evolution on that task; Sol governance (consolidation ratio, routing accuracy,
@@ -91,18 +99,21 @@ from mercury.router import DEFAULT_OLLAMA_HOST, MercuryError, MercuryParseError,
 from neptune.ledger import LedgerRow, verify_chain  # noqa: E402
 from schemas.primitives import canonical_json_bytes, sha256_hex  # noqa: E402
 from sol.council import (  # noqa: E402
-    HARDENED_REFEREE_SCHEMA, HARDENED_REFEREE_SYSTEM_PROMPT, HARDENED_RISKS, CouncilError, LeakageVerdict,
-    ReviewContext, VoiceVerdict, check_invariant_leakage, diagnostic_literals, hardened_referee_prompt, parse_verdict,
-    voice_agreement,
+    ADVISORY_SCHEMA, ADVISORY_SYSTEM_PROMPT, HARDENED_REFEREE_SCHEMA, HARDENED_REFEREE_SYSTEM_PROMPT, HARDENED_RISKS,
+    AdvisoryContext, CouncilError, LeakageVerdict, ReviewContext, VoiceVerdict, advisory_prompt,
+    check_invariant_leakage, diagnostic_leak_audit, diagnostic_literals, hardened_referee_prompt, parse_advisory,
+    parse_verdict, voice_agreement,
 )
-from sol.evolve import INDEX_ID, Attempt, EvolveError, SkillKey, SkillWorkspace, route_skill_cartridge, train_step  # noqa: E402
-from sol.mana import evaluate_mana  # noqa: E402
+from sol.evolve import (  # noqa: E402
+    INDEX_ID, Attempt, EvolveError, Phase6Options, SkillKey, SkillWorkspace, route_skill_cartridge, train_step,
+)
+from sol.mana import Mana, evaluate_mana  # noqa: E402
 from sol.router import (  # noqa: E402
     NEW_CARTRIDGE, PHASE5_CUE_LEXICON, ROUTER_SCHEMA, ROUTER_SYSTEM_PROMPT, BlindContractRouter, RoutingDecision,
 )
 
 __all__ = [
-    "CONDITIONS", "SOL", "SOL_MARS_OPUS", "SOL_VARIANTS", "ALL_CONDITIONS", "FAMILIES", "Task", "build_stream", "render_worker_prompt", "distill_prompt",
+    "CONDITIONS", "SOL", "SOL_MARS_OPUS", "SOL_PHASE6", "SOL_VARIANTS", "ALL_CONDITIONS", "FAMILIES", "Task", "build_stream", "render_worker_prompt", "distill_prompt",
     "global_prompt", "MockBrain", "SeedHarness", "aggregate_seeds", "render_evidence", "run_seeds", "main",
     "verify_solution", "expected_for",
 ]
@@ -110,8 +121,9 @@ __all__ = [
 CONDITIONS: Final = ("frozen_seed", "global_prompt_evolver", "similarity_memory_bank", "sol_phase5_chorus")
 SOL: Final = "sol_phase5_chorus"
 SOL_MARS_OPUS: Final = "sol_phase5_mars_opus"           # Phase 5B ablation: Voice C removed, nothing else changed
-SOL_VARIANTS: Final = (SOL, SOL_MARS_OPUS)
-ALL_CONDITIONS: Final = (*CONDITIONS, SOL_MARS_OPUS)
+SOL_PHASE6: Final = "sol_phase6_calibrated"          # Phase 6: blind advisory Voice C + friction brake + Mana
+SOL_VARIANTS: Final = (SOL, SOL_MARS_OPUS, SOL_PHASE6)
+ALL_CONDITIONS: Final = (*CONDITIONS, SOL_MARS_OPUS, SOL_PHASE6)
 SHARED: Final = "shared_seed_eval"
 FAMILIES: Final = ("sql_ledger_conv_a", "sql_ledger_conv_b", "api_workflow_ops")
 BLOCKS: Final = 3
@@ -574,6 +586,13 @@ class SeedHarness:
             raise ValueError(f"at most one Sol variant per run (they would share one workspace), got {sols}")
         self.sol: str | None = sols[0] if sols else None
         self.require_voice_c = self.sol == SOL
+        self.voice_c_mode = "blind_advisory" if self.sol == SOL_PHASE6 else "veto"
+        self.phase6 = self.sol == SOL_PHASE6
+        self.friction_counters = {"bounds_clamped": 0, "distiller_retries": 0}
+        self._friction_seen = dict(self.friction_counters)
+        self.advisory_audit: list[dict[str, Any]] = []
+        self.heldout_checks: list[dict[str, Any]] = []
+        self._last_failed: dict[str, Attempt] = {}
         self.model, self.effort = model, effort
         self.referee_model, self.referee_effort = referee_model, referee_effort
         self.router_model, self.router_effort = router_model, router_effort
@@ -594,7 +613,8 @@ class SeedHarness:
                                        scratch_parent=scratch) for role, (m, e, sp, _) in self.role_cfg.items()} \
             if live else {}
         self.ollama = ollama_adapter if ollama_adapter is not None else \
-            (OllamaAdapter(ollama_model, host=ollama_host) if live and self.require_voice_c else None)
+            (OllamaAdapter(ollama_model, host=ollama_host) if live and (self.require_voice_c or self.phase6)
+             else None)
         self.checkpoint = os.path.join(self.out, "checkpoint.jsonl")
         self.resume_cache: dict[str, dict[str, Any]] = {}
         self.slot_counter: dict[tuple[str, ...], int] = {}
@@ -706,6 +726,11 @@ class SeedHarness:
             stats.output_tokens += reply.output_tokens
             stats.structured_retries += int(reply.meta.get("structured_retries", 0) or 0)
             stats.bounds_clamped += int(reply.meta.get("bounds_clamped", 0) or 0)
+            if condition == SOL_PHASE6:          # Phase 6 friction telemetry (adapter-level, never muted)
+                self.friction_counters["bounds_clamped"] += int(reply.meta.get("bounds_clamped", 0) or 0)
+                if role == "distiller":
+                    self.friction_counters["distiller_retries"] += int(reply.meta.get("structured_retries", 0)
+                                                                       or 0)
         except (ClaudeRateLimited, ClaudeAuthError) as e:
             self._write({"kind": "stop", "reason": f"{type(e).__name__}: {e}", **utc_stamps()})
             raise StopRun(f"{type(e).__name__}: {e}") from e
@@ -729,8 +754,10 @@ class SeedHarness:
         self._log_call(entry)
         return entry
 
-    def call_voice_c(self, condition: str, prompt: str, task_id: str) -> dict[str, Any]:
-        """Voice C (local Ollama): checkpointed like every call, never charged to the Claude call ceiling."""
+    def call_voice_c(self, condition: str, prompt: str, task_id: str, *, advisory: bool = False) -> dict[str, Any]:
+        """Voice C (local Ollama): checkpointed like every call, never charged to the Claude call ceiling.
+
+        ``advisory`` (Phase 6) asks with the blind advisory system prompt and schema instead of the hardened ones."""
         key, ordinal = self._slot(condition, "voice_c", task_id)
         stats = self.stats[condition]
         psha = sha256_hex(prompt.encode("utf-8"))
@@ -751,15 +778,20 @@ class SeedHarness:
             if self.live or self.ollama is not None:
                 if self.ollama is None:
                     raise MercuryError("voice C: no Ollama adapter configured")
-                reply = self.ollama.ask(prompt, system=HARDENED_REFEREE_SYSTEM_PROMPT,
-                                        json_format=dict(HARDENED_REFEREE_SCHEMA))
+                reply = self.ollama.ask(prompt, system=ADVISORY_SYSTEM_PROMPT if advisory else
+                                        HARDENED_REFEREE_SYSTEM_PROMPT,
+                                        json_format=dict(ADVISORY_SCHEMA if advisory else HARDENED_REFEREE_SCHEMA))
                 entry["reply"] = reply.as_json()
                 stats.ollama_tokens_in += reply.prompt_tokens
                 stats.ollama_tokens_out += reply.output_tokens
             else:
                 assert self.brain is not None
-                entry["reply"] = {"structured": self.brain.voice_c(prompt), "model": "mock", "prompt_tokens": 0,
-                                  "output_tokens": 0}
+                verdict = self.brain.voice_c(prompt)
+                if advisory:
+                    verdict = {"status": "clear" if verdict["approve"] else "friction_warning",
+                               "concern": "none" if verdict["approve"] else "over_specific",
+                               "rationale": verdict["rationale"]}
+                entry["reply"] = {"structured": verdict, "model": "mock", "prompt_tokens": 0, "output_tokens": 0}
         except MercuryError as e:
             entry["error"] = f"{type(e).__name__}: {e}"[:900]
             stats.errors += 1
@@ -908,6 +940,59 @@ class SeedHarness:
                                 {**base, "error": True})
         return VoiceVerdict("C", True, v.approve, v.risk, v.rationale, base)
 
+    # ------------------------------------------------------------------------------------- Phase 6
+    def _voice_c_advisory(self, condition: str, actx: AdvisoryContext) -> VoiceVerdict:
+        """Blind advisory Voice C; every rendered prompt is audited for diagnostic literals before the call."""
+        prompt = advisory_prompt(actx)
+        task = next(t for t in self.tasks if t.task_id == actx.task_id)
+        failed = self._last_failed.get(actx.task_id)
+        diag: list[Any] = [list(failed.failures) if failed else [], list(task.diagnostic_cases)]
+        if task.domain == "sql":
+            diag.append(expected_for(task, "diagnostic"))
+        allowed = "\n".join([actx.task_specification, *actx.existing_invariants, *actx.candidate_rules])
+        leaked = diagnostic_leak_audit(prompt, diag, allowed_text=allowed)
+        self.advisory_audit.append({"task_id": actx.task_id, "stage": self.stage,
+                                    "prompt_sha256": sha256_hex(prompt.encode("utf-8")),
+                                    "failing_cases_key": "failing_cases" in prompt, "leaked_literals": list(leaked),
+                                    "failure_values_checked": len(diagnostic_literals(diag))})
+        entry = self.call_voice_c(condition, prompt, actx.task_id, advisory=True)
+        model = str(entry.get("reply", {}).get("model") or self.ollama_model)
+        base = {"voice_id": "C", "model": model, "mode": "blind_advisory"}
+        if "error" in entry:
+            return VoiceVerdict("C", True, False, "none", f"advisory voice C unavailable: {entry['error']}"[:600],
+                                {**base, "advisory_status": "unavailable", "error": True})
+        try:
+            v = parse_advisory(entry["reply"].get("structured"), "C")
+        except CouncilError as e:
+            return VoiceVerdict("C", True, False, "none", f"malformed advisory verdict: {e}",
+                                {**base, "advisory_status": "unavailable", "error": True})
+        return VoiceVerdict("C", True, v.approve, v.risk, v.rationale, {**base, **dict(v.detail or {})})
+
+    def _friction_poll(self) -> list[tuple[str, str]]:
+        out = []
+        clamp = self.friction_counters["bounds_clamped"] - self._friction_seen["bounds_clamped"]
+        retry = self.friction_counters["distiller_retries"] - self._friction_seen["distiller_retries"]
+        if clamp > 0:
+            out.append(("adapter_clamp_warning", f"{clamp} adapter output clamp(s) since the last poll"))
+        if retry > 0:
+            out.append(("distiller_retry", f"{retry} distiller structured-output retr(y/ies) since the last poll"))
+        self._friction_seen = dict(self.friction_counters)
+        return out
+
+    def _heldout_verify(self, condition: str, routed: Any, memory: tuple[str, ...]) -> Attempt:
+        task: Task = routed.task
+        out = self.attempt(condition, task, memory, "sol-heldout-verify", heldout=True)
+        self.heldout_checks.append({"task_id": task.task_id, "stage": self.stage, "held_passed": out.held_passed,
+                                    "held_total": out.held_total, "passed": out.held_ok})
+        return Attempt(out.held_ok, out.held_passed, out.held_total, (), "", 0, "heldout",
+                       "" if out.held_ok else "held-out verification failed")
+
+    def mana_now(self) -> Mana:
+        assert self.ws is not None
+        if self.phase6:
+            return evaluate_mana(self.ws.ledger_path, count_verified_generalizations=True, friction_brake_mode=True)
+        return evaluate_mana(self.ws.ledger_path)
+
     def train_sol(self, task: Task) -> tuple[Attempt, bool, dict[str, Any]]:
         assert self.ws is not None
         sol = str(self.sol)
@@ -926,13 +1011,28 @@ class SeedHarness:
         routed = RoutedTask(task.task_id, key.contract_family, key.workflow_id, task)  # type: ignore[arg-type]
         self.routed[task.task_id] = routed
         siblings = sorted({k.label() for k in self.sol_assign.values() if k != key})
+
+        def distill(t: Any, rules: Sequence[str], failed: Attempt, refused: Sequence[str]) -> list[str]:
+            self._last_failed[t.task.task_id] = failed
+            return self._distill(sol, t.task, rules, failed, refused)
+
+        phase6 = None
+        voice_c: Callable[[Any], VoiceVerdict] | None = (lambda ctx: self._voice_c(sol, ctx)) \
+            if self.require_voice_c else None
+        if self.phase6:
+            self._friction_seen = dict(self.friction_counters)
+            phase6 = Phase6Options(voice_c_mode="blind_advisory", task_spec=lambda t: t.task.text(),  # type: ignore[attr-defined]
+                                   friction_brake_mode=True, count_verified_generalizations=True,
+                                   heldout_verify=lambda t, mem: self._heldout_verify(sol, t, mem),
+                                   friction_poll=self._friction_poll)
+            voice_c = lambda actx: self._voice_c_advisory(sol, actx)  # noqa: E731
         step = train_step(
             self.ws, routed, preconditions="blind-routed",
             trial=lambda t, mem: self.attempt(sol, t.task, mem, "sol-trial").diag,  # type: ignore[attr-defined]
-            distill=lambda t, rules, failed, refused: self._distill(sol, t.task, rules, failed, refused),  # type: ignore[attr-defined]
+            distill=distill,
             referee=lambda ctx: self._referee(sol, ctx), task_lookup=lambda sid: self.routed[sid],  # type: ignore[arg-type,return-value]
-            voice_c=(lambda ctx: self._voice_c(sol, ctx)) if self.require_voice_c else None, sibling_keys=siblings,
-            leakage_guard=self._leak_guard, mount_scars=False, require_voice_c=self.require_voice_c)
+            voice_c=voice_c, sibling_keys=siblings,
+            leakage_guard=self._leak_guard, mount_scars=False, require_voice_c=self.require_voice_c, phase6=phase6)
         info = step.as_json()
         info["cartridge_id"] = key.cartridge_id
         info["block"], info["position"] = task.block, task.position
@@ -945,9 +1045,17 @@ class SeedHarness:
             stats.learn_attempts += len(step.candidates)
         mana = step.mana_after or step.mana_before
         if mana is not None:
-            self.mana_trajectory.append({"task_id": task.task_id, "tier": mana.tier, "name": mana.name,
-                                         "streak": mana.streak, "demotions": len(mana.demotions),
-                                         "candidates_used": len(step.candidates)})
+            point = {"task_id": task.task_id, "tier": mana.tier, "name": mana.name,
+                     "streak": mana.streak, "demotions": len(mana.demotions),
+                     "candidates_used": len(step.candidates)}
+            if self.phase6:
+                point.update(state=mana.state, earned_tier=mana.earned_tier, slowdown=mana.slowdown,
+                             friction_brakes=len(mana.friction_brake_events),
+                             verified_generalizations=mana.verified_generalizations,
+                             tier_before=step.mana_before.tier if step.mana_before else None,
+                             step_friction=list((step.phase6 or {}).get("friction_signals", [])),
+                             verified_generalization=(step.phase6 or {}).get("verified_generalization"))
+            self.mana_trajectory.append(point)
         return step.first, step.final_passed, info
 
     # ------------------------------------------------------------------------------------- baselines
@@ -1059,7 +1167,7 @@ class SeedHarness:
                     if c in SOL_VARIANTS and self.ws is not None:
                         report = run_jubilee(self.ws.ledger_path, archive_dir=self.ws.vault_dir,
                                              pointer_dir=self.ws.cartridges_dir)
-                        m = evaluate_mana(self.ws.ledger_path)
+                        m = self.mana_now()
                         self.mana_trajectory.append({"task_id": f"jubilee@block{b}", "jubilee": report.status,
                                                      "tier": m.tier, "name": m.name, "streak": m.streak,
                                                      "demotions": len(m.demotions)})
@@ -1120,7 +1228,7 @@ class SeedHarness:
         b_d = sum(1 for r in reviews for v in r["voices"] if v["voice"] == "B" and v["executed"] and not v["approve"])
         c_d = sum(1 for r in reviews for v in r["voices"] if v["voice"] == "C" and v["executed"] and not v["approve"])
         c_err = sum(1 for r in reviews for v in r["voices"] if v["voice"] == "C" and (v.get("detail") or {}).get("error"))
-        mana_final = evaluate_mana(self.ws.ledger_path)
+        mana_final = self.mana_now()
         tiers = [m["tier"] for m in self.mana_trajectory if "tier" in m]
         statuses = [s["status"] for s in self.sol_steps]
         true_fams = len({t.family for t in self.tasks if t.block <= self.completed_blocks}) or None
@@ -1152,6 +1260,50 @@ class SeedHarness:
             "mana_final": mana_final.as_json() | {"demotions": len(mana_final.demotions)},
             "sol_evolve_kinds": kinds, "ledger_head_seq": head.seq, "ledger_head_hash": head.event_hash,
             "chorus_dissents": dissents, "leakage_refusals": leaks, "cartridges": carts, "workspace": self.ws.root,
+            **({"phase6": self.phase6_governance(reviews, kinds, carts, mana_final)} if self.phase6 else {}),
+        }
+
+    def phase6_governance(self, reviews: Sequence[Mapping[str, Any]], kinds: Mapping[str, int],
+                          carts: Sequence[Mapping[str, Any]], mana_final: Mana) -> dict[str, Any]:
+        """Phase 6 calibration telemetry (blind advisory Voice C, friction brake, reachable Mana)."""
+        adv = [r.get("advisory") or {} for r in reviews]
+        statuses = [a.get("status") for a in adv if a]
+        by_domain: dict[str, dict[str, int]] = {}
+        for r, a in zip(reviews, adv):
+            if not a:
+                continue
+            dom = next((t.domain for t in self.tasks if t.task_id == r["task_id"]), "unknown")
+            d = by_domain.setdefault(dom, {"clear": 0, "friction_warning": 0, "unavailable": 0, "unexecuted": 0,
+                                           "approved": 0})
+            d[str(a.get("status"))] = d.get(str(a.get("status")), 0) + 1
+            d["approved"] += bool(r.get("approved"))
+        sql_rules = [rule for c in carts if str(c.get("owner_family", "")).startswith("sql")
+                     for rule in c.get("rules", [])]
+        tiers = [m.get("tier") for m in self.mana_trajectory if isinstance(m.get("tier"), int)]
+        transitions = []
+        for m in self.mana_trajectory:
+            tb, ta = m.get("tier_before"), m.get("tier")
+            if isinstance(tb, int) and isinstance(ta, int) and tb != ta:
+                transitions.append({"task_id": m["task_id"], "from": tb, "to": ta, "state": m.get("state"),
+                                    "step_friction": m.get("step_friction")})
+        return {
+            "voice_c_mode": self.voice_c_mode,
+            "voice_c_reviews": len(statuses), "voice_c_clear": statuses.count("clear"),
+            "voice_c_friction_warning": statuses.count("friction_warning"),
+            "voice_c_unavailable": statuses.count("unavailable"), "voice_c_by_domain": by_domain,
+            "sql_reviews_approved": by_domain.get("sql", {}).get("approved", 0),
+            "advisory_prompts_audited": len(self.advisory_audit),
+            "advisory_prompts_with_leaked_literals": sum(bool(a["leaked_literals"]) for a in self.advisory_audit),
+            "advisory_prompts_with_failing_cases_key": sum(a["failing_cases_key"] for a in self.advisory_audit),
+            "advisory_audit": self.advisory_audit,
+            "friction_kinds": {k: kinds.get(k, 0) for k in ("chorus_friction_warning", "adapter_clamp_warning",
+                                                             "mars_near_miss", "distiller_retry")},
+            "friction_brake_engaged_rows": kinds.get("friction_brake_engaged", 0),
+            "friction_brake_events": len(mana_final.friction_brake_events),
+            "slowdown_final": mana_final.slowdown, "verified_generalizations": mana_final.verified_generalizations,
+            "heldout_checks": self.heldout_checks, "mana_peak_tier": max(tiers) if tiers else 0,
+            "mana_tier_transitions": transitions, "sql_rules_learned": len(sql_rules), "sql_rules": sql_rules,
+            "mana_final": mana_final.as_json(),
         }
 
     def t_fwd(self, condition: str) -> float | None:
@@ -1178,7 +1330,7 @@ class SeedHarness:
 
         out = {"schema": "sol-phase5-seed-v1", "seed": self.seed, "live": self.live, "git_commit": self.git_commit,
                "git_dirty": self.git_dirty, "python_version": sys.version.split()[0], "calls": self.call_log,
-               "sol_variant": self.sol, "voice_c_required": self.require_voice_c,
+               "sol_variant": self.sol, "voice_c_required": self.require_voice_c, "voice_c_mode": self.voice_c_mode,
                "model": self.model, "effort": self.effort, "referee_model": self.referee_model,
                "referee_effort": self.referee_effort, "router_model": self.router_model,
                "router_effort": self.router_effort, "ollama_model": self.ollama_model, "max_calls": self.max_calls,
