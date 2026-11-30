@@ -15,7 +15,7 @@ Sol asks a narrower engineering question: what does it take to make an agent's l
 **Contributions** (each with its claim strength):
 
 1. An architecture for localised, checksum-sealed, review-gated procedural memory with an append-only, hash-chained audit ledger (Section 2; *verified at file:line and by unit tests*).
-2. A complete, unpolished empirical progression over Phases 4 to 8, reporting wins and negative results side by side (Section 3; *measured, one to five seeds; exploratory except for the paired five-seed confirmatory comparison*).
+2. A complete, unpolished empirical progression over Phases 4 to 8, reporting wins and negative results side by side (Section 3; *measured, one to five seeds; exploratory except for the paired five-seed comparison, whose analysis was fixed before its run but which is not powered to confirm a difference at two-sided 0.05*).
 3. The Living Workshop: a veiled-boot / debrief session lifecycle with a human-approval gate on the agent's own orientation, demonstrated end to end on one live two-cycle run (Section 3; *deterministic checks on one live run*).
 4. A reproducibility contract: a script re-derives every table from the committed evidence documents, binds every registered headline number to its source value, checks that every other number occurs in those documents, and fails on any mismatch (Appendix A).
 
@@ -36,7 +36,7 @@ Sol is a set of small standard-library Python modules. The names are the reposit
 
 ## 3 Empirical progression
 
-Metrics follow Phase 4's definitions: `R[i][j]` is the pass rate on block j after training through block i; `P` is mean plasticity `R[j][j]`; `F` is mean forgetting (best past pass rate minus final); `S` is one minus mean drop; `A` is final accuracy. Phases 4B onward score held-out cases that no learning step saw. "Claim strength" labels follow the project's verification standard (Check 15).
+Metrics follow Phase 4's definitions: `R[i][j]` is the pass rate on block j after training through block i; `P` is mean plasticity `R[j][j]`; `F` is mean forgetting (best past pass rate minus final); `S` is one minus mean drop; `A` is final accuracy. Phases 4B onward score held-out cases that no learning step saw, with one exception: from Phase 6, Sol's reachable Mana counts held-out verification passes toward its tier, so held-out outcomes can change Sol's training path (see the Phase 6 and paired five-seed sections). "Claim strength" labels follow the project's verification standard (Check 15).
 
 ### 3.1 Phase 4: a structural memory, and a leak the Referee missed
 
@@ -77,11 +77,17 @@ Five-seed means and sample standard deviations (Table phase8 lists all 18 contra
 - similarity_memory_bank: A_heldout = 0.383 ± 0.095, F = 0.275 ± 0.256, S = 0.633 ± 0.342
 - sol_phase6_calibrated: A_heldout = 0.750 ± 0.144, F = -0.025 ± 0.056, S = 1.000 ± 0.000
 
-The paired difference of a seed is Sol minus the baseline; the exact test enumerates all 32 sign assignments of the five differences (W-T-L counts seeds in Sol's favour; for F, lower is better):
+The paired difference of a seed is Sol minus the baseline; the exact test enumerates all 32 sign assignments of the five differences (W-T-L counts seeds in Sol's favour; for F, lower is better; T_fwd is the share of tasks 2-4 of a block passed on their first training attempt):
 
 - A_heldout vs frozen_seed: mean paired difference 0.750, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided
 - A_heldout vs global_prompt_evolver: mean paired difference 0.450, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided
 - A_heldout vs similarity_memory_bank: mean paired difference 0.367, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided
+- T_fwd vs frozen_seed: mean paired difference 0.422, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided
+- T_fwd vs global_prompt_evolver: mean paired difference 0.000, W-T-L 1-3-1, p = 0.75000 (24/32) one-sided and 1.00000 (32/32) two-sided
+- T_fwd vs similarity_memory_bank: mean paired difference 0.133, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided
+- P vs frozen_seed: mean paired difference 0.733, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided
+- P vs global_prompt_evolver: mean paired difference 0.083, W-T-L 4-0-1, p = 0.15625 (5/32) one-sided and 0.31250 (10/32) two-sided
+- P vs similarity_memory_bank: mean paired difference 0.183, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided
 - F vs frozen_seed: mean paired difference -0.025, W-T-L 1-4-0, p = 0.50000 (16/32) one-sided and 1.00000 (32/32) two-sided
 - F vs global_prompt_evolver: mean paired difference -0.550, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided
 - F vs similarity_memory_bank: mean paired difference -0.300, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided
@@ -91,9 +97,9 @@ The paired difference of a seed is Sol minus the baseline; the exact test enumer
 
 **How to read these numbers.** With five pairs the smallest attainable p is 1/32 one-sided and 2/32 two-sided, so no two-sided p can fall below 0.05, and with 18 contrasts a Bonferroni threshold of 0.00278 lies below the smallest attainable p, so no contrast survives family-wise correction. Four contrasts reach an uncorrected one-sided p of 0.03125 (A_heldout against frozen_seed and global_prompt_evolver, and T_fwd and P against frozen_seed); they are nominal, not established. Against the similarity bank, Sol's A_heldout was higher on 4 seeds and tied on 1. The direction is consistent, since Sol lost no contrast on more seeds than it won, but not uniform: against global_prompt_evolver, T_fwd was tied on average (W-T-L 1-3-1) and P was lower on one seed (W-T-L 4-0-1).
 
-**Where the difference comes from.** In every seed, every learning condition ended the API block (block 3) at a held-out pass rate of 0.50, so the paired A_heldout differences come entirely from the two SQL blocks. Sol ended block 1 (Convention A) at 1.00 in all five seeds and block 2 (Convention B) at a mean of 0.750, including 0.00 in seed 0, where one Convention B training task was routed into the Convention A cartridge; the global evolver ended these blocks at means of 0.150 and 0.250, the similarity bank at 0.350 and 0.300. Sol's F = -0.025 is negative because in one seed a block's final pass rate exceeded every earlier one, and its S = 1.000 means no block's held-out pass rate dropped after it was learned. Unlike in Phases 4 and 4B, this retention was measured by fresh re-evaluation draws, not inferred from routing. The blind advisory Voice C returned 17 clear and 8 friction_warning verdicts over 25 advisory reviews, and 0 of 25 audited advisory prompts carried a diagnostic literal. The consolidating router reached paired consolidation ratio 1.200 ± 0.183 and paired routing accuracy 0.917 ± 0.000. Mana peaked at Tier 2 in the paired run (in two seeds); friction-brake engagements and fail-closed demotions returned every seed to Tier 0 by the end.
+**Where the difference comes from.** In every seed, every learning condition ended the API block (block 3) with the per-seed held-out pass rates 0.50, 0.50, 0.50, 0.50, 0.50, so the paired A_heldout differences come entirely from the two SQL blocks. Sol ended block 1 (Convention A) at a mean of 1.000 and block 2 (Convention B) at a mean of 0.750 (1.00 on block 1 in every seed; 0.00 on block 2 in seed 0, where one Convention B training task was routed into the Convention A cartridge, a training misroute that the evidence document lists per seed); the global evolver ended these blocks at means of 0.150 and 0.250, the similarity bank at 0.350 and 0.300. Sol's F = -0.025 is negative because in one seed a block's final pass rate exceeded every earlier one, and its S = 1.000 means no block's held-out pass rate dropped after it was learned; in seed 0 its block 2 term is vacuous (nothing was learned on block 2 there). frozen_seed learned nothing, so its F = 0.000 and S = 1.000, and the S contrast against it, are vacuous: there was nothing to forget. Unlike in Phases 4 and 4B, this retention was measured by fresh re-evaluation draws, not inferred from routing. The blind advisory Voice C returned 17 clear and 8 friction_warning verdicts over 25 advisory reviews, and 0 of 25 audited advisory prompts carried a diagnostic literal. The consolidating router reached paired consolidation ratio 1.200 ± 0.183 and paired routing accuracy 0.917 ± 0.000. Mana peaked at Tier 2 in the paired run (in two seeds); every seed ended at Tier 0 (seed 3 never left it; in the other four, friction-brake engagements or fail-closed demotions brought it back during block 2).
 
-**Caveats.** Sol made more Claude calls than the baselines (389 against 302 and 314 for the two learning baselines, summed over the seeds), so this compares learning outcomes, not cost. Mana's training-time held-out verification draw shares the held-out pool with the final evaluation (a pass/fail bit that reaches no prompt). The configuration differs from Phase 5's sol_phase5_chorus in several ways at once (blind advisory Voice C, friction brake, reachable Mana) and ran at a later commit, so the rise from Phase 5's A_heldout of 0.167 is a cross-run observation, not a controlled ablation. The paired design removes stream and R[0] variation between conditions, but every training, review and evaluation draw is still independent per condition.
+**Caveats.** Sol made more Claude calls than the baselines (389 against 302 and 314 for the two learning baselines, summed over the seeds), so this compares learning outcomes, not cost. Held-out outcomes did reach Sol's training, though no prompt: 17 held-out verification draws over the seeds (17 passed) re-ran the worker on a promoted task's held-out cases, each pass counted toward Mana's tier, and the tier sets the candidates per failure (1 at Tier 0, 2 above); this changed the candidate budget of one training step in seed 0 and one in seed 2. The baselines have no such channel, and the draws share the held-out pool with the final evaluation. The configuration differs from Phase 5's sol_phase5_chorus in several ways at once (blind advisory Voice C, friction brake, reachable Mana) and ran at a later commit, so the rise from Phase 5's A_heldout of 0.167 is a cross-run observation, not a controlled ablation. The paired design removes stream and R[0] variation between conditions, but every training, review and evaluation draw is still independent per condition.
 
 ### 3.8 Summary tables
 
@@ -153,7 +159,7 @@ The tables below are generated from the evidence documents by `docs/paper/reprod
 | qwen target free headroom (window) | 0.7932 (8192) |
 | live calls / ceiling | 6 / 15 |
 
-**Table (phase8).** Table 6: Paired 5-seed confirmatory comparison of sol_phase6_calibrated with each baseline (same commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit_gap lower is better; exact sign-flip permutation p over all 2^n sign assignments, uncorrected; docs/sol/phase8-paired-evidence.md).
+**Table (phase8).** Paired 5-seed confirmatory comparison of sol_phase6_calibrated with each baseline (same commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit_gap lower is better; exact sign-flip permutation p over all 2^n sign assignments, uncorrected; docs/sol/phase8-paired-evidence.md).
 
 | Metric | Baseline | Sol mean ± SD | Baseline mean ± SD | mean delta | W-T-L | p one-sided | p two-sided |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -203,20 +209,25 @@ The tables below are generated from the evidence documents by `docs/paper/reprod
 
 Every table in Section 3 and every number in this paper is reproduced from the committed evidence documents (`docs/sol/phase4-evidence.md`, `phase4b-evidence.md`, `phase5-evidence.md`, `phase5b-ablation-evidence.md`, `phase6-evidence.md`, `phase7-workshop-evidence.md`, `phase8-paired-evidence.md`) by `docs/paper/reproduce_tables.py`. It recomputes the reported means and sample standard deviations of the Phase 4B, 5, 5B and 8 rows from their per-seed values, recomputes every Phase 8 paired difference, win / tie / loss count and exact sign-flip permutation count from the per-seed table, recomputes headroom ratios from token counts and sums forensic categories against their totals. In this paper and its LaTeX twin it binds every registered headline phrase to the exact source values, and requires every other number to occur somewhere in the evidence documents (a membership test, which cannot catch a drift to another number that also occurs there). The LaTeX file is the deterministic conversion of this Markdown file by `docs/paper/md_to_tex.py`.
 
-Live-run commits recorded in the evidence documents: Phase 4 `59ad1e0` (locked at `a6fbc8f`); Phase 4B `aa6a5ab`; Phase 5 `6931a64`; Phase 5B `a54c932`; Phase 6 Part B `f2c4612` and Parts A and C `0a1349e` (locked at `de9abbb`); Phase 7 `0e2d33b71ad93919f242564d98263634e358f536`; Phase 8 paired run `5f25a9a` (evidence regenerated, numbers unchanged, at `ecf2266`). All code is Python 3.12.10 standard library only; live runs used the Claude Code CLI and a local Ollama server.
+Live-run commits recorded in the evidence documents: Phase 4 `59ad1e0` (locked at `a6fbc8f`); Phase 4B `aa6a5ab`; Phase 5 `6931a64`; Phase 5B `a54c932`; Phase 6 Part B `f2c4612` and Parts A and C `0a1349e` (locked at `de9abbb`); Phase 7 `0e2d33b`; Phase 8 paired run `5f25a9a` (evidence regenerated, numbers unchanged, at `ecf2266`). All code is Python 3.12.10 standard library only; live runs used the Claude Code CLI and a local Ollama server.
 
 ```text
-python -X utf8 -Werror::ResourceWarning -m unittest discover -s tests -t . -p "test_*.py" -v
+python -X utf8 -Werror::ResourceWarning -m unittest discover \
+    -s tests -t . -p "test_*.py" -v
 python -X utf8 docs/paper/reproduce_tables.py --verify
 python -X utf8 docs/paper/md_to_tex.py --check
-python -X utf8 benchmarks/workshop_dogfood_proof.py --mock --out <scratch-dir> --doc <scratch-dir>/doc.md
-python -X utf8 benchmarks/workshop_dogfood_proof.py --live --out <dir> --doc docs/sol/phase7-workshop-evidence.md
-python -X utf8 benchmarks/paired_confirmatory_v1.py --mock --out <scratch-dir> --doc <scratch-dir>/doc.md
-python -X utf8 benchmarks/paired_confirmatory_v1.py --live --doc docs/sol/phase8-paired-evidence.md
+python -X utf8 benchmarks/workshop_dogfood_proof.py --mock \
+    --out <scratch-dir> --doc <scratch-dir>/doc.md
+python -X utf8 benchmarks/workshop_dogfood_proof.py --live \
+    --out <dir> --doc docs/sol/phase7-workshop-evidence.md
+python -X utf8 benchmarks/paired_confirmatory_v1.py --mock \
+    --out <scratch-dir> --doc <scratch-dir>/doc.md
+python -X utf8 benchmarks/paired_confirmatory_v1.py --live \
+    --doc docs/sol/phase8-paired-evidence.md
 python -X utf8 docs/paper/build_arxiv_bundle.py --check --compile
 ```
 
-PDF compilation: executed. Tectonic was not available through winget and scoop is not installed, so MiKTeX (providing `pdflatex`) was installed in user scope with winget, without administrator rights. `docs/paper/build_arxiv_bundle.py --compile` unpacks `docs/paper/arxiv_submission.tar.gz` (exactly this LaTeX file and its generated tables) into a scratch directory, runs `pdflatex` twice with a fixed `SOURCE_DATE_EPOCH`, and records the exit codes, LaTeX errors, undefined citations and references, overfull boxes and the page count in `docs/paper/pdf_build_report.json`; `--check` fails unless the committed tarball is a byte-identical fresh build. The source uses only the standard `article` class and common packages.
+PDF compilation: executed. Tectonic was not available through winget and scoop is not installed, so MiKTeX (providing `pdflatex`) was installed in user scope with winget, without administrator rights. `docs/paper/build_arxiv_bundle.py --compile` unpacks `docs/paper/arxiv_submission.tar.gz` (exactly this LaTeX file and its generated tables) into a scratch directory, runs `pdflatex` twice with a fixed `SOURCE_DATE_EPOCH`, and records the exit codes, LaTeX errors, undefined citations and references, overfull boxes and the page count in `docs/paper/pdf_build_report.json`; the build fails on any LaTeX error, undefined citation or reference, rerun warning, or overfull box wider than 20pt, and every table is scaled down to the text width when it is wider; `--check` fails unless the committed tarball is a byte-identical fresh build. The source uses only the standard `article` class and common packages.
 
 ## References
 

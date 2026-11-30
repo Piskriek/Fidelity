@@ -2621,9 +2621,21 @@
   "global_prompt_evolver: A_heldout = 0.300 ± 0.112, F = 0.525 ± 0.311, S = 0.433 ± 0.330",
   "similarity_memory_bank: A_heldout = 0.383 ± 0.095, F = 0.275 ± 0.256, S = 0.633 ± 0.342",
   "sol_phase6_calibrated: A_heldout = 0.750 ± 0.144, F = -0.025 ± 0.056, S = 1.000 ± 0.000",
+  "(0.750 ± 0.144 against at most 0.383 ± 0.095)",
+  "(389 against 302 and 314 for the two learning baselines",
+  "Sol ended block 1 (Convention A) at a mean of 1.000 and block 2 (Convention B) at a mean of 0.750",
+  "the global evolver ended these blocks at means of 0.150 and 0.250, the similarity bank at 0.350 and 0.300",
+  "every learning condition ended the API block (block 3) with the per-seed held-out pass rates 0.50, 0.50, 0.50, 0.50, 0.50",
+  "17 held-out verification draws over the seeds (17 passed)",
   "A_heldout vs frozen_seed: mean paired difference 0.750, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided",
   "A_heldout vs global_prompt_evolver: mean paired difference 0.450, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided",
   "A_heldout vs similarity_memory_bank: mean paired difference 0.367, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
+  "T_fwd vs frozen_seed: mean paired difference 0.422, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided",
+  "T_fwd vs global_prompt_evolver: mean paired difference 0.000, W-T-L 1-3-1, p = 0.75000 (24/32) one-sided and 1.00000 (32/32) two-sided",
+  "T_fwd vs similarity_memory_bank: mean paired difference 0.133, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
+  "P vs frozen_seed: mean paired difference 0.733, W-T-L 5-0-0, p = 0.03125 (1/32) one-sided and 0.06250 (2/32) two-sided",
+  "P vs global_prompt_evolver: mean paired difference 0.083, W-T-L 4-0-1, p = 0.15625 (5/32) one-sided and 0.31250 (10/32) two-sided",
+  "P vs similarity_memory_bank: mean paired difference 0.183, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
   "F vs frozen_seed: mean paired difference -0.025, W-T-L 1-4-0, p = 0.50000 (16/32) one-sided and 1.00000 (32/32) two-sided",
   "F vs global_prompt_evolver: mean paired difference -0.550, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
   "F vs similarity_memory_bank: mean paired difference -0.300, W-T-L 4-1-0, p = 0.06250 (2/32) one-sided and 0.12500 (4/32) two-sided",
@@ -3143,15 +3155,76 @@
   "p7.commit": "0e2d33b71ad93919f242564d98263634e358f536",
   "p7.mode": "live",
   "p7.status_complete": "complete",
+  "p8.api_block_seeds": "0.50, 0.50, 0.50, 0.50, 0.50",
   "p8.audits": {
    "blind-advisory Voice C leakage": "PASS",
    "diagnostic / held-out disjointness": "PASS",
    "zero cross-stage reply caching": "PASS",
    "zero oracle tags": "PASS"
   },
+  "p8.best_baseline_A": [
+   "0.383",
+   "0.095"
+  ],
+  "p8.block_mean": {
+   "frozen_seed": {
+    "1": "0.000",
+    "2": "0.000",
+    "3": "0.000"
+   },
+   "global_prompt_evolver": {
+    "1": "0.150",
+    "2": "0.250",
+    "3": "0.500"
+   },
+   "similarity_memory_bank": {
+    "1": "0.350",
+    "2": "0.300",
+    "3": "0.500"
+   },
+   "sol_phase6_calibrated": {
+    "1": "1.000",
+    "2": "0.750",
+    "3": "0.500"
+   }
+  },
+  "p8.block_seeds": {
+   "frozen_seed": {
+    "1": "0.00, 0.00, 0.00, 0.00, 0.00",
+    "2": "0.00, 0.00, 0.00, 0.00, 0.00",
+    "3": "0.00, 0.00, 0.00, 0.00, 0.00"
+   },
+   "global_prompt_evolver": {
+    "1": "0.75, 0.00, 0.00, 0.00, 0.00",
+    "2": "0.00, 0.75, 0.25, 0.00, 0.25",
+    "3": "0.50, 0.50, 0.50, 0.50, 0.50"
+   },
+   "similarity_memory_bank": {
+    "1": "1.00, 0.00, 0.75, 0.00, 0.00",
+    "2": "0.00, 0.75, 0.00, 0.50, 0.25",
+    "3": "0.50, 0.50, 0.50, 0.50, 0.50"
+   },
+   "sol_phase6_calibrated": {
+    "1": "1.00, 1.00, 1.00, 1.00, 1.00",
+    "2": "0.00, 1.00, 0.75, 1.00, 1.00",
+    "3": "0.50, 0.50, 0.50, 0.50, 0.50"
+   }
+  },
+  "p8.bucket": {
+   "frozen_seed": "220",
+   "global_prompt_evolver": "302",
+   "shared_seed_eval": "60",
+   "similarity_memory_bank": "314",
+   "sol_phase6_calibrated": "389"
+  },
   "p8.commit": "5f25a9a23b5f3b83d51dad99b77804d8b6ff56eb",
   "p8.commit_short": "5f25a9a",
   "p8.git_dirty": "False",
+  "p8.heldout_channel": {
+   "draws": "17",
+   "multi": "2",
+   "passed": "17"
+  },
   "p8.mode": "live",
   "p8.n_seeds": "5",
   "p8.ollama_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",

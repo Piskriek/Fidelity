@@ -2,6 +2,7 @@
 \begin{table}[ht]
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrrr}
 \hline
 Condition & P & F & S & A\_final & live calls \\
@@ -12,6 +13,7 @@ similarity\_memory\_bank & 1.000 & 0.222 & 0.667 & 0.833 & 42 \\
 sol\_evolution\_loop & 0.833 & 0.000 & 1.000 & 0.833 & 33 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \caption{Phase 4 (one live seed, in-sample, 12 tasks; Sol alone also mounted scars of refused rules, and live calls are confounded by a shared prompt cache, so they are not a cost comparison; docs/sol/phase4-evidence.md \S{}3).}
 \label{tab:phase4}
 \end{table}
@@ -19,6 +21,7 @@ sol\_evolution\_loop & 0.833 & 0.000 & 1.000 & 0.833 & 33 \\
 \begin{table}[ht]
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrr}
 \hline
 Condition & A\_heldout & F & S \\
@@ -28,6 +31,7 @@ similarity\_memory\_bank & 0.750 $\pm$ 0.088 & 0.167 $\pm$ 0.118 & 0.750 $\pm$ 0
 sol\_evolution\_loop\_blind & 0.812 $\pm$ 0.177 & 0.000 $\pm$ 0.000 & 1.000 $\pm$ 0.000 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \caption{Phase 4B held-out (mean $\pm$ sample SD over complete seeds [0, 1]; docs/sol/phase4b-evidence.md \S{}3).}
 \label{tab:phase4b}
 \end{table}
@@ -35,6 +39,7 @@ sol\_evolution\_loop\_blind & 0.812 $\pm$ 0.177 & 0.000 $\pm$ 0.000 & 1.000 $\pm
 \begin{table}[ht]
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrr}
 \hline
 Condition & A\_heldout & P & F & S \\
@@ -46,6 +51,7 @@ sol\_phase5\_chorus & 0.167 $\pm$ 0.000 & 0.167 $\pm$ 0.000 & 0.000 $\pm$ 0.000 
 sol\_phase5\_mars\_opus (5B, separate run) & 0.472 $\pm$ 0.210 & 0.472 $\pm$ 0.255 & 0.000 $\pm$ 0.125 & 0.972 $\pm$ 0.048 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \caption{Phase 5 external SQL/API stream, 3 seeds, and the Phase 5B cross-run exploratory ablation (docs/sol/phase5-evidence.md; docs/sol/phase5b-ablation-evidence.md).}
 \label{tab:phase5}
 \end{table}
@@ -53,6 +59,7 @@ sol\_phase5\_mars\_opus (5B, separate run) & 0.472 $\pm$ 0.210 & 0.472 $\pm$ 0.2
 \begin{table}[ht]
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrr}
 \hline
 Mode & Mounted tokens (mean) & Free headroom (mean) & Mounts within Ma & Accuracy under Ma guard \\
@@ -61,6 +68,7 @@ Flat (60 signatures) & 5347.6 & -0.368 & 0/120 & 0.000 \\
 Hierarchical (meta index + branch) & 1412.1 & 0.593 & 120/120 & 1.000 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \caption{Phase 6 deterministic scaling, 60 skills in 6 Meta-Cartridges, 4096-token routing window (docs/sol/phase6-evidence.md Part A).}
 \label{tab:phase6}
 \end{table}
@@ -68,6 +76,7 @@ Hierarchical (meta index + branch) & 1412.1 & 0.593 & 120/120 & 1.000 \\
 \begin{table}[ht]
 \centering
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lr}
 \hline
 Property & Value \\
@@ -87,6 +96,7 @@ qwen target free headroom (window) & 0.7932 (8192) \\
 live calls / ceiling & 6 / 15 \\
 \hline
 \end{tabular}
+\end{adjustbox}
 \caption{Phase 7 live 2-cycle Living Workshop run (docs/sol/phase7-workshop-evidence.md).}
 \label{tab:phase7}
 \end{table}
@@ -95,6 +105,7 @@ live calls / ceiling & 6 / 15 \\
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lrrrrrrr}
 \hline
 Metric & Baseline & Sol mean $\pm$ SD & Baseline mean $\pm$ SD & mean delta & W-T-L & p one-sided & p two-sided \\
@@ -119,6 +130,7 @@ overfit\_gap & global\_prompt\_evolver & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 &
 overfit\_gap & similarity\_memory\_bank & 0.000 $\pm$ 0.000 & 0.017 $\pm$ 0.037 & -0.017 & 1-4-0 & 0.50000 (16/32) & 1.00000 (32/32) \\
 \hline
 \end{tabular}
-\caption{Table 6: Paired 5-seed confirmatory comparison of sol\_phase6\_calibrated with each baseline (same commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit\_gap lower is better; exact sign-flip permutation p over all 2\textasciicircum{}n sign assignments, uncorrected; docs/sol/phase8-paired-evidence.md).}
+\end{adjustbox}
+\caption{Paired 5-seed confirmatory comparison of sol\_phase6\_calibrated with each baseline (same commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit\_gap lower is better; exact sign-flip permutation p over all 2\textasciicircum{}n sign assignments, uncorrected; docs/sol/phase8-paired-evidence.md).}
 \label{tab:phase8}
 \end{table}

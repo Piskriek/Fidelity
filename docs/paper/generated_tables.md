@@ -50,7 +50,7 @@
 | qwen target free headroom (window) | 0.7932 (8192) |
 | live calls / ceiling | 6 / 15 |
 
-**Table (phase8).** Table 6: Paired 5-seed confirmatory comparison of sol_phase6_calibrated with each baseline (same commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit_gap lower is better; exact sign-flip permutation p over all 2^n sign assignments, uncorrected; docs/sol/phase8-paired-evidence.md).
+**Table (phase8).** Paired 5-seed confirmatory comparison of sol_phase6_calibrated with each baseline (same commit, same stream per seed; delta = Sol - baseline; W-T-L in Sol's favour, F and overfit_gap lower is better; exact sign-flip permutation p over all 2^n sign assignments, uncorrected; docs/sol/phase8-paired-evidence.md).
 
 | Metric | Baseline | Sol mean ± SD | Baseline mean ± SD | mean delta | W-T-L | p one-sided | p two-sided |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

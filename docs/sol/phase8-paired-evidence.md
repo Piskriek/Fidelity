@@ -24,9 +24,9 @@
 | `started_utc` | `2026-11-30T14:14:03Z` |
 | `finished_utc` | `2026-11-30T15:06:56Z` |
 | `finished_sast` | `2026-11-30 17:06:56 SAST (UTC+2)` |
-| `evidence_regenerated_utc` | `2026-11-30T15:10:00Z` |
+| `evidence_regenerated_utc` | `2026-11-30T15:39:58Z` |
 | `evidence_argv` | `python -X utf8 benchmarks/paired_confirmatory_v1.py --evidence-only --seeds 0,1,2,3,4 --out E:\ClaudeTemp\sol-phase8-paired --doc docs/sol/phase8-paired-evidence.md` |
-| `evidence_commit` | `ecf2266d5c4d96fe45220b783042167fc48cbfa6` |
+| `evidence_commit` | `30bcf4e214c84adf12ad01e00cce9bb3187ff7c9` |
 | `evidence_git_dirty` | `False` |
 | `mode` | `live` |
 | seeds requested / complete / partial | [0, 1, 2, 3, 4] / [0, 1, 2, 3, 4] / none |
@@ -162,6 +162,16 @@ Per bucket (sums over all seeds):
 | 3 | True | 250 | 3049.3 | 1.333 | 0.917 | 5 | 3 | 0 | 1 / 4 / 0 | 0 / 0 | 7 | 1 | 8 |
 | 4 | True | 267 | 3161.3 | 1.333 | 0.917 | 7 | 2 | 0 | 6 / 1 / 0 | 2 / 0 | 2 | 6 | 10 |
 
+Held-out channel into Sol's training and training misroutes. A held-out verification draw re-runs the worker on a promoted task's held-out cases during training; its pass/fail bit reaches no prompt, but each pass counts toward Mana's tier, and the tier sets Sol's candidates per failure (1 at Tier 0, 2 above), so held-out outcomes can change Sol's training path. The baselines have no such channel.
+
+| Seed | held-out verification draws | passed | Tier-1 multi-candidate steps | training misroutes (task: true family -> cartridge owner) |
+| :--- | ---: | ---: | ---: | :--- |
+| 0 | 3 | 3 | 1 | `td58c85` block 2: sql_ledger_conv_b -> sql_ledger_conv_a |
+| 1 | 4 | 4 | 0 | none |
+| 2 | 3 | 3 | 1 | `td7849d` block 2: sql_ledger_conv_b -> sql_ledger_conv_a |
+| 3 | 1 | 1 | 0 | none |
+| 4 | 6 | 6 | 0 | none |
+
 Mana tier trajectory per seed (one entry per Sol training step and per end-of-block jubilee):
 
 - seed 0: tiers [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; tier transitions [('te186bd', 0, 1, 'LOCAL_EVOLVE'), ('tc123d6', 1, 0, 'SANDBOX_ONLY')]; friction kinds {"adapter_clamp_warning": 0, "chorus_friction_warning": 0, "distiller_retry": 0, "mars_near_miss": 3}; `friction_brake_engaged` rows 3
@@ -192,6 +202,7 @@ Mana tier trajectory per seed (one entry per Sol training step and per end-of-bl
 - Block 3: every learning condition (`global_prompt_evolver`, `similarity_memory_bank`, `sol_phase6_calibrated`) ended with the same held-out pass rate in every seed (0.50, 0.50, 0.50, 0.50, 0.50), so block 3 contributes nothing to any paired A_heldout difference between them; those differences come from the other blocks.
 - The paired design shares each seed's task stream and its one R[0] draw across conditions; the remaining draws (training, distillation, routing, review, evaluation) are independent per condition, so the variance of each paired difference still contains worker sampling noise.
 - `sol_phase6_calibrated` makes more Claude calls than the baselines (router, distiller, Opus Voice B, held-out verification draws for Mana); the comparison is of learning outcomes, not of cost.
-- Mana's held-out verification draw re-runs the worker on the task's held-out cases during training (a pass/fail bit used only by Mana, never shown to any prompt); it shares the held-out pool with the final evaluation, as in Phase 6.
-- The metrics, the direction of each test, the baselines and the sign-flip test were fixed in code committed before the run (the `commit_sha` above, clean tree); nothing was chosen after seeing the results.
+- Held-out outcomes reached `sol_phase6_calibrated`'s training, though no prompt: Mana's held-out verification draws (17 over the seeds, 17 passed) re-run the worker on a promoted task's held-out cases, each pass counts toward Mana's tier, and the tier sets the candidates per failure (1 at Tier 0, 2 above). Tier-1 multi-candidate steps per seed: {'0': 1, '2': 1}. The draw shares the held-out pool with the final evaluation (as in Phase 6), so for this condition the held-out suite is not untouched by learning; the baselines have no such channel.
+- The metrics, the direction of each test, the baselines and the sign-flip test were fixed in code committed before the run (the `commit_sha` above, clean tree); none of them was changed after the results were seen.
+- This document was re-rendered after the run (`evidence_commit` 30bcf4e, numbers read from the same per-seed files). Descriptive sections added by rendering changes after the run was seen: the per-block final pass-rate table, the identical-block disclosure, the held-out channel and training-misroute table, the held-out channel disclosure. They change no metric, test, direction or baseline.
 - Conventions are synthetic house conventions modelled on BIRD (SQL drift) and BFCL (stateful tool calling); no BIRD / BFCL data is used.
