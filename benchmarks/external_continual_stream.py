@@ -1483,6 +1483,26 @@ def write_top(out_dir: str, agg: Mapping[str, Any], per_seed: Sequence[Mapping[s
         fh.write("\n")
 
 
+_PARENT_ONLY: Final = ("--seeds", "--jobs", "--evidence-doc")
+
+
+def child_argv(raw_argv: Sequence[str]) -> list[str]:
+    """The parent's arguments minus the parent-only options (and their values), for one ``--seeds k`` child."""
+    out: list[str] = []
+    skip = False
+    for a in raw_argv:
+        if skip:
+            skip = False
+            continue
+        if a in _PARENT_ONLY:
+            skip = True
+            continue
+        if a.startswith(tuple(f"{o}=" for o in _PARENT_ONLY)):
+            continue
+        out.append(a)
+    return out
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     mode = ap.add_mutually_exclusive_group(required=True)
@@ -1520,19 +1540,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     started = utc_stamps()
     if not args.evidence_only:
         if args.jobs > 1 and len(seeds) > 1:
-            base = [a for a in raw_argv if a not in ("--evidence-doc",)]
-            child_args: list[str] = []
-            skip = False
-            for i, a in enumerate(base):
-                if skip:
-                    skip = False
-                    continue
-                if a in ("--seeds", "--jobs", "--evidence-doc"):
-                    skip = True
-                    continue
-                if a.startswith(("--seeds=", "--jobs=", "--evidence-doc=")):
-                    continue
-                child_args.append(a)
+            child_args = child_argv(raw_argv)
             procs = []
             for k in seeds:
                 logf = open(os.path.join(out, f"seed_{k}.log"), "a", encoding="utf-8")  # noqa: SIM115
@@ -1544,6 +1552,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 codes[k] = p.wait()
                 logf.close()
             print(f"seed processes finished: {codes}", flush=True)
+            if all(code == 2 for code in codes.values()):
+                print("every seed process refused its arguments; nothing was run", file=sys.stderr)
+                return 2
         else:
             res = run_seeds(out, seeds, live=args.live, max_calls=args.max_calls_per_seed, timeout_s=args.timeout,
                             model=args.model, effort=args.effort, referee_model=args.referee_model,

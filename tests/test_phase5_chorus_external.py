@@ -587,6 +587,11 @@ class HarnessTests(TempDirCase):
         self.assertIn(g["mana_final_tier"], (0, 1, 2))
         self.assertIsNotNone(r["metrics"][p5.SOL]["T_fwd"])
 
+    def test_child_argv_drops_parent_only_options_and_their_values(self) -> None:
+        argv = ["--live", "--seeds", "0,1,2", "--jobs", "3", "--out", "X", "--evidence-doc", "docs/ev.md",
+                "--jobs=2", "--seeds=1", "--evidence-doc=a.md", "--timeout", "240"]
+        self.assertEqual(p5.child_argv(argv), ["--live", "--out", "X", "--timeout", "240"])
+
     def test_mock_three_seed_aggregation_and_evidence(self) -> None:
         out = self.path("bench")
         with contextlib.redirect_stdout(io.StringIO()):
