@@ -109,7 +109,8 @@ class AblationEvidenceTests(TempDirCase):
         for needle in ("Cross-run comparison caveat", "identical in both runs", f"`{p5.SOL}` (sealed)",
                        f"`{p5.SOL_MARS_OPUS}` (ablation)", "`frozen_seed` (sealed)", "Voice C SQL-veto forensics",
                        "consolidation_ratio", "voice_b_dissents", "sentinel_rollbacks", "mana_peak_tier",
-                       "fresh_eval_draws", "Voice C calls in the ablation run: 0", "not a paired one"):
+                       "fresh_eval_draws", "Voice C calls in the ablation run: 0", "not a paired one",
+                       "Sealed run: `R[0][j] = 0`"):
             self.assertIn(needle, doc)
         self.assertNotIn("\r", doc)
         with open(fx_path, encoding="utf-8") as fh:

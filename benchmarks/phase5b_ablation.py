@@ -293,6 +293,7 @@ def render(sealed: Sequence[Mapping[str, Any]], abl: Sequence[Mapping[str, Any]]
     vc = sum(r["stats"].get(SOL_MARS_OPUS, {}).get("ollama_calls", 0) for r in abl)
     disc.append(f"Voice C calls in the ablation run: {vc}.")
     disc.extend(f"Ablation: {d}" for d in _vacuity(agg_a, abl))
+    disc.extend(f"Sealed run: {d}" for d in _vacuity(agg_s, sealed))
     disc.append("With 3 seeds per run the SDs are wide; no difference is claimed as statistically significant.")
     disc.append("Forensic categories are deterministic string tests on the verbatim rationale (quoted fragments split "
                 "at ellipses, numbers of three or more digits) against the rule text, the task statement and the "
