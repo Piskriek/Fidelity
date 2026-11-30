@@ -203,3 +203,18 @@ python -X utf8 benchmarks/continual_evolution_v2.py --mock --seeds 0,1,2 --out <
 python -X utf8 benchmarks/continual_evolution_v2.py --live --seeds 0,1,2 --out <dir> [--resume]
 python -X utf8 benchmarks/continual_evolution_v2.py --evidence-only --out <dir> --evidence-doc docs/sol/phase4b-evidence.md
 ```
+
+## 7. Lock record (hand-appended after the Referee PASS; not produced by `--evidence-only`)
+
+| Item | Value |
+| :--- | :--- |
+| Locked at | 2026-11-30T07:17:24Z (2026-11-30 09:17:24 SAST, UTC+2) |
+| Live-run code commit | `aa6a5ab` (code committed before the run) |
+| Evidence commit | `529e3a4` |
+| Fix-pass commit | `69ca2ad` (rendering, docstrings and tests only; experiment behaviour unchanged from `aa6a5ab`, confirmed by the re-check) |
+| Unit tests at `69ca2ad` | 376 run, OK (skipped=2), 192.7 s, exit 0, 0 warnings; 0 CR bytes in changed files |
+| Referee (fresh, read-only `claude -p --model opus --effort high`, tools Read/Grep/Glob) | audit of `0735e54..529e3a4`: FAIL, 0 High / 2 Medium / 8 Low |
+| Fix pass | one: M1 (structural F/S/I disclosed from checkpoint counts), M2 (global-role CLI failures disclosed per seed, no Sol-over-global ranking), Lows L1–L5 and L8 |
+| Referee re-check (diff-only, `529e3a4..69ca2ad` and `aa6a5ab..69ca2ad`) | **PASS, 0 High / 0 Medium / 5 Low** |
+| Open Lows (not fixed; a second fix pass is out of scope) | N1: limitations 9–10 call every changed-memory re-evaluation a fresh draw, but 14 of the 21 for `similarity_memory_bank` replay the after_block_2 reply. N2: "infrastructure failures" and "lower bounds" for `global_prompt_evolver` are inferred, not diagnosed. N3: the §2 replay bullet overstates the Sol/global vs similarity contrast (counts in limitation 12 are correct), and a replayed attempt is not always a passing one. L6: the live argv and dirty flag are not recorded in results. L7: the Mars digit filter still flags zero-padded single digits (`00`) and has no regression test. |
+| Partial result | 2 of 3 seeds complete. Seed 2 stopped at the 200-call ceiling after 3 blocks and is excluded from every mean ± SD. |
