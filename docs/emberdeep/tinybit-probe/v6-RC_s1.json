@@ -1,0 +1,39 @@
+{
+ "arm": "RC",
+ "seed": 1,
+ "rank": 8,
+ "compressedNumbers": 102976,
+ "exactNumbers": 989,
+ "rows": [
+  {
+   "variant": "original (float64)",
+   "ce": 1.9451,
+   "bitsPerWeight": 64,
+   "sec": 30
+  },
+  {
+   "variant": "q4: plain 4-bit rounding",
+   "ce": 2.0841,
+   "bitsPerWeight": 4.5,
+   "sec": 60
+  },
+  {
+   "variant": "lowrank r=8 (correction layers alone)",
+   "ce": 3.3858,
+   "bitsPerWeight": 3.75,
+   "sec": 89
+  },
+  {
+   "variant": "seed: SeedLM-style seed + generator",
+   "ce": 2.2557,
+   "bitsPerWeight": 3.75,
+   "sec": 128
+  },
+  {
+   "variant": "seed+lr: TinyBit (seed + generator + rank-8 correction)",
+   "ce": 2.0945,
+   "bitsPerWeight": 7.5,
+   "sec": 157
+  }
+ ]
+}
