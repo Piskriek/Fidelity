@@ -45,6 +45,10 @@ It all runs on one RTX 3080 12 GB, one model loaded at a time, around the clock.
 | 10 | **Patch atomically.** Every anchor in a patch must match exactly once, and nothing is written unless all of them match. Inline shell-escaped patches lost a backslash or an apostrophe three times today. Write patches as files. | caught each time by `node --check` or a one-line probe, before any run | process rule |
 | 11 | **Give every reason at once.** The store refuses on the first failed check, so a repair that fixes that one can fail on the next. Bob's part was refused by the parts lab. His one repair was then refused as stale, because his own empty draft already stood at revision 148, which the first refusal never mentioned. Then his trust dropped. A refusal should carry everything the next try needs. | live.log 11:45:27–33Z | a refused change to an existing item names its revision (`7627c10`) |
 
+| 12 | **A measurement that depends on a field the model never fills measures the field, not the behaviour.** The members' HUD showed "0 polite asks helped, 0 thank-yous" while they asked and thanked every round, in their words. The optional `ask_help` / `thanks` fields were never used, so no manners record ever existed, and readiness to facilitate (and with it succession) was unreachable. The mirror lied. | no `manners.json` after hours; 8 asks and 8 thank-yous in their last 30 messages | asks and thanks read from their words; still counted only when the other really helps (`b8bfd81`) |
+| 13 | **Awareness before correction** (the owner's principle). Not asking for help is a symptom. Show the actor its own habit, from evidence, and let it own the change; keeping the habit stays a choice. Every member now sees its habits each turn and may own one in a self-check (offered every turn, never required). The observer sees its own habits. Code corrects only what harms others. A mirror stays silent rather than show zeros it never measured. | Bobling's first mirror: 3 refusals in 6 turns, no asks for help | `memberMirror` and `observerMirror` (`b8bfd81`) |
+| 14 | **Carry the other's cartridge.** The observer knew the members as names and model families. It praised them in the third person and filled the gap by writing their lines. With all three cartridges, its next opening addressed them ("Bob and Gal, I noticed…"). Each member's picture of the other started from nothing; it now starts from the other's own cartridge. | round 39 vs 40 | `f6b3df8`, `b8bfd81` |
+
 ## 3. Proposed skill amendments (for the owner to decide)
 
 These are candidates for `sq-distortion-check` (here v9.6; the copy installed on Node 2 is v7) or `compassion-loop`. Nothing is changed
@@ -57,6 +61,7 @@ in the skills themselves.
 3. **Axis 6, puppeteering:** "A facilitator agent must never author the words of the agents it facilitates. Detect it structurally;
    retry with the reason; replace it with a neutral invitation." (From #4.)
 4. **Blueprint gate:** "Before calling a repo a blueprint, run its self-tests on a copy with the lived state removed." (From #8.)
+5. **A mirror before a correction:** "When an agent shows a habit, first show it the pattern, counted from evidence, and invite it to own the change. Correct by code only what harms others. Never show a count that was not measured." (From #12 and #13.)
 
 ## 4. What did not get done, honestly
 
