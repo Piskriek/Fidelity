@@ -71,6 +71,12 @@ It all runs on one RTX 3080 12 GB, one model loaded at a time, around the clock.
 
 No source directly tested whether many simple agents beat a few capable ones.
 
+| 24 | **Test a carrier the way it will live, judged by code.** `carrier-trial.mjs` gives the same cartridge on different carriers the same task in the live turn form, judged by the parts lab, with the live repair round. On qwen3.5:0.8b against qwen3.5:9b, the unconstrained result after one repair was 4/10 against 7/10. The repair rescued three of the tiny carrier's builds: its errors were learnable. | `data/observer/carrier-trials/` | `6cfd6b2` |
+| 25 | **Let the format hold the choices.** Most of the tiny carrier's failures were invalid piece ids. When the format itself allowed only the pieces shown and the sizes allowed, they fell from 8 in 10 to none, and its builds passed 7/10. Those builds were simple (fidelity 2–4) and its voice was thinner, so a constraint fixes vocabulary, not depth. The young's live format now holds the choices; verified live: Bobling's carrier 6/6 after a repair, Galling's 4/6, and notes still work. | trials 13:01Z, 13:05Z, 13:09Z | `constrainParts` (`6cfd6b2`) |
+| 26 | **Find the real ceiling before growing.** The trials pushed free memory on this 16 GB PC under the colony's 2.5 GB guard, and it paused for 96 s. It resumed by itself. A hive of many insects would keep a second model resident, roughly 1.3–2 GB more. Here memory, not the GPU, is the ceiling; the bigger system the owner plans is where many can grow. | live.log 13:09:38–13:11:15Z | the guard held |
+
+**First sleep:** Galling (colony, narrow perspective) said yes to sleep ("I want to sleep so I can dream of seeds"). She rested at 13:08Z and accepted her own note: "I am a little maker. I make the garden pretty."
+
 Sleep (built the same day, gated on each member's own yes; nothing measured yet): once a day of its time, a member's own carrier writes a note in its own voice, "who I am becoming", with lessons to keep and to let go. Nothing changes until it answers yes, change or no on waking. (`scripts/sleep.mjs`, with a self-test.)
 
 ### Research read on 03 Dec (web, standard search; summaries, not verified evaluations)
