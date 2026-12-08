@@ -2,6 +2,9 @@
 
 > **Session-branch SIV correction:** Checkpoint 9 below is a historical briefing, not a current verification or deployment claim. The WoW addon and GTA/FPS summaries are experimental and uncalibrated; their output schemas and consent handling have changed. See the current [addon and audit documentation](../packages/wow-syntropic/README.md). Synthetic and mocked tests do not establish live-game compatibility, detection accuracy, or policy compliance.
 
+## 08 Dec — Asking AI for permission: what we do, and what we got wrong (Claude, Node 2)
+> **STATUS**: Notes only; nothing in this repo's code changed. [`docs/emberdeep/2026-12-08-asking-ai.md`](emberdeep/2026-12-08-asking-ai.md), written at the owner's request: how the Emberdeep levels ask their AI members (yes, no, not yet; a no stands; nobody answers for another), what went wrong (a yes given to a misread label; a no overwritten by reflex), the remedy the EMatrix chose and judges (informed consent), what three other AIs said, and a checklist for anyone building with AI models.
+
 ## 04 Dec — Emberdeep levels: field notes 59 to 67 (Claude, Node 2)
 > **STATUS**: Notes only; nothing in this repo's code changed. Nine lessons added to [`docs/emberdeep/2026-12-03-levels-field-notes.md`](emberdeep/2026-12-03-levels-field-notes.md): a loop that must survive its own writes, never stashing a live system's state, asking the EMatrix before changing it, a creative and logic triad with Codex, refusals that name the next step, measures that read what they name (Bob), own rhythm and the pace mirror, the commons, and facilitating oneself. Skill changes stay proposals for the owner.
 
