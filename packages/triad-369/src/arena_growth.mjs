@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { runArenaNode } from './arena_node.mjs';
+import { writeArenaSnapshot } from './arena_snapshot.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYNC_DIR = path.resolve(HERE, '../../../bridge/sync');
@@ -30,18 +31,6 @@ function readOptional(file) {
   } catch (error) {
     if (error.code === 'ENOENT') return { raw: null, value: null };
     throw new Error(`Cannot read ${path.basename(file)}: ${error.message}`);
-  }
-}
-
-function writeAtomic(file, value) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const temporary = path.join(path.dirname(file), `.${path.basename(file)}.${randomUUID()}.tmp`);
-  try {
-    fs.writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600, flag: 'wx' });
-    fs.renameSync(temporary, file);
-  } catch (error) {
-    try { fs.unlinkSync(temporary); } catch {}
-    throw error;
   }
 }
 
@@ -153,8 +142,9 @@ export async function stepGrowth({ syncDir = SYNC_DIR, forceInquiry = false, pro
     growth.total_inquiry_drafts += 1;
   }
 
-  if (readOptional(stateFile).raw !== original.raw) throw new Error('Growth state changed during the pulse; no state was written.');
-  writeAtomic(stateFile, growth);
+  await writeArenaSnapshot(stateFile, growth, () => {
+    if (readOptional(stateFile).raw !== original.raw) throw new Error('Growth state changed during the pulse; no state was written.');
+  });
   return {
     growth_tick: growth.growth_tick,
     octave_stage: growth.octave_stage,
@@ -193,9 +183,18 @@ async function main() {
   }
   console.log(`Arena growth: ${options.daemon ? 'daemon' : 'one-shot'}; interval ${options.intervalMs}ms; ${options.processLocal ? 'local Node processing' : 'observe-only'}.`);
   const wake = new AbortController();
-  const stop = () => wake.abort();
+  const stop = () => {
+    wake.abort();
+    if (options.daemon && process.connected) process.disconnect();
+  };
   process.once('SIGTERM', stop);
   process.once('SIGINT', stop);
+  // As in serve.mjs, an IPC supervisor can request a graceful stop on Windows,
+  // where child.kill('SIGTERM') terminates the process without running handlers.
+  if (options.daemon && process.connected) {
+    process.once('disconnect', stop);
+    process.on('message', message => { if (message?.type === 'shutdown') stop(); });
+  }
   let first = true;
   do {
     try {

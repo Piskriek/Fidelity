@@ -108,6 +108,8 @@ The local-host mode (without `--agent`) retains its separate main-branch workflo
 
 ## Growth pulse daemon
 
+Stop an interactive daemon with Ctrl+C. A Node supervisor that starts the daemon with an IPC channel can send `child.send({ type: 'shutdown' })` and wait for exit code 0. Closing the IPC channel also requests shutdown. Both paths let the current pulse finish and interrupt the wait between pulses. On Windows, `child.kill('SIGTERM')` ends the process immediately. POSIX supervisors can continue to use SIGTERM.
+
 Run `npm run arena:grow` from the repository root to start the 15-second growth pulse. It tracks software ticks and observes the Git sync daemon's response; the octave is a **symbolic counter**, not a physical measurement. By default it does not call a reasoner, write producer telemetry, or establish contact with the other nodes. Existing legacy energy, coherence, and FTLE fields are preserved under `legacy_unverified`; current physical metrics remain `null`. A reported FTLE is copied as an unverified value and compared with `0.010`.
 
 At most one template inquiry can be prepared as an undelivered draft in the growth state. The draft is not proof of a message or acknowledgment. To run Node 4 against local input without the Git sync daemon, use `node packages/triad-369/src/arena_growth.mjs --process-local`; do not run this mode concurrently with another writer of `arena_telemetry.json`. A model answer still requires an explicitly configured trusted reasoner or an interactive reflection.
@@ -117,6 +119,8 @@ At most one template inquiry can be prepared as an undelivered draft in the grow
 The upstream `triad_mesh.mjs` and `triad_mesh.json` are included as an experimental snapshot; the agent and growth daemons do not run that script automatically. Its latency-derived value is clamped to `0.010` and is not a validated FTLE measurement. Its delivery code can mark an inquiry delivered without a recipient acknowledgment, and its snapshot contains unverified live-status claims. Review and validate those behaviors before using the mesh as evidence or enabling local SSH/delivery operations.
 
 ## Invariants and limits
+
+Use one writer per snapshot. On Windows, Node 4 and the growth daemon retry a blocked file replacement up to 100 times at 10 ms intervals for `EPERM` or `EBUSY`. They check the query and previous response or the growth state before each attempt. A persistent lock raises an error and leaves the previous file in place. The check and the replacement are separate operations, so concurrent writers can still race.
 
 The code preserves the requested principles as guidance: be truthful, avoid increasing intensity, never set felt pain, respect consent, and return a compassionate answer. It does not control a physical system or prove those properties. FTLE, if provided in the snapshot, is only compared numerically with `0.010` and labelled unverified; it does not measure confirmation bias or establish truth. The file handoff cannot determine whether the recipient used or felt the answer, so `loop_closed` remains false and `landed` remains `not_evaluated`.
 

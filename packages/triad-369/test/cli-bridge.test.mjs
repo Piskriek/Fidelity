@@ -278,24 +278,22 @@ test('a version-1-only worker rejects relay instead of silently recording it', a
   assert.equal(fs.existsSync(path.join(root, 'recorded.txt')), false);
 });
 
-test('relay never sends remote history even when remote query logging is enabled', {
-  skip: process.platform === 'win32' ? 'The isolated fake ssh executable uses a POSIX shell.' : false,
-}, async t => {
+test('relay never sends remote history even when remote query logging is enabled', async t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'triad-remote-log-'));
-  const bin = path.join(root, 'bin');
-  fs.mkdirSync(bin);
   const sshLog = path.join(root, 'fake-ssh.log');
   const sshKey = path.join(root, 'fake-key');
   fs.writeFileSync(sshKey, 'test-only');
-  fs.writeFileSync(path.join(bin, 'ssh'), `#!/bin/sh\nprintf '%s\\n' "$*" >> "$FAKE_SSH_LOG"\ncase "$*" in *"cat "*) printf '{"up":true,"tick":1}\\n';; esac\n`, { mode: 0o755 });
   const env = {
     ...testEnvironment(root),
     SSH_KEY: sshKey,
+    REMOTE_HOST: 'test@sol.invalid',
+    REMOTE_FRIEND_JSON: '/test/friend.json',
+    REMOTE_APEX_JSON: '/test/triad_369_remote.json',
     TRIAD_REMOTE_QUERY_LOG: '1',
     FAKE_SSH_LOG: sshLog,
-    PATH: `${bin}${path.delimiter}${process.env.PATH || ''}`,
   };
-  const child = spawn(process.execPath, [apex], { env, stdio: 'ignore' });
+  const preload = path.join(packageRoot, 'test', 'fixtures', 'relay-ssh-preload.cjs');
+  const child = spawn(process.execPath, ['--require', preload, apex], { env, stdio: 'ignore' });
   t.after(async () => {
     await stopChild(child);
     fs.rmSync(root, { recursive: true, force: true });
@@ -305,7 +303,8 @@ test('relay never sends remote history even when remote query logging is enabled
   assert.equal(relay.code, 0, relay.stderr);
   assert.equal(JSON.parse(relay.stdout).cascade_trace.flow_32_down.data.up, true);
   await delay(200);
-  const before = fs.existsSync(sshLog) ? fs.readFileSync(sshLog, 'utf8') : '';
+  const before = fs.readFileSync(sshLog, 'utf8');
+  assert.match(before, /cat \/test\/friend\.json /);
   assert.doesNotMatch(before, /query_history\.jsonl/);
 
   const ordinary = await run([cli, 'ask', 'REMOTE_ORDINARY_MARKER', '--json'], env);

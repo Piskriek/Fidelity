@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, execFile } from 'node:child_process';
+import { once } from 'node:events';
 import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -160,24 +161,40 @@ test('legacy bridge queues inquiries without claiming a model or live flows', as
 
 test('daemon observes local file updates without inventing a response', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arena-node-daemon-'));
-  const child = spawn(process.execPath, [cli, '--daemon', '--interval', '250', '--sync-dir', dir], { env: blankEnv, stdio: 'ignore' });
+  const child = spawn(process.execPath, [cli, '--daemon', '--interval', '250', '--sync-dir', dir], { env: blankEnv, stdio: ['ignore', 'ignore', 'pipe'] });
+  let errors = '';
+  child.stderr.setEncoding('utf8').on('data', chunk => { errors += chunk; });
+  let closed = false;
+  child.once('close', () => { closed = true; });
+  const running = () => child.exitCode === null && child.signalCode === null;
   t.after(async () => {
-    if (child.exitCode === null && child.signalCode === null) {
-      const exit = new Promise(resolve => child.once('exit', resolve));
-      child.kill('SIGTERM');
-      await exit;
+    try {
+      if (!closed) {
+        const done = once(child, 'close', { signal: AbortSignal.timeout(3000) });
+        if (running()) child.kill('SIGTERM');
+        await done;
+      }
+      assert.equal(errors, '');
+    } finally {
+      if (running()) {
+        const done = once(child, 'close', { signal: AbortSignal.timeout(3000) });
+        child.kill('SIGKILL');
+        await done;
+      }
+      fs.rmSync(dir, { recursive: true, force: true });
     }
-    fs.rmSync(dir, { recursive: true, force: true });
   });
-  const deadline = Date.now() + 5000;
-  while (!fs.existsSync(path.join(dir, 'arena_telemetry.json')) && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 25));
-  assert.ok(fs.existsSync(path.join(dir, 'arena_telemetry.json')));
+  const readyBy = Date.now() + 5000;
+  while (!fs.existsSync(path.join(dir, 'arena_telemetry.json')) && Date.now() < readyBy) await new Promise(resolve => setTimeout(resolve, 25));
+  assert.ok(fs.existsSync(path.join(dir, 'arena_telemetry.json')), errors || 'Daemon did not initialize');
   save(dir, 'triad_telemetry.json', { query: { id: 'daemon-1', question: 'new inquiry' } });
+  const deadline = Date.now() + 5000;
   while (Date.now() < deadline) {
     if (load(dir, 'arena_telemetry.json').lastQueryResponse?.id === 'daemon-1') break;
     await new Promise(resolve => setTimeout(resolve, 25));
   }
   const result = load(dir, 'arena_telemetry.json').lastQueryResponse;
+  assert.ok(result, errors || 'No response after submitting the inquiry');
   assert.equal(result.id, 'daemon-1');
   assert.equal(result.status, 'awaiting_reasoner');
   assert.equal(result.answer, null);

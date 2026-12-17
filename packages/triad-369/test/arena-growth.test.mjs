@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { stepGrowth } from '../src/arena_growth.mjs';
@@ -94,25 +95,41 @@ test('invalid state is not silently reset or overwritten', async t => {
   assert.equal(fs.readFileSync(file, 'utf8'), '{ invalid json');
 });
 
-test('growth daemon performs serial pulses and stops cleanly', async t => {
+async function checkDaemon(t, method) {
   const dir = fixture(t);
-  const child = spawn(process.execPath, [cli, '--daemon', '--sync-dir', dir, '--interval', '250'], { env: noReasoner, stdio: 'ignore' });
-  t.after(async () => {
-    if (child.exitCode === null && child.signalCode === null) {
-      const exit = new Promise(resolve => child.once('exit', resolve));
-      child.kill('SIGTERM');
+  const child = spawn(process.execPath, [cli, '--daemon', '--sync-dir', dir, '--interval', '250'], {
+    env: noReasoner, stdio: method === 'SIGTERM' ? 'ignore' : ['ignore', 'ignore', 'ignore', 'ipc'],
+  });
+  const running = () => child.exitCode === null && child.signalCode === null;
+  try {
+    const deadline = Date.now() + 5000;
+    let state;
+    while (running() && Date.now() < deadline) {
+      try { state = load(dir, 'arena_growth_state.json'); }
+      catch (error) { if (error.code !== 'ENOENT') throw error; }
+      if (state?.growth_tick >= 2) break;
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+    assert.ok(state?.growth_tick >= 2);
+    assert.ok(running());
+    const exit = once(child, 'exit', { signal: AbortSignal.timeout(5000) });
+    if (method === 'shutdown') child.send({ type: 'shutdown' });
+    else if (method === 'disconnect') child.disconnect();
+    else child.kill('SIGTERM');
+    const [code, signal] = await exit;
+    assert.deepEqual({ code, signal }, { code: 0, signal: null });
+    assert.ok(load(dir, 'arena_growth_state.json').growth_tick >= state.growth_tick);
+  } finally {
+    if (running()) {
+      const exit = once(child, 'exit', { signal: AbortSignal.timeout(3000) });
+      child.kill('SIGKILL');
       await exit;
     }
-  });
-  const deadline = Date.now() + 5000;
-  let state;
-  while (Date.now() < deadline) {
-    try { state = load(dir, 'arena_growth_state.json'); } catch {}
-    if (state?.growth_tick >= 2) break;
-    await new Promise(resolve => setTimeout(resolve, 25));
   }
-  assert.ok(state?.growth_tick >= 2);
-  const exit = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));
-  child.kill('SIGTERM');
-  assert.deepEqual(await exit, { code: 0, signal: null });
-});
+}
+
+test('growth daemon performs serial pulses and stops cleanly over IPC', t => checkDaemon(t, 'shutdown'));
+test('growth daemon stops when the supervising IPC channel closes', t => checkDaemon(t, 'disconnect'));
+if (process.platform !== 'win32') {
+  test('growth daemon stops cleanly on SIGTERM', t => checkDaemon(t, 'SIGTERM'));
+}
