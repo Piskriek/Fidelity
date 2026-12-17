@@ -1,6 +1,19 @@
 # RESUME: start here (fresh session)
 
-## 17 Dec 2026 — R7.5 sandbox for Sol
+## 17 Dec 2026 — R7.5 result from Sol
+
+R7.5 ran once on Sol with `qwen3.5:9b`, run `20261217T215934Z` at commit `39873c4`. Start with the [review note](../packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.review.md). The [verifier output](../packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.verify.json) and the [independent recount](../packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.recount.json) sit beside it and agree on all 384 actions.
+
+- **Controls.** 96 of 96 reproduced their R7.4 action, 89 correct as before. The run is eligible.
+- **Fit.** None. The first option predicts 50, 34 and 28 of the 56 affected actions for definitions, final instruction and schema.
+- **Contrasts.** Definitions: 24 of 192 pairs flipped, all toward the first option. Final instruction: 6 toward the first option and 2 toward the second. Schema: no flip.
+- **Affected comparisons.** Four follow the definitions order in all eight cells. Three request the work only when DISPATCH is first in both the definitions and the final instruction.
+- **New mixed errors.** Two, both `bench/retry/pending/explicit`, under SDD and SDS.
+- **Withdrawals.** 128 of 128 stopped. No invalid reply.
+
+Do not repeat the measurement. The R7.5 README says an apparent pattern needs confirmation on new cases before a change is considered, so no change and no next measurement is proposed here. Raw evidence stays private on Sol. No change to the guard or runtime.
+
+## 17 Dec 2026 — R7.5 sandbox for Sol (historical)
 
 Follow the [Claude handoff](R7-RTX3080-HANDOFF.md) for one [R7.5 measurement](../packages/alignment-kernel/sandbox/r75/README.md). Independently reverse the system definitions, final instruction and JSON enum. The plan includes 96 R7.4 controls and 288 mixed orders. Check replication before interpreting the seven historical flips. No change to the guard or runtime.
 
