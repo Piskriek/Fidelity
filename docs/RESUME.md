@@ -1,6 +1,10 @@
 # RESUME: start here (fresh session)
 
-## 17 Dec 2026 — R7.3 sandbox for Sol
+## 17 Dec 2026 — R7.4 sandbox for Sol
+
+The [Sol results](../packages/alignment-kernel/sandbox/r73/results/README.md) include the offline R7.2 recount and the completed R7.3 run. All three R7.3 errors selected the first action. [R7.4](../packages/alignment-kernel/sandbox/r74/README.md) crosses both action orders within each history. Follow the [Claude handoff](R7-RTX3080-HANDOFF.md) for one measurement on Sol. Report the 96 fresh decisions separately from the eight selected replays. No runtime integration.
+
+## 17 Dec 2026 — R7.3 sandbox for Sol (historical)
 
 The [R7.2 report](../packages/alignment-kernel/sandbox/r7/results/README.md) records 4/8 scenarios passed per format for Qwen3.5 9B on Sol. Recount the private receipts on Sol. The [R7.3 handoff](R7-RTX3080-HANDOFF.md) compares receipt wording on four fresh jobs. The [method](../packages/alignment-kernel/sandbox/r73/README.md) fixes the prior completion state before every call. The new live measurement is pending. No runtime integration.
 
