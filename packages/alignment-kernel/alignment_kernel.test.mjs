@@ -400,3 +400,19 @@ test('polish: halt and protected clause keys normalize Unicode separators, prese
     assert.throws(() => halt(`external${separator}write`), /downward-intensity/);
   }
 });
+
+// Boundary semantics (R4.4 correction): `\b` is a standard JS word boundary. A non-ASCII
+// neighbour does NOT open a gap; embedding the phrase in a longer word does (same as ASCII).
+test('R4.4: word-boundary behaviour matches between ASCII and non-ASCII neighbours', () => {
+  const cyrillic = String.fromCharCode(0x43E);
+  for (const kind of ['measured', 'verified-source']) {
+    for (const text of ['zero\u2014harm', `${cyrillic}zero\u2014harm`, `zero\u2014harm${cyrillic}`]) {
+      assert.deepEqual(promoteClaim({ ...validClaim, kind, text }, validEvidence),
+        rejectedClaim('absolute phrasing rejected for factual tier'), JSON.stringify(text));
+    }
+    for (const text of ['azero\u2014harm', 'zero\u2014harma', '9zero\u2014harm', '_zero\u2014harm']) {
+      assert.equal(promoteClaim({ ...validClaim, kind, text }, validEvidence).promoted, true,
+        `${kind}: ${JSON.stringify(text)} is embedded in a longer word, not a boundary match`);
+    }
+  }
+});

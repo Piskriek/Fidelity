@@ -13,8 +13,10 @@
 //     consentCapacity RETURNS { gated: true } on invalid inputs.
 //   - R4.3 polish: separators accept Unicode dash punctuation (Pd), minus sign U+2212, and
 //     format/zero-width characters (Cf); underscore is an ABSOLUTE separator only.
-//   - `\b` word boundaries are ASCII-only; non-ASCII letters adjacent to an absolute word
-//     can still form a boundary gap. Known limit, not fixed in R4.3.
+//   - `\b` is a standard JS word boundary (ASCII word chars vs everything else). Verified
+//     2026-12-17 UTC: non-ASCII neighbours do NOT open a gap (`оzero—harm`, `zero—harmо`
+//     are rejected); embedding the phrase in a longer word (`azero—harm`) is not matched,
+//     identically to ASCII. That is intended word-boundary behaviour, not a defect.
 
 const CLAIM_KINDS = ['measured', 'verified-source', 'in-sample', 'symbolic', 'proposal', 'not-measured'];
 // Separator classes (R4.3 polish): whitespace, Unicode dash punctuation (Pd, incl. ASCII hyphen),

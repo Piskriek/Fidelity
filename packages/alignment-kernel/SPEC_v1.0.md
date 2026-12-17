@@ -74,10 +74,10 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-Stated limit: the `\b` anchors in `ABSOLUTE` are ASCII-only, so a non-ASCII letter (e.g. Cyrillic
-`о`, U+043E) adjacent to `zero\u2014harm` can still form a boundary gap; this polish does not
-close that class and it is not claimed to. Kernel SHA-256 is now
-`13470a489d19765f8b028c7606bd168b0a832dbb06d361a13e0f2a551476585b`.
+Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
+non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
+a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
+Kernel SHA-256 is `d7e70c9ab10c0e21b08a1582c56d5095483bac6c5beb36bbe87fb542a99c3c46`.
 
 ## Deferred / implemented as caller duties
 - q_i computation from review records is not implemented; the caller supplies q (0 or 1).

@@ -8,7 +8,7 @@
     "apps/*"
   ],
   "scripts": {
-    "test": "node --test packages/triad-369/test/*.test.mjs bridge/hands/*.test.mjs",
+    "test": "node --test packages/triad-369/test/*.test.mjs bridge/hands/*.test.mjs packages/alignment-kernel/alignment_kernel.test.mjs",
     "alignment:test": "node --test packages/alignment-kernel/alignment_kernel.test.mjs",
     "fractal:test": "python -Werror::ResourceWarning -m unittest discover -s tools -p \"test_fidelity*.py\" -v",
     "council:test": "node --test tools/council.test.mjs",
