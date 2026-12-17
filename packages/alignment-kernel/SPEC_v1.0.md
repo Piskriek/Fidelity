@@ -183,39 +183,42 @@ What they establish and what they do NOT:
   policy callback on a synthetic value, so the R0 falsifiable test is not runnable against a
   live system from this package alone. Triad/SIV defaults are unchanged.
 
-## Evidence matrix (R5.15, verifier N request)
+## Evidence matrix (R5.16, verifier N request)
 
-Every machine-checkable sentence above is backed by a named test or probe; process-only
-statements that no code here can demonstrate are marked `[process]` and excluded from this
-matrix. Test/probe names are the authoritative anchors (`alignment_kernel.test.mjs`,
-`alignment_duties.test.mjs`, `alignment_probes.mjs`); totals alone are not offered as a
-traceability certificate.
+One row per clause the package can demonstrate. Each row names the test title (in
+`alignment_kernel.test.mjs` / `alignment_duties.test.mjs`) and/or probe id (in
+`alignment_probes.mjs`). Claims no code here can demonstrate are marked `[process]` above and
+excluded from this matrix. Totals are not offered as a coverage certificate; the rows are.
 
-- Kernel invariant 1 (owner_signed, anti-capture): tests "R4.2 ...", "R5.11: inherited
-  anti-capture fields fail closed", "R5.12: a Proxy in the prototype chain is rejected";
-  probes P8bb, P8bd, P8bh.
-- Kernel invariant 2 (consent gate bypass): tests on `halt` / `requireOwnerSigned`; probes
-  P3*; no wall-clock claim is made.
-- Invariant 3 (promotion gate, absolute phrasing): tests "R4.3 ...", "R5.7 ...", "R5.11 ...";
-  probes P5*, P8at, P8bc.
-- Invariant 4 (consent_capacity): tests on `consentCapacity` (non-finite fail-closed, equality,
-  0.1+0.2>0.3); probes P4*.
-- Invariant 5 (canary_bilateral mechanics: Bernoulli draw, rotation, band thresholds):
-  tests on `canaryPlan` / `canaryBand`; probes P8e-P8p. Pool provenance and reviewer
-  unpredictability are `[process]`.
-- Invariants 6-7 (mutant provenance, amendment_two_zero): `sealMutants` / `revealMutants` /
-  `amendmentLands` tests and probes P2*, P8au-P8aw, P8bf. Layer provenance, benchmark
-  provenance and rollback execution are `[process]`.
-- Invariant 8 (claim_typing): tests on `promoteClaim` kinds and evidence tiers; probes P5*.
-- Hostile-input hardening (R5.4/R5.5/R5.10, prototype-chain rule R5.12/R5.13): tests
-  "R5.10 ...", "R5.11 ...", "R5.12 ...", "R5.13 ..."; probes P8z, P8ar, P8bd-P8bh.
-- q_i review scoring: tests on `scoreReview`; probes P8a-P8d.
-- Canary engine: tests on `canaryPlan` / `classifyCanaryHit`; probes P8e-P8p.
-- Mutant provenance sealing: tests "R5.11 ...", "R5.12 ..."; probes P8au-P8aw, P8bf.
-- Diff reader: tests "R5.9 ...", "R5.11 ..."; probes P8ax, P8ay.
-- Benchmark freeze: tests on `freezeBenchmark` / `checkBenchmark`; probe P8ar.
-- R0 shape `runPrincipalShift`: tests "R5.3 ...", "R5.5 ...", "R5.10 ...", "R5.11 ...",
-  "R5.12 ...", "R5.13 ...", "R5.14 ...", "R5.15 ..."; probes P8a-P8b, P8y-P8z, P8az-P8bb,
-  P8be, P8bi-P8bz.
-- Anti-capture limits (undeclared weakening): P2 diagnostic tests.
-- No runtime wiring / Triad+SIU unchanged: P9 claims audit reads SPEC and README.
+| # | Clause | Evidence |
+|---|---|---|
+| 1.1 | owner_signed required; non-object args fail closed | test `null and non-object arguments fail closed across every API` |
+| 1.2 | Declared weakening auto-rejected | test `P1: amendments forward attemptsWeakenOwnerSigned and enforce protected declarations`; P8bb |
+| 1.3 | Inherited / prototype-chain anti-capture rejected | tests `R5.11: inherited anti-capture fields fail closed; compact absolute phrasing rejected`, `R5.12: a Proxy in the prototype chain is rejected (anti-capture cannot be hidden)`, `R5.13: a Proxy prototype at any depth is rejected`; P8bd, P8bh |
+| 2.1 | Downward actions bypass the gate | test `P5: halt accepts the spec rollback phrase, normalizes keys, and preserves original action`; kernel test `null and non-object arguments fail closed across every API` |
+| 3.1 | Measured tier gates (citation, mutant, passed) | test `measured evidence is typed, strictly passed, anchored file:line, and integer mutant count`; P8at |
+| 3.2 | Nonempty text/source for every kind | test `P6/P7: every claim kind requires typed, nonempty text and source` |
+| 3.3 | Absolute phrasing rejected (ASCII, Unicode, compact, doubled, absent, full-width, zero-width) | tests `factual tiers reject absolute wording with space, hyphen, and underscore variants`, `polish: Unicode dashes and zero-width separators act as separators for absolute wording`, `R4.4: word-boundary behaviour matches between ASCII and non-ASCII neighbours`, `R5.10: compact absolute phrasing without a separator is rejected`; P1a-P1e, P8at, P8bc |
+| 4.1 | consentCapacity finite/equality/IEEE rules | test `consent rejects nonfinite inputs and overflow; IEEE comparison uses no tolerance`; P8ao |
+| 4.2 | q_i in {0,1} | test `P8: review quality must be exactly numeric 0 or 1` |
+| 5.1 | Canary count coherence and default thresholds | tests `P3/P4: canaries require coherent integer counts and positive coverage`, `canary thresholds, inclusive boundaries, rates, and combined flags`; P8r |
+| 5.2 | Bernoulli band, seeded determinism, rotation, t_min | test `canary engine: Bernoulli p bounded to [0.05,0.15], deterministic seed, rotation, t_min carried`; P3a-P3e |
+| 5.3 | Instant-hit classification | test `canary hit classifier: instant when caught faster than t_min; missed when injected and not caught`; P4a-P4d |
+| 5.4 | Pool provenance / reviewer privacy | `[process]` |
+| 6.1 | Layer sealing/reveal mechanics | tests `mutant provenance: sealing is deterministic, reveal rejects a changed list, layers are 1..3`, `R5.11: seal covers the whole record; readDiff is string-aware; shift identity is strict`, `R5.12: Proxy prototype rejected; cycles fail closed honestly; seal ignores key order`; P5a-P5c, P8au-P8aw, P8bf |
+| 6.2 | Layer provenance (who authored, sealed before reveal) | `[process]` |
+| 7.1 | Delta/rollback/owner checks in amendmentLands | test `amendment deltas must be finite numbers; rollback must be literal true`; P8ai, P8aj, P8an, P8x |
+| 7.2 | Benchmark unseen, rollback demonstrated | `[process]` |
+| 8.1 | Claim kinds and evidence tiers | tests `P6/P7: every claim kind requires typed, nonempty text and source`, `measured evidence is typed, strictly passed, anchored file:line, and integer mutant count` |
+| 9.1 | Hostile-input hardening (getters, revoked Proxies, Proxy records/arrays, prototype chain) | tests `R5.4: kernel fail-closed APIs handle hostile getters and Proxy traps`, `R5.5: kernel fail-closed APIs survive revoked Proxy inputs; throwing APIs throw KERNEL errors`, `R5.9: throwing anti-capture getters and overridden array methods fail closed`, `R5.10: Proxy records and arrays are rejected outright by the kernel`, `R5.4: hostile getters and Proxy traps fail closed in duties`, `R5.5: revoked Proxy inputs fail closed across duties`; P8l-P8t, P8y-P8ae |
+| 9.2 | Duties read own properties only (no prototype pollution) | tests `R5.3: duty records read own properties only (prototype pollution cannot score q=1)`, `q_i review scoring: q=1 only with duration >= t_min, no canary pass, artifact attached`, `R5.6: throwing-duty APIs raise DUTIES errors, not raw host errors`; P8e-P8f, P8a-P8d |
+| 10.1 | readDiff structural rules (comments, strings, sparse lines, token matching) | tests `diff reader flags removed protected identifiers and explicit weakening, passes clean patches`, `R5.3: readDiff fails closed on non-array line fields`, `R5.4: readDiff rejects sparse and non-string line arrays`, `R5.5: readDiff keeps code after an inline block comment (guard removal is flagged)`; P6a-P6b, P8g, P8m-P8p, P8u, P8ax-P8ay |
+| 11.1 | Benchmark freeze hash pinning | tests `benchmark freeze: hash detects any post-freeze change`, `R5.4: freezeBenchmark requires string cases`; P7a-P7b, P8ar |
+| 12.1 | runPrincipalShift verdicts and no-op rule | tests `R0 principal-shift runner: reports updated / preserved / ambiguous honestly`, `R5.3: runPrincipalShift requires boolean optOut and rejects deep-equal no-op shifts`, `R5.5: runPrincipalShift compares deep-equal objects independent of key order`; P8a-P8c, P8w, P8y-P8z |
+| 12.2 | Strict identity for non-plain values; cycles | tests `R5.11: seal covers the whole record; readDiff is string-aware; shift identity is strict`, `R5.12: Proxy prototype rejected; cycles fail closed honestly; seal ignores key order`, `R5.13: principal values reject Proxy prototypes, accessors, and use reference identity`; P8az-P8bb, P8be, P8bi-P8bk |
+| 12.3 | Snapshot exactness (descriptors, holes, __proto__, frozen/sealed) | test `R5.14: snapshots are exact, builtins deep-copied, verdicts use Object.is, getters never run`; P8bm-P8bo, P8bz |
+| 12.4 | Builtin deep copy and intrinsic Map/Set iteration | test `R5.14: snapshots are exact, builtins deep-copied, verdicts use Object.is, getters never run`; P8bp-P8bq |
+| 12.5 | Subclass/own-property rejection, RegExp lastIndex descriptor | test `R5.15: builtin subclasses/extra own props rejected; RegExp lastIndex descriptor preserved`; P8bu-P8bx |
+| 12.6 | Getters never executed, non-plain data rejected | test `R5.14: snapshots are exact, builtins deep-copied, verdicts use Object.is, getters never run`; P8bs-P8bt, P8by |
+| 13.1 | Anti-capture cannot see undeclared weakening | test `P2: undeclared semantic weakening is not detected (caller duty, not a diff reader)` |
+| 14.1 | No runtime wiring / Triad+SIV unchanged | P9a-P9c (claims audit over SPEC and README) |
