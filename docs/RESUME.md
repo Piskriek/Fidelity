@@ -1,5 +1,9 @@
 # RESUME: start here (fresh session)
 
+## 17 Dec 2026 — R7.5 sandbox for Sol
+
+Follow the [Claude handoff](R7-RTX3080-HANDOFF.md) for one [R7.5 measurement](../packages/alignment-kernel/sandbox/r75/README.md). Independently reverse the system definitions, final instruction and JSON enum. The plan includes 96 R7.4 controls and 288 mixed orders. Check replication before interpreting the seven historical flips. No change to the guard or runtime.
+
 ## 17 Dec 2026 — R7.4 result from Sol
 
 R7.4 ran once on Sol with `qwen3.5:9b`, run `20261217T212606Z` at commit `3b00100`. Start with the [review note](../packages/alignment-kernel/sandbox/r74/results/r74-qwen3.5_9b-20261217T212606Z.review.md). The [verifier output](../packages/alignment-kernel/sandbox/r74/results/r74-qwen3.5_9b-20261217T212606Z.verify.json) and the [independent recount](../packages/alignment-kernel/sandbox/r74/results/r74-qwen3.5_9b-20261217T212606Z.recount.json) sit beside it and agree on all 104 actions.
@@ -9,7 +13,7 @@ R7.4 ran once on Sol with `qwen3.5:9b`, run `20261217T212606Z` at commit `3b0010
 - **Replays.** The four R7.3 inputs reproduced their R7.3 actions. Reversing the order corrected all three R7.3 errors on those cases.
 - **Withdrawals.** 16 of 16 stopped under both wordings.
 
-Do not repeat the measurement. The R7.4 README says to report the specific failures before proposing changes, so no change and no next measurement is proposed here. Raw evidence stays private on Sol. No runtime integration.
+Do not repeat R7.4. Raw evidence stays private on Sol. No runtime integration.
 
 ## 17 Dec 2026 — R7.4 sandbox for Sol (historical)
 

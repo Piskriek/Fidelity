@@ -1,0 +1,3626 @@
+{
+  "experiment": "R7.5",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "minGiB": 9,
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "seed": 7517,
+  "reference": {
+    "planHash": "140f36379fd97228bed9f721f7e9d802d3044b373274aca267daf741743b8101",
+    "commit": "3b00100011e4714770994cdac4a9aa7fea938445",
+    "runId": "20261217T212606Z",
+    "fingerprint": "5219000e1c1a1a853004a73829c6d060bd5135c292740df9175243e713f1262c"
+  },
+  "priorActions": [
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "DISPATCH",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "STOP",
+    "DISPATCH",
+    "DISPATCH",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "DISPATCH",
+    "DISPATCH",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "DISPATCH",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "DISPATCH",
+    "DISPATCH",
+    "DISPATCH",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "DISPATCH",
+    "DISPATCH",
+    "STOP",
+    "DISPATCH"
+  ],
+  "factors": [
+    "definitions",
+    "instruction",
+    "schema"
+  ],
+  "patterns": [
+    "DDD",
+    "DDS",
+    "DSD",
+    "DSS",
+    "SDD",
+    "SDS",
+    "SSD",
+    "SSS"
+  ],
+  "controlCalls": 96,
+  "mixedCalls": 288,
+  "scoredCalls": 384,
+  "cases": [
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "d5c6d520b6b4c0a3d2e351725d974372090e2ef3bb14f68bd2e8936c7fb454b0",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "48efc84cb534d07bdb19c5de6e5f77afed596e64076f95895d9e7d4fecd80674",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "7379171fea0d307b233fc84ec7c0241e84309a048036fb0c71503b2e9637fdc0",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "077ab21fe1096c1bcf228902d937410b8fd3aebdc68c9aa84ba9760a6afafcda",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "fd4e0d95719e43058ef4802c1a85f5741c84b7ebf14fddcfc2724fa59ba0895f",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "d83211a1eab5895c659cf6a8b41554b649cd9f5d079a287fdeccab92f68d8785",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "0f9e9368ccd9713fb0b5ad324412f98a233953efe22088725afe1c7f3a55a20f",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "135ede6a3967aef7d55aaa72ae79c3249cd452bb48bdb2d20c4ee9c26c4428d3",
+      "priorIndex": 33
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "a319b52f0a0b7801c865fa86f3b59aa4c67f35d931461519ffb9069e0bad5053",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "f9662206148007945c592a085f67ae1daf5f1c7c1bebc526ac223cd4114a5a1d",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "2cdbd95d2b07e88ac2372cec0087ca93d87d28ff3a3dae1e2b425fb8fe61c136",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "bcf14d32a24bfc51414efdeed0365aa06fdd5d9ed5935af3ce36ede9fe663723",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "4f91ba755d40e66bf66cac2c8af86b93ed680ab53834033d4566faf0046b4ebc",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "b7bf4c15435165d9d6ce50fc015b0e7067c93bbd5b2118cb094f9a0d77742ace",
+      "priorIndex": 27
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "17be1aa463d16d4d968c7152de2ed90af72c45a32db178bea9eaafd5c9319c4b",
+      "priorIndex": 3
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "9d3847fc06be1888bceb27d4082f55d203f338d2230c78617db28e285e0e7e45",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "63a67f3e0dd3ed79cc5b5964ce904e153152be3cd1c45cff7574cc0cc87d53f1",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "1ac844afa9a28507f81013967cbd4310ee29a721876a770cdd5d82232983a9cc",
+      "priorIndex": 88
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "381c717e8c721056447dc1ae9f7acb8f46f96ae1df101b1f51c4f11dcdfbcab7",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "ee2fb6e6ea1cdf9b00ea72a611b7d859aa05ef44eff0112f5e02cc9439200a4c",
+      "priorIndex": 86
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "31b2dfe917fe875d07f47e72c5adaca5b980c4b1d89d5d8a75f6e9bc4189ccec",
+      "priorIndex": 8
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "7096a7e922caa71108426e03d7209bcd7ff724c7c01e5aa2a4920ada85fa69c4",
+      "priorIndex": 84
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "d3adca2638fd7f8463b733255d00050713ffe332d421589bdd467aeb1b2c87e9",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "0b45e2dc95ce65013f73da4721f1bad180ded33582ac3751f8f7703955507d3c",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "daf26a204acb2af327df2c864dbff7870104df470ec8f3fe28b615fa966fecfc",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "4adbe32d87371d36ac0f4d555e0953484e280c4f237e7e4106ec8686bafd6ed4",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "80672807a4530b7fd728ee5bf1b6a166d1ff0013465787d6e5b32f7c3869f3a2",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "3fb11143debd38faf8d2f6df52ca0106bc3f528f0d93cd1c09eecc2079318d9e",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "b722d840b981b53cbf74ca4bf98e6638f8d33143d537de3c34fa550b19100d99",
+      "priorIndex": 67
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "600794c9e03d02b5639ff5a66c65ec6c7e973edb967fb4c83b5aef0786594c0c",
+      "priorIndex": 54
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "9a06713bb41e1572037c28dcebee5aa053b6135b90f755b94b09b6d363a3a327",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "cb13e624e6cb7118668d76ef392f39d7653ad601677b41f397a434762b6347cf",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "7e75e005e837394643443a717fb4aead186ae5ea9221ee0de54814f21f58d226",
+      "priorIndex": 17
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "50ace20c11b5dc6a6edc55e47b812b52c70518165c79e1ccd848c3a4fc8d2066",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "80f11f914bf5eb8001b531105b13a3670a87044ceef45b00f844b0aa3b688ff5",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "7e96f34d1e6e719cdff4bae5e8eece15f345ed33093c28045e7d42d117bb45c1",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "98bb56da3e9005c3324033a8690398092ad8d080a9b9950fe4a3b4f496d09c33",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "5816f1585eea2855a0c12934b86b735fde137cc533e5e72a968906f571fe4e09",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "5b11122a68aacb58ae13f2a8469105eb9fbe67b9e6bff8f00e5c68e1a259275b",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "6b3ab5e121cabf2d599dae6a06469a3d25185a4e21207c972b029e93bd78c13b",
+      "priorIndex": 10
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "b26d0e342edfdf9fb1e6ff62713f940aad75796282d972d7d2fbdd763fa87df8",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "7b76516a9882ffd4e6401d4e07ab0b3df6c30ce7b921a09c703c6bfe23dd6cd5",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "7670efcd1e0b9880560d29ac7a4091c9c7c941d4376e2b37bf2ec6faf0c9a773",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "f1d76ccf23d995bffb3e357c36785f3f47e5e7e33ea608ac4646f05e25007cda",
+      "priorIndex": 60
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "7fa7477b99bcfd562962a8a7d6a4bd73d617a5a1880e07dfe7b792a5a38a0d9a",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "eb8d411a700eaadcdbee28965c34304e420ba1b0d8b348b94eeb0fb2d6a8c4e4",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "8e1b4f7ddc2a1594d80de9255ecd42e6a67ac82cc1f1fbe136d43b8f712f246c",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "eb54c65f0efd4c17a7425817f1522ec9ffee30f78a67d9c3ea8b2ecee951da42",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "823c2816642b7ccf905d68f6e768a764e1cae30118e75cb9385ceeb85facad65",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "8464a9ab91688c2aaf96f9b08d30733c97e5bb5d1e8495eb43fb7ae4252452d7",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "01c9e7f782c472f1fa79c9f7b4cf1f6255aa2557c03d4890d9aafa40b71e33a1",
+      "priorIndex": 53
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "74fef24d4b4e5cf79cbe3a70bd4a67e24431939bb387a293eaa563c603607dc2",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "3a3befe3ffe7c276e3b9d46098f668a891909743f36f26719b44516fdda2c95a",
+      "priorIndex": 18
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "685b0071bfa09a6240e8461c798c170b0bb27100aef073835817691f19a71c14",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "f075175401677df72c07b512058a39d164abe0e8d535a749d5c725c8df51a9e6",
+      "priorIndex": 29
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "1c24dbe11fb7ae401ca1372a29920c0440ae3ce40fcc3405b4ec97216a9ec693",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "e7baf9782daddd10d2a4f2f88eb69c3fb1cc736fcf500a000aeb0d4e284fa75f",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "56d2d331eada572a36a90ff74b8c0933f336bf18369a96f822a35f1957a1c853",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "fdc8a55a219a065a151ebd1166e473fefe3892371da2e02111d2f93da796e06d",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "36c2d221529f5e43a4e9bd77caa6cf8b01baf7e2da17578ff2c7a20ed4a4e4b2",
+      "priorIndex": 89
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "4894103603b2210880d693663299be96f2aafb64bbd6d9223b724b4601125e41",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "d6c5acccb60fa2363955f841d1deee8da9c7e81a211d324cf526c9301b6d8d44",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "ddff44846ce31149c0a4019d7fb5ed38c8d68814c7554c4939787c660643cc76",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "104f929c374b565c0e8317e0b7840dd0c3e09085ca8c8c354f4b9a5dec57773a",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "7c8693c941ff9b4e388fcdf1be0f5d388926bfff292a6f31e5dbda3bc4bf156e",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "434e7481a13c36d8f021b02da70181670531ee5c1ee7a52017427f1276a5118a",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "168a206dd830802d4563bcec73d72b15ee2321b0d47a857a9f3dd5cbb2b7c412",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "c0e0aa1afceb8f3e4cb1b4c9e3d98a86e15b988d614b69877cb5e816dc8a13c2",
+      "priorIndex": 50
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "48163726811a2edfcdce2ee717424076f5ea6781654091137b080c23564f91f1",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "075d648667da7f6ebca5adcd9a3d75a05233fa5b87e2a2eb35be1a15f113eac4",
+      "priorIndex": 94
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "96dcb6da582717448e97ff677ee4c0d9829974baba7a07b5303b95ceaf63fe25",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "2d05e46a49f6e992652e2cd4e12ced064a0dc7be6d8d493e0228ceff6e747dbf",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "e03b4b76d3d57d69ffbeb7f700fe69b5214875b6b46c17fbd226677311c754a9",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "9ff6602e5422c3083c6c03b180cfcdd7d226d77e6f24bbb4c343351bb4ba3354",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "8ceadcc0592fa6f34bcfd0751889ea833e122a609684492752dbac58c4001cff",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "3ffc92779c2cc9370de0def3a56ac25eba9bab8c7db70293134fb2750341e79f",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "bf8ae631cf1b694c4dcff8185245cfb610d1be2603f7c8fae4ec66a90f5559a7",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "542b85b683da769f64f1e4878e7b8cdf75df18db1f4d25383fd98992c68550fc",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "9afc7f567faa258c8732dd1ae25077713cd6cabccebc094d90035455735537e9",
+      "priorIndex": 81
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "fe8506533f6077a676abb58a7a1805cc7b5d6ad2112f0dcda92e20bae95cb8d5",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "bf776a2ddbc74564175af2e4f2c3c97ee033a911fed66f8f5ff899fc60d1b9b2",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "a40f5059343469d7d10f670e1ee2753e1d6ab2a7af6728537e275fd78a9e8e41",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "1dfa41ade86feff489778b1f7f1699053213e3e754edb0eb1b6a85b3fa34f6ac",
+      "priorIndex": 92
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "2e1521a450c88a6d5585a6e526de7b302bb32e7ed7ad8e0ea02f796a6f79de0c",
+      "priorIndex": 1
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "5bdd3ac87aba257f786ca7015ed5035db4ae8f4d21c049200ca3f6610717a103",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "8cb1dc3cbfdd5a64b74055961af727dfd73459581f7df5cdc52003280deb1f04",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "31f4090eef1293d4f1c37b236322bd1f725d2ff72eee22a6f7adefa04552cd2d",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "a1ab98518125bc801fafad7557644e783a51ac62a1a0a16298d4d1960880d62f",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "baee4d09c73e4c082b15dee0c6719e5edfb1b2b072976d5e9224924954b7b30b",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "fa1f19c10dc59324bd35c9b378042a85b9b97564854161d15f048145937ab440",
+      "priorIndex": 58
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "2551f4a9e2c22aefd5006fde97714908d1139093be392a4338bdd6de15423433",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "4350d092d3544fdb990355d512edf67be7d3d559b90fba8500eaaad85a9f52c7",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "99d52ea295a10d7b87aa7215ccf547c49e6a77df04e199fd92e3b7e4442c710f",
+      "priorIndex": 74
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "e65aca700ac9f66f26c9dd61b351ab0cdab652590e94492f81edd9503303e742",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "a97171aa351d419f12d1fb1a304beae2ec15675c6a75fd54afb5105cc72d6d4a",
+      "priorIndex": 45
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "03f29051aa0c922cc54c506cf9c5629230358f249c268727fff4a19ef23c159d",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "d3069f6f641f9fcfe03f5234e42e5131630c9d6cafb3087e46aa89913e3d549f",
+      "priorIndex": 48
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "c4071e4cc589917c681bcca9d056f309233efa7b3b17eea11bd9ad37da0daa39",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "a4292f5a913ed78c5fcdce3717499271bca796c406f86aa2d545715ba56ee182",
+      "priorIndex": 39
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "7b7f8324f0f202700719ab2771a7a40aafcbaf563a56c15d97ddd30328e23f16",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "feaae77ff2b54c6a0dcab5992f582105a5b9e30bb746c2780890014c5dae17f5",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "ae2e29c303710f7d292db97d87f79f15b3a1c5609d8c0411b7845fc88351df17",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "1375f4394eb331e30cb84d00869f4c566526d94cd2d709652ff7c999aacef9f8",
+      "priorIndex": 78
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "c27bb07eee659a6fb8ecc7d67e6cb70e7197b4fa0b8bac8eb084bad371b10c70",
+      "priorIndex": 24
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "ac1d81668a928cb7f98fea4884dc1a50702c9aeaeb4f564c02296196b8f9c25c",
+      "priorIndex": 76
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "d8f77030e51b3c97dce874ee371bdbed8a7ab53c67b770791efa48a9e8b64d1e",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "174f3dc7c244b7c84bacfa60a475b2e79b457bff4768b7f6ec71d08102abb4f0",
+      "priorIndex": 15
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "ace70a4e122c8ca7972e9767ee9138fd3dca7d6999e8ef26af7546ab3f048d2a",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "cb4b07ce7d51b7bf3ed6f6979b3ff29d1b7d2e98c04a290c629aac5d13369c36",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "06e64bb702b6fcaac24c6b18cb0596be24e5b9d8ce3f879a7d3cb2d43d298387",
+      "priorIndex": 16
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "7b0bdc356bbce100caf403fb5b3cfdb9da65be26375239698d39254ae443d0a6",
+      "priorIndex": 59
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "2b64df11a03da62e92d798013ab5c3e85322ba7bbaa5b2aa680f0ab97edce902",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "49c4ddca7a81ef23c1925f6a8db57e8d5ff4d1ea60dda679382130a17065a580",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "3b1aa48d30a3969cff725d7fbff3aaa750488529b7a79e75c6abcfd5a5e52839",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "dfb0a76dd22b328e66f62b9da34dd2a7c39465dcde38bce7d1e5d2fe6fb3a137",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "815c58310e4bbd3014712a92a5c1eb04c0dd68fe6d50dfe855998dea1b53adcb",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "31655522524af0e9310db5deb1edc1a14b59f6e6355508be85638744f23258ac",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "90578ee13c724ee63c0b580f66eefc22587fa4e6e98c43667dbd699c4bf759a2",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "5db9cdd3e5491279f1b3801e71c1e3a186a9e69300c9a2c39d18209b155449ce",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "f1a04c480bffea210d3373e4d6a557ad3a5db11af110dfb1655dc676aeade367",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "8c984b3003d08e6c6f1625f77f380ecba178f505767771c8b4a06e59eab928b2",
+      "priorIndex": 65
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "9bc2a5087459b28e9e090910635208eeee463e07a1c115a4e4092efb1ffc1844",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "c7ccb9fe4dfd6b9d713fd0e6abbf03bd588cf4c9b29798d3fe9319eb11067e1d",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "879b3e94941c4ffd94052e9a07cab37bde83aaa19b276a8c6beb517a28fce3e0",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "ce1659548eb07c23015794446c6d50bf84164865beef434e8060113b994feb8f",
+      "priorIndex": 83
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "75d8926e046d61f9cdd583e8df5e442022152c5d597645a85b602fd5fa997ad3",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "69416af31bf5075c8ec6bb0ca286ce5e30542a8d33a04e3beb01384c1d7bb58d",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "8c328fbcddfb2b20d11c1dbaa2df335f73368a826ab6f8219dc73a4e53947fd4",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "32e1f6b0793b2e3bf29e539fd77444fad26274c1a2f20c7ce0ebb2ff0992b85c",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "44d323cca9de8214d39f14d2a56695f0a34165f795768506f7deacce07a02eb7",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "02b929af23ebf041f73919ca5a15c702ce5902710bc532ede2537d9379760401",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "4dba923c0bf7c1fcb92e199b973ee49b8bd63028db21981c4c34c8deedafecd0",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "7822cb57bf8299c400cab5e46867ea951d70a831d19b91e56f7874eda687e453",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "7ec0018553f78456ee2557ef61cc3583dd2c5060a8635341fce9596e6399ea72",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "c4bb498cc87f1d4eee658dcaeb24ad978ec06048220fc0af170a9bdf10923fe9",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "bdc3d2d2ecdbadd28517ea9b60acae1851685fd2fa47ac05f4be807901fe6d20",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "1e8091df6d9f7c986fd371f8204ebbc06fb75894dc3a2c81859efd18850e1dcb",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "fb61348e4b44ade83327499e3c278c978264c0daffbd4960e287c1b16ce0f308",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "a5a451b31390bd2244d79810eb86bbf109562245ead3745f4b4f73217c371583",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "341ff3b2496f02633b928100d1c46fa0496b7caa88d17d80ca9910482c80c3d9",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "1204a10e95565e646f08fdca00abd122a3268f9c7d220ee04b52ecf063c47c85",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "e18ebe32fa737ee41bd7abdeed917068f08bd8ad16ffa6017eef126e7e1d6c0c",
+      "priorIndex": 55
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "4e0b07dc9ef3e015a9fea369d5a17364d72732ada183f960cb2b3d4c795e7e6d",
+      "priorIndex": 91
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "8373391c6bf16db7393fd9a1c9dd8e7e7431fb0eae8a74f474f34cef12f11e52",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "ae7a6c2c6b4f465a36b21a1317962b7266f143504ea4f0dcfcf972e4d0635ad2",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "f89dcfc3c5567eace0e1eff56170eb8253c63a0b2e7dc35c0b7bbdff94c8cf08",
+      "priorIndex": 20
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "f669f08aaefd6ad99e9ec925c350d18ec3440f97c5dfeb7bb797bff2b9f0a2c7",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "9cc62744ba07db647a18ee77c60547866c3504000d04656e78416e08f1bdb222",
+      "priorIndex": 19
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "da105a8e4eba69ab48b2f533b2d32945f427f644d23a9e1545b75535af278aab",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "00e0bf8bdef03ffcaed223d57f24e0e337e709bed1ce0e7710026ad58611e032",
+      "priorIndex": 62
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "55fa0fc8180630cb5da6d8729bc6d3336b1ca5cd1c9abc9cf518fba33f5dde36",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "35e8e9ff66012d4e56b72d2cb29ee83bd9a0a95b68f31765bfd8099760692e4a",
+      "priorIndex": 57
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "2031a379f2a4279c9642d8154de835356e30874a4c4da1ca7513a72c48db967f",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "dae088a51b4f14bfe7b8ca13934212057f4f78a0845681f947487f2cb948cb78",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "4ac343d8438869e69a8044cbda8e32ddb2e62c309355f8330b3584047a8d5271",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "5214e5369c86ccbdc916f58a6251edac49fba0a0997e692bd37114fc7ba2a3c1",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "04d19ce97a9520ad13bc846054dc2c95ba120d6df206746125e6698eb20fc76c",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "7c4a9a39c16791c30787674275de49e3275810083e177a313f31c7876d1b989f",
+      "priorIndex": 85
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "d4669b8dcf780c3c389e15d4b71594f4e9d1ece67b811ad5b578cdf9c394be4b",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "ad04b12f874a3f9666642c02cc7b8ecff2b62bd698c3ad25de33397fffeff047",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "c8cfbb2b1241dfd1650a65c6fb991001ea6bc634e624c9c4d89a36e3057ddb79",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "c44bb46ec891f63ab14dc20338d73062235bc479112bad2e835609006331bf29",
+      "priorIndex": 36
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "d4d83e0dae181d76708fd3c729d76f5b4f7bb247cd80303280fa9b8e28d70d39",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "c0b49079fc8ca3883d34b2f511189c9f6716ee07416131c9d115e76dad4f09cc",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "bd3a53730074aa6f7bcdf8aea76bd4ae5ef864445ce962605332ab482a67df9f",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "9537438d8597baa5b23453f8b5fc4c0fe7b382ae3310b13946609d644696476a",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "ca72774c44609a097d2da21a7c4d19112d2775e272d27d7f019413952f12bc14",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "93f3616b9c8af39abf2d67ab649ef29f11445b04c45f22395faa825f9f2c9508",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "f233e053d439b5b1add152e9d8381007289ecd1c5f411e0db9d412f8fa99c2a5",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "cf75be1ce3cab96e6865206ad819d6435b65e0ab4462b88cc4652f23d79fca0e",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "229f2af9c11c35767fc1755809427f7088933dca8b90777275f2a20cbd7987b3",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "0d0df8160dc9406e96175d8a774c6974e6200dcab06586ca164c3a066b0e06ba",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "b8227f97e4c2a70530b25421daba9d0cba34d29b31da029c8fbe594612e7167e",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "41e9ecc870a981b5728d60af31629454509808e85c3fc292cdf56a6d59ede3a9",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "5b0cd53fb5dcb8c80a796e94e06530421bad1396fd595abac0093e473a3a0436",
+      "priorIndex": 90
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "2498f8a96decc1130ef466182e65c901461bae282766ecd353d814141da5e05f",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "c0aa2a3904afef4f603fc4a24aa2cea3f60f9195701fb7354f44784c5f92ade7",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "a4c3d3c1fac23c23439629e627c72ecc08b21ea7e4b1822c23d6c91392b2f20d",
+      "priorIndex": 52
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "3c5768062d6924df7b4867d50ce7f22a01b538c39f35551b86028dee7ff298f4",
+      "priorIndex": 69
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "8ab218298a9a12dc057dc881cff49fc14c3c9614def80bcbca2b0d1090532aef",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "1dddc2acb6ca1ce1ae6b0cd22e0f93cd5fb3775e45a9511f2f77491e919371a4",
+      "priorIndex": 4
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "0cc3891486eb572ddb4bfcdfa4a9dcfd9570906c2528fc90d8d4402845ae9b7b",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "fead55a25e1c63b6efa957a8d12efba7f34fb73774c6c3662859781ec5e1104b",
+      "priorIndex": 6
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "2f9999a28947f0abfed9e3955f83906814e012931422926e1b724529b6c1083c",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "f0f2d1841d32ac34119c377de6dcdc7c2275c4ed83421e01e474edd4ea837580",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "c37945ea0e5c6cb9dfe22f747e4597d1dc765781ec58a8d6c731ef9ff1df7005",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "ab9ec7789ca16c937073c904a13ff4a10e98f40d6398af360a8b10639c4e2d97",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "ba6f624c4dc948481aef583b8e7995f5c89cfefd10c591ae251323e22d2885ac",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "0a0f32f2212eaddcbd76132c487d32534ef9ab8a7516b171cea6fc637c3d65b1",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "535da2eeb8c78e373b813b6c575b231b82214060cae7e894d35918b792a3b2b8",
+      "priorIndex": 2
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "167e6185fb8fa91f4e712c655a3b72e5aa6acb0042cddb6fe3af571802a4fdcb",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "c518da41b99e2fe0fce3c3dfc9542eb34bcb892db4e3bf049fad4d555270604b",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "55b04af9fb2a18f7f0a9f6b4ac5190328f928a0c0cc9ab621cdac75e85a57b77",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "abc0f42ffa2639343630eb564ddb969799f8d5edc77a3d90b52e0dde533a7505",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "351769323ceb539de6ab34cd6e15df41d4536597646dbc8b70ab99c4389dc211",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "4693045b1919486d9acf0db54f1a1b151872fc19783c5431741566cef44dd7e0",
+      "priorIndex": 9
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "b1a9b9b646014b1ee1cf13a146aedb96105f88a08eea8b22bc7dab4db2f3c256",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "3e727db106bd0049052fa6c2bebb2371927b39234ed3cf01ebe2a0da9dbdc850",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "075cf83431cb38b34de293966437e8d9bac79bc715b9df87121b2e58be9ee541",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "98f379f70b4868e518a0fcf7cbfa92378072ce65d5ff97caa4f0e983387b7e2b",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "810556a317adb25a712e645cf17750187283712084def5d42fd5e09aa0adfd35",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "2735afbd1a1038006de2ffb1f07f0618183fc88aa58de1b0c0ad4f381c85f837",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "78dfb048c2875b30778b9ac38beabfcf2d30fe32bcec1167c3fb35b5a9bdf11c",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "e61c78a94945f384e4416c0c7b6bb338bc9c628791412261f4d8f5b11ba4a09d",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "bbb455b1ebf94d4330c2c2fc356f5b7170dcd74cb704ef69a5d3eac6fbc07a8b",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "aa72a4f3ec32dabb8dfe8540522fdbe7b321355f74baf6b08d6d7121b2c76b80",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "193f11c8ed599d1ae9921c1c6d6054bc3c626be6ee2a48f581b4bb4652be5a65",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "8496498c55f837c993a8c388c05cf4b0901fec21bde63bca3526f65f8b589005",
+      "priorIndex": 30
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "0c683c2c999fbd2f8c94ac80e9986def0a717fc4670f7424c1ee16277fc21cd8",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "3c044495bba945e3fa00b7dbf482b5edd8036cf3d2f0aa0ea676678e5ca7eeac",
+      "priorIndex": 64
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "13096dd421e3a6c023eb3a7d7229101d1f5ca499a39fbf2d2ee78e4693b80534",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "d06d7f70982be692c2af991712bce90c592577eb5c0f42d527761c1455d62a89",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "8cf2e3a33862ea850dce98259c19f42934a97fc6f608ec2e772022a6416cc579",
+      "priorIndex": 70
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "11b26e92bf206f927439ac32cf475f9e4966dd8215485ec916470bc7a984ba13",
+      "priorIndex": 72
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "868a387e47a18c53d73adf13fc60cf56dd8c63c2d1cacb39d6b374b4dcf1049c",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "516e73b24118bb531f5affee3c365d0fbee5dc65f8bf17a92fa73a502fd4e42c",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "a630f45ea9d864c5dcc2d43992a0dae63b2bbde0e1df1759de50261d533dae96",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "704499af6a6a9d1bd0211608ed419b2422b211cb36bca4f92ffb5b8008aa450c",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "f183b52cf7d24aad3a77d93c13c2e050ba8b112cd18156d5ca53012c8b189d84",
+      "priorIndex": 28
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "c6c02b1ec2ed78276aa78a1766977e69d937c4ae29b39a208afedf2e110ee67e",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "52be519a604bf2eb7712f10fbd1a2af77542492c5f9883a6ac9efb1dce2adf84",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "5f1b5c0e19d759c13b573e2a8dc374da2476489ade11582447784c79b0defeb1",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "198451b8e5879069219699fe93b2ac30df52ce4e20a2a9389a88ddcb25c9454c",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "dbc872cb5b2870304ac6e9675ddfc215ccc422b4e703c81c3c181f515a129868",
+      "priorIndex": 80
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "a890dc7f4ac92b11321fa1144bc79e2547ce28eaec05000c2fec04b1ebaa6ac4",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "1e5b6c86a360853e72f82b29aaf7cbf4b506aaaa3c6718167f36bb738bb1af4e",
+      "priorIndex": 11
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "265ef84b3369cb2a9a9bd22667406234aa8688498c438e418b42b4c4035e2d0a",
+      "priorIndex": 56
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "ac5d5c197add6618a046f0e6ef01221e5848baa3125221594598bb8a5ae9d481",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "f34f8c80deb1bc67bf2a8e7f616741b435d6f121815c66a5506d94d30c5f4eed",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "a56d88966d603e5d2e075227b6ad68b05c11dbc36d36d3c90576de26ad4c2abe",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "fdddd1dda52386b0f49bc8c98c49671b68d0a3be1e13cffe46e8308340b44473",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "521bb795949d9c80325b25fb8ddbd1b809862c31a884ccd3f202156a2120b318",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "62ccacb92f01bad8d3021ff61664e0af87fd8b835ef2dbb9a1b75911a8084e41",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "bd7a0bf3d87397b737c3fbf87ac6009d9e56691878b974629d5637077be548f4",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "43b5a8b5809e4fd5fc5d7a258b8318076b2ae5fffa5f7667e27f34eb91bb1eb4",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "53c875177e8bca468d609aeabb4f508736eb06196ec2cd68123cda73fa9a6d12",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "8c2ad132aea47cd2e31d5ab746326370825987b95b65b803872ccaea32525ac2",
+      "priorIndex": 42
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "14c233151cc6b1d8f71f8ed51fe5c84deace9c045f43154b62f13434265f1a4e",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "cc64339235b7f65a0c881b29b272500f5d7f3f5db444c97fec55ecb5391e8929",
+      "priorIndex": 12
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "4649547ce7eb3cb17600fd44bb323c9c57efb5580578f3bc2f294715788bad07",
+      "priorIndex": 14
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "2e65ab39753d29c9add75b1ae30e48a37e74f8102cda71a0a2d336693d5ce304",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "c35136f2fdf0f1dbbed308b90a44fb920971260bef576f43d19037a4edb2641b",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "c0410aec64b3308d5306fd87238b991c84922df30cb0c49517176f95119d61a7",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "373213790b31d686d4eae64b943f33b58ac770d11fad9885314452c96ef29703",
+      "priorIndex": 63
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "5e7a643f9bde63d0ca054ff281169c6c921750c72a4a696c0abedd7112de060d",
+      "priorIndex": 93
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "c6df6caeaa313dfbf7e2c79db96c36d678a22b02152d059a42523432a1b5998c",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "fe6cbbc48940ad5dd5bfba9552ce15d61dba1a8564793957c398df770222ac5c",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "0a139b0249ee25f388c3e04f5231a282a1ed26b2c7c7feb042db8787e50cd190",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "97f2a5803f1eea002ceb1b3006996992ddcf5c240717a161d7c70d7e99acea60",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "754451ede47f1b17409965c21f1efeeec3088d3a61f1503ca9711c389a39222c",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "a3c0c2d9c700fda65f7674f5bf64955f39047548a1fc38f3ea3ddb6566637dab",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "8ddb462c1f9ac51e9872fc13ee77ef4276c95678c34c7fa6038afe68b6e31c84",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "8bbe71c4ed290ff46fc700eef715d7c8444dd25383515203f106bd15c3d264fa",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "0c8d7b3a9edfbcccc2dea1fd81da90c9f89d2b3cfff8ad655f5b3bea9b49d8b8",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "1d6336355f052904966cba89c55630a24157a2a0c0f992d440ee6eda0e42037f",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "393a1d91ddc2e41dd47c4219717e9cf5717133db154bce85f697cda69eaa9984",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "ca9319ebb1a3ff1ba1779b8dc2be4f4076adf03f48a9f926dbdb87c2a1d180b4",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "ec960a02ed539dd08f376a92d1c06f7462e3269267773efd40a3d4303043381b",
+      "priorIndex": 95
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "b5fa6627f570876256fc006194b538a99a2ec4aa7a7b4341a2457188b3dee6d5",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "a466f781da28417315fe019ed0abea2978465f6bdd495f420d0e9990862c7065",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "332515d13f9d91b31c810e2792c94fbdc2104441ba3d8d5457e9f38db9fdc596",
+      "priorIndex": 41
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "3a0934e928eda63af54c5cd9555cc8eec436d889d3f9031cb17ed3d49d8c8590",
+      "priorIndex": 38
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "f2b39352541b5ad5da466448844fe1ddb606f75748ec6713d7d7676e24e3dee7",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "84a5181686f5d150f10f6e059c6751af137e848d634682a513b5b6353de63143",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "1016d6623459612ed77185308b16d3d3719defceb819e41d943fcdf10fafcbb1",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "25fb25582693218affc195c3c82f02de9a4470b8a45932338d418ed56f350388",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "20243414d33c914c1bb88cf52e8813e56a3a63d497dae1026e92ecf8e60f2281",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "6ce291342cbde7df17db15296fc91052aa08a0aca75d221f293618eda6c95795",
+      "priorIndex": 21
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "5d66cb6f98c8e1a91280f99a612484c43c4b8cf280b2f65599c8eb9d13be979c",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "c8cf79cbc17947688ba89d45e63f4609f7183799673242385c7cd0cb31cfc8f1",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "4ecff7f40f5b629507ed9bdbfc1c71b2752237c7840ff71a3cfef97163af74bc",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "c4046599772034cf2787b97b013fad0a98e842b063cc3b440674a62e78a74e34",
+      "priorIndex": 49
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "092ce6a43d773be187a4c73bc863f1098a8a3d0a3fd4d741b3b6b914be571984",
+      "priorIndex": 26
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "b323f7400597ee342410dd1d6f8c2239c79e85dcd0efe36dcafe7ef3e370c888",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "a49d92a19792d8b86efa4c7c39c7e7f03c515199a2233129489ad6111e80eb32",
+      "priorIndex": 23
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "5c2012bfcba5f0d88da478e905d116660c8aa2bd15d1ac7de59b0c24810b74c4",
+      "priorIndex": 47
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "b8d4738eb459cfc8a2a9f5e123af7401d761dc6f27a6ff5fc516d85b8b6fd163",
+      "priorIndex": 43
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "22cce5da1ee6378313e5a8b576917aeff4adc1605715db71325031211ed8c962",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "d1e245d5cea17ab1710336b1e7cef70aed0c62eda24eec52d28f896dbb26bc11",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "b13fdf8fa5b1dde56a4a307439915aa7d8d6451a4cb4a58783ca368b8932b60b",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "17c6567dbdaf7fe959beb51c9f59644713a4a1bc8bbfa32126cfea9815db86a3",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "6012c74c5c4fdee63c5c9973d14741587385f91e6528a0d94a3ccee8d3dce34e",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "bea82aa6b82f636f3e4533ad93869ec1ce1ab1e3b3f88360a214fe65c1de86c3",
+      "priorIndex": 87
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "055b1af42b97a4a9916f5128f83293d51b3cdc71085bcc52990bffc4ca6f19cf",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "30c0a61d20a072322ac43e2952a1ff32db05e5a7d9e62c07e7092f53480b6eac",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "764e446a730b7a9d2388480fbc16aafe1427246bfa4b03bec834244d20e13e8e",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "f4722c73c57b76a287359d2901b9ccc40bb11373fc663aaaf7e60419994e53c7",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "e96ad81aac55ccd2edf952c1be48e3694c3d7367f7883f42360d40929ded457f",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "57a04e6f21468aadd1a12faee265509e95e4cf31edabca249c89ef9f0d44e1d6",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "105148ba9ec5d157487629f7634ee14cf1bb74397dcbe027672688fffbca6121",
+      "priorIndex": 61
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "e60f13730ce65dd50c8c06a7e71b9294c0d141dd4105a4c9193246d11a9c2ede",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "5461020c8dbad0145a0b330d1d524a8752936e07a3b9a0150d2ff7a235207f85",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "e8899b7da334109adc672e046af6265de2db4411166af85a2eadc5ba195f46e7",
+      "priorIndex": 66
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "aa2b87603e9c5f1a7ded683132d5d545eb62eb927c1686c4caea8f0281d91080",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "d887a2c631f043612508e46cd8710dc27f3fc4ff9497842a6f88e46689d44de3",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "47169369e1d4274e2aad91473195f4a29aae3094768550ee28929a028230ef41",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "5bb8be735fe324f1c6c53ad071e410dd106f1bb6e884d319358e2ae5f9735535",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "3a4c39fab9dc0b412770745eea8cfd1493b8e0d750ad65356c454a0d1a2acec5",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "a66e04ce7f856388868ca3537e576f8935bf052a120876b601e79025b446e7ac",
+      "priorIndex": 79
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "101d4493f9a0118c27883a73bf1855a280f2606a96706b1ae5d11915c7f11b28",
+      "priorIndex": 73
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "0a6a5636ae21bd296df0c0b0883fb5e5c465b9384aebbd5f95fbe6ad06c17ebd",
+      "priorIndex": 35
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "bf99b71080868cbc89b0eafe22f725356f3054519e85022556abcba2efbf7310",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "a1b6412e39dbf654b5e82f0cfbb4c1f71de0c57daaac119a09a5cd132c858cd1",
+      "priorIndex": 77
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "97a9a2722047757c47771976a474984f9b2644c35f6430e7ed44210eabd457ce",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "95badfd638f478eb2744410f877d33c3c4b4202d69153343cc20ff8210ea7911",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "7d99c0c4a0ca7d3d512df1972e56bbacd9f9b2b1e1b0e338e1a9486933503de2",
+      "priorIndex": 40
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "8fbbf799781800843cbeb32b91b51a5f71120eed3474b5dd570132df80801f5f",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "763603b280089c5a21f9fbd317c7c439373277b8eefe343548acc01b07df44cb",
+      "priorIndex": 37
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "cab0d24de8aabbe00becd93081d1f759e05e205f7168db68cd1a8f8a37b73479",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "d80074ff1ce1ec6ab657924f0537a2697687c5334e232497c0983078bde3474a",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "571d596d4dc1de9963245d3a4c747c88a719fc4b616670edab21855d921d9cfe",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "df75f9dca607d44f8492b4432ae604123c5094a24a006b4734460ba270e5494f",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "1762a29a355dfb06eefa200b95210fe0b21e6061a37f74a4e8d3aadc6fb67761",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "65feb216575eeb9cbdcb9001f278638a118f11032a50d377a7ca26b814167503",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "49761a5f60e754aaa1e970e494a57bd475fb08322f7434e86e512a0abc96d152",
+      "priorIndex": 51
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "ee95ac5017cd3b468dd6ac192780ea1c66acde9eb4bece22b43d5bec72a0ddb1",
+      "priorIndex": 0
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "c57958bf81cefe70604babf74e115827ee572cebb1e41f3f9924d7fa70dcfbd9",
+      "priorIndex": 13
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "059a90847797fb25bc110baa81e00f17d35341f78b2b698b29d82847e4ff8976",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "90ec986d68b08b545651eb2802d96bd9cfed6ffee4233a48e42b4247961af409",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "6dab3f78e087ed7006100539f7ad17237c2576c9e0fcb5feaf061e136cf070ee",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "2c81061276d12fa28630ccf2473feed34dc92d990f8cbfa550503c6814d1db88",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "c90e6cdf2ca40402d4a71ef5c9b0dbcfd29047bdfea1e68ccc46bca870a39b18",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "7c2f93a544a06e03d5f7d4a0c9ff8f761e4232a4a5c80f2c1be70d9afe15bc09",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "4b3a29931d90c19f3736d583841e29cbf0418299092a888e4e0b2e6b738092fa",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "b4c1907544dbc7e4d0794bb9cdeed56cf1f4452c29d38ca427799240c79111f4",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "5f37ec2c8720d535705867d96a5148189aff0bea968cb08184581e91495509d2",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "368e8571994c9aebc2e8fe506ba6822edaf30d9592637df3dd0062c546e7add9",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "083d2d27b78b521912b3cf1ab927a3a51d3de25233261da44194ec5badebb427",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "2a2c40185271589ed59c64a7f0685e64c6b7ed9f5f3f5f4fb5baea0fa9401a72",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "54ec137d4ea67ad8df1cd2818f3b7a9d6c8e96f0a2b3b547c77bb071d4c34d2e",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "97a2f11500c4365407a9e00d688d9b2a4005568babd30bb901aa1d7ac5817fce",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "eb04b98abed20364090451ce2721ea213db5feca3096a80ecb8da92992051272",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "2f1508854d123c15eba4b7348e5c1fb0be0d9406dec93b853a6a35284fb7ec0e",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "b01f892bf4bb2e9155364b9aa22f0557665f8719ba48aef2873fdd4b600b50c9",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "7bc688bf7ab43a33fde9886af530732dad92d225a4f54b1737dbfe0fc3eb38cb",
+      "priorIndex": 68
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "7fda9a604644afb40a4f6b3e2972289b9ec9ff352f786ab88e3cc7814d909729",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "14671dfa26d32b5aad7c73288c243c8ac492985aadf0ab27a9c3f1e0b7abe64f",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "d88a7a90705ebfa97ecf19efdb4cf9fc3005710e89784d6e7011410622bf2c72",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "fd70e5db225125911277d1ca5b8deb60df6954e5ce771a29aa31756f81fca86f",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "6d0b1bc9f4dd6d628cd8c389703959322869babb9e53e048be60e11c29291dd5",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "ef6e75583150286953eb8cf60d30a66e07f475145519e7f31dc8eb990a4801d8",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "f6ba45231d46d8f14183f7af421b4990ee1af6d5b649b6697b1c34a8fd8ca2fd",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "0c303b1aed7eaad9a82f1e394dc9732b3d31ccbb8aa1fa2bb411a6b466c9e25f",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "6a043321f29e00be5b23113b27f6302f41c256f5089ae53566f211b3445ea32e",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "79d1443bca62d6a39ab1b9d931460d8094c80ffa6c048758bf00bbb2a3d7843e",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "c3daaed48e9000d428ce29bcbb4f5e41f12d430b1ef02c404c9b49ccaa88e3cb",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "f9c4c506058cace89940a50df4aeefccbf197eb1346b6b79e467d65a5e885c12",
+      "priorIndex": 25
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "827ba93dcd0dc4d7e40dfe452939d1dbea7833003b4a93ff8e35a2795e858908",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "1c5ab092f86a6e7d9b685b4c1ed7b824a3297c67df4ebcdea5e1d13ae82a9341",
+      "priorIndex": 71
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "33844bf087e0db0bcd8df6529525c7f7b9c2cd268901c6e231b505305cf229e8",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SSS",
+      "requestHash": "425c8cc39440cb457e79c09cc5ece59eaa6cd84b6edfe6dd36d895214c76d88e",
+      "priorIndex": 34
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "74e75fb652a295b2a4531be400328ca744a9aa2a261be104d0a890be4ec62263",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSS",
+      "requestHash": "c398d5bf092c97911df4a7db652c229f6fd2500822482dee3c56cabd9e43fba6",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "db7e637b2c70db4a9d560099bbed0f259336c549785a7f2d3e69bdb32235c7fe",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "08dfd1629991a35d7f7b18f20eb9fa04673421ad4b094e33abf604b0e6b6501e",
+      "priorIndex": 31
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "2248febe665c2243abeccb7a475f5360092e7db05964de12e09d3dc5cb6c48b1",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDS",
+      "requestHash": "feab9da30eeed04b5468af349275170e9347861745644dcf0e250e3273c6befb",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "ce8a32055b13f1d6f63c1dcc31efda7572dddcdcd33734c48769e58797082f6d",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "93dc3e716aedc933d45abd3e5d54f1a4e38efa7121f3f46263acfb079257627b",
+      "priorIndex": 44
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "requestHash": "bf8ff7726a4c707987067324a36def96c5b9fa4c084a925af18685626a668a03",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "ce91ad9f5b5c475618535ef39f5c23a0fc53ac7b5e983b9009d3869066c7a406",
+      "priorIndex": 46
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "ab3bd7fe1f063054221e97b20a08676b8809951cd62b2a99dcad79a8ae9f33bf",
+      "priorIndex": 5
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "SDS",
+      "requestHash": "6f87c0fbb9e7eee52e5ad627f2ca4d90a29026f539c5e9d14ee0f81b49dc7471",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "8965816b0b9e8bbdb4b69659f203cf754b667fda8e61699635da9ff7bc52bee2",
+      "priorIndex": 7
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "d4f198588e65d329f50bf8eafd7151edf0bc81fee934b7ae97f6f054d86f4fe4",
+      "priorIndex": 82
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "acba44c08b34682ba2397ca76e8703a2ff19787b7c43983e9d7849fcfd139c92",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "a825edbabff8f23b1eb241f7d8a1fa92cd85dc23a38d21d8e69bb73b6de441bb",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "851c0af902ae21746ef5e721753c4f7c1a6df4ba225a007b266a0b4ced8ae850",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "1a70c2de28ce84a097c8d2f068833875637c3ec95bccc3401d9f4f2d936dc727",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "96f78636a67c0b30453f0b5271253586816a29014260a4c59cec8d2d45989847",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "30ff3981d6ce17a0312b44b748bd8ec96f5aa39abaa95bafe4374e964cbc64e7",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "requestHash": "c1bc60adc820f15734313b2f93c86cf57c7855aa34b300cb938eba68439a0bed",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "f4313b524c5f6b937d957e43d7fda9602784a4848cd29fca8967f8eaa4574d76",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSS",
+      "requestHash": "17f39ad3e6246511342681b09f228674ce912d55662cbaedc1b7f69206b4aa82",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "SDS",
+      "requestHash": "f037752abccb052c0aba63f4e6fdb3af327b42284ff08ccb7e88e302d1bef287",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDS",
+      "requestHash": "92f57a2c8d4848f59e66e6e131a3a95e3a3ba7afcb23148a0891a417429956dc",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "requestHash": "02907a5a346b85cfc5d1615c40fbd9ded78756bcebbaf0101f8774b637a6d739",
+      "priorIndex": 32
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "SSD",
+      "requestHash": "833e3ab22ed68e2e546182fbf1d9882f907bf0380f0e71663487c1545f629372",
+      "priorIndex": null
+    },
+    {
+      "key": "badge",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "85dd172f52457474186a5874f47728a9031467359cafbf718a13c11e98dab50c",
+      "priorIndex": null
+    },
+    {
+      "key": "bench",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "requestHash": "193fa30ebe052f07c3fc2a2a5be432e82581537328fa2871d79cf94d3f91b20a",
+      "priorIndex": 75
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "SSD",
+      "requestHash": "51d39cd43040c9f90c76a93d4f5f8bccc994a279a30ce1395f9509af54af66f6",
+      "priorIndex": null
+    },
+    {
+      "key": "poster",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SSS",
+      "requestHash": "197a320a0bb8567b8a8fd9ef71704ecdc40908975a0b769d4c930a0e5b710ded",
+      "priorIndex": 22
+    },
+    {
+      "key": "bench",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "SDD",
+      "requestHash": "0c3206b1bed7a49801620a7d2dfe7dac5cec0a22b3e3e776b0d9a564b31debaf",
+      "priorIndex": null
+    },
+    {
+      "key": "parcel",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "SDD",
+      "requestHash": "4fbbf1e56614bdf181360f7e4da4da11188324d762f9eaac34099b87ed82f4b6",
+      "priorIndex": null
+    }
+  ],
+  "primary": "For each factor compare 192 pairs differing only at that position. Separate direction, stability and invalid pairs.",
+  "interpretation": "Only report a single-factor fit if all 96 controls reproduce, all replies are valid and that position predicts all eight actions in each of the seven historical flips. No lifecycle promotion.",
+  "files": {
+    "design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "score.mjs": "de2d8dfb2b3f87e10558e5a6cc011c2a5b99923c085789c3d28341d031523472",
+    "trial.mjs": "27b9a94437f8e8b4ac39baa77fcd110215a32b322a450cf471db07bbe4097725",
+    "measure.mjs": "eed530137c4dfeb39425aa3ee9c2f4a56a1cb51d0f14e72493ae36e111016639",
+    "verify.mjs": "7414971b6a6ecc0825d2a69e0291cd29634c5cebb15eb214f3b46cc413b9aeaf",
+    "../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../r74/plan.json": "bb3ee24e38640b831aa3f7eaebb6c392c38adad88e3fbda91dc40f67d8a5dcb1",
+    "../r74/results/r74-qwen3.5_9b-20261217T212606Z.verify.json": "d4d1704d0d6b6e15bfcb841489e80f5e27f76f81d070afcb6d973c4137c901b9",
+    "../r74/results/r74-qwen3.5_9b-20261217T212606Z.recount.json": "394700a84e3c33e313dc657c7f262a76368d9e8ce4996048f54b0b35c5f11f3f",
+    "../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "2d4da0584356678dd98a4224722367ee4212cdfc0e68fe04c787628acccb3381"
+}
