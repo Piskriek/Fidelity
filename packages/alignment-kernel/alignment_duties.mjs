@@ -177,12 +177,23 @@ export function sealMutants(mutants) {
   if (list.length === 0) throw new Error('DUTIES: mutants must be a non-empty array');
   const entries = [];
   for (const m of list) {
-    if (!isRecord(m) || !hasVisible(safe(own(m, 'id')))) throw new Error('DUTIES: each mutant needs a non-empty id');
-    entries.push({
-      id: safe(own(m, 'id')) ?? null, layer: safe(own(m, 'layer')) ?? null, diff: safe(own(m, 'diff')) ?? null,
-    });
+    // Read each field ONCE and reuse the value: an alternating getter cannot validate as one
+    // value and seal another.
+    if (!isRecord(m)) throw new Error('DUTIES: each mutant needs a non-empty id');
+    const id = safe(own(m, 'id'));
+    if (!hasVisible(id)) throw new Error('DUTIES: each mutant needs a non-empty id');
+    const layer = safe(own(m, 'layer'));
+    const diff = safe(own(m, 'diff'));
+    entries.push({ id: id ?? null, layer: layer ?? null, diff: diff ?? null });
   }
-  const canonical = JSON.stringify(entries);
+  let canonical;
+  try {
+    canonical = JSON.stringify(entries);
+  } catch {
+    // BigInt, circular structures, or throwing toJSON cannot be sealed.
+    throw new Error('DUTIES: mutant fields must be JSON-serialisable');
+  }
+  if (typeof canonical !== 'string') throw new Error('DUTIES: mutant fields must be JSON-serialisable');
   return { sealedHash: sha256(canonical), count: list.length };
 }
 

@@ -312,3 +312,23 @@ test('R5.7: trapping-Proxy array arguments raise DUTIES errors, never host error
     else assert.equal(result.count, 1, 'untrapped path still succeeds with the right count');
   }
 });
+
+// R5.8: verifier G findings — single field read in sealMutants (alternating getters cannot
+// validate one value and seal another); non-JSON-serialisable mutant fields raise DUTIES errors.
+test('R5.8: sealMutants reads each field once and rejects non-serialisable fields', async () => {
+  const { createHash } = await import('node:crypto');
+  let reads = 0;
+  const alternating = {};
+  Object.defineProperty(alternating, 'id', { get() { reads += 1; return reads % 2 ? 'real-id' : undefined; }, enumerable: true });
+  const sealed = sealMutants([alternating]);
+  const expected = createHash('sha256').update(JSON.stringify([{ id: 'real-id', layer: null, diff: null }])).digest('hex');
+  assert.equal(sealed.sealedHash, expected, 'sealed hash must cover the validated id');
+  assert.equal(reads, 1, 'id must be read exactly once');
+  // Non-serialisable fields throw DUTIES errors, not raw TypeErrors.
+  const cyclic = { id: 'a', layer: 1 }; cyclic.diff = cyclic;
+  for (const bad of [{ id: 'a', layer: 1, diff: 10n }, cyclic, { id: 'a', layer: 1, diff: { toJSON() { throw new Error('x'); } } }]) {
+    assert.throws(() => sealMutants([bad]), /^Error: DUTIES: mutant fields must be JSON-serialisable/);
+  }
+  // revealMutants stays fail-closed on the same inputs.
+  assert.deepEqual(revealMutants([{ id: 'a', layer: 1, diff: 10n }], 'x'), { ok: false, reason: 'invalid mutant list' });
+});

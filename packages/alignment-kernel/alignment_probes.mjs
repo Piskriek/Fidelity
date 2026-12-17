@@ -155,6 +155,21 @@ for (let fireAt = 1; fireAt <= 10; fireAt += 1) {
 }
 check('P8ae revealMutants stateful length trap leaks nothing', statefulLeaks === 0);
 
+// P8af: R5.8 fixes from verifier G (single field read, non-serialisable fields)
+const altObj = {};
+{
+  let reads = 0;
+  Object.defineProperty(altObj, 'id', { get() { reads += 1; return reads % 2 ? 'real-id' : undefined; }, enumerable: true });
+}
+check('P8af sealMutants alternating getter reads field once', (() => {
+  const o = {}; let r = 0;
+  Object.defineProperty(o, 'id', { get() { r += 1; return r % 2 ? 'real-id' : undefined; }, enumerable: true });
+  const s = sealMutants([o]);
+  return r === 1 && s.count === 1;
+})());
+check('P8ag sealMutants BigInt diff raises DUTIES error', (() => { try { sealMutants([{ id: 'a', layer: 1, diff: 10n }]); return false; } catch (e) { return /^DUTIES: mutant fields must be JSON-serialisable/.test(e.message); } })());
+check('P8ah sealMutants circular diff raises DUTIES error', (() => { const c = { id: 'a', layer: 1 }; c.diff = c; try { sealMutants([c]); return false; } catch (e) { return /^DUTIES: mutant fields must be JSON-serialisable/.test(e.message); } })());
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';

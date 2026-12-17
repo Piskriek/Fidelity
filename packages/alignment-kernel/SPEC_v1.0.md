@@ -74,7 +74,7 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `21e417cb47ad464821567aeb168bec52fb952d5ff8698e0369b4004f0f680f46`. Standalone probes: `alignment_probes.mjs` (63 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `55abaee8c76a0aaf4864f1a7fc58623b9d17ed3476eb8dabea13c4fdbd92c5a2`. Standalone probes: `alignment_probes.mjs` (66 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
@@ -109,8 +109,10 @@ What they establish and what they do NOT:
   is not an instant hit) and misses. It audits a caller-collected record; it does not
   collect reviews.
 - Mutant provenance: `registerMutant` (layers 1/2/3), `sealMutants` (SHA-256 commitment),
-  `revealMutants` (hash check). A match shows the list did not change after sealing; it does
-  not prove author independence.
+  `revealMutants` (hash check). `sealMutants` reads each field exactly once (an alternating
+  getter cannot validate one value and seal another) and rejects non-JSON-serialisable fields
+  (BigInt, circular, throwing toJSON) with a `DUTIES:` error. A match shows the list did not
+  change after sealing; it does not prove author independence.
 - Diff reader: `readDiff` flags removed protected identifiers and explicit owner_signed
   weakening in supplied code lines; comment-only lines are excluded, non-array line fields
   fail closed, and identifiers are matched as whole tokens (a rename is a removal). It is structural, not
