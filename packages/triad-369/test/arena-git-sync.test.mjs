@@ -10,21 +10,21 @@ import { processInboundQuery } from '../src/arena_node.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE = path.resolve(HERE, '../src');
+const gitPreload = path.join(HERE, 'fixtures', 'arena-git-preload.cjs');
 const BRANCH = 'arena/dfcfb02d-fidelity';
 const query = { id: 'new-query-1', from: 'Laptop', question: 'Are the nodes connected?' };
 const sha = text => createHash('sha256').update(text).digest('hex');
 
 function fixture(t, { oldOutput, gitStatus = '', branch = BRANCH, remoteChange = false, branchChange = false, pushFail = false, reasoner = false, growthState = null, growthStatus = '', localMode = false, agentSnapshot = null, agentGrowth = null, mirror = null } = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'arena-git-test-'));
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'arena git test-')));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const src = path.join(root, 'packages/triad-369/src');
   const sync = path.join(root, 'bridge/sync');
   const remote = path.join(root, 'remote');
   const remoteAgent = path.join(root, 'remote-agent');
   const mirrorDir = path.join(root, 'mirror');
-  const bin = path.join(root, 'bin');
-  for (const dir of [src, sync, remote, remoteAgent, mirrorDir, bin]) fs.mkdirSync(dir, { recursive: true });
-  for (const file of ['arena_git_sync.mjs', 'arena_node.mjs']) fs.copyFileSync(path.join(SOURCE, file), path.join(src, file));
+  for (const dir of [src, sync, remote, remoteAgent, mirrorDir]) fs.mkdirSync(dir, { recursive: true });
+  for (const file of ['arena_git_sync.mjs', 'arena_node.mjs', 'arena_snapshot.mjs']) fs.copyFileSync(path.join(SOURCE, file), path.join(src, file));
   const previous = oldOutput ?? { schema: 'arena-telemetry-v2', lastQueryResponse: { id: 'older-query', query_sha256: sha('older') } };
   const output = path.join(sync, 'arena_telemetry.json');
   fs.writeFileSync(output, JSON.stringify(previous, null, 2) + '\n');
@@ -35,7 +35,7 @@ function fixture(t, { oldOutput, gitStatus = '', branch = BRANCH, remoteChange =
   if (agentSnapshot) fs.writeFileSync(path.join(remoteAgent, 'arena_telemetry.json'), JSON.stringify(agentSnapshot, null, 2) + '\n');
   if (agentGrowth) fs.writeFileSync(path.join(remoteAgent, 'arena_growth_state.json'), JSON.stringify(agentGrowth, null, 2) + '\n');
   fs.writeFileSync(path.join(remote, 'triad_telemetry.json'), JSON.stringify({ query, lyapunovFTLE: 0.012 }));
-  const fakeGit = `#!/usr/bin/env node
+  const fakeGit = `
 const fs = require('node:fs');
 const path = require('node:path');
 const args = process.argv.slice(2);
@@ -72,12 +72,13 @@ if (args[0] === 'symbolic-ref') {
   console.error('unexpected git command: ' + args[0]); process.exit(2);
 }
 `;
-  const gitPath = path.join(bin, 'git');
-  fs.writeFileSync(gitPath, fakeGit, { mode: 0o755 });
+  fs.writeFileSync(path.join(root, 'git.cjs'), fakeGit);
   const log = path.join(root, 'git.log');
   const env = {
-    ...process.env,
-    PATH: `${bin}${path.delimiter}${process.env.PATH}`,
+    // Both child executables use absolute paths. Never fall back to a real Git.
+    PATH: root,
+    SystemRoot: process.env.SystemRoot,
+    TMPDIR: root, TMP: root, TEMP: root,
     MOCK_LOG: log,
     MOCK_REMOTE: remote,
     MOCK_REMOTE_AGENT: remoteAgent,
@@ -103,11 +104,19 @@ if (args[0] === 'symbolic-ref') {
     env.ARENA_REASONER_EXEC = process.execPath;
     env.ARENA_REASONER_ARGS = JSON.stringify([adapter]);
   }
+  const commands = () => fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
   return {
     output,
     mirrorDir,
-    run: () => spawnSync(process.execPath, [path.join(src, 'arena_git_sync.mjs'), ...(localMode ? [] : ['--agent']), '--once'], { cwd: root, env, encoding: 'utf8', timeout: 10000 }),
-    commands: () => fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [],
+    commands,
+    run() {
+      const result = spawnSync(process.execPath, [
+        '--require', gitPreload, path.join(src, 'arena_git_sync.mjs'), ...(localMode ? [] : ['--agent']), '--once',
+      ], { cwd: root, env, encoding: 'utf8', timeout: 10000 });
+      assert.ifError(result.error);
+      assert.deepEqual(commands()[0], ['symbolic-ref', '--quiet', '--short', 'HEAD'], result.stderr);
+      return result;
+    },
   };
 }
 
@@ -162,6 +171,7 @@ test('agent refuses to overwrite a different uncommitted or staged response', t 
     const before = fs.readFileSync(f.output, 'utf8');
     const result = f.run();
     assert.equal(result.status, 1);
+    assert.match(result.stderr, status[0] === ' ' ? /response file has uncommitted changes/ : /response file is staged or untracked/);
     assert.equal(fs.readFileSync(f.output, 'utf8'), before);
     assert.equal(publishedCommands(f.commands()).length, 0);
     assert.equal(f.commands().filter(args => args[0] === 'commit').length, 0);
@@ -183,6 +193,7 @@ test('agent refuses main or a changed branch', t => {
     const f = fixture(t, options);
     const result = f.run();
     assert.equal(result.status, 1);
+    assert.match(result.stderr, options.branchChange ? /Branch changed from .* to unexpected-branch/ : /refuses to publish from main/);
     assert.equal(publishedCommands(f.commands()).length, 0);
     assert.equal(f.commands().filter(args => args[0] === 'commit').length, 0);
   }

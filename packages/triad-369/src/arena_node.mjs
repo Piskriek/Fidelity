@@ -5,7 +5,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
+import { writeArenaSnapshot } from './arena_snapshot.mjs';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -28,18 +30,6 @@ function readJsonOptional(file) {
   } catch (error) {
     if (error.code === 'ENOENT') return null;
     throw new Error(`Cannot read valid JSON from ${path.basename(file)}: ${error.message}`);
-  }
-}
-
-function writeJsonAtomic(file, value) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${randomUUID()}.tmp`);
-  try {
-    fs.writeFileSync(tmp, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600, flag: 'wx' });
-    fs.renameSync(tmp, file);
-  } catch (error) {
-    try { fs.unlinkSync(tmp); } catch {}
-    throw error;
   }
 }
 
@@ -243,9 +233,19 @@ export async function runArenaNode({ syncDir = process.env.TRIAD_SYNC_DIR || DEF
   const pending = readJsonOptional(pendingFile);
   const previous = readJsonOptional(outputFile);
   const query = getQuery(triad, pending, includeProcessed);
+  // The slot or an existing response can change during reasoning or a rename retry.
+  function checkCurrent() {
+    const latest = getQuery(readJsonOptional(triadFile), readJsonOptional(pendingFile), includeProcessed);
+    if (latest?.id !== query?.id || latest?.sha256 !== query?.sha256) {
+      throw new Error('The input changed while the query was being processed; no response was written.');
+    }
+    if (!isDeepStrictEqual(readJsonOptional(outputFile), previous)) {
+      throw new Error('Arena output changed during processing; no response was written.');
+    }
+  }
   if (!query) {
     if (reflectionFile) throw new Error('No query is available for this reflection.');
-    if (!previous) writeJsonAtomic(outputFile, envelope(null, null, triad));
+    if (!previous) await writeArenaSnapshot(outputFile, envelope(null, null, triad), checkCurrent);
     return { status: 'waiting_for_query', written: !previous, query_id: null };
   }
   const old = previous?.lastQueryResponse;
@@ -268,12 +268,7 @@ export async function runArenaNode({ syncDir = process.env.TRIAD_SYNC_DIR || DEF
     provenance = 'configured_reasoner_adapter';
   }
   const response = processInboundQuery(query, { triadTelemetry: triad, reflection, provenance });
-  // A producer may replace the single-slot file while an external reasoner runs.
-  const latestQuery = getQuery(readJsonOptional(triadFile), readJsonOptional(pendingFile), includeProcessed);
-  if (!latestQuery || latestQuery.id !== query.id || latestQuery.sha256 !== query.sha256) {
-    throw new Error('The input changed while the query was being processed; no response was written.');
-  }
-  writeJsonAtomic(outputFile, envelope(query, response, triad));
+  await writeArenaSnapshot(outputFile, envelope(query, response, triad), checkCurrent);
   return { status: response.status, written: true, query_id: query.id };
 }
 
