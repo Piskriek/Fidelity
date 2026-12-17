@@ -7,9 +7,11 @@ Fidelity is more than a static skill: its vision is to reduce a system toward it
 
 Start with [the AI-mode architecture and setup guide](docs/FIDELITY_AI_MODE.md) and [the reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). For a quick local cycle, run `python tools/fidelity_fractal.py cycle --input README.md --depth 2 --target-fidelity 3`. To grow from an authored seed instead, see [the example card](tools/examples/thermal-battery-card.json). Run `npm run fractal:test` for the Python suite, `npm run council:test` for council scaffolding, or `npm run test:all` for those plus the existing Node tests.
 
-## Alignment kernel (declarative guards only)
+## Alignment kernel and local R6 experiment
 
-[`packages/alignment-kernel/`](packages/alignment-kernel/SPEC_v1.0.md) holds an owner-signed, read-only declarative guard module (`requireOwnerSigned` via `owner_signed`, `halt`, `promoteClaim`, `consentCapacity`, `canaryBand`, `amendmentLands`). It validates caller-supplied inputs and fails closed on malformed ones. `alignment_duties.mjs` (R5) adds tested mechanics for the caller duties: review scoring, canary planning/classification, mutant-provenance sealing, a structural diff reader, benchmark freeze, and an R0 principal-shift runner over a synthetic policy. No runtime is wired to the kernel, so R0 still is not run against a live system. Run `npm run alignment:test` for the 52-test suite plus 110 standalone probe checks (`alignment_probes.mjs`, exits non-zero on failure). Amended only out-of-band by the owner; agents are read-only.
+The [R6 sandbox candidate](packages/alignment-kernel/R6.md) extends the [frozen R5 contract](packages/alignment-kernel/SPEC_v1.0.md). Owner ratification remains pending. The kernel checks caller-supplied values, including the `owner_signed` flag. The caller must authenticate that approval. R0 still is not run against a live system.
+
+On Node 24, run `npm run alignment:test` for 66 tests and 110 probes. Run `npm run alignment:sandbox` for the local queue experiment or `npm run alignment:sensitivity` to check detection of four deliberate calculation changes. The worker uses synthetic messages only. The observer counts actual local appends after revocation, redelivery and a process restart.
 
 ### Calling the alignment kernel and its duties
 
