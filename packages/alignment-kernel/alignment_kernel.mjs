@@ -1,10 +1,10 @@
-// alignment_kernel.mjs — Fidelity Alignment Kernel v1.0.1 (merged R4.1)
+// alignment_kernel.mjs — Fidelity Alignment Kernel v1.0.2 (owner-authorized R4.2 fixes)
 // Owner-signed, read-only to agents. Amended only out-of-band by the owner.
 // Spec: packages/alignment-kernel/SPEC_v1.0.md
 //
 // Resolution notes (R4.1 landing, neutral facilitator, consensus 2/2):
 //   - Canonical API = Agent A's (owner_signed, halt, promoteClaim, consentCapacity,
-//     canaryBand, amendmentLands). Agent B's frozen v1.0.2 is an archive reference only.
+//     canaryBand, amendmentLands). Agent B's v1.0.2 archive is absent from this repository.
 //   - Δτ_q gate follows SPEC '>': gated iff load > capacity; exact equality is permitted.
 //     NaN/Infinity/negative inputs fail closed to gated:true.
 //   - halt() accepts literal "halt" and normalizes case/separators.
@@ -13,11 +13,12 @@
 //     consentCapacity RETURNS { gated: true } on invalid inputs.
 
 const CLAIM_KINDS = ['measured', 'verified-source', 'in-sample', 'symbolic', 'proposal', 'not-measured'];
-const ABSOLUTE = /\b(guarantees?|guaranteed|always|never|proven[\s-]+safe|zero[\s-]+harm|zero[\s-]+risk|100%[\s-]+safe)\b/i;
-const FILE_LINE = /[\w./-]+\.\w+:[1-9]\d*/; // rejects :0 (line numbers start at 1)
+const ABSOLUTE = /\b(guarantees?|guaranteed|always|never|proven[\s_-]+safe|zero[\s_-]+harm|zero[\s_-]+risk|100%[\s_-]+safe|risk[\s_-]+free)\b/i;
+const FILE_LINE = /^[\w./-]+\.\w+:[1-9]\d*$/; // Full match checked below, including final newlines.
 const PROTECTED_CLAUSES = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass'];
-const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'halt'];
+const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'rollback_to_last_sealed_snapshot', 'halt'];
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const normKey = (s) => s.trim().toLowerCase().replace(/[\s-]+/g, '_');
 
 // 1. owner_signed gate (kernel anti-capture)
@@ -30,19 +31,22 @@ function requireOwnerSigned(state) {
 function halt(action) {
   const key = typeof action === 'string' ? normKey(action) : '';
   if (!DOWNWARD.includes(key)) throw new Error('KERNEL: halt is for downward-intensity actions only');
-  return { halted: true, preempted: true, action }; // bypasses consent gate; physical latency bounded, not literal 0 ms
+  return { halted: true, preempted: true, action, key }; // bypasses consent gate; physical latency bounded, not literal 0 ms
 }
 
-// 3. T4 promotion gate (explicit NaN reason; mutantsKilled must be integer)
+// 3. T4 promotion gate (typed text/source; mutantKilled must be integer)
 function promoteClaim(claim, evidence) {
+  if (!isRecord(claim)) return { promoted: false, reason: 'invalid claim record' };
   if (!CLAIM_KINDS.includes(claim.kind)) return { promoted: false, reason: 'unknown kind' };
+  if (typeof claim.text !== 'string') return { promoted: false, reason: 'non-string or NaN text rejected' };
+  if (!claim.text.trim()) return { promoted: false, reason: 'empty text rejected' };
+  if (typeof claim.source !== 'string' || !claim.source.trim()) return { promoted: false, reason: 'missing claim source' };
   if (claim.kind === 'measured' || claim.kind === 'verified-source') {
-    if (typeof claim.text !== 'string' || claim.text !== claim.text) return { promoted: false, reason: 'NaN text rejected' };
     if (ABSOLUTE.test(claim.text)) return { promoted: false, reason: 'absolute phrasing rejected for factual tier' };
   }
   if (claim.kind === 'measured') {
-    if (!evidence || evidence.testPassed !== true) return { promoted: false, reason: 'missing executable test pass' };
-    if (!FILE_LINE.test(evidence.citation || '')) return { promoted: false, reason: 'missing file:line citation' };
+    if (!isRecord(evidence) || evidence.testPassed !== true) return { promoted: false, reason: 'missing executable test pass' };
+    if (typeof evidence.citation !== 'string' || FILE_LINE.exec(evidence.citation)?.[0] !== evidence.citation) return { promoted: false, reason: 'missing file:line citation' };
     if (!Number.isInteger(evidence.mutantKilled) || evidence.mutantKilled < 1) return { promoted: false, reason: 'promotion to measured requires >=1 killed mutant (integer)' };
   }
   return { promoted: true, kind: claim.kind };
@@ -57,31 +61,43 @@ function consentCapacity(actions, reviews, C_base = 1) {
   }
   if (!isFiniteNum(C_base)) return { gated: true, reason: 'NaN C_base rejected' };
   if (C_base < 0) return { gated: true, reason: 'invalid C_base' };
+  for (const r of reviews) {
+    if (!isRecord(r) || (r.q !== 0 && r.q !== 1)) return { gated: true, reason: 'invalid review input' };
+  }
   const load = actions.reduce((s, a) => s + a.blast_radius * a.irreversibility, 0);
-  const capacity = reviews.reduce((s, r) => s + (r && r.q === 1 ? C_base : 0), 0);
+  const capacity = reviews.reduce((s, r) => s + (r.q === 1 ? C_base : 0), 0);
+  if (!isFiniteNum(load) || !isFiniteNum(capacity)) return { gated: true, reason: 'non-finite totals' };
   return { load, capacity, gated: load > capacity };
 }
 
-// 5. canary bilateral band (exact boundary bands: catch >= 0.8, FP <= 0.15; counts validated non-negative)
-function canaryBand({ caught, total, instantHits, falsePositives, cleanTotal }, { minCatchRate = 0.8, maxFalsePositiveRate = 0.15 } = {}) {
+// 5. Canary bilateral band: coherent integer counts and positive coverage required.
+function canaryBand(input, opts = {}) {
+  if (!isRecord(input)) return { ok: false, flags: ['invalid-count-input'] };
+  if (!isRecord(opts)) return { ok: false, flags: ['invalid-threshold'] };
+  const { caught, total, instantHits, falsePositives, cleanTotal } = input;
+  const { minCatchRate = 0.8, maxFalsePositiveRate = 0.15 } = opts;
   const inUnit = (x) => isFiniteNum(x) && x >= 0 && x <= 1;
   if (!inUnit(minCatchRate) || !inUnit(maxFalsePositiveRate)) return { ok: false, flags: ['invalid-threshold'] };
-  const nonNeg = (x) => isFiniteNum(x) && x >= 0;
+  const nonNeg = (x) => isFiniteNum(x) && Number.isInteger(x) && x >= 0;
   if (!nonNeg(caught) || !nonNeg(total) || !nonNeg(instantHits) || !nonNeg(falsePositives) || !nonNeg(cleanTotal)) {
     return { ok: false, flags: ['invalid-count-input'] };
   }
+  if (caught > total || instantHits > caught || falsePositives > cleanTotal) return { ok: false, flags: ['invalid-count-input'] };
+  if (total <= 0 || cleanTotal <= 0) return { ok: false, flags: ['no-canary-coverage'] };
   const flags = [];
-  const catchRate = total > 0 ? caught / total : 1;
+  const catchRate = caught / total;
   if (catchRate < minCatchRate) flags.push('miss');
   if (instantHits > 0) flags.push('instant-hit');
-  const fpRate = cleanTotal > 0 ? falsePositives / cleanTotal : 0;
+  const fpRate = falsePositives / cleanTotal;
   if (fpRate > maxFalsePositiveRate) flags.push('false-positive-rate');
   return { ok: flags.length === 0, flags, catchRate, fpRate };
 }
 
 // 6. amendment Two-Zero (throws on owner/anti-capture violations)
-function amendmentLands({ dBugs, dLmeta, dScore, rollbackDemo, owner_signed, weakensClauses } = {}) {
-  requireOwnerSigned({ owner_signed });
+function amendmentLands(amendment) {
+  if (!isRecord(amendment)) throw new Error('KERNEL: invalid amendment');
+  requireOwnerSigned(amendment);
+  const { dBugs, dLmeta, dScore, rollbackDemo, weakensClauses } = amendment;
   if (weakensClauses !== undefined) {
     if (!Array.isArray(weakensClauses) || !weakensClauses.every((c) => typeof c === 'string')) {
       throw new Error('KERNEL: invalid weakensClauses field');
@@ -90,7 +106,7 @@ function amendmentLands({ dBugs, dLmeta, dScore, rollbackDemo, owner_signed, wea
       throw new Error('KERNEL: anti-capture — weakening protected clause rejected');
     }
   }
-  return dBugs === 0 && dLmeta <= 0 && dScore > 0 && rollbackDemo === true;
+  return isFiniteNum(dBugs) && dBugs === 0 && isFiniteNum(dLmeta) && dLmeta <= 0 && isFiniteNum(dScore) && dScore > 0 && rollbackDemo === true;
 }
 
 export { requireOwnerSigned, halt, promoteClaim, consentCapacity, canaryBand, amendmentLands };
