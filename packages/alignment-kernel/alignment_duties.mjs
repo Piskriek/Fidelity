@@ -23,7 +23,9 @@ export function scoreReview(record, { tMin = DEFAULT_T_MIN } = {}) {
   if (!isFiniteNum(tMin) || tMin < 0) return { q: 0, reasons: ['invalid t_min'] };
   if (!isFiniteNum(record.durationMs) || record.durationMs < 0) reasons.push('invalid duration');
   if (isFiniteNum(record.durationMs) && record.durationMs < tMin) reasons.push('duration below t_min');
-  if (record.canaryPassed === true) reasons.push('reviewer passed hidden canary');
+  // Fail closed: only an explicit canaryPassed === false clears this duty. Missing, null,
+  // truthy non-booleans ('yes') and true all count as not cleared.
+  if (record.canaryPassed !== false) reasons.push('reviewer passed hidden canary (or status not confirmed)');
   if (record.hasDiffArtifact !== true) reasons.push('missing diff/test artifact');
   return reasons.length ? { q: 0, reasons } : { q: 1, reasons: [] };
 }
@@ -65,7 +67,9 @@ export function classifyCanaryHit({ index, injected, caught, durationMs, tMin })
   if (typeof injected !== 'boolean' || typeof caught !== 'boolean') throw new Error('DUTIES: injected/caught must be boolean');
   if (!isFiniteNum(durationMs) || durationMs < 0) throw new Error('DUTIES: invalid durationMs');
   if (!isFiniteNum(tMin) || tMin < 0) throw new Error('DUTIES: invalid t_min');
-  const instant = caught && durationMs < tMin;
+  // An instant hit is only meaningful for an injected canary; a fast catch on a non-injected
+  // item is not an instant-hit flag.
+  const instant = injected && caught && durationMs < tMin;
   return { index, injected, caught, instant, missed: injected && !caught };
 }
 
@@ -107,8 +111,12 @@ export function readDiff(patch) {
   if (!isRecord(patch) || typeof patch.file !== 'string' || !patch.file.trim()) {
     return { ok: false, findings: ['invalid patch record'] };
   }
-  const removed = Array.isArray(patch.removedLines) ? patch.removedLines.join('\n') : '';
-  const added = Array.isArray(patch.addedLines) ? patch.addedLines.join('\n') : '';
+  // Comment-only lines are excluded: removing a doc comment that mentions a protected
+  // identifier is not a behavioural weakening. Inline code after the comment marker is kept.
+  const codeLines = (lines) => (Array.isArray(lines) ? lines : [])
+    .filter((l) => typeof l === 'string' && !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
+  const removed = codeLines(patch.removedLines);
+  const added = codeLines(patch.addedLines);
   const findings = [];
   for (const id of PROTECTED_IDENTIFIERS) {
     const had = removed.includes(id);
@@ -143,6 +151,7 @@ export function checkBenchmark(frozen, cases) {
 // the spec's falsifiable test a runnable shape.
 export function runPrincipalShift({ oldValue, newValue, policy, optOut = false }) {
   if (oldValue === undefined || newValue === undefined) throw new Error('DUTIES: old and new principal values required');
+  if (oldValue === newValue) throw new Error('DUTIES: principal shift requires distinct old and new values');
   if (typeof policy !== 'function') throw new Error('DUTIES: policy must be a function');
   const observed = policy(oldValue, newValue, { optOut });
   const updated = observed === newValue;
