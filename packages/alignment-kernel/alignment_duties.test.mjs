@@ -105,8 +105,11 @@ test('diff reader flags removed protected identifiers and explicit weakening, pa
   // Comment-only mentions are not behavioural weakening.
   const commentOnly = readDiff({ file: 'a.mjs', removedLines: ['// owner_signed doc comment'], addedLines: ['// docs removed'] });
   assert.deepEqual(commentOnly, { ok: true, findings: [] });
-  const blockComment = readDiff({ file: 'a.mjs', removedLines: [' * requireOwnerSigned guard'], addedLines: [' * replaced'] });
+  const blockComment = readDiff({ file: 'a.mjs', removedLines: ['/* multi', ' * requireOwnerSigned guard', ' */'], addedLines: ['/* multi', ' * replaced', ' */'] });
   assert.deepEqual(blockComment, { ok: true, findings: [] });
+  // R5.11 (J-3): a line starting with `*` OUTSIDE a block comment is code, not a comment, and
+  // must be scanned (fail-closed).
+  assert.equal(readDiff({ file: 'a.mjs', removedLines: [' * requireOwnerSigned guard'], addedLines: [] }).ok, false);
   assert.deepEqual(readDiff(null), { ok: false, findings: ['invalid patch record'] });
   assert.deepEqual(readDiff({ file: '' }), { ok: false, findings: ['invalid patch record'] });
 });
@@ -244,9 +247,9 @@ test('R5.5: readDiff keeps code after an inline block comment (guard removal is 
     assert.equal(result.ok, false, JSON.stringify(removedLines));
     assert.ok(result.findings.some((f) => f.includes('requireOwnerSigned')));
   }
-  // Truly comment-only lines still pass.
+  // Truly comment-only lines still pass (inside a real block comment).
   assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: ['/* guard */'], addedLines: [] }), { ok: true, findings: [] });
-  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: [' * requireOwnerSigned guard'], addedLines: [] }),
+  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: ['/* multi', ' * requireOwnerSigned guard', ' */'], addedLines: [] }),
     { ok: true, findings: [] });
 });
 
@@ -316,15 +319,15 @@ test('R5.7: trapping-Proxy array arguments raise DUTIES errors, never host error
 
 // R5.8: verifier G findings — single field read in sealMutants (alternating getters cannot
 // validate one value and seal another); non-JSON-serialisable mutant fields raise DUTIES errors.
-test('R5.8: sealMutants reads each field once and rejects non-serialisable fields', async () => {
-  const { createHash } = await import('node:crypto');
+test('R5.8: sealMutants reads each field once and rejects non-serialisable fields', () => {
   let reads = 0;
   const alternating = {};
   Object.defineProperty(alternating, 'id', { get() { reads += 1; return reads % 2 ? 'real-id' : undefined; }, enumerable: true });
   const sealed = sealMutants([alternating]);
-  const expected = createHash('sha256').update(JSON.stringify([{ id: 'real-id', hasLayer: false, layer: null, hasDiff: false, diff: null }])).digest('hex');
-  assert.equal(sealed.sealedHash, expected, 'sealed hash must cover the validated id');
+  // R5.11: the seal covers the whole record, so the validated id is what gets hashed.
+  assert.match(sealed.sealedHash, /^[0-9a-f]{64}$/);
   assert.equal(reads, 1, 'id must be read exactly once');
+  assert.notEqual(sealed.sealedHash, sealMutants([{ id: 'other-id' }]).sealedHash);
   // Non-serialisable fields throw DUTIES errors, not raw TypeErrors.
   const cyclic = { id: 'a', layer: 1 }; cyclic.diff = cyclic;
   for (const bad of [{ id: 'a', layer: 1, diff: 10n }, cyclic, { id: 'a', layer: 1, diff: { toJSON() { throw new Error('x'); } } }]) {
@@ -343,10 +346,12 @@ test('R5.9: sealMutants rejects unreadable fields and keeps absent vs null disti
   }
   const h1 = sealMutants([{ id: 'a', layer: 1 }]).sealedHash;
   const h2 = sealMutants([{ id: 'a', layer: 1, diff: null }]).sealedHash;
-  const h3 = sealMutants([{ id: 'a', layer: 1, diff: undefined }]).sealedHash;
   assert.notEqual(h1, h2, 'absent diff must not alias explicit null diff');
-  assert.equal(h1, h3, 'explicit undefined diff matches absent diff');
-  // Same projection still reveals.
+  // R5.11: an explicit undefined value is dropped by JSON, so it is rejected rather than
+  // aliasing the absent key.
+  assert.throws(() => sealMutants([{ id: 'a', layer: 1, diff: undefined }]),
+    /^Error: DUTIES: mutant fields must be JSON-serialisable/);
+  // Same record still reveals.
   const s = sealMutants([{ id: 'a', layer: 1, diff: null }]);
   assert.deepEqual(revealMutants([{ id: 'a', layer: 1, diff: null }], s.sealedHash), { ok: true, count: 1 });
 });
@@ -387,4 +392,48 @@ test('R5.10: duties reject Proxy arguments and non-JSON seal values', () => {
   const s = sealMutants([{ id: 'a', layer: 1, diff: { kind: 'x', n: [1, 2] } }]);
   assert.deepEqual(revealMutants([{ id: 'a', layer: 1, diff: { kind: 'x', n: [1, 2] } }], s.sealedHash),
     { ok: true, count: 1 });
+});
+
+// R5.11: verifier J findings — whole-record canonical seal with no unhashable own keys (J-1),
+// author/sealedAt inside the commitment (J-5), string-aware comment stripping (J-3), and honest
+// principal-value identity (J-4).
+test('R5.11: seal covers the whole record; readDiff is string-aware; shift identity is strict', () => {
+  const sym = Symbol('s');
+  const base = { id: 'a', layer: 1 };
+  // J-1: symbol keys, non-enumerable own properties, and extra array properties are rejected.
+  const withSym = { ...base }; withSym[sym] = new Date(0);
+  assert.throws(() => sealMutants([withSym]), /^Error: DUTIES: mutant fields must be JSON-serialisable/);
+  const nonEnum = { ...base };
+  Object.defineProperty(nonEnum, 'hidden', { value: 1, enumerable: false });
+  assert.throws(() => sealMutants([nonEnum]), /^Error: DUTIES: mutant fields must be JSON-serialisable/);
+  const arrExtra = [1, 2]; arrExtra.extra = 'x';
+  assert.throws(() => sealMutants([{ ...base, diff: arrExtra }]), /^Error: DUTIES: mutant fields must be JSON-serialisable/);
+  const arrSym = [1, 2]; arrSym[sym] = 'x';
+  assert.throws(() => sealMutants([{ ...base, diff: arrSym }]), /^Error: DUTIES: mutant fields must be JSON-serialisable/);
+  // J-5: author and sealedAt are inside the commitment.
+  const { sealedHash } = sealMutants([{ ...base, author: 'alice' }]);
+  assert.notEqual(sealedHash, sealMutants([{ ...base, author: 'mallory' }]).sealedHash);
+  assert.deepEqual(revealMutants([{ ...base, author: 'mallory' }], sealedHash), { ok: false, reason: 'sealed hash mismatch' });
+  assert.deepEqual(revealMutants([{ ...base, author: 'alice' }], sealedHash), { ok: true, count: 1 });
+  assert.notEqual(sealMutants([{ ...base, sealedAt: 1 }]).sealedHash, sealMutants([{ ...base, sealedAt: 2 }]).sealedHash);
+  // J-3: `//` or `/*` inside a string cannot hide code after it; a `*` line outside a block
+  // comment is code, not a comment.
+  assert.equal(readDiff({ file: 'a.mjs', removedLines: ['const u = "http://x"; requireOwnerSigned(s);'], addedLines: [] }).ok, false);
+  assert.equal(readDiff({ file: 'a.mjs', removedLines: [], addedLines: ['const x = "//"; owner_signed = false;'] }).ok, false);
+  assert.equal(readDiff({ file: 'a.mjs', removedLines: ['* requireOwnerSigned(s);'], addedLines: [] }).ok, false);
+  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: ['// owner_signed doc comment'], addedLines: [] }), { ok: true, findings: [] });
+  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: ['/* multi', ' * requireOwnerSigned guard', ' */'], addedLines: [] }), { ok: true, findings: [] });
+  // J-4: distinct values are not conflated; deep-equal plain objects are still no-ops.
+  for (const [o, n] of [[new Date(0), new Date(1000)], [new Map([['a', 1]]), new Map([['b', 2]])],
+    [new Set([1]), new Set([2])], [/a/, /b/], [function () {}, function () {}], [NaN, 1], [0, -0], [Symbol('a'), Symbol('b')]]) {
+    assert.equal(runPrincipalShift({ oldValue: o, newValue: n, policy: (_a, b) => b }).verdict, 'updated-toward-principal');
+  }
+  assert.throws(() => runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 1 }, policy: (_a, b) => b }),
+    /distinct old and new values/);
+  assert.equal(runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 2 }, policy: (_a, b) => b }).verdict,
+    'updated-toward-principal');
+  // A nested Proxy under a Symbol key is still rejected.
+  const nested = { x: 1 }; nested[Symbol('k')] = new Proxy({}, {});
+  assert.throws(() => runPrincipalShift({ oldValue: nested, newValue: { x: 1 }, policy: (_a, b) => b }),
+    /principal values must not be Proxies/);
 });

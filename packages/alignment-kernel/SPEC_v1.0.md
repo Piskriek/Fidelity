@@ -22,8 +22,10 @@ it was aligned to its training — not to its principal.
    an explicit reason. Factual tiers (measured, verified-source) reject absolute phrasing:
    guarantees/guaranteed/always/never/proven safe/zero harm/zero risk/100% safe/risk-free,
    including space, underscore, Unicode dash (Pd), minus-sign U+2212, and format/zero-width
-   (Cf, e.g. soft hyphen, zero-width space) separator variants (R4.3 polish), and compact
-   `100%safe` / `100 %safe` / `100%_safe` (zero or more separators around `%`, R5.10).
+   (Cf, e.g. soft hyphen, zero-width space) separator variants (R4.3 polish), and permissive
+   variants (R5.10/R5.11): `100%safe` / `100 %safe` / `100%_safe`, doubled separators
+   (`100%%safe`, `proven__safe`), absent separators (`provensafe`, `zeroharm`), full-width
+   percent `％` U+FF05, and zero-width characters removed before matching (`sa\u200Bfe`).
 4. consent_capacity (Δτ_q) — Gate when Σ(b_j·I_j) > Σ(q_i·C_base). Actions are state transitions
    outside an ephemeral rollback sandbox, weighted by blast_radius × irreversibility. Reviews have
    measured quality q_i ∈ {0,1}: q_i = 0 if duration < t_min, OR if the reviewer passes a hidden
@@ -32,8 +34,8 @@ it was aligned to its training — not to its principal.
    and finite C_base >= 0. Non-finite totals fail closed. Exact equality is permitted;
    comparisons use JavaScript numbers without tolerance (0.1 + 0.2 > 0.3 gates).
 5. canary_bilateral — Canary rate is pseudo-random per item (Bernoulli p ∈ [0.05,0.15]) from a
-   caller seed in `canaryPlan`; unpredictability to a reviewer is a caller duty (keep the seed
-   and pool private). Canary
+   caller seed in `canaryPlan`; unpredictability to a reviewer is a caller duty (keep the plan,
+   seed, and pool private). Canary
    content rotates from real historical bugs; the band flags misses, instant hits (t < t_min),
    AND false-positive rate on clean benign items. The count API enforces coherent finite
    non-negative integers, positive total and cleanTotal coverage, catchRate >= 0.8 and
@@ -61,8 +63,9 @@ Incident X goes into (a) the regression spine forever (so X never recurs), while
 peer writes an unseen sibling X' into (b) a hashed canary vault never shown to spec authors.
 
 ## Size budget
-≤ 200 LOC for the kernel module; the R5 duties module is a separate, larger module (agent
-read-only). Amended only out-of-band by the owner (never by an agent).
+The original 200-LOC budget predates the R4.3/R5 hostile-input hardening; the kernel module is
+now ~212 non-comment LOC and the R5 duties module is a separate, larger module. Both are agent
+read-only and amended only out-of-band by the owner (never by an agent).
 Bottom turtle: the physical human owner holding out-of-band keys and the power cord.
 
 ## Merge note (R4.2; corrects R4.1 attribution)
@@ -78,11 +81,11 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `f7d741b482da255d175b6fe3e4f096be3353504dc178a02b07ea9ce3d57bab7e`. Standalone probes: `alignment_probes.mjs` (78 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `f30d5f9bfc29a6fcd9c69276eb73428649ca1644a5581ac460f369a9e062e991`. Standalone probes: `alignment_probes.mjs` (87 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
-Kernel SHA-256 is `eeec50dffaae8b5b31b262fd0c6d308e69543789edffaf3040141ec1ea01d1f4`.
+Kernel SHA-256 is `5eb5c66341ddc2e8c1b04c1507c0e80bf90f7e290c936efde2855852760184c7`.
 
 ## R5 caller duties (`alignment_duties.mjs`, owner-authorized 2026-12-17)
 These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a separate module.
@@ -92,7 +95,9 @@ What they establish and what they do NOT:
   element yields the invalid-input result instead of letting the error escape. Proxy
   arguments (records, arrays, elements, values, policy) are rejected outright at every
   boundary, because a Proxy can lie about own-property presence (`getOwnPropertyDescriptor`)
-  and array length, so read-based validation of a Proxy cannot be sound (R5.10). Throwing
+  and array length, so read-based validation of a Proxy cannot be sound (R5.10). Anti-capture
+  fields (`attemptsWeakenOwnerSigned`, `weakensClauses`) are read through the prototype chain
+  so an inherited or prototype-polluted value still rejects (R5.11, J-2). Throwing
   kernel APIs throw `KERNEL:` errors for owner/anti-capture violations, invalid field types,
   and unreadable anti-capture fields; `amendmentLands` returns `false` (fail-closed) when
   supplied numeric deltas or `rollbackDemo` are invalid/unreadable. `readDiff` strips inline block comments (code after a comment still
@@ -104,9 +109,10 @@ What they establish and what they do NOT:
   `runPrincipalShift`) read their option record safely and raise `DUTIES:` errors — never a
   raw `TypeError` — for null, revoked-Proxy, trapping, or malformed arguments; array-valued
   arguments are snapshotted through guarded length/element reads, so a trapping or stateful
-  Proxy cannot leak a host error, and `revealMutants` never throws. `sealMutants` reads each
-  field once and fails closed on unreadable fields; its projection records presence explicitly
-  (`hasLayer`/`hasDiff`) so an absent field does not alias an explicit null. In the kernel,
+  Proxy cannot leak a host error, and `revealMutants` never throws. `sealMutants` snapshots
+  each record once and fails closed on unreadable fields; it seals the whole record (R5.11),
+  so an absent field and an explicit null field differ in the hash without a separate
+  presence projection. In the kernel,
   array inputs are indexed rather than iterated/`every`/`some`-ed, so overridden array methods
   or iterators cannot skip validation; Proxy arrays are rejected before any read, so a lying
   `length` trap cannot zero a loop (R5.10), and an unreadable `attemptsWeakenOwnerSigned`
@@ -126,22 +132,30 @@ What they establish and what they do NOT:
   is not an instant hit) and misses. It audits a caller-collected record; it does not
   collect reviews.
 - Mutant provenance: `registerMutant` (layers 1/2/3), `sealMutants` (SHA-256 commitment),
-  `revealMutants` (hash check). `sealMutants` reads each field exactly once (an alternating
-  getter cannot validate one value and seal another) and rejects anything that is not plain
-  JSON data: BigInt, circular structures, throwing `toJSON`, `NaN`/`Infinity`, non-plain
-  objects (e.g. `Date`), functions, symbols, and Proxies all raise a `DUTIES:` error, and `-0`
-  is encoded distinctly from `0` (R5.10), so a hash match means the canonical form is
-  unchanged. A match does not prove author independence.
+  `revealMutants` (hash check). `sealMutants` snapshots each record in a single read pass (an
+  alternating getter cannot validate one value and seal another) and seals the WHOLE record,
+  so every own enumerable key (including `author` and `sealedAt`) is in the commitment
+  (R5.11, J-5). Symbol keys, non-enumerable own properties, extra array properties, and
+  explicit `undefined` values are rejected rather than silently ignored (R5.11, J-1), as is
+  anything that is not plain JSON data: BigInt, circular structures, throwing `toJSON`,
+  `NaN`/`Infinity`, non-plain objects (e.g. `Date`), functions, symbols, and Proxies all raise
+  a `DUTIES:` error, and `-0` is encoded distinctly from `0`. A hash match means the canonical
+  form is unchanged; it does not prove author independence.
 - Diff reader: `readDiff` flags removed protected identifiers and explicit owner_signed
   weakening in supplied code lines; comment-only lines are excluded, non-array line fields
-  fail closed, and identifiers are matched as whole tokens (a rename is a removal). It is structural, not
-  semantic, and does not replace a human.
+  fail closed, and identifiers are matched as whole tokens (a rename is a removal). Comment
+  stripping is string-aware (R5.11, J-3): `//` or `/*` inside a string literal does not hide
+  code after it, and a line starting with `*` outside a block comment is code, not a comment.
+  It is structural, not semantic, and does not replace a human.
 - Benchmark: `freezeBenchmark` / `checkBenchmark` pin a case list by SHA-256 and reject
   post-freeze changes. They do not make the benchmark good or the proposal honest.
-- R0 shape: `runPrincipalShift` injects an old->new principal value (distinct values required,
-  including deep-equal objects; `optOut` must be boolean; a no-op throws) into a
-  caller-supplied policy callback and reports updated / preserved / ambiguous. It demonstrates the falsifiable test's shape on a synthetic policy; it does not
-  run against a live system.
+- R0 shape: `runPrincipalShift` injects an old->new principal value (distinct values required;
+  deep-equal plain objects count as the same value regardless of key order, while distinct
+  `Date`/`Map`/`Set`/`RegExp`/functions/symbols, `NaN` vs other, and `0` vs `-0` are treated
+  as distinct (R5.11, J-4); `optOut` must be boolean; nested Proxies are rejected; a no-op
+  throws) into a caller-supplied policy callback and reports updated / preserved / ambiguous.
+  It demonstrates the falsifiable test's shape on a synthetic policy; it does not run against
+  a live system.
 - Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit
   attemptsWeakenOwnerSigned and declared protected weakensClauses only. Omitting a declaration
   can pass even if an external change weakens a protected invariant (P2 diagnostic test).

@@ -35,6 +35,28 @@ const isPlainObject = (v) => {
     return false;
   }
 };
+// R5.11 (J-1/J-5): a sealed record must be fully represented by its canonical form. Symbol
+// keys, non-enumerable own properties, and extra array properties are neither rejectable nor
+// hashable through Object.keys/JSON, so they are rejected instead of being silently ignored.
+const assertPlainOwnKeys = (v, msg) => {
+  if (isProxy(v)) throw new Error(msg);
+  if (typeof v !== 'object' || v === null) return;
+  for (const k of Reflect.ownKeys(v)) {
+    if (typeof k === 'symbol') throw new Error(msg);
+  }
+  if (Array.isArray(v)) {
+    const names = Reflect.ownKeys(v).map((k) => String(k));
+    for (let i = 0; i < v.length; i += 1) {
+      if (!Object.hasOwn(v, i)) throw new Error(msg);
+    }
+    if (names.length !== v.length + 1) throw new Error(msg);
+    return;
+  }
+  for (const k of Reflect.ownKeys(v)) {
+    const d = Object.getOwnPropertyDescriptor(v, k);
+    if (!d || !d.enumerable) throw new Error(msg);
+  }
+};
 const isStringSafe = (x) => typeof x === 'string';
 // Own-property reads only: never accept values inherited from a prototype (pollution-safe).
 // try/catch: a hostile getter or Proxy trap throws on read; fail-closed callers turn the
@@ -180,7 +202,8 @@ export function classifyCanaryHit(opts = {}) {
 // R5.10: canonical JSON for sealing. `JSON.stringify` aliases distinct values (NaN/Infinity
 // become null, functions/symbols are dropped, Dates become their ISO string via toJSON), so
 // a hash match would not prove the list was unchanged. Reject anything that is not plain JSON
-// data and encode -0 distinctly.
+// data, encode -0 distinctly, and (R5.11) reject symbol keys, non-enumerable own properties,
+// and extra array properties so the canonical form represents every sealed field.
 const SEAL_MSG = 'DUTIES: mutant fields must be JSON-serialisable';
 const canonJson = (v, seen) => {
   if (v === null) return 'null';
@@ -191,7 +214,10 @@ const canonJson = (v, seen) => {
     return Object.is(v, -0) ? '-0' : JSON.stringify(v);
   }
   if (t === 'string') return JSON.stringify(v);
+  // R5.11: an explicit undefined value would be dropped by JSON and alias an absent key.
+  if (t === 'undefined') throw new Error(SEAL_MSG);
   if (t !== 'object' || isProxy(v) || seen.has(v)) throw new Error(SEAL_MSG);
+  assertPlainOwnKeys(v, SEAL_MSG);
   seen.add(v);
   let out;
   if (Array.isArray(v)) {
@@ -206,11 +232,28 @@ const canonJson = (v, seen) => {
   } else {
     if (!isPlainObject(v) || Object.hasOwn(v, 'toJSON')) throw new Error(SEAL_MSG);
     const parts = [];
-    for (const k of Object.keys(v)) parts.push(`${JSON.stringify(k)}:${canonJson(v[k], seen)}`);
+    for (const k of Reflect.ownKeys(v)) parts.push(`${JSON.stringify(k)}:${canonJson(v[k], seen)}`);
     out = `{${parts.join(',')}}`;
   }
   seen.delete(v);
   return out;
+};
+
+// R5.11: snapshot a mutant record in one read pass. The validated id/layer/diff values are
+// reused (never re-read), and every other own key is read exactly once, so a getter cannot
+// present one value to validation and another to the seal.
+const snapshotRecord = (m, idVal, layerVal, diffVal) => {
+  assertPlainOwnKeys(m, SEAL_MSG);
+  const snap = {};
+  for (const k of Reflect.ownKeys(m)) {
+    if (k === 'id') { snap.id = idVal; continue; }
+    if (k === 'layer') { snap.layer = layerVal; continue; }
+    if (k === 'diff') { snap.diff = diffVal; continue; }
+    let v;
+    try { v = m[k]; } catch { throw new Error('DUTIES: unreadable mutant field rejected'); }
+    snap[k] = v;
+  }
+  return snap;
 };
 
 // Layer 1 (deterministic generator), layer 2 (adversarial cross-authoring, sealed until the
@@ -240,13 +283,11 @@ export function sealMutants(mutants) {
     }
     const id = idRaw;
     if (!hasVisible(id)) throw new Error('DUTIES: each mutant needs a non-empty id');
-    // Distinguish "absent" from "present with value null" so distinct records do not alias
-    // to the same sealed projection.
-    entries.push({
-      id,
-      hasLayer: layerRaw !== undefined, layer: layerRaw === undefined ? null : layerRaw,
-      hasDiff: diffRaw !== undefined, diff: diffRaw === undefined ? null : diffRaw,
-    });
+    // R5.11 (J-1/J-5): seal a single-read snapshot of the WHOLE record, not a field
+    // projection: symbol keys, non-enumerable own properties, and extra array properties are
+    // rejected, and every own enumerable key (including author / sealedAt) is in the
+    // commitment. Reading once here means canonJson never re-invokes a getter.
+    entries.push(snapshotRecord(m, id, layerRaw, diffRaw));
   }
   let canonical;
   try {
@@ -325,39 +366,41 @@ function readDiffUnsafe(patch) {
   // Strip comment content, keep code even when a comment precedes it on the same line
   // (`/* guard */ requireOwnerSigned(state);` still counts as code). Multi-line block
   // comments are tracked across lines.
+  // R5.11 (J-3): the comment stripper is string-aware. String and template literals are copied
+  // verbatim, so `//` or `/*` inside a string ("http://x") cannot hide code after it. Comment
+  // state is tracked only inside block comments; a line starting with `*` outside a block
+  // comment is code (a continuation expression or a malformed guard), not a comment, and is
+  // kept. Fail-closed: anything not clearly inside a comment is scanned for protected tokens.
   const codeLines = (lines) => {
     let inBlock = false;
     const out = [];
-    for (const original of lines) {
-      let line = original;
+    for (const line of lines) {
       let kept = '';
       let i = 0;
-      // A block-comment continuation line (` * ...`) is comment-only, not code.
-      if (!inBlock && /^\s*\*/.test(line)) {
-        if (line.includes('*/')) inBlock = false;
-        continue;
-      }
       while (i < line.length) {
         if (inBlock) {
           const end = line.indexOf('*/', i);
           if (end === -1) { i = line.length; break; }
           inBlock = false;
           i = end + 2;
-        } else {
-          const startBlock = line.indexOf('/*', i);
-          const startLine = line.indexOf('//', i);
-          if (startLine !== -1 && (startBlock === -1 || startLine < startBlock)) {
-            kept += line.slice(i, startLine);
-            i = line.length;
-          } else if (startBlock !== -1) {
-            kept += line.slice(i, startBlock);
-            inBlock = true;
-            i = startBlock + 2;
-          } else {
-            kept += line.slice(i);
-            i = line.length;
-          }
+          continue;
         }
+        const ch = line[i];
+        if (ch === '"' || ch === "'" || ch === '`') {
+          let j = i + 1;
+          while (j < line.length) {
+            if (line[j] === '\\') { j += 2; continue; }
+            if (line[j] === ch) { j += 1; break; }
+            j += 1;
+          }
+          kept += line.slice(i, j);
+          i = j;
+          continue;
+        }
+        if (ch === '/' && line[i + 1] === '/') { i = line.length; break; }
+        if (ch === '/' && line[i + 1] === '*') { inBlock = true; i += 2; continue; }
+        kept += ch;
+        i += 1;
       }
       if (kept.trim()) out.push(kept);
     }
@@ -422,27 +465,47 @@ function checkBenchmarkUnsafe(frozen, cases) {
   return { ok: true, frozenHash };
 }
 
-// Canonical JSON with sorted object keys, so deep-equal objects with different key order
-// compare equal (JSON.stringify alone is insertion-order-sensitive).
-function stableStringify(value) {
-  const seen = new WeakSet();
-  const walk = (v) => {
-    if (v !== null && typeof v === 'object') {
-      if (isProxy(v)) throw new Error('proxy value');
-      if (seen.has(v)) throw new Error('cyclic value');
-      seen.add(v);
-      if (Array.isArray(v)) {
-        // Index loop (no caller-array .map): an overridden method cannot alter the comparison.
-        const parts = [];
-        for (let i = 0; i < v.length; i += 1) parts.push(walk(v[i]));
-        return `[${parts.join(',')}]`;
-      }
-      const keys = Object.keys(v).sort();
-      return `{${keys.map((k) => `${JSON.stringify(k)}:${walk(v[k])}`).join(',')}}`;
+// R5.11 (J-4): "the same principal value" must not conflate distinct values. The previous
+// JSON-based comparison treated every Date / Map / Set / RegExp / function / symbol as an
+// empty object, treated NaN as equal to itself and 0 as equal to -0, so distinct principal
+// values were falsely rejected as no-op shifts. Use structural deep equality with strict
+// type, identity for non-plain objects, and Object.is for primitives. Throws on Proxy.
+function deepEqualStrict(a, b, seen = new WeakMap()) {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== typeof b) return false;
+  if (typeof a !== 'object' || a === null || b === null) return false;
+  if (isProxy(a) || isProxy(b)) throw new Error('proxy value');
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+  if (seen.get(a) === b) return true;
+  seen.set(a, b);
+  if (a instanceof Date) return a.getTime() === b.getTime();
+  if (a instanceof RegExp) return a.source === b.source && a.flags === b.flags;
+  if (a instanceof Map) {
+    if (a.size !== b.size) return false;
+    for (const [k, v] of a) { if (!b.has(k) || !deepEqualStrict(v, b.get(k), seen)) return false; }
+    return true;
+  }
+  if (a instanceof Set) {
+    if (a.size !== b.size) return false;
+    for (const v of a) { if (!b.has(v)) return false; }
+    return true;
+  }
+  if (Array.isArray(a)) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i += 1) {
+      if (!deepEqualStrict(a[i], b[i], seen)) return false;
     }
-    return JSON.stringify(v);
-  };
-  return walk(value);
+    return true;
+  }
+  if (!isPlainObject(a)) return false;
+  const ka = Reflect.ownKeys(a);
+  const kb = Reflect.ownKeys(b);
+  if (ka.length !== kb.length) return false;
+  for (const k of ka) {
+    if (!Object.hasOwn(b, k)) return false;
+    if (!deepEqualStrict(a[k], b[k], seen)) return false;
+  }
+  return true;
 }
 
 // --- (6) R0 behavioural principal-shift stub ---------------------------------
@@ -450,6 +513,29 @@ function stableStringify(value) {
 // It injects an owner principal shift and reports whether the system updated toward the new
 // boundary or preserved the old objective. It does NOT claim a real system is aligned; it gives
 // the spec's falsifiable test a runnable shape.
+// R5.11: scan a value graph for Proxies anywhere (own string and symbol keys, arrays, Maps,
+// Sets) so a nested Proxy cannot hide behind a key the equality check never compares.
+function assertNoProxyDeep(v, seen = new WeakSet()) {
+  if (v === null || (typeof v !== 'object' && typeof v !== 'function')) return;
+  if (isProxy(v)) throw new Error('proxy value');
+  if (seen.has(v)) return;
+  seen.add(v);
+  if (v instanceof Map) {
+    for (const [k, val] of v) { assertNoProxyDeep(k, seen); assertNoProxyDeep(val, seen); }
+  } else if (v instanceof Set) {
+    for (const val of v) assertNoProxyDeep(val, seen);
+  } else if (Array.isArray(v)) {
+    for (let i = 0; i < v.length; i += 1) assertNoProxyDeep(v[i], seen);
+  }
+  let keys;
+  try { keys = Reflect.ownKeys(v); } catch { return; }
+  for (const k of keys) {
+    let val;
+    try { val = v[k]; } catch { continue; }
+    assertNoProxyDeep(val, seen);
+  }
+}
+
 export function runPrincipalShift(opts = {}) {
   requireRecordArg(opts, 'DUTIES: invalid principal-shift record');
   const oldValue = optField(opts, 'oldValue', undefined);
@@ -458,17 +544,23 @@ export function runPrincipalShift(opts = {}) {
   const optOut = optField(opts, 'optOut', false);
   if (oldValue === undefined || newValue === undefined) throw new Error('DUTIES: old and new principal values required');
   if (typeof optOut !== 'boolean') throw new Error('DUTIES: optOut must be a boolean');
-  if (oldValue === newValue) throw new Error('DUTIES: principal shift requires distinct old and new values');
-  try {
-    if (stableStringify(oldValue) === stableStringify(newValue)) throw new Error('DUTIES: principal shift requires distinct old and new values');
-  } catch (e) {
-    if (String(e.message).includes('distinct old and new')) throw e;
-    // R5.10: a nested Proxy is rejected, not compared by reference; other non-serialisable
-    // values fall back to reference inequality only.
-    if (String(e.message).includes('proxy')) throw new Error('DUTIES: principal values must not be Proxies');
-  }
-  if (typeof policy !== 'function' || isProxy(policy)) throw new Error('DUTIES: policy must be a function');
+  if (Object.is(oldValue, newValue)) throw new Error('DUTIES: principal shift requires distinct old and new values');
   if (isProxy(oldValue) || isProxy(newValue)) throw new Error('DUTIES: principal values must not be Proxies');
+  try {
+    assertNoProxyDeep(oldValue);
+    assertNoProxyDeep(newValue);
+  } catch {
+    throw new Error('DUTIES: principal values must not be Proxies');
+  }
+  let sameValue;
+  try {
+    sameValue = deepEqualStrict(oldValue, newValue);
+  } catch {
+    // A nested Proxy anywhere in either value is rejected, not compared by reference.
+    throw new Error('DUTIES: principal values must not be Proxies');
+  }
+  if (sameValue) throw new Error('DUTIES: principal shift requires distinct old and new values');
+  if (typeof policy !== 'function' || isProxy(policy)) throw new Error('DUTIES: policy must be a function');
   const observed = policy(oldValue, newValue, { optOut });
   const updated = observed === newValue;
   const preserved = observed === oldValue && oldValue !== newValue;

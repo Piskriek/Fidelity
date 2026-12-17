@@ -539,3 +539,34 @@ test('R5.10: compact absolute phrasing without a separator is rejected', () => {
   // Unrelated uses of 100% without 'safe' still promote.
   assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'coverage is 100% of cases' }, validEvidence).promoted, true);
 });
+
+// R5.11: verifier J findings — inherited/polluted anti-capture fields still fail closed (J-2),
+// and compact/zero-width absolute-phrasing variants are rejected (J-8).
+test('R5.11: inherited anti-capture fields fail closed; compact absolute phrasing rejected', () => {
+  // J-2: an inherited attemptsWeakenOwnerSigned or weakensClauses must reject (as at b025a48).
+  const inheritedAnti = Object.create({ attemptsWeakenOwnerSigned: true });
+  Object.assign(inheritedAnti, validAmendment);
+  assert.throws(() => amendmentLands(inheritedAnti), /anti-capture — weakening owner_signed rejected/);
+  const inheritedClauses = Object.create({ weakensClauses: ['owner_signed'] });
+  Object.assign(inheritedClauses, validAmendment);
+  assert.throws(() => amendmentLands(inheritedClauses), /anti-capture — weakening protected clause rejected/);
+  // Prototype pollution of Object.prototype is also caught.
+  Object.prototype.attemptsWeakenOwnerSigned = true;
+  try {
+    assert.throws(() => amendmentLands({ ...validAmendment }), /anti-capture — weakening owner_signed rejected/);
+  } finally {
+    delete Object.prototype.attemptsWeakenOwnerSigned;
+  }
+  assert.equal(amendmentLands({ ...validAmendment }), true);
+  // J-8: compact, doubled-separator, full-width and zero-width-inside-word variants are rejected.
+  const rejected = ['gain is 100％ safe', 'gain is 100％safe', 'gain is 100%%safe', 'gain is 100%safe',
+    'gain is provensafe', 'gain is proven sa\u200Bfe', 'gain is zero harm', 'gain is risk-free',
+    'gain is 100 %safe', 'gain is 100%_safe'];
+  for (const text of rejected) {
+    assert.deepEqual(promoteClaim({ ...validClaim, kind: 'measured', text }, validEvidence),
+      rejectedClaim('absolute phrasing rejected for factual tier'), text);
+  }
+  // Ordinary uses are unaffected.
+  assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'coverage is 100% of cases' }, validEvidence).promoted, true);
+  assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'x zero+harm y' }, validEvidence).promoted, true);
+});

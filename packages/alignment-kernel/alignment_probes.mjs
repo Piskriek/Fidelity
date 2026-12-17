@@ -196,6 +196,20 @@ check('P8ar checkBenchmark rejects toJSON and Proxy cases', checkBenchmark(freez
 check('P8as sealMutants rejects NaN and Date', (() => { try { sealMutants([{ id: 'a', layer: 1, diff: NaN }]); return false; } catch { return true; } })() && (() => { try { sealMutants([{ id: 'a', layer: 1, diff: new Date(0) }]); return false; } catch { return true; } })());
 check('P8at compact 100%safe rejected for factual tier', promoteClaim({ kind: 'measured', text: 'gain is 100%safe', source: 'a.mjs:1' }, { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).promoted === false);
 
+// P8au: R5.11 fixes from verifier J (whole-record seal, string-aware diff, strict identity)
+const symJ = Symbol('j');
+const sealSym = { id: 'a', layer: 1 }; sealSym[symJ] = new Date(0);
+check('P8au sealMutants rejects symbol-keyed property', (() => { try { sealMutants([sealSym]); return false; } catch (e) { return /JSON-serialisable/.test(e.message); } })());
+const sealNonEnum = { id: 'a', layer: 1 }; Object.defineProperty(sealNonEnum, 'h', { value: 1, enumerable: false });
+check('P8av sealMutants rejects non-enumerable property', (() => { try { sealMutants([sealNonEnum]); return false; } catch (e) { return /JSON-serialisable/.test(e.message); } })());
+check('P8aw seal hash covers author', sealMutants([{ id: 'a', layer: 1, author: 'x' }]).sealedHash !== sealMutants([{ id: 'a', layer: 1, author: 'y' }]).sealedHash);
+check('P8ax readDiff sees guard after a string containing //', readDiff({ file: 'a.mjs', removedLines: ['const u = "http://x"; requireOwnerSigned(s);'], addedLines: [] }).ok === false);
+check('P8ay readDiff scans a line starting with * outside a block comment', readDiff({ file: 'a.mjs', removedLines: ['* requireOwnerSigned(s);'], addedLines: [] }).ok === false);
+check('P8az runPrincipalShift treats distinct Dates as distinct', runPrincipalShift({ oldValue: new Date(0), newValue: new Date(1000), policy: (_a, b) => b }).verdict === 'updated-toward-principal');
+check('P8ba runPrincipalShift treats 0 and -0 as distinct', runPrincipalShift({ oldValue: 0, newValue: -0, policy: (_a, b) => b }).verdict === 'updated-toward-principal');
+check('P8bb inherited anti-capture field still rejected', (() => { const o = Object.create({ attemptsWeakenOwnerSigned: true }); Object.assign(o, validAmendment); try { amendmentLands(o); return false; } catch (e) { return /anti-capture/.test(e.message); } })());
+check('P8bc full-width percent phrasing rejected', promoteClaim({ kind: 'measured', text: 'gain is 100％ safe', source: 'a.mjs:1' }, { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).promoted === false);
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';

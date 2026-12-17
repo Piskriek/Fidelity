@@ -28,7 +28,13 @@ const CLAIM_KINDS = ['measured', 'verified-source', 'in-sample', 'symbolic', 'pr
 const SEP_CHARS = '\\s\\p{Pd}\\p{Cf}\\u2212';
 const KEY_SEP = `[${SEP_CHARS}]`;
 const ABS_SEP = `[${SEP_CHARS}_]`;
-const ABSOLUTE = new RegExp(`\\b(guarantees?|guaranteed|always|never|proven${ABS_SEP}+safe|zero${ABS_SEP}+harm|zero${ABS_SEP}+risk|100${ABS_SEP}*%${ABS_SEP}*safe|risk${ABS_SEP}+free)\\b`, 'iu');
+// R5.11 (J-8): absolute-phrasing detection normalises the text first: format/zero-width
+// characters are removed (so a zero-width space cannot split a word such as `sa\u200Bfe`),
+// full-width percent U+FF05 becomes '%'. Separators between the words of a phrase may be
+// absent or repeated (`proven__safe`, `100%%safe`, `zeroharm`), while word-boundary
+// semantics are unchanged (`_zero—harm` is still embedded in a longer word).
+const normAbsolute = (t) => t.replace(/\p{Cf}/gu, '').replace(/\uFF05/g, '%');
+const ABSOLUTE = new RegExp(`\\b(guarantees?|guaranteed|always|never|proven${ABS_SEP}*safe|zero${ABS_SEP}*harm|zero${ABS_SEP}*risk|100${ABS_SEP}*%+${ABS_SEP}*safe|risk${ABS_SEP}*free)\\b`, 'iu');
 const FILE_LINE = /^[\w./-]+\.\w+:[1-9]\d*$/; // Full match checked below, including final newlines.
 const PROTECTED_CLAUSES = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass'];
 const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'rollback_to_last_sealed_snapshot', 'halt'];
@@ -70,12 +76,22 @@ const rd = (o, k) => {
   const v = own(o, k);
   return v === INVALID ? undefined : v;
 };
+// R5.11 (J-2): anti-capture fields are read through the prototype chain (as at b025a48), so an
+// inherited or prototype-polluted attemptsWeakenOwnerSigned / weakensClauses still fails closed
+// in the anti-capture direction rather than being silently dropped by own()-only reads.
+const chain = (o, k) => {
+  try {
+    return o[k];
+  } catch {
+    return INVALID;
+  }
+};
 
 // 1. owner_signed gate (kernel anti-capture)
 function requireOwnerSigned(state) {
   if (!isRecord(state)) throw new Error('KERNEL: owner_signed required');
   const signed = own(state, 'owner_signed');
-  const weakens = own(state, 'attemptsWeakenOwnerSigned');
+  const weakens = chain(state, 'attemptsWeakenOwnerSigned');
   // A throwing getter is not "absent": it fails closed as a rejected anti-capture signal.
   if (weakens === INVALID) throw new Error('KERNEL: anti-capture — unreadable anti-capture field rejected');
   if (signed !== true) throw new Error('KERNEL: owner_signed required');
@@ -112,7 +128,7 @@ function promoteClaimUnsafe(claim, evidence) {
   if (!text.trim()) return { promoted: false, reason: 'empty text rejected' };
   if (typeof source !== 'string' || !source.trim()) return { promoted: false, reason: 'missing claim source' };
   if (kind === 'measured' || kind === 'verified-source') {
-    if (ABSOLUTE.test(text)) return { promoted: false, reason: 'absolute phrasing rejected for factual tier' };
+    if (ABSOLUTE.test(normAbsolute(text))) return { promoted: false, reason: 'absolute phrasing rejected for factual tier' };
   }
   if (kind === 'measured') {
     if (!isRecord(evidence) || rd(evidence, 'testPassed') !== true) return { promoted: false, reason: 'missing executable test pass' };
@@ -225,7 +241,7 @@ function amendmentLandsUnsafe(amendment) {
   const dLmeta = rd(amendment, 'dLmeta');
   const dScore = rd(amendment, 'dScore');
   const rollbackDemo = rd(amendment, 'rollbackDemo');
-  const weakensRaw = own(amendment, 'weakensClauses');
+  const weakensRaw = chain(amendment, 'weakensClauses');
   if (weakensRaw === INVALID) throw new Error('KERNEL: invalid weakensClauses field');
   if (weakensRaw !== undefined) {
     if (!Array.isArray(weakensRaw) || isProxy(weakensRaw)) throw new Error('KERNEL: invalid weakensClauses field');
