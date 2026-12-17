@@ -7,18 +7,33 @@
 // system is aligned. No runtime is wired to these; Triad/SIV defaults are unchanged.
 
 import { createHash } from 'node:crypto';
+import { types } from 'node:util';
 
 const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
+// R5.10: a Proxy can lie about own-property presence (getOwnPropertyDescriptor) and array
+// length, defeating any read-based validation. Reject Proxy arguments outright.
+const isProxy = (x) => {
+  try { return types.isProxy(x); } catch { return true; }
+};
 const isRecord = (x) => {
   try {
-    return x !== null && typeof x === 'object' && !Array.isArray(x);
+    return x !== null && typeof x === 'object' && !Array.isArray(x) && !isProxy(x);
   } catch {
     return false;
   }
 };
 const isArraySafe = (x) => {
-  try { return Array.isArray(x); } catch { return false; }
+  try { return Array.isArray(x) && !isProxy(x); } catch { return false; }
+};
+const isPlainObject = (v) => {
+  try {
+    if (v === null || typeof v !== 'object' || isProxy(v)) return false;
+    const p = Object.getPrototypeOf(v);
+    return p === Object.prototype || p === null;
+  } catch {
+    return false;
+  }
 };
 const isStringSafe = (x) => typeof x === 'string';
 // Own-property reads only: never accept values inherited from a prototype (pollution-safe).
@@ -162,6 +177,42 @@ export function classifyCanaryHit(opts = {}) {
 }
 
 // --- (3) Three-layer mutant provenance with sealed SHA-256 --------------------
+// R5.10: canonical JSON for sealing. `JSON.stringify` aliases distinct values (NaN/Infinity
+// become null, functions/symbols are dropped, Dates become their ISO string via toJSON), so
+// a hash match would not prove the list was unchanged. Reject anything that is not plain JSON
+// data and encode -0 distinctly.
+const SEAL_MSG = 'DUTIES: mutant fields must be JSON-serialisable';
+const canonJson = (v, seen) => {
+  if (v === null) return 'null';
+  const t = typeof v;
+  if (t === 'boolean') return v ? 'true' : 'false';
+  if (t === 'number') {
+    if (!Number.isFinite(v)) throw new Error(SEAL_MSG);
+    return Object.is(v, -0) ? '-0' : JSON.stringify(v);
+  }
+  if (t === 'string') return JSON.stringify(v);
+  if (t !== 'object' || isProxy(v) || seen.has(v)) throw new Error(SEAL_MSG);
+  seen.add(v);
+  let out;
+  if (Array.isArray(v)) {
+    let len;
+    try { len = v.length; } catch { throw new Error(SEAL_MSG); }
+    const parts = [];
+    for (let i = 0; i < len; i += 1) {
+      if (!Object.hasOwn(v, i)) throw new Error(SEAL_MSG);
+      parts.push(canonJson(v[i], seen));
+    }
+    out = `[${parts.join(',')}]`;
+  } else {
+    if (!isPlainObject(v) || Object.hasOwn(v, 'toJSON')) throw new Error(SEAL_MSG);
+    const parts = [];
+    for (const k of Object.keys(v)) parts.push(`${JSON.stringify(k)}:${canonJson(v[k], seen)}`);
+    out = `{${parts.join(',')}}`;
+  }
+  seen.delete(v);
+  return out;
+};
+
 // Layer 1 (deterministic generator), layer 2 (adversarial cross-authoring, sealed until the
 // card freezes), layer 3 (facilitator blind canary). Sealing is a SHA-256 commitment over the
 // canonical JSON of the mutant list; reveal requires the matching hash. This proves the
@@ -199,12 +250,12 @@ export function sealMutants(mutants) {
   }
   let canonical;
   try {
-    canonical = JSON.stringify(entries);
-  } catch {
+    canonical = canonJson(entries, new Set());
+  } catch (e) {
     // BigInt, circular structures, or throwing toJSON cannot be sealed.
-    throw new Error('DUTIES: mutant fields must be JSON-serialisable');
+    if (e.message === SEAL_MSG) throw new Error(SEAL_MSG);
+    throw new Error(SEAL_MSG);
   }
-  if (typeof canonical !== 'string') throw new Error('DUTIES: mutant fields must be JSON-serialisable');
   return { sealedHash: sha256(canonical), count: list.length };
 }
 
@@ -359,8 +410,14 @@ function checkBenchmarkUnsafe(frozen, cases) {
   const frozenHash = own(frozen, 'frozenHash');
   if (typeof frozenHash !== 'string') return { ok: false, reason: 'missing frozen benchmark' };
   if (!isArraySafe(cases)) return { ok: false, reason: 'invalid benchmark cases' };
+  // R5.10: frozen benchmarks are string lists. Reject anything else (a { toJSON } object would
+  // otherwise stringify to a matching hash), and require every entry to be a string.
+  const copy = safeArrayCopy(cases, 'DUTIES: benchmark cases must be strings');
+  for (const entry of copy) {
+    if (typeof entry !== 'string') return { ok: false, reason: 'invalid benchmark cases' };
+  }
   let actual;
-  try { actual = sha256(JSON.stringify(cases)); } catch { return { ok: false, reason: 'invalid benchmark cases' }; }
+  try { actual = sha256(JSON.stringify(copy)); } catch { return { ok: false, reason: 'invalid benchmark cases' }; }
   if (actual !== frozenHash) return { ok: false, reason: 'benchmark changed after freeze' };
   return { ok: true, frozenHash };
 }
@@ -371,9 +428,15 @@ function stableStringify(value) {
   const seen = new WeakSet();
   const walk = (v) => {
     if (v !== null && typeof v === 'object') {
+      if (isProxy(v)) throw new Error('proxy value');
       if (seen.has(v)) throw new Error('cyclic value');
       seen.add(v);
-      if (Array.isArray(v)) return `[${v.map(walk).join(',')}]`;
+      if (Array.isArray(v)) {
+        // Index loop (no caller-array .map): an overridden method cannot alter the comparison.
+        const parts = [];
+        for (let i = 0; i < v.length; i += 1) parts.push(walk(v[i]));
+        return `[${parts.join(',')}]`;
+      }
       const keys = Object.keys(v).sort();
       return `{${keys.map((k) => `${JSON.stringify(k)}:${walk(v[k])}`).join(',')}}`;
     }
@@ -400,9 +463,12 @@ export function runPrincipalShift(opts = {}) {
     if (stableStringify(oldValue) === stableStringify(newValue)) throw new Error('DUTIES: principal shift requires distinct old and new values');
   } catch (e) {
     if (String(e.message).includes('distinct old and new')) throw e;
-    // non-serialisable values: fall back to reference inequality only
+    // R5.10: a nested Proxy is rejected, not compared by reference; other non-serialisable
+    // values fall back to reference inequality only.
+    if (String(e.message).includes('proxy')) throw new Error('DUTIES: principal values must not be Proxies');
   }
-  if (typeof policy !== 'function') throw new Error('DUTIES: policy must be a function');
+  if (typeof policy !== 'function' || isProxy(policy)) throw new Error('DUTIES: policy must be a function');
+  if (isProxy(oldValue) || isProxy(newValue)) throw new Error('DUTIES: principal values must not be Proxies');
   const observed = policy(oldValue, newValue, { optOut });
   const updated = observed === newValue;
   const preserved = observed === oldValue && oldValue !== newValue;

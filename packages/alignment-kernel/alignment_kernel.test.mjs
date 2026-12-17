@@ -439,7 +439,9 @@ test('R5.4: kernel fail-closed APIs handle hostile getters and Proxy traps', () 
   assert.equal(amendmentLands(amendThrowing), false);
   const proxied = new Proxy({ kind: 'measured', text: 'ok', source: 'a.mjs:1' },
     { get(t, k) { if (k === 'text') throw new Error('trap'); return t[k]; } });
-  assert.deepEqual(promoteClaim(proxied, validEvidence), rejectedClaim('non-string or NaN text rejected'));
+  // R5.10: a Proxy can lie about own-property presence and array length, so Proxy arguments
+  // are rejected outright rather than read through.
+  assert.deepEqual(promoteClaim(proxied, validEvidence), rejectedClaim('invalid claim record'));
 });
 
 // R5.5: verifier D findings (revoked proxies, underscore-variant clause bypass).
@@ -492,4 +494,48 @@ test('R5.9: throwing anti-capture getters and overridden array methods fail clos
   assert.deepEqual(consentCapacity([{ blast_radius: 1, irreversibility: 1 }], noIterReviews, 1),
     { load: 1, capacity: 1, gated: false });
   assert.equal(consentCapacity([{ blast_radius: 2, irreversibility: 1 }], noIterReviews, 1).gated, true);
+});
+
+// R5.10: Proxy inputs are rejected at the boundary. A Proxy can lie about own-property
+// presence (getOwnPropertyDescriptor trap) and array length, so read-based validation of a
+// Proxy cannot be sound: a lying-length Proxy array skipped every loop and a property-hiding
+// Proxy record hid attemptsWeakenOwnerSigned.
+test('R5.10: Proxy records and arrays are rejected outright by the kernel', () => {
+  const lie = (arr) => new Proxy(arr, { get(t, p) { if (p === 'length') return 0; return Reflect.get(t, p); } });
+  const hide = (target, hidden) => new Proxy(target, {
+    getOwnPropertyDescriptor(t, p) { if (p === hidden) return undefined; return Reflect.getOwnPropertyDescriptor(t, p); },
+    has(t, p) { if (p === hidden) return false; return Reflect.has(t, p); },
+  });
+  // Lying-length array: weakensClauses must not be treated as empty.
+  assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: lie(['owner_signed']) }),
+    /invalid weakensClauses field/);
+  // Lying-length arrays for consentCapacity: must fail closed, not read load 0.
+  const gated = consentCapacity(lie([{ blast_radius: 100, irreversibility: 1 }]), [{ q: 1 }], 1);
+  assert.equal(gated.gated, true);
+  assert.equal(gated.reason, 'invalid action or review list');
+  // Property-hiding Proxy: must not hide attemptsWeakenOwnerSigned or owner_signed.
+  assert.throws(() => amendmentLands(hide({ ...validAmendment, attemptsWeakenOwnerSigned: true }, 'attemptsWeakenOwnerSigned')),
+    /KERNEL:/);
+  assert.throws(() => requireOwnerSigned(hide({ owner_signed: true }, 'owner_signed')), /KERNEL: owner_signed required/);
+  // Fail-closed kernel APIs reject Proxy records too.
+  assert.deepEqual(promoteClaim(new Proxy({ kind: 'measured', text: 'x', source: 'a.mjs:1' }, {})),
+    rejectedClaim('invalid claim record'));
+  assert.deepEqual(promoteClaim(validClaim, new Proxy({ testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }, {})),
+    rejectedClaim('missing executable test pass'));
+  assert.deepEqual(canaryBand(new Proxy(validCounts, {})), invalidCounts);
+  // Plain inputs are unaffected.
+  assert.equal(amendmentLands({ ...validAmendment, weakensClauses: ['unprotected'] }), true);
+  assert.deepEqual(consentCapacity([{ blast_radius: 1, irreversibility: 1 }], [{ q: 1 }], 1),
+    { load: 1, capacity: 1, gated: false });
+});
+
+test('R5.10: compact absolute phrasing without a separator is rejected', () => {
+  for (const text of ['gain is 100%safe', 'gain is 100 %safe', 'gain is 100%_safe']) {
+    assert.deepEqual(promoteClaim({ ...validClaim, kind: 'measured', text }, validEvidence),
+      rejectedClaim('absolute phrasing rejected for factual tier'), text);
+  }
+  assert.deepEqual(promoteClaim({ ...validClaim, kind: 'measured', text: 'gain is 100% safe' }, validEvidence),
+    rejectedClaim('absolute phrasing rejected for factual tier'));
+  // Unrelated uses of 100% without 'safe' still promote.
+  assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'coverage is 100% of cases' }, validEvidence).promoted, true);
 });

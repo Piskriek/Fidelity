@@ -131,7 +131,7 @@ check('P8x underscore-variant clause rejected', (() => { try { amendmentLands({ 
 const errOf = (fn) => { try { fn(); return null; } catch (e) { return e; } };
 const trapOf = (t, key) => new Proxy(t, { get(o, k) { if (k === key) throw new Error('trap'); return o[k]; } });
 const ePool = errOf(() => canaryPlan({ n: 5, p: 0.1, seed: 1, pool: trapOf(['a', 'b'], '0') }));
-check('P8y canaryPlan hostile pool raises DUTIES error', ePool && /^DUTIES: canary pool entries/.test(ePool.message));
+check('P8y canaryPlan hostile pool raises DUTIES error', ePool && /^DUTIES: canary pool must be a non-empty array/.test(ePool.message));
 const eShift = errOf(() => runPrincipalShift(trapOf({ oldValue: 'A', newValue: 'B', policy: (_o, n) => n }, 'newValue')));
 check('P8z runPrincipalShift hostile arg raises DUTIES error', eShift && /^DUTIES:/.test(eShift.message));
 const eNull = errOf(() => classifyCanaryHit(null));
@@ -181,6 +181,20 @@ check('P8ak overridden iterator cannot skip consent validation', consentCapacity
 const mThrowLayer = { id: 'a' }; Object.defineProperty(mThrowLayer, 'layer', { get() { throw new Error('trap'); }, enumerable: true });
 check('P8al sealMutants throwing optional field rejected', (() => { try { sealMutants([mThrowLayer]); return false; } catch (e) { return /unreadable mutant field/.test(e.message); } })());
 check('P8am seal projection keeps absent vs null distinct', sealMutants([{ id: 'a', layer: 1 }]).sealedHash !== sealMutants([{ id: 'a', layer: 1, diff: null }]).sealedHash);
+
+// P8an: R5.10 fixes (Proxy inputs rejected at the boundary; seal hash has no degenerate aliases)
+const lieLen = (arr) => new Proxy(arr, { get(t, p) { if (p === 'length') return 0; return Reflect.get(t, p); } });
+const hideProp = (target, hidden) => new Proxy(target, {
+  getOwnPropertyDescriptor(t, p) { if (p === hidden) return undefined; return Reflect.getOwnPropertyDescriptor(t, p); },
+  has(t, p) { if (p === hidden) return false; return Reflect.has(t, p); },
+});
+check('P8an lying-length weakensClauses rejected', (() => { try { amendmentLands({ ...validAmendment, weakensClauses: lieLen(['owner_signed']) }); return false; } catch (e) { return /invalid weakensClauses field/.test(e.message); } })());
+check('P8ao lying-length consent actions fail closed', consentCapacity(lieLen([{ blast_radius: 100, irreversibility: 1 }]), [{ q: 1 }], 1).gated === true);
+check('P8ap property-hiding Proxy record cannot hide anti-capture', (() => { try { amendmentLands(hideProp({ ...validAmendment, attemptsWeakenOwnerSigned: true }, 'attemptsWeakenOwnerSigned')); return false; } catch (e) { return /KERNEL:/.test(e.message); } })());
+check('P8aq lying-length readDiff lines rejected', readDiff({ file: 'a.mjs', removedLines: lieLen(['requireOwnerSigned(s);']), addedLines: [] }).ok === false);
+check('P8ar checkBenchmark rejects toJSON and Proxy cases', checkBenchmark(freezeBenchmark(['a']), [{ toJSON() { return 'a'; } }]).ok === false && checkBenchmark(freezeBenchmark(['a']), lieLen(['a'])).ok === false);
+check('P8as sealMutants rejects NaN and Date', (() => { try { sealMutants([{ id: 'a', layer: 1, diff: NaN }]); return false; } catch { return true; } })() && (() => { try { sealMutants([{ id: 'a', layer: 1, diff: new Date(0) }]); return false; } catch { return true; } })());
+check('P8at compact 100%safe rejected for factual tier', promoteClaim({ kind: 'measured', text: 'gain is 100%safe', source: 'a.mjs:1' }, { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).promoted === false);
 
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';

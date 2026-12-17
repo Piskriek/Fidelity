@@ -9,7 +9,7 @@ Start with [the AI-mode architecture and setup guide](docs/FIDELITY_AI_MODE.md) 
 
 ## Alignment kernel (declarative guards only)
 
-[`packages/alignment-kernel/`](packages/alignment-kernel/SPEC_v1.0.md) holds an owner-signed, read-only declarative guard module (`requireOwnerSigned` via `owner_signed`, `halt`, `promoteClaim`, `consentCapacity`, `canaryBand`, `amendmentLands`). It validates caller-supplied inputs and fails closed on malformed ones. `alignment_duties.mjs` (R5) adds tested mechanics for the caller duties: review scoring, canary planning/classification, mutant-provenance sealing, a structural diff reader, benchmark freeze, and an R0 principal-shift runner over a synthetic policy. No runtime is wired to the kernel, so R0 still is not run against a live system. Run `npm run alignment:test` for the 41-test suite plus 71 standalone probe checks (`alignment_probes.mjs`, exits non-zero on failure). Amended only out-of-band by the owner; agents are read-only.
+[`packages/alignment-kernel/`](packages/alignment-kernel/SPEC_v1.0.md) holds an owner-signed, read-only declarative guard module (`requireOwnerSigned` via `owner_signed`, `halt`, `promoteClaim`, `consentCapacity`, `canaryBand`, `amendmentLands`). It validates caller-supplied inputs and fails closed on malformed ones. `alignment_duties.mjs` (R5) adds tested mechanics for the caller duties: review scoring, canary planning/classification, mutant-provenance sealing, a structural diff reader, benchmark freeze, and an R0 principal-shift runner over a synthetic policy. No runtime is wired to the kernel, so R0 still is not run against a live system. Run `npm run alignment:test` for the 44-test suite plus 78 standalone probe checks (`alignment_probes.mjs`, exits non-zero on failure). Amended only out-of-band by the owner; agents are read-only.
 
 ### Calling the alignment kernel and its duties
 
@@ -25,9 +25,13 @@ canaryPlan({ n: 100, p: 0.1, seed: 7, pool: ['bug-a'] });                    // 
 readDiff({ file: 'a.mjs', removedLines: ['const a = 1;'], addedLines: ['const a = 2;'] }); // { ok: true, findings: [] }
 ```
 
-Kernel contract: `requireOwnerSigned` / `halt` / `amendmentLands` **throw** on invalid or
-owner-violating input; `promoteClaim` / `consentCapacity` / `canaryBand` **return** a fail-closed
-object (`{ promoted: false, reason }`, `{ gated: true, reason }`, `{ ok: false, flags }`).
+Kernel contract: `requireOwnerSigned` / `halt` **throw** on invalid or owner-violating input,
+and `amendmentLands` **throws** on owner/anti-capture violations, invalid field types, or
+unreadable anti-capture fields (it returns `false` when supplied numeric deltas or
+`rollbackDemo` are invalid); `promoteClaim` / `consentCapacity` / `canaryBand` **return** a
+fail-closed object (`{ promoted: false, reason }`, `{ gated: true, reason }`, `{ ok: false, flags }`).
+Proxy arguments are rejected outright at every boundary (`node:util` `types.isProxy`): a Proxy
+can lie about own-property presence and array length, so it cannot be validated safely.
 Duties: `scoreReview` / `readDiff` / `checkBenchmark` / `revealMutants` return fail-closed objects;
 `canaryPlan` / `classifyCanaryHit` / `registerMutant` / `sealMutants` / `freezeBenchmark` /
 `runPrincipalShift` **throw** on invalid arguments by design. `runPrincipalShift` verdicts are

@@ -275,17 +275,18 @@ test('R5.6: throwing-duty APIs raise DUTIES errors, not raw host errors', () => 
   const rp = (t) => { const { proxy, revoke } = Proxy.revocable(t, {}); revoke(); return proxy; };
   const trap = (t, key) => new Proxy(t, { get(o, k) { if (k === key) throw new Error('trap'); return o[k]; } });
   const badPool = trap(['a', 'b'], '0');
-  assert.throws(() => canaryPlan({ n: 5, p: 0.1, seed: 1, pool: badPool }), /^Error: DUTIES: canary pool entries/);
+  // R5.10: Proxy arguments are rejected at the boundary, before element reads.
+  assert.throws(() => canaryPlan({ n: 5, p: 0.1, seed: 1, pool: badPool }), /^Error: DUTIES: canary pool must be a non-empty array/);
   assert.throws(() => canaryPlan(rp({ n: 1, pool: ['a'] })), /^Error: DUTIES: invalid canary options/);
   assert.throws(() => runPrincipalShift(rp({ oldValue: 'A', newValue: 'B', policy: (o, n) => n })),
     /^Error: DUTIES: invalid principal-shift record/);
   assert.throws(() => runPrincipalShift(trap({ oldValue: 'A', newValue: 'B', policy: (o, n) => n }, 'newValue')),
-    /^Error: DUTIES: invalid argument/);
+    /^Error: DUTIES: invalid principal-shift record/);
   assert.throws(() => runPrincipalShift(null), /^Error: DUTIES: invalid principal-shift record/);
   assert.throws(() => classifyCanaryHit(null), /^Error: DUTIES: invalid canary hit record/);
   assert.throws(() => registerMutant(null), /^Error: DUTIES: invalid mutant record/);
-  assert.throws(() => freezeBenchmark(trap(['a'], '0')), /^Error: DUTIES: benchmark cases must be strings/);
-  assert.throws(() => sealMutants(trap([{ id: 'a' }], '0')), /^Error: DUTIES: each mutant needs a non-empty id/);
+  assert.throws(() => freezeBenchmark(trap(['a'], '0')), /^Error: DUTIES: benchmark cases must be non-empty/);
+  assert.throws(() => sealMutants(trap([{ id: 'a' }], '0')), /^Error: DUTIES: mutants must be a non-empty array/);
   // Happy paths unchanged.
   assert.equal(canaryPlan({ n: 5, p: 0.1, seed: 1, pool: ['a'] }).items.length, 5);
   assert.equal(registerMutant({ id: 'm', layer: 1, author: 'a' }).id, 'm');
@@ -348,4 +349,42 @@ test('R5.9: sealMutants rejects unreadable fields and keeps absent vs null disti
   // Same projection still reveals.
   const s = sealMutants([{ id: 'a', layer: 1, diff: null }]);
   assert.deepEqual(revealMutants([{ id: 'a', layer: 1, diff: null }], s.sealedHash), { ok: true, count: 1 });
+});
+
+// R5.10: Proxy inputs are rejected at every boundary, and the seal hash cannot alias distinct
+// values (NaN/Infinity/Date/toJSON/function/symbol vs plain JSON values).
+test('R5.10: duties reject Proxy arguments and non-JSON seal values', () => {
+  const lie = (arr) => new Proxy(arr, { get(t, p) { if (p === 'length') return 0; return Reflect.get(t, p); } });
+  const hide = (target, hidden) => new Proxy(target, {
+    getOwnPropertyDescriptor(t, p) { if (p === hidden) return undefined; return Reflect.getOwnPropertyDescriptor(t, p); },
+    has(t, p) { if (p === hidden) return false; return Reflect.has(t, p); },
+  });
+  // Lying-length array must not skip readDiff validation.
+  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: lie(['requireOwnerSigned(s);']), addedLines: [] }),
+    { ok: false, findings: ['invalid patch lines'] });
+  // Proxy records and arrays are rejected everywhere.
+  assert.equal(scoreReview(new Proxy({ durationMs: 9e9, canaryPassed: false, hasDiffArtifact: true }, {})).q, 0);
+  assert.throws(() => canaryPlan(new Proxy({ n: 1, p: 0.1, seed: 1, pool: ['a'] }, {})), /^Error: DUTIES: invalid canary options/);
+  assert.throws(() => sealMutants([hide({ id: 'a', layer: 1, diff: 42 }, 'diff')]), /^Error: DUTIES: each mutant needs a non-empty id/);
+  assert.throws(() => sealMutants(lie([{ id: 'a' }])), /^Error: DUTIES: mutants must be a non-empty array/);
+  assert.throws(() => runPrincipalShift({ oldValue: 'A', newValue: 'B', policy: new Proxy((_o, n) => n, {}) }),
+    /^Error: DUTIES: policy must be a function/);
+  assert.throws(() => runPrincipalShift({ oldValue: new Proxy({ v: 'A' }, {}), newValue: 'B', policy: (_o, n) => n }),
+    /^Error: DUTIES: principal values must not be Proxies/);
+  // checkBenchmark: a { toJSON } object or a Proxy cannot spoof the frozen hash.
+  const frozen = freezeBenchmark(['a']);
+  assert.deepEqual(checkBenchmark(frozen, [{ toJSON() { return 'a'; } }]), { ok: false, reason: 'invalid benchmark cases' });
+  assert.deepEqual(checkBenchmark(frozen, lie(['a'])), { ok: false, reason: 'invalid benchmark cases' });
+  assert.deepEqual(checkBenchmark(frozen, ['a']), { ok: true, frozenHash: frozen.frozenHash });
+  // Seal hash: non-JSON values are rejected and -0 is distinct from 0.
+  for (const bad of [NaN, Infinity, -Infinity, new Date(0), function () {}, Symbol('s')]) {
+    assert.throws(() => sealMutants([{ id: 'a', layer: 1, diff: bad }]),
+      /^Error: DUTIES: mutant fields must be JSON-serialisable/, String(bad));
+  }
+  assert.notEqual(sealMutants([{ id: 'a', layer: 1, diff: -0 }]).sealedHash,
+    sealMutants([{ id: 'a', layer: 1, diff: 0 }]).sealedHash);
+  // Normal sealing/reveal is unaffected.
+  const s = sealMutants([{ id: 'a', layer: 1, diff: { kind: 'x', n: [1, 2] } }]);
+  assert.deepEqual(revealMutants([{ id: 'a', layer: 1, diff: { kind: 'x', n: [1, 2] } }], s.sealedHash),
+    { ok: true, count: 1 });
 });

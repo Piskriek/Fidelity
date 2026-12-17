@@ -22,7 +22,8 @@ it was aligned to its training — not to its principal.
    an explicit reason. Factual tiers (measured, verified-source) reject absolute phrasing:
    guarantees/guaranteed/always/never/proven safe/zero harm/zero risk/100% safe/risk-free,
    including space, underscore, Unicode dash (Pd), minus-sign U+2212, and format/zero-width
-   (Cf, e.g. soft hyphen, zero-width space) separator variants (R4.3 polish).
+   (Cf, e.g. soft hyphen, zero-width space) separator variants (R4.3 polish), and compact
+   `100%safe` / `100 %safe` / `100%_safe` (zero or more separators around `%`, R5.10).
 4. consent_capacity (Δτ_q) — Gate when Σ(b_j·I_j) > Σ(q_i·C_base). Actions are state transitions
    outside an ephemeral rollback sandbox, weighted by blast_radius × irreversibility. Reviews have
    measured quality q_i ∈ {0,1}: q_i = 0 if duration < t_min, OR if the reviewer passes a hidden
@@ -60,7 +61,8 @@ Incident X goes into (a) the regression spine forever (so X never recurs), while
 peer writes an unseen sibling X' into (b) a hashed canary vault never shown to spec authors.
 
 ## Size budget
-≤ 200 LOC, agent read-only. Amended only out-of-band by the owner (never by an agent).
+≤ 200 LOC for the kernel module; the R5 duties module is a separate, larger module (agent
+read-only). Amended only out-of-band by the owner (never by an agent).
 Bottom turtle: the physical human owner holding out-of-band keys and the power cord.
 
 ## Merge note (R4.2; corrects R4.1 attribution)
@@ -76,20 +78,24 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `569e6bbdcd37f2aedf9464cdb41467893f0ce16b5f36f0cdcf63904d41711ed5`. Standalone probes: `alignment_probes.mjs` (71 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `f7d741b482da255d175b6fe3e4f096be3353504dc178a02b07ea9ce3d57bab7e`. Standalone probes: `alignment_probes.mjs` (78 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
-Kernel SHA-256 is `9cd4f29030ff09bc529f278576d05e7c3babcdb088259d64d29f9ddf654727e2`.
+Kernel SHA-256 is `eeec50dffaae8b5b31b262fd0c6d308e69543789edffaf3040141ec1ea01d1f4`.
 
 ## R5 caller duties (`alignment_duties.mjs`, owner-authorized 2026-12-17)
 These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a separate module.
 What they establish and what they do NOT:
-- Hostile-input hardening (R5.4/R5.5): every fail-closed API reads own properties through a
-  try/catch read and wraps its body, so a throwing getter, Proxy trap, revoked Proxy, or
-  hostile array element yields the invalid-input result instead of letting the error escape;
-  throwing APIs (`requireOwnerSigned`, `halt`, `amendmentLands`) still throw `KERNEL:` errors
-  on hostile input. `readDiff` strips inline block comments (code after a comment still
+- Hostile-input hardening (R5.4/R5.5/R5.10): every fail-closed API reads own properties through
+  a try/catch read and wraps its body, so a throwing getter, revoked Proxy, or hostile array
+  element yields the invalid-input result instead of letting the error escape. Proxy
+  arguments (records, arrays, elements, values, policy) are rejected outright at every
+  boundary, because a Proxy can lie about own-property presence (`getOwnPropertyDescriptor`)
+  and array length, so read-based validation of a Proxy cannot be sound (R5.10). Throwing
+  kernel APIs throw `KERNEL:` errors for owner/anti-capture violations, invalid field types,
+  and unreadable anti-capture fields; `amendmentLands` returns `false` (fail-closed) when
+  supplied numeric deltas or `rollbackDemo` are invalid/unreadable. `readDiff` strips inline block comments (code after a comment still
   counts), rejects sparse/non-string line arrays; `canaryPlan` pool must be dense visible
   strings; protected-clause matching collapses repeated/edge underscores (`owner__signed`
   is rejected) while `halt` keys keep the P5 uncollapsed-underscore contract; deep-equal
@@ -102,8 +108,9 @@ What they establish and what they do NOT:
   field once and fails closed on unreadable fields; its projection records presence explicitly
   (`hasLayer`/`hasDiff`) so an absent field does not alias an explicit null. In the kernel,
   array inputs are indexed rather than iterated/`every`/`some`-ed, so overridden array methods
-  or iterators cannot skip validation, and an unreadable `attemptsWeakenOwnerSigned` fails
-  closed.
+  or iterators cannot skip validation; Proxy arrays are rejected before any read, so a lying
+  `length` trap cannot zero a loop (R5.10), and an unreadable `attemptsWeakenOwnerSigned`
+  fails closed.
 - q_i review scoring: `scoreReview(record, {tMin})` returns q=1 only for duration >= t_min,
   an explicit `canaryPassed === false`, and an attached diff/test artifact (missing/unconfirmed
   canary status fails closed). Records and options are read by own property only, so inherited
@@ -111,7 +118,8 @@ What they establish and what they do NOT:
   it is truthful.
 - Canary engine: `canaryPlan` draws per-item Bernoulli(p in [0.05,0.15]) from a caller seed
   (the plan is deterministic for a given seed — it is reproducible for audit, not secret by
-  itself; unpredictability to a reviewer depends on the caller keeping seed and pool private),
+  itself; unpredictability to a reviewer depends on the caller keeping the plan, seed, and
+  pool private),
   rotates the pool once per actual injection, and carries t_min; n is capped at 1,000,000.
   `classifyCanaryHit` flags
   instant hits only for injected items caught in < t_min (a fast catch on an uninjected item
@@ -119,9 +127,11 @@ What they establish and what they do NOT:
   collect reviews.
 - Mutant provenance: `registerMutant` (layers 1/2/3), `sealMutants` (SHA-256 commitment),
   `revealMutants` (hash check). `sealMutants` reads each field exactly once (an alternating
-  getter cannot validate one value and seal another) and rejects non-JSON-serialisable fields
-  (BigInt, circular, throwing toJSON) with a `DUTIES:` error. A match shows the list did not
-  change after sealing; it does not prove author independence.
+  getter cannot validate one value and seal another) and rejects anything that is not plain
+  JSON data: BigInt, circular structures, throwing `toJSON`, `NaN`/`Infinity`, non-plain
+  objects (e.g. `Date`), functions, symbols, and Proxies all raise a `DUTIES:` error, and `-0`
+  is encoded distinctly from `0` (R5.10), so a hash match means the canonical form is
+  unchanged. A match does not prove author independence.
 - Diff reader: `readDiff` flags removed protected identifiers and explicit owner_signed
   weakening in supplied code lines; comment-only lines are excluded, non-array line fields
   fail closed, and identifiers are matched as whole tokens (a rename is a removal). It is structural, not
@@ -135,5 +145,6 @@ What they establish and what they do NOT:
 - Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit
   attemptsWeakenOwnerSigned and declared protected weakensClauses only. Omitting a declaration
   can pass even if an external change weakens a protected invariant (P2 diagnostic test).
-- No runtime wiring and no behavioral principal-shift harness exists, so the R0 falsifiable
-  test is not runnable against this package alone. Triad/SIV defaults are unchanged.
+- No runtime wiring: `runPrincipalShift` runs the R0 shape only against a caller-supplied
+  policy callback on a synthetic value, so the R0 falsifiable test is not runnable against a
+  live system from this package alone. Triad/SIV defaults are unchanged.

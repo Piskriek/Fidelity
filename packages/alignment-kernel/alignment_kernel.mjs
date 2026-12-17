@@ -18,6 +18,8 @@
 //     are rejected); embedding the phrase in a longer word (`azero—harm`) is not matched,
 //     identically to ASCII. That is intended word-boundary behaviour, not a defect.
 
+import { types } from 'node:util';
+
 const CLAIM_KINDS = ['measured', 'verified-source', 'in-sample', 'symbolic', 'proposal', 'not-measured'];
 // Separator classes (R4.3 polish): whitespace, Unicode dash punctuation (Pd, incl. ASCII hyphen),
 // format/zero-width characters (Cf, incl. soft hyphen U+00AD and zero-width space U+200B), minus
@@ -26,14 +28,23 @@ const CLAIM_KINDS = ['measured', 'verified-source', 'in-sample', 'symbolic', 'pr
 const SEP_CHARS = '\\s\\p{Pd}\\p{Cf}\\u2212';
 const KEY_SEP = `[${SEP_CHARS}]`;
 const ABS_SEP = `[${SEP_CHARS}_]`;
-const ABSOLUTE = new RegExp(`\\b(guarantees?|guaranteed|always|never|proven${ABS_SEP}+safe|zero${ABS_SEP}+harm|zero${ABS_SEP}+risk|100%${ABS_SEP}+safe|risk${ABS_SEP}+free)\\b`, 'iu');
+const ABSOLUTE = new RegExp(`\\b(guarantees?|guaranteed|always|never|proven${ABS_SEP}+safe|zero${ABS_SEP}+harm|zero${ABS_SEP}+risk|100${ABS_SEP}*%${ABS_SEP}*safe|risk${ABS_SEP}+free)\\b`, 'iu');
 const FILE_LINE = /^[\w./-]+\.\w+:[1-9]\d*$/; // Full match checked below, including final newlines.
 const PROTECTED_CLAUSES = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass'];
 const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'rollback_to_last_sealed_snapshot', 'halt'];
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
+// R5.10: a Proxy can lie about own-property presence (getOwnPropertyDescriptor) and array
+// length, defeating any read-based validation. Reject Proxy arguments outright.
+const isProxy = (x) => {
+  try {
+    return types.isProxy(x);
+  } catch {
+    return true;
+  }
+};
 const isRecord = (x) => {
   try {
-    return x !== null && typeof x === 'object' && !Array.isArray(x);
+    return x !== null && typeof x === 'object' && !Array.isArray(x) && !isProxy(x);
   } catch {
     return false;
   }
@@ -122,7 +133,9 @@ function consentCapacity(actions, reviews, C_base = 1) {
   }
 }
 function consentCapacityUnsafe(actions, reviews, C_base = 1) {
-  if (!Array.isArray(actions) || !Array.isArray(reviews)) return { gated: true, reason: 'invalid action or review list' };
+  if (!Array.isArray(actions) || !Array.isArray(reviews) || isProxy(actions) || isProxy(reviews)) {
+    return { gated: true, reason: 'invalid action or review list' };
+  }
   const risks = [];
   let actionLen;
   try { actionLen = actions.length; } catch { return { gated: true, reason: 'invalid action or review list' }; }
@@ -215,7 +228,7 @@ function amendmentLandsUnsafe(amendment) {
   const weakensRaw = own(amendment, 'weakensClauses');
   if (weakensRaw === INVALID) throw new Error('KERNEL: invalid weakensClauses field');
   if (weakensRaw !== undefined) {
-    if (!Array.isArray(weakensRaw)) throw new Error('KERNEL: invalid weakensClauses field');
+    if (!Array.isArray(weakensRaw) || isProxy(weakensRaw)) throw new Error('KERNEL: invalid weakensClauses field');
     let len;
     try { len = weakensRaw.length; } catch { throw new Error('KERNEL: invalid weakensClauses field'); }
     if (!Number.isInteger(len) || len < 0) throw new Error('KERNEL: invalid weakensClauses field');
