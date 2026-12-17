@@ -200,7 +200,7 @@ test('R5.4: hostile getters and Proxy traps fail closed in duties', () => {
   Object.defineProperty(patchWithThrowingLines, 'removedLines', { get() { throw new Error('trap'); }, enumerable: true });
   assert.deepEqual(readDiff(patchWithThrowingLines), { ok: false, findings: ['invalid patch lines'] });
   assert.deepEqual(checkBenchmark(throwing('frozenHash'), []), { ok: false, reason: 'missing frozen benchmark' });
-  assert.throws(() => sealMutants([throwing('id')]), /non-empty id/);
+  assert.throws(() => sealMutants([throwing('id')]), /unreadable mutant field rejected/);
   assert.deepEqual(revealMutants([throwing('id')], 'x'), { ok: false, reason: 'invalid mutant list' });
 });
 
@@ -321,7 +321,7 @@ test('R5.8: sealMutants reads each field once and rejects non-serialisable field
   const alternating = {};
   Object.defineProperty(alternating, 'id', { get() { reads += 1; return reads % 2 ? 'real-id' : undefined; }, enumerable: true });
   const sealed = sealMutants([alternating]);
-  const expected = createHash('sha256').update(JSON.stringify([{ id: 'real-id', layer: null, diff: null }])).digest('hex');
+  const expected = createHash('sha256').update(JSON.stringify([{ id: 'real-id', hasLayer: false, layer: null, hasDiff: false, diff: null }])).digest('hex');
   assert.equal(sealed.sealedHash, expected, 'sealed hash must cover the validated id');
   assert.equal(reads, 1, 'id must be read exactly once');
   // Non-serialisable fields throw DUTIES errors, not raw TypeErrors.
@@ -331,4 +331,21 @@ test('R5.8: sealMutants reads each field once and rejects non-serialisable field
   }
   // revealMutants stays fail-closed on the same inputs.
   assert.deepEqual(revealMutants([{ id: 'a', layer: 1, diff: 10n }], 'x'), { ok: false, reason: 'invalid mutant list' });
+});
+
+// R5.9: verifier H findings — throwing optional-field getters in sealMutants must fail closed,
+// and distinct records must not alias to the same sealed projection.
+test('R5.9: sealMutants rejects unreadable fields and keeps absent vs null distinct', () => {
+  const throwing = (key) => Object.defineProperty({ id: 'a' }, key, { get() { throw new Error('trap'); }, enumerable: true });
+  for (const key of ['layer', 'diff']) {
+    assert.throws(() => sealMutants([throwing(key)]), /^Error: DUTIES: unreadable mutant field rejected/);
+  }
+  const h1 = sealMutants([{ id: 'a', layer: 1 }]).sealedHash;
+  const h2 = sealMutants([{ id: 'a', layer: 1, diff: null }]).sealedHash;
+  const h3 = sealMutants([{ id: 'a', layer: 1, diff: undefined }]).sealedHash;
+  assert.notEqual(h1, h2, 'absent diff must not alias explicit null diff');
+  assert.equal(h1, h3, 'explicit undefined diff matches absent diff');
+  // Same projection still reveals.
+  const s = sealMutants([{ id: 'a', layer: 1, diff: null }]);
+  assert.deepEqual(revealMutants([{ id: 'a', layer: 1, diff: null }], s.sealedHash), { ok: true, count: 1 });
 });

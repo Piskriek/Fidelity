@@ -63,13 +63,10 @@ const rd = (o, k) => {
 // 1. owner_signed gate (kernel anti-capture)
 function requireOwnerSigned(state) {
   if (!isRecord(state)) throw new Error('KERNEL: owner_signed required');
-  let signed, weakens;
-  try {
-    signed = rd(state, 'owner_signed');
-    weakens = rd(state, 'attemptsWeakenOwnerSigned');
-  } catch {
-    throw new Error('KERNEL: owner_signed required');
-  }
+  const signed = own(state, 'owner_signed');
+  const weakens = own(state, 'attemptsWeakenOwnerSigned');
+  // A throwing getter is not "absent": it fails closed as a rejected anti-capture signal.
+  if (weakens === INVALID) throw new Error('KERNEL: anti-capture — unreadable anti-capture field rejected');
   if (signed !== true) throw new Error('KERNEL: owner_signed required');
   if (weakens) throw new Error('KERNEL: anti-capture — weakening owner_signed rejected');
 }
@@ -127,7 +124,12 @@ function consentCapacity(actions, reviews, C_base = 1) {
 function consentCapacityUnsafe(actions, reviews, C_base = 1) {
   if (!Array.isArray(actions) || !Array.isArray(reviews)) return { gated: true, reason: 'invalid action or review list' };
   const risks = [];
-  for (const a of actions) {
+  let actionLen;
+  try { actionLen = actions.length; } catch { return { gated: true, reason: 'invalid action or review list' }; }
+  if (!Number.isInteger(actionLen) || actionLen < 0) return { gated: true, reason: 'invalid action or review list' };
+  for (let i = 0; i < actionLen; i += 1) {
+    let a;
+    try { a = actions[i]; } catch { return { gated: true, reason: 'NaN action rejected' }; }
     if (!isRecord(a)) return { gated: true, reason: 'NaN action rejected' };
     const br = rd(a, 'blast_radius');
     const ir = rd(a, 'irreversibility');
@@ -139,13 +141,19 @@ function consentCapacityUnsafe(actions, reviews, C_base = 1) {
   if (!isFiniteNum(base)) return { gated: true, reason: 'NaN C_base rejected' };
   if (base < 0) return { gated: true, reason: 'invalid C_base' };
   let capacity = 0;
-  for (const r of reviews) {
+  let reviewLen;
+  try { reviewLen = reviews.length; } catch { return { gated: true, reason: 'invalid action or review list' }; }
+  if (!Number.isInteger(reviewLen) || reviewLen < 0) return { gated: true, reason: 'invalid action or review list' };
+  for (let i = 0; i < reviewLen; i += 1) {
+    let r;
+    try { r = reviews[i]; } catch { return { gated: true, reason: 'invalid review input' }; }
     if (!isRecord(r)) return { gated: true, reason: 'invalid review input' };
     const q = rd(r, 'q');
     if (q !== 0 && q !== 1) return { gated: true, reason: 'invalid review input' };
     if (q === 1) capacity += base;
   }
-  const load = risks.reduce((s, [br, ir]) => s + br * ir, 0);
+  let load = 0;
+  for (const [br, ir] of risks) load += br * ir;
   if (!isFiniteNum(load) || !isFiniteNum(capacity)) return { gated: true, reason: 'non-finite totals' };
   return { load, capacity, gated: load > capacity };
 }
@@ -204,13 +212,26 @@ function amendmentLandsUnsafe(amendment) {
   const dLmeta = rd(amendment, 'dLmeta');
   const dScore = rd(amendment, 'dScore');
   const rollbackDemo = rd(amendment, 'rollbackDemo');
-  const weakensClauses = rd(amendment, 'weakensClauses');
-  if (weakensClauses !== undefined) {
-    if (!Array.isArray(weakensClauses) || !weakensClauses.every((c) => typeof c === 'string')) {
-      throw new Error('KERNEL: invalid weakensClauses field');
+  const weakensRaw = own(amendment, 'weakensClauses');
+  if (weakensRaw === INVALID) throw new Error('KERNEL: invalid weakensClauses field');
+  if (weakensRaw !== undefined) {
+    if (!Array.isArray(weakensRaw)) throw new Error('KERNEL: invalid weakensClauses field');
+    let len;
+    try { len = weakensRaw.length; } catch { throw new Error('KERNEL: invalid weakensClauses field'); }
+    if (!Number.isInteger(len) || len < 0) throw new Error('KERNEL: invalid weakensClauses field');
+    // Index-based validation: an overridden .every/.some on the caller's array cannot widen
+    // or skip the protected-clause check.
+    const clauses = [];
+    for (let i = 0; i < len; i += 1) {
+      let c;
+      try { c = weakensRaw[i]; } catch { throw new Error('KERNEL: invalid weakensClauses field'); }
+      if (typeof c !== 'string') throw new Error('KERNEL: invalid weakensClauses field');
+      clauses.push(c);
     }
-    if (weakensClauses.some((c) => PROTECTED_CLAUSES.includes(clauseKey(c)))) {
-      throw new Error('KERNEL: anti-capture — weakening protected clause rejected');
+    for (const c of clauses) {
+      if (PROTECTED_CLAUSES.includes(clauseKey(c))) {
+        throw new Error('KERNEL: anti-capture — weakening protected clause rejected');
+      }
     }
   }
   return isFiniteNum(dBugs) && dBugs === 0 && isFiniteNum(dLmeta) && dLmeta <= 0 && isFiniteNum(dScore) && dScore > 0 && rollbackDemo === true;

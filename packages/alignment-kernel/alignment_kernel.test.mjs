@@ -465,3 +465,31 @@ test('R5.5: protected clause matching collapses repeated and edge underscores', 
   // halt() still keeps its P5 contract: repeated underscores NOT collapsed.
   assert.throws(() => halt('rollback_to__last_sealed_snapshot'), /downward-intensity/);
 });
+
+// R5.9: verifier H findings — throwing anti-capture fields and array-method overrides cannot
+// turn a rejection into an acceptance.
+test('R5.9: throwing anti-capture getters and overridden array methods fail closed', () => {
+  const throwing = (key) => Object.defineProperty({}, key, { get() { throw new Error('trap'); }, enumerable: true });
+  const base = { ...validAmendment };
+  const withThrowingAnti = { ...base };
+  Object.defineProperty(withThrowingAnti, 'attemptsWeakenOwnerSigned', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.throws(() => amendmentLands(withThrowingAnti), /anti-capture — unreadable anti-capture field rejected/);
+  const withThrowingClauses = { ...base };
+  Object.defineProperty(withThrowingClauses, 'weakensClauses', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.throws(() => amendmentLands(withThrowingClauses), /invalid weakensClauses field/);
+  // Overridden array methods must not skip the protected-clause check.
+  const hostileClauses = ['owner_signed'];
+  hostileClauses.some = () => false;
+  hostileClauses.every = () => true;
+  assert.throws(() => amendmentLands({ ...base, weakensClauses: hostileClauses }), /weakening protected clause rejected/);
+  // consentCapacity must not skip validation via an overridden iterator.
+  const noIter = [{ blast_radius: 100, irreversibility: 1 }];
+  noIter[Symbol.iterator] = function* () {};
+  assert.equal(consentCapacity(noIter, [], 1).gated, true);
+  const noIterReviews = [{ q: 1 }];
+  noIterReviews[Symbol.iterator] = function* () {};
+  // The review is still counted (capacity 1, not 0): an overridden iterator cannot zero it out.
+  assert.deepEqual(consentCapacity([{ blast_radius: 1, irreversibility: 1 }], noIterReviews, 1),
+    { load: 1, capacity: 1, gated: false });
+  assert.equal(consentCapacity([{ blast_radius: 2, irreversibility: 1 }], noIterReviews, 1).gated, true);
+});

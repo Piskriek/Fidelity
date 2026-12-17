@@ -180,11 +180,22 @@ export function sealMutants(mutants) {
     // Read each field ONCE and reuse the value: an alternating getter cannot validate as one
     // value and seal another.
     if (!isRecord(m)) throw new Error('DUTIES: each mutant needs a non-empty id');
-    const id = safe(own(m, 'id'));
+    const idRaw = own(m, 'id');
+    const layerRaw = own(m, 'layer');
+    const diffRaw = own(m, 'diff');
+    // A throwing getter on any field is a read failure, not an absent value: fail closed.
+    if (idRaw === THROWN || layerRaw === THROWN || diffRaw === THROWN) {
+      throw new Error('DUTIES: unreadable mutant field rejected');
+    }
+    const id = idRaw;
     if (!hasVisible(id)) throw new Error('DUTIES: each mutant needs a non-empty id');
-    const layer = safe(own(m, 'layer'));
-    const diff = safe(own(m, 'diff'));
-    entries.push({ id: id ?? null, layer: layer ?? null, diff: diff ?? null });
+    // Distinguish "absent" from "present with value null" so distinct records do not alias
+    // to the same sealed projection.
+    entries.push({
+      id,
+      hasLayer: layerRaw !== undefined, layer: layerRaw === undefined ? null : layerRaw,
+      hasDiff: diffRaw !== undefined, diff: diffRaw === undefined ? null : diffRaw,
+    });
   }
   let canonical;
   try {

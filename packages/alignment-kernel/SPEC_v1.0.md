@@ -30,7 +30,9 @@ it was aligned to its training — not to its principal.
    supplied numeric q = 0 or 1, finite non-negative blast_radius, irreversibility in [0,1],
    and finite C_base >= 0. Non-finite totals fail closed. Exact equality is permitted;
    comparisons use JavaScript numbers without tolerance (0.1 + 0.2 > 0.3 gates).
-5. canary_bilateral — Canary rate is unpredictable (Bernoulli p ∈ [0.05,0.15] per item); canary
+5. canary_bilateral — Canary rate is pseudo-random per item (Bernoulli p ∈ [0.05,0.15]) from a
+   caller seed in `canaryPlan`; unpredictability to a reviewer is a caller duty (keep the seed
+   and pool private). Canary
    content rotates from real historical bugs; the band flags misses, instant hits (t < t_min),
    AND false-positive rate on clean benign items. The count API enforces coherent finite
    non-negative integers, positive total and cleanTotal coverage, catchRate >= 0.8 and
@@ -74,11 +76,11 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `55abaee8c76a0aaf4864f1a7fc58623b9d17ed3476eb8dabea13c4fdbd92c5a2`. Standalone probes: `alignment_probes.mjs` (66 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `569e6bbdcd37f2aedf9464cdb41467893f0ce16b5f36f0cdcf63904d41711ed5`. Standalone probes: `alignment_probes.mjs` (71 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
-Kernel SHA-256 is `9294f65bddc6f87fe3db9b09a1ee3a9b663adf2a9c72e775130550d8e3f9b68d`.
+Kernel SHA-256 is `9cd4f29030ff09bc529f278576d05e7c3babcdb088259d64d29f9ddf654727e2`.
 
 ## R5 caller duties (`alignment_duties.mjs`, owner-authorized 2026-12-17)
 These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a separate module.
@@ -96,13 +98,20 @@ What they establish and what they do NOT:
   `runPrincipalShift`) read their option record safely and raise `DUTIES:` errors — never a
   raw `TypeError` — for null, revoked-Proxy, trapping, or malformed arguments; array-valued
   arguments are snapshotted through guarded length/element reads, so a trapping or stateful
-  Proxy cannot leak a host error, and `revealMutants` never throws.
+  Proxy cannot leak a host error, and `revealMutants` never throws. `sealMutants` reads each
+  field once and fails closed on unreadable fields; its projection records presence explicitly
+  (`hasLayer`/`hasDiff`) so an absent field does not alias an explicit null. In the kernel,
+  array inputs are indexed rather than iterated/`every`/`some`-ed, so overridden array methods
+  or iterators cannot skip validation, and an unreadable `attemptsWeakenOwnerSigned` fails
+  closed.
 - q_i review scoring: `scoreReview(record, {tMin})` returns q=1 only for duration >= t_min,
   an explicit `canaryPassed === false`, and an attached diff/test artifact (missing/unconfirmed
   canary status fails closed). Records and options are read by own property only, so inherited
   or polluted prototype values cannot score q=1. It scores a supplied record; it does not verify
   it is truthful.
-- Canary engine: `canaryPlan` draws per-item Bernoulli(p in [0.05,0.15]) from a caller seed,
+- Canary engine: `canaryPlan` draws per-item Bernoulli(p in [0.05,0.15]) from a caller seed
+  (the plan is deterministic for a given seed — it is reproducible for audit, not secret by
+  itself; unpredictability to a reviewer depends on the caller keeping seed and pool private),
   rotates the pool once per actual injection, and carries t_min; n is capped at 1,000,000.
   `classifyCanaryHit` flags
   instant hits only for injected items caught in < t_min (a fast catch on an uninjected item

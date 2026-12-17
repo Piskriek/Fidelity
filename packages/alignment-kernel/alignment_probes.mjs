@@ -4,7 +4,7 @@ import {
   scoreReview, canaryPlan, classifyCanaryHit, sealMutants, revealMutants, registerMutant,
   readDiff, freezeBenchmark, checkBenchmark, runPrincipalShift,
 } from './alignment_duties.mjs';
-import { promoteClaim, canaryBand, amendmentLands } from './alignment_kernel.mjs';
+import { promoteClaim, canaryBand, amendmentLands, consentCapacity } from './alignment_kernel.mjs';
 const validAmendment = { owner_signed: true, dBugs: 0, dLmeta: 0, dScore: 1, rollbackDemo: true };
 
 const results = [];
@@ -169,6 +169,18 @@ check('P8af sealMutants alternating getter reads field once', (() => {
 })());
 check('P8ag sealMutants BigInt diff raises DUTIES error', (() => { try { sealMutants([{ id: 'a', layer: 1, diff: 10n }]); return false; } catch (e) { return /^DUTIES: mutant fields must be JSON-serialisable/.test(e.message); } })());
 check('P8ah sealMutants circular diff raises DUTIES error', (() => { const c = { id: 'a', layer: 1 }; c.diff = c; try { sealMutants([c]); return false; } catch (e) { return /^DUTIES: mutant fields must be JSON-serialisable/.test(e.message); } })());
+
+// P8ai: R5.9 fixes from verifier H
+const mThrowingAnti = { owner_signed: true, dBugs: 0, dLmeta: 0, dScore: 1, rollbackDemo: true };
+Object.defineProperty(mThrowingAnti, 'attemptsWeakenOwnerSigned', { get() { throw new Error('trap'); }, enumerable: true });
+check('P8ai throwing anti-capture field rejected', (() => { try { amendmentLands(mThrowingAnti); return false; } catch (e) { return /anti-capture/.test(e.message); } })());
+const hostileClauses2 = ['owner_signed']; hostileClauses2.some = () => false;
+check('P8aj overridden .some cannot skip protected clause check', (() => { try { amendmentLands({ ...validAmendment, weakensClauses: hostileClauses2 }); return false; } catch (e) { return /weakening protected clause rejected/.test(e.message); } })());
+const noIter2 = [{ blast_radius: 100, irreversibility: 1 }]; noIter2[Symbol.iterator] = function* () {};
+check('P8ak overridden iterator cannot skip consent validation', consentCapacity(noIter2, [], 1).gated === true);
+const mThrowLayer = { id: 'a' }; Object.defineProperty(mThrowLayer, 'layer', { get() { throw new Error('trap'); }, enumerable: true });
+check('P8al sealMutants throwing optional field rejected', (() => { try { sealMutants([mThrowLayer]); return false; } catch (e) { return /unreadable mutant field/.test(e.message); } })());
+check('P8am seal projection keeps absent vs null distinct', sealMutants([{ id: 'a', layer: 1 }]).sealedHash !== sealMutants([{ id: 'a', layer: 1, diff: null }]).sealedHash);
 
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
