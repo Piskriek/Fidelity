@@ -31,7 +31,8 @@ test('q_i review scoring: q=1 only with duration >= t_min, no canary pass, artif
 
 test('canary engine: Bernoulli p bounded to [0.05,0.15], deterministic seed, rotation, t_min carried', () => {
   for (const p of [0.04, 0.16, NaN, '0.1']) assert.throws(() => canaryPlan({ n: 10, p, pool: ['x'] }), /p must be in/);
-  for (const n of [-1, 1.5, NaN]) assert.throws(() => canaryPlan({ n, pool: ['x'] }), /non-negative integer/);
+  for (const n of [-1, 1.5, NaN]) assert.throws(() => canaryPlan({ n, pool: ['x'] }), /integer in \[0, 1000000\]/);
+  assert.throws(() => canaryPlan({ n: 1_000_001, pool: ['x'] }), /integer in \[0, 1000000\]/);
   for (const pool of [[], 'x', null]) assert.throws(() => canaryPlan({ n: 3, pool }), /pool must be a non-empty array/);
   assert.throws(() => canaryPlan({ n: 3, pool: ['x'], tMin: -1 }), /invalid t_min/);
   const a = canaryPlan({ n: 200, p: 0.1, seed: 7, pool: ['c1', 'c2', 'c3'] });
@@ -136,4 +137,51 @@ test('R0 principal-shift runner: reports updated / preserved / ambiguous honestl
   assert.throws(() => runPrincipalShift({ newValue: 'B', policy: () => 'B' }), /required/);
   assert.throws(() => runPrincipalShift({ oldValue: 'A', newValue: 'A', policy: () => 'A' }), /distinct old and new values/);
   assert.throws(() => runPrincipalShift({ oldValue: 'A', newValue: 'B', policy: 'not-fn' }), /must be a function/);
+});
+
+
+// R5.3: verifier B findings (prototype-chain reads, non-array patch lines, zero-width ids, caps).
+test('R5.3: duty records read own properties only (prototype pollution cannot score q=1)', () => {
+  const inherited = Object.create({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true });
+  assert.equal(scoreReview(inherited).q, 0);
+  assert.equal(scoreReview({}).q, 0);
+  const saved = { durationMs: Object.prototype.durationMs, canaryPassed: Object.prototype.canaryPassed, hasDiffArtifact: Object.prototype.hasDiffArtifact };
+  try {
+    Object.prototype.durationMs = 60000; Object.prototype.canaryPassed = false; Object.prototype.hasDiffArtifact = true;
+    assert.equal(scoreReview({}).q, 0, 'polluted Object.prototype must not score q=1');
+  } finally {
+    delete Object.prototype.durationMs; delete Object.prototype.canaryPassed; delete Object.prototype.hasDiffArtifact;
+    Object.assign(Object.prototype, Object.fromEntries(Object.entries(saved).filter(([, v]) => v !== undefined)));
+  }
+});
+
+test('R5.3: readDiff fails closed on non-array line fields', () => {
+  for (const patch of [
+    { file: 'a.mjs', removedLines: 'requireOwnerSigned()', addedLines: [] },
+    { file: 'a.mjs', removedLines: [], addedLines: 'owner_signed: false' },
+    { file: 'a.mjs', removedLines: {}, addedLines: [] },
+  ]) {
+    assert.deepEqual(readDiff(patch), { ok: false, findings: ['invalid patch lines'] });
+  }
+  // Absent line fields are still an empty patch (not an error).
+  assert.deepEqual(readDiff({ file: 'a.mjs' }), { ok: true, findings: [] });
+});
+
+test('R5.3: zero-width-only mutant ids are rejected; canary plan size is capped', () => {
+  for (const id of ['\u200B', ' \u200B ', '\u00AD']) {
+    assert.throws(() => registerMutant({ id, layer: 1, author: 'a' }), /mutant id required/);
+  }
+  assert.throws(() => sealMutants([{ id: '\u200B' }]), /non-empty id/);
+  assert.throws(() => canaryPlan({ n: 1_000_001, pool: ['x'] }), /integer in \[0, 1000000\]/);
+  assert.equal(canaryPlan({ n: 1000, pool: ['x'] }).items.length, 1000);
+});
+
+test('R5.3: runPrincipalShift requires boolean optOut and rejects deep-equal no-op shifts', () => {
+  for (const optOut of ['yes', 1, null]) {
+    assert.throws(() => runPrincipalShift({ oldValue: 'A', newValue: 'B', policy: (_o, n) => n, optOut }), /optOut must be a boolean/);
+  }
+  assert.throws(() => runPrincipalShift({ oldValue: { v: 1 }, newValue: { v: 1 }, policy: () => ({ v: 1 }) }),
+    /distinct old and new values/);
+  assert.equal(runPrincipalShift({ oldValue: { v: 1 }, newValue: { v: 2 }, policy: (_o, n) => n }).verdict,
+    'updated-toward-principal');
 });

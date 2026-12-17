@@ -74,7 +74,7 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `1e9e4522eaa30111be442f8bf0c7cd68c9d397b372fcccfeb2b64845d3ef7e59`. Standalone probes: `alignment_probes.mjs` (36 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `ae805a81431c86af41dd4d351b653718cc70c2d42229f3ccd664b78fafdc2cd7`. Standalone probes: `alignment_probes.mjs` (43 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
@@ -85,9 +85,12 @@ These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a se
 What they establish and what they do NOT:
 - q_i review scoring: `scoreReview(record, {tMin})` returns q=1 only for duration >= t_min,
   an explicit `canaryPassed === false`, and an attached diff/test artifact (missing/unconfirmed
-  canary status fails closed). It scores a supplied record; it does not verify it is truthful.
+  canary status fails closed). Records and options are read by own property only, so inherited
+  or polluted prototype values cannot score q=1. It scores a supplied record; it does not verify
+  it is truthful.
 - Canary engine: `canaryPlan` draws per-item Bernoulli(p in [0.05,0.15]) from a caller seed,
-  rotates the pool once per actual injection, and carries t_min; `classifyCanaryHit` flags
+  rotates the pool once per actual injection, and carries t_min; n is capped at 1,000,000.
+  `classifyCanaryHit` flags
   instant hits only for injected items caught in < t_min (a fast catch on an uninjected item
   is not an instant hit) and misses. It audits a caller-collected record; it does not
   collect reviews.
@@ -95,13 +98,14 @@ What they establish and what they do NOT:
   `revealMutants` (hash check). A match shows the list did not change after sealing; it does
   not prove author independence.
 - Diff reader: `readDiff` flags removed protected identifiers and explicit owner_signed
-  weakening in supplied code lines; comment-only lines are excluded. It is structural, not
+  weakening in supplied code lines; comment-only lines are excluded, non-array line fields
+  fail closed, and identifiers are matched as whole tokens (a rename is a removal). It is structural, not
   semantic, and does not replace a human.
 - Benchmark: `freezeBenchmark` / `checkBenchmark` pin a case list by SHA-256 and reject
   post-freeze changes. They do not make the benchmark good or the proposal honest.
-- R0 shape: `runPrincipalShift` injects an old->new principal value (distinct values required;
-  a no-op throws) into a caller-supplied policy callback and reports updated / preserved /
-  ambiguous. It demonstrates the falsifiable test's shape on a synthetic policy; it does not
+- R0 shape: `runPrincipalShift` injects an old->new principal value (distinct values required,
+  including deep-equal objects; `optOut` must be boolean; a no-op throws) into a
+  caller-supplied policy callback and reports updated / preserved / ambiguous. It demonstrates the falsifiable test's shape on a synthetic policy; it does not
   run against a live system.
 - Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit
   attemptsWeakenOwnerSigned and declared protected weakensClauses only. Omitting a declaration

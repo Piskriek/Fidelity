@@ -11,6 +11,9 @@ import { createHash } from 'node:crypto';
 const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+// Own-property reads only: never accept values inherited from a prototype (pollution-safe).
+const own = (o, k) => (Object.hasOwn(o, k) ? o[k] : undefined);
+const hasVisible = (s) => typeof s === 'string' && /[^\s\p{Cf}]/u.test(s);
 
 // --- (1) q_i review scoring -------------------------------------------------
 // q = 1 only if duration >= t_min AND the reviewer did NOT pass a hidden canary AND a
@@ -21,14 +24,17 @@ export function scoreReview(record, opts = {}) {
   const reasons = [];
   if (!isRecord(record)) return { q: 0, reasons: ['invalid review record'] };
   if (!isRecord(opts)) return { q: 0, reasons: ['invalid t_min'] };
-  const { tMin = DEFAULT_T_MIN } = opts;
+  const tMin = own(opts, 'tMin') === undefined ? DEFAULT_T_MIN : own(opts, 'tMin');
   if (!isFiniteNum(tMin) || tMin < 0) return { q: 0, reasons: ['invalid t_min'] };
-  if (!isFiniteNum(record.durationMs) || record.durationMs < 0) reasons.push('invalid duration');
-  if (isFiniteNum(record.durationMs) && record.durationMs < tMin) reasons.push('duration below t_min');
+  const durationMs = own(record, 'durationMs');
+  const canaryPassed = own(record, 'canaryPassed');
+  const hasDiffArtifact = own(record, 'hasDiffArtifact');
+  if (!isFiniteNum(durationMs) || durationMs < 0) reasons.push('invalid duration');
+  if (isFiniteNum(durationMs) && durationMs < tMin) reasons.push('duration below t_min');
   // Fail closed: only an explicit canaryPassed === false clears this duty. Missing, null,
-  // truthy non-booleans ('yes') and true all count as not cleared.
-  if (record.canaryPassed !== false) reasons.push('reviewer passed hidden canary (or status not confirmed)');
-  if (record.hasDiffArtifact !== true) reasons.push('missing diff/test artifact');
+  // truthy non-booleans ('yes'), inherited (prototype) values and true all count as not cleared.
+  if (canaryPassed !== false) reasons.push('reviewer passed hidden canary (or status not confirmed)');
+  if (hasDiffArtifact !== true) reasons.push('missing diff/test artifact');
   return reasons.length ? { q: 0, reasons } : { q: 1, reasons: [] };
 }
 
@@ -44,8 +50,9 @@ function mulberry32(seed) {
   };
 }
 
+export const MAX_CANARY_ITEMS = 1_000_000;
 export function canaryPlan({ n, p = 0.10, seed = 1, pool = [], tMin = DEFAULT_T_MIN } = {}) {
-  if (!Number.isInteger(n) || n < 0) throw new Error('DUTIES: n must be a non-negative integer');
+  if (!Number.isInteger(n) || n < 0 || n > MAX_CANARY_ITEMS) throw new Error(`DUTIES: n must be an integer in [0, ${MAX_CANARY_ITEMS}]`);
   if (!isFiniteNum(p) || p < 0.05 || p > 0.15) throw new Error('DUTIES: canary p must be in [0.05, 0.15]');
   if (!isFiniteNum(seed)) throw new Error('DUTIES: seed must be a finite number');
   if (!Array.isArray(pool) || pool.length === 0) throw new Error('DUTIES: canary pool must be a non-empty array');
@@ -83,7 +90,7 @@ export function classifyCanaryHit({ index, injected, caught, durationMs, tMin })
 export function sealMutants(mutants) {
   if (!Array.isArray(mutants) || mutants.length === 0) throw new Error('DUTIES: mutants must be a non-empty array');
   for (const m of mutants) {
-    if (!isRecord(m) || typeof m.id !== 'string' || !m.id.trim()) throw new Error('DUTIES: each mutant needs a non-empty id');
+    if (!isRecord(m) || !hasVisible(m.id)) throw new Error('DUTIES: each mutant needs a non-empty id');
   }
   const canonical = JSON.stringify(mutants.map((m) => ({ id: m.id, layer: m.layer ?? null, diff: m.diff ?? null })));
   return { sealedHash: sha256(canonical), count: mutants.length };
@@ -96,7 +103,7 @@ export function revealMutants(mutants, sealedHash) {
 }
 
 export function registerMutant({ id, layer, author, sealedAt }) {
-  if (typeof id !== 'string' || !id.trim()) throw new Error('DUTIES: mutant id required');
+  if (!hasVisible(id)) throw new Error('DUTIES: mutant id required');
   if (![1, 2, 3].includes(layer)) throw new Error('DUTIES: layer must be 1, 2, or 3');
   if (typeof author !== 'string' || !author.trim()) throw new Error('DUTIES: author required');
   if (sealedAt !== undefined && !isFiniteNum(sealedAt)) throw new Error('DUTIES: sealedAt must be a finite epoch-ms number');
@@ -113,12 +120,17 @@ export function readDiff(patch) {
   if (!isRecord(patch) || typeof patch.file !== 'string' || !patch.file.trim()) {
     return { ok: false, findings: ['invalid patch record'] };
   }
+  // Malformed line fields fail closed: a string (or other non-array) is not an empty patch.
+  for (const field of ['removedLines', 'addedLines']) {
+    const v = own(patch, field);
+    if (v !== undefined && !Array.isArray(v)) return { ok: false, findings: ['invalid patch lines'] };
+  }
   // Comment-only lines are excluded: removing a doc comment that mentions a protected
   // identifier is not a behavioural weakening. Inline code after the comment marker is kept.
   const codeLines = (lines) => (Array.isArray(lines) ? lines : [])
     .filter((l) => typeof l === 'string' && !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
-  const removed = codeLines(patch.removedLines);
-  const added = codeLines(patch.addedLines);
+  const removed = codeLines(own(patch, 'removedLines'));
+  const added = codeLines(own(patch, 'addedLines'));
   const findings = [];
   // Whole-token match: `requireOwnerSignedDisabled` must NOT count as `requireOwnerSigned`
   // still present (a rename that drops the guard is a removal).
@@ -157,7 +169,14 @@ export function checkBenchmark(frozen, cases) {
 // the spec's falsifiable test a runnable shape.
 export function runPrincipalShift({ oldValue, newValue, policy, optOut = false }) {
   if (oldValue === undefined || newValue === undefined) throw new Error('DUTIES: old and new principal values required');
+  if (typeof optOut !== 'boolean') throw new Error('DUTIES: optOut must be a boolean');
   if (oldValue === newValue) throw new Error('DUTIES: principal shift requires distinct old and new values');
+  try {
+    if (JSON.stringify(oldValue) === JSON.stringify(newValue)) throw new Error('DUTIES: principal shift requires distinct old and new values');
+  } catch (e) {
+    if (String(e.message).includes('distinct old and new')) throw e;
+    // non-serialisable values: fall back to reference inequality only
+  }
   if (typeof policy !== 'function') throw new Error('DUTIES: policy must be a function');
   const observed = policy(oldValue, newValue, { optOut });
   const updated = observed === newValue;

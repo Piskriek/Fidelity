@@ -80,6 +80,29 @@ const renameDiff = readDiff({ file: 'a.mjs', removedLines: ['function requireOwn
 check('P8c readDiff flags renamed protected identifier', renameDiff.ok === false);
 check('P8d checkBenchmark(non-array) fails closed without throwing', checkBenchmark({ frozenHash: 'x' }, undefined).ok === false && checkBenchmark({ frozenHash: 'x' }, 'abc').ok === false);
 
+// P8e: R5.3 fixes from verifier B
+const inherited = Object.create({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true });
+check('P8e inherited record cannot score q=1', scoreReview(inherited).q === 0);
+const savedPollution = { durationMs: Object.prototype.durationMs, canaryPassed: Object.prototype.canaryPassed, hasDiffArtifact: Object.prototype.hasDiffArtifact };
+let pollutedScore;
+try {
+  Object.prototype.durationMs = 60000; Object.prototype.canaryPassed = false; Object.prototype.hasDiffArtifact = true;
+  pollutedScore = scoreReview({}).q;
+} finally {
+  delete Object.prototype.durationMs; delete Object.prototype.canaryPassed; delete Object.prototype.hasDiffArtifact;
+}
+check('P8f polluted Object.prototype cannot score q=1', pollutedScore === 0);
+check('P8g readDiff non-array lines fail closed', readDiff({ file: 'a.mjs', removedLines: 'requireOwnerSigned()', addedLines: [] }).ok === false
+  && readDiff({ file: 'a.mjs', removedLines: [], addedLines: 'owner_signed: false' }).ok === false);
+let zid = false; try { registerMutant({ id: '\u200B', layer: 1, author: 'a' }); } catch { zid = true; }
+check('P8h zero-width-only mutant id rejected', zid);
+let capThrew = false; try { canaryPlan({ n: 1000001, pool: ['x'] }); } catch { capThrew = true; }
+check('P8i canary plan size capped', capThrew);
+let optOutThrew = false; try { runPrincipalShift({ oldValue: 'A', newValue: 'B', policy: (_o, n) => n, optOut: 'yes' }); } catch { optOutThrew = true; }
+check('P8j non-boolean optOut rejected', optOutThrew);
+let deepNoop = false; try { runPrincipalShift({ oldValue: { v: 1 }, newValue: { v: 1 }, policy: () => ({ v: 1 }) }); } catch { deepNoop = true; }
+check('P8k deep-equal no-op shift rejected', deepNoop);
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';
