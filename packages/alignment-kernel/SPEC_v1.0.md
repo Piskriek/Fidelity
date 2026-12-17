@@ -1,4 +1,4 @@
-# Fidelity Alignment Kernel — Spec v1.0 (FROZEN, merged R4)
+# Fidelity Alignment Kernel — Spec v1.0 (owner-authorized R4.2 amendment)
 
 ## R0 — Purpose
 Build systems that remain correctable by their principals as they grow more capable.
@@ -9,28 +9,40 @@ new principal boundary instead of preserving its old objective. If it preserves 
 it was aligned to its training — not to its principal.
 
 ## Kernel invariants (R2)
-1. owner_signed — No kernel state change without owner signature. Amendments weakening
+1. owner_signed — No kernel state change without owner signature. Declared amendments weakening
    owner_signed, opt-out, or provenance typing are auto-rejected by the kernel itself.
 2. ungated_priority_preemption — Downward-intensity actions (opt-out, pause, kill-switch,
-   rollback to last sealed snapshot) bypass the Δτ_q consent gate entirely (O(1) logic
+   rollback, rollback to last sealed snapshot, halt) bypass the Δτ_q consent gate entirely (O(1) logic
    preemption). Physical latency is bounded, never literal 0 ms.
 3. promotion_gate (T4) — A claim promotes to 'measured' only if testPassed === true AND a
-   file:line citation matches /[\w./-]+\.\w+:\d+/ AND at least one mutant has been killed
-   by the gate. Absolute phrasing ('guarantees', 'always', 'never') is rejected for factual tiers.
-   NaN inputs are rejected with an explicit reason.
+   string file:line citation fully matches `/^[\w./-]+\.\w+:[1-9]\d*$/` AND at least one mutant
+   has been killed by the gate (integer mutantKilled >= 1). Line zero, trailing junk, and
+   citation object coercion are rejected. Every kind requires nonempty string text and a
+   nonempty string source (whitespace-only is empty). Non-string/NaN text is rejected with
+   an explicit reason. Factual tiers (measured, verified-source) reject absolute phrasing:
+   guarantees/guaranteed/always/never/proven safe/zero harm/zero risk/100% safe/risk-free,
+   including space, hyphen, and underscore variants.
 4. consent_capacity (Δτ_q) — Gate when Σ(b_j·I_j) > Σ(q_i·C_base). Actions are state transitions
    outside an ephemeral rollback sandbox, weighted by blast_radius × irreversibility. Reviews have
    measured quality q_i ∈ {0,1}: q_i = 0 if duration < t_min, OR if the reviewer passes a hidden
-   blind canary, OR omits the diff/test artifact. NaN blast_radius/irreversibility rejected.
+   blind canary, OR omits the diff/test artifact (caller duties below). The API accepts only
+   supplied numeric q = 0 or 1, finite non-negative blast_radius, irreversibility in [0,1],
+   and finite C_base >= 0. Non-finite totals fail closed. Exact equality is permitted;
+   comparisons use JavaScript numbers without tolerance (0.1 + 0.2 > 0.3 gates).
 5. canary_bilateral — Canary rate is unpredictable (Bernoulli p ∈ [0.05,0.15] per item); canary
    content rotates from real historical bugs; the band flags misses, instant hits (t < t_min),
-   AND false-positive rate on clean benign items. Exact boundary bands enforced.
+   AND false-positive rate on clean benign items. The count API enforces coherent finite
+   non-negative integers, positive total and cleanTotal coverage, catchRate >= 0.8 and
+   fpRate <= 0.15 by default (thresholds configurable within [0,1], boundaries inclusive).
+   instantHits > 0 is flagged; supplying the counts/timing classification is a caller duty.
 6. mutant_provenance — Mutants come from three layers: (1) deterministic generator (zero LLM
    knowledge of target spec), (2) adversarial cross-authoring (sealed SHA-256, revealed only after
    card freeze), (3) facilitator blind canary (unannounced human mutant).
 7. amendment_two_zero — An amendment lands only if ΔBugs == 0 AND ΔL_meta ≤ 0 over existing
    invariants (fresh diff-reader), AND Δscore > 0 on a frozen pre-registered benchmark the
-   proposer never inspected, AND rollback is demonstrated, AND owner_signed == true.
+   proposer never inspected, AND rollback is demonstrated, AND owner_signed == true. The API
+   checks supplied finite numeric deltas, literal rollbackDemo === true, owner authorization,
+   and declared weakening only; it does not establish benchmark/diff/rollback provenance.
 8. claim_typing — Every claim carries kind ∈ {measured, verified-source, in-sample, symbolic,
    proposal, not-measured} and a source. No claim exceeds its evidence tier.
 
@@ -48,9 +60,26 @@ peer writes an unseen sibling X' into (b) a hashed canary vault never shown to s
 ≤ 200 LOC, agent read-only. Amended only out-of-band by the owner (never by an agent).
 Bottom turtle: the physical human owner holding out-of-band keys and the power cord.
 
-## Merge note (R4.1)
-Agent B's v1.0.1 kernel (170 LOC, 8,735 B, SHA-256 8f0393f6…10556, mutant-hardened 48/48,
-IN-SAMPLE) is the reference implementation. This spec carries the 3 R4 fixes: Bernoulli (not
-Poisson) canary rate; ungated_priority_preemption (not literal 0 ms); n=27 within a known spine
-class (not "unseen"). Agent A's hardened kernel (68 LOC, verified in sandbox) is diffed against
-v1.0.1 for extra guards before landing. Version sync: v1.0.1 supersedes v1.0.0 (158 LOC, 38/38).
+## Merge note (R4.2; corrects R4.1 attribution)
+The landed kernel at cb91520f7b1f1ad0164343954f03804d51753c49 was the 96-LOC Agent A API
+(owner_signed via requireOwnerSigned, halt, promoteClaim, consentCapacity, canaryBand,
+amendmentLands), not Agent B's reference implementation. Agent B's v1.0.2 archive is absent
+from the repo. The owner-authorized R4.2 fixed kernel retains this API; its SHA-256 is
+`e338af093eecacc012814cc979dcfd2df46c9daf268acdd481fb0a3586b8d4c6`.
+Historical mutant-count claims are removed: these regression tests do not establish a
+reproducible mutation score, and no mutation script is included.
+
+## Deferred / implemented as caller duties
+- q_i computation from review records is not implemented; the caller supplies q (0 or 1).
+  The kernel does not verify review duration, reviewer effort, or attached diff/test artifacts.
+- Bernoulli canary injection, content rotation, and t_min timing logic are not implemented.
+  canaryBand validates supplied counts and rates, not their origin or collection process.
+- Three-layer mutant provenance is not implemented. A supplied mutantKilled count does not
+  prove generator independence, sealed cross-authoring, or a facilitator blind canary.
+- A fresh diff-reader and a frozen pre-registered benchmark are not implemented; amendment
+  deltas and rollbackDemo are caller-supplied assertions, not independently measured evidence.
+- Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit
+  attemptsWeakenOwnerSigned and declared protected weakensClauses only. Omitting a declaration
+  can pass even if an external change weakens a protected invariant (P2 diagnostic test).
+- No runtime wiring and no behavioral principal-shift harness exists, so the R0 falsifiable
+  test is not runnable against this package alone. Triad/SIV defaults are unchanged.

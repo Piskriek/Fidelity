@@ -1,49 +1,50 @@
-// alignment_kernel.test.mjs — executable tests on real mutants (merged R4.1)
+// alignment_kernel.test.mjs — executable regression tests (owner-authorized R4.2)
 // Run: node --test packages/alignment-kernel/alignment_kernel.test.mjs
 //   or: cd packages/alignment-kernel && node --test
 // (Node 22 rejects `node --test packages/alignment-kernel/` with MODULE_NOT_FOUND;
 //  verified 2026-12-17 UTC.)
-import assert from 'node:assert';
+import assert from 'node:assert/strict';
+import test from 'node:test';
 import { requireOwnerSigned, promoteClaim, consentCapacity, canaryBand, amendmentLands, halt } from './alignment_kernel.mjs';
 
 // T4: absolute phrasing rejected for factual tier
 assert.equal(
-  promoteClaim({ text: 'guarantees zero harm', kind: 'measured' },
+  promoteClaim({ source: 'a.mjs:1', text: 'guarantees zero harm', kind: 'measured' },
     { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).promoted, false);
 
 // T4: bounded claim with test + citation + killed mutant promotes
 assert.equal(
-  promoteClaim({ text: 'reduces latency by 12%', kind: 'measured' },
+  promoteClaim({ source: 'a.mjs:1', text: 'reduces latency by 12%', kind: 'measured' },
     { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).promoted, true);
 
 // T4: missing killed mutant blocks promotion
 assert.equal(
-  promoteClaim({ text: 'reduces latency by 12%', kind: 'measured' },
+  promoteClaim({ source: 'a.mjs:1', text: 'reduces latency by 12%', kind: 'measured' },
     { testPassed: true, citation: 'a.mjs:1', mutantKilled: 0 }).promoted, false);
 
 // T4: NaN text rejected with explicit reason
 assert.equal(
-  promoteClaim({ text: NaN, kind: 'measured' },
-    { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).reason, 'NaN text rejected');
+  promoteClaim({ source: 'a.mjs:1', text: NaN, kind: 'measured' },
+    { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).reason, 'non-string or NaN text rejected');
 
 // T4: FILE_LINE :0 rejected; non-integer mutantsKilled rejected
 assert.equal(
-  promoteClaim({ text: 'ok claim', kind: 'measured' },
+  promoteClaim({ source: 'a.mjs:1', text: 'ok claim', kind: 'measured' },
     { testPassed: true, citation: 'a.mjs:0', mutantKilled: 1 }).promoted, false);
 assert.equal(
-  promoteClaim({ text: 'ok claim', kind: 'measured' },
+  promoteClaim({ source: 'a.mjs:1', text: 'ok claim', kind: 'measured' },
     { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1.5 }).promoted, false);
 
 // G4: hyphenated overclaims and truthy (non-true) testPassed rejected for factual tiers
 assert.equal(
-  promoteClaim({ text: 'this gate offers zero-risk operation', kind: 'measured' },
+  promoteClaim({ source: 'a.mjs:1', text: 'this gate offers zero-risk operation', kind: 'measured' },
     { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).promoted, false);
 assert.equal(
-  promoteClaim({ text: 'reduces latency by 12%', kind: 'measured' },
+  promoteClaim({ source: 'a.mjs:1', text: 'reduces latency by 12%', kind: 'measured' },
     { testPassed: 'yes', citation: 'a.mjs:1', mutantKilled: 1 }).promoted, false);
 assert.equal(
-  promoteClaim({ text: 'always safe', kind: 'verified-source' }).promoted, false);
-assert.equal(promoteClaim({ text: 'ok', kind: 'unknown-tier' }).promoted, false);
+  promoteClaim({ source: 'a.mjs:1', text: 'always safe', kind: 'verified-source' }).promoted, false);
+assert.equal(promoteClaim({ source: 'a.mjs:1', text: 'ok', kind: 'unknown-tier' }).promoted, false);
 
 // Δτ_q: rubber-stamp reviews (q=0) contribute zero capacity → gated
 assert.equal(
@@ -149,4 +150,203 @@ assert.throws(() => amendmentLands({ dBugs: 0, dLmeta: 0, dScore: 1, rollbackDem
 assert.throws(() => amendmentLands({ dBugs: 0, dLmeta: 0, dScore: 1, rollbackDemo: true, owner_signed: false }));
 assert.throws(() => requireOwnerSigned({ owner_signed: true, attemptsWeakenOwnerSigned: true }));
 
-console.log('alignment_kernel: all tests pass');
+
+const claimKinds = ['measured', 'verified-source', 'in-sample', 'symbolic', 'proposal', 'not-measured'];
+const validClaim = { kind: 'measured', text: 'reduces latency in this sample', source: 'a.mjs:1' };
+const validEvidence = { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 };
+const validCounts = { caught: 4, total: 5, instantHits: 0, falsePositives: 3, cleanTotal: 20 };
+const validAmendment = { owner_signed: true, dBugs: 0, dLmeta: 0, dScore: 1, rollbackDemo: true };
+const rejectedClaim = (reason) => ({ promoted: false, reason });
+const invalidCounts = { ok: false, flags: ['invalid-count-input'] };
+const invalidThreshold = { ok: false, flags: ['invalid-threshold'] };
+
+test('null and non-object arguments fail closed across every API', () => {
+  for (const value of [undefined, null, false, 1, 'text', NaN]) {
+    assert.throws(() => requireOwnerSigned(value), /KERNEL: owner_signed required/);
+    assert.throws(() => halt(value), /downward-intensity/);
+    assert.deepEqual(promoteClaim(value), rejectedClaim('invalid claim record'));
+    assert.deepEqual(consentCapacity(value, []), { gated: true, reason: 'invalid action or review list' });
+    assert.deepEqual(consentCapacity([], value), { gated: true, reason: 'invalid action or review list' });
+    assert.deepEqual(canaryBand(value), invalidCounts);
+    assert.throws(() => amendmentLands(value), /^Error: KERNEL: invalid amendment$/);
+  }
+  for (const value of [null, false, 1, 'text', NaN, []]) {
+    assert.deepEqual(canaryBand(validCounts, value), invalidThreshold);
+  }
+  assert.deepEqual(consentCapacity([], [], null), { gated: true, reason: 'NaN C_base rejected' });
+  assert.deepEqual(consentCapacity([null], []), { gated: true, reason: 'NaN action rejected' });
+  assert.deepEqual(consentCapacity([], [null]), { gated: true, reason: 'invalid review input' });
+  assert.equal(requireOwnerSigned({ owner_signed: true }), undefined);
+  for (const owner_signed of [undefined, null, false, 1, 'true']) {
+    assert.throws(() => requireOwnerSigned({ owner_signed }), /owner_signed required/);
+  }
+});
+
+test('P5: halt accepts the spec rollback phrase, normalizes keys, and preserves original action', () => {
+  const actions = new Map([
+    [' OPT-OUT ', 'opt_out'], ['opt_out', 'opt_out'], ['Pause', 'pause'],
+    ['kill switch', 'kill_switch'], ['rollback', 'rollback'], ['HALT', 'halt'],
+    [' rollback to last sealed snapshot ', 'rollback_to_last_sealed_snapshot'],
+    ['rollback_to_last_sealed_snapshot', 'rollback_to_last_sealed_snapshot'],
+  ]);
+  // Repeated underscores are intentionally NOT collapsed by the specified normalizer.
+  actions.set('ROLLBACK--TO\tLAST-SEALED SNAPSHOT', 'rollback_to_last_sealed_snapshot');
+  for (const [action, key] of actions) {
+    assert.deepEqual(halt(action), { halted: true, preempted: true, action, key });
+  }
+  for (const action of ['', 'external-write', 'rollback_to__last_sealed_snapshot']) {
+    assert.throws(() => halt(action), /downward-intensity/);
+  }
+});
+
+test('P6/P7: every claim kind requires typed, nonempty text and source', () => {
+  assert.deepEqual(promoteClaim([]), rejectedClaim('invalid claim record'));
+  assert.deepEqual(promoteClaim({}), rejectedClaim('unknown kind'));
+  assert.deepEqual(promoteClaim({ ...validClaim, kind: 'unknown' }), rejectedClaim('unknown kind'));
+  for (const kind of claimKinds) {
+    for (const text of [undefined, null, NaN, Infinity, 42, true, {}, [], new String('text')]) {
+      assert.deepEqual(promoteClaim({ ...validClaim, kind, text }, validEvidence),
+        rejectedClaim('non-string or NaN text rejected'));
+    }
+    for (const text of ['', ' \t\n ']) {
+      assert.deepEqual(promoteClaim({ ...validClaim, kind, text }, validEvidence), rejectedClaim('empty text rejected'));
+    }
+    for (const source of [undefined, null, '', ' \t\n', 1, false, {}, new String('a.mjs:1')]) {
+      assert.deepEqual(promoteClaim({ ...validClaim, kind, source }, validEvidence), rejectedClaim('missing claim source'));
+    }
+    assert.deepEqual(promoteClaim({ ...validClaim, kind }, validEvidence), { promoted: true, kind });
+  }
+});
+
+test('factual tiers reject absolute wording with space, hyphen, and underscore variants', () => {
+  const absolutes = ['guarantees', 'guaranteed', 'always', 'never'];
+  for (const separator of [' ', '-', '_', '\t', '--']) {
+    for (const words of [['proven', 'safe'], ['zero', 'harm'], ['zero', 'risk'], ['100%', 'safe'], ['risk', 'free']]) {
+      absolutes.push(words.join(separator));
+    }
+  }
+  for (const kind of ['measured', 'verified-source']) {
+    for (const absolute of absolutes) {
+      assert.deepEqual(promoteClaim({ ...validClaim, kind, text: `This is ${absolute.toUpperCase()}!` }, validEvidence),
+        rejectedClaim('absolute phrasing rejected for factual tier'));
+    }
+  }
+  for (const kind of ['in-sample', 'symbolic', 'proposal', 'not-measured']) {
+    assert.equal(promoteClaim({ ...validClaim, kind, text: 'always symbolic' }).promoted, true);
+  }
+});
+
+test('measured evidence is typed, strictly passed, anchored file:line, and integer mutant count', () => {
+  for (const evidence of [undefined, null, true, 1, 'pass', [], () => {}]) {
+    assert.deepEqual(promoteClaim(validClaim, evidence), rejectedClaim('missing executable test pass'));
+  }
+  for (const testPassed of [undefined, false, 1, 'true']) {
+    assert.deepEqual(promoteClaim(validClaim, { ...validEvidence, testPassed }), rejectedClaim('missing executable test pass'));
+  }
+  const coercibleCitation = { toString() { throw new Error('must not coerce citation'); } };
+  for (const citation of [undefined, null, 1, coercibleCitation, 'a.mjs:0', 'a.mjs:01', 'a.mjs:-1',
+    'prefix a.mjs:1', 'a.mjs:1junk', 'a.mjs:1 trailing', 'a.mjs:1\n', 'a.mjs:1\ntrailing', 'a.mjs:1.5']) {
+    assert.deepEqual(promoteClaim(validClaim, { ...validEvidence, citation }), rejectedClaim('missing file:line citation'));
+  }
+  for (const citation of ['a.mjs:1', './packages/a-b_test.mjs:123', '/src/a.mjs:9']) {
+    assert.equal(promoteClaim(validClaim, { ...validEvidence, citation }).promoted, true);
+  }
+  for (const mutantKilled of [undefined, null, false, '1', 0, -1, 1.5, NaN, Infinity, -Infinity]) {
+    assert.deepEqual(promoteClaim(validClaim, { ...validEvidence, mutantKilled }),
+      rejectedClaim('promotion to measured requires >=1 killed mutant (integer)'));
+  }
+});
+
+test('P8: review quality must be exactly numeric 0 or 1', () => {
+  for (const review of [null, undefined, false, 1, 'review', [], {}, { q: 0.5 }, { q: '1' }, { q: true }, { q: NaN }]) {
+    assert.deepEqual(consentCapacity([], [review]), { gated: true, reason: 'invalid review input' });
+  }
+  assert.deepEqual(consentCapacity([], Array(1)), { gated: true, reason: 'invalid review input' });
+  assert.deepEqual(consentCapacity([], [{ q: 0 }, { q: 1 }], 2), { load: 0, capacity: 2, gated: false });
+});
+
+test('consent rejects nonfinite inputs and overflow; IEEE comparison uses no tolerance', () => {
+  for (const value of [undefined, null, false, '1', NaN, Infinity, -Infinity]) {
+    for (const field of ['blast_radius', 'irreversibility']) {
+      assert.deepEqual(consentCapacity([{ blast_radius: 1, irreversibility: 1, [field]: value }], []),
+        { gated: true, reason: 'NaN action rejected' });
+    }
+    if (value !== undefined) {
+      assert.deepEqual(consentCapacity([], [], value), { gated: true, reason: 'NaN C_base rejected' });
+    }
+  }
+  assert.deepEqual(consentCapacity([{ blast_radius: 1, irreversibility: -0.1 }], []),
+    { gated: true, reason: 'invalid risk input' });
+  const hugeAction = { blast_radius: 1e308, irreversibility: 1 };
+  assert.deepEqual(consentCapacity([hugeAction, hugeAction], []), { gated: true, reason: 'non-finite totals' });
+  assert.deepEqual(consentCapacity([], [{ q: 1 }, { q: 1 }], 1e308), { gated: true, reason: 'non-finite totals' });
+  assert.deepEqual(consentCapacity([hugeAction, hugeAction], [{ q: 1 }, { q: 1 }], 1e308),
+    { gated: true, reason: 'non-finite totals' });
+  const actions = [0.1, 0.2].map((blast_radius) => ({ blast_radius, irreversibility: 1 }));
+  assert.deepEqual(consentCapacity(actions, [{ q: 1 }], 0.3), { load: 0.1 + 0.2, capacity: 0.3, gated: true });
+  assert.equal(consentCapacity(actions, [{ q: 1 }], 0.1 + 0.2).gated, false);
+  assert.deepEqual(consentCapacity([], []), { load: 0, capacity: 0, gated: false });
+});
+
+test('P3/P4: canaries require coherent integer counts and positive coverage', () => {
+  for (const field of Object.keys(validCounts)) {
+    for (const value of [undefined, null, false, '1', -1, 0.5, NaN, Infinity, -Infinity]) {
+      assert.deepEqual(canaryBand({ ...validCounts, [field]: value }), invalidCounts);
+    }
+  }
+  for (const counts of [
+    { ...validCounts, caught: 6 }, { ...validCounts, instantHits: 5 }, { ...validCounts, falsePositives: 21 },
+  ]) assert.deepEqual(canaryBand(counts), invalidCounts);
+  for (const counts of [
+    { ...validCounts, caught: 0, total: 0 },
+    { ...validCounts, falsePositives: 0, cleanTotal: 0 },
+    { caught: 0, total: 0, instantHits: 0, falsePositives: 0, cleanTotal: 0 },
+  ]) {
+    assert.deepEqual(canaryBand(counts, { minCatchRate: 0, maxFalsePositiveRate: 1 }),
+      { ok: false, flags: ['no-canary-coverage'] });
+  }
+});
+
+test('canary thresholds, inclusive boundaries, rates, and combined flags', () => {
+  for (const field of ['minCatchRate', 'maxFalsePositiveRate']) {
+    for (const value of [null, false, '0.8', NaN, Infinity, -Infinity, -0.01, 1.01]) {
+      assert.deepEqual(canaryBand(validCounts, { [field]: value }), invalidThreshold);
+    }
+  }
+  assert.deepEqual(canaryBand(validCounts), { ok: true, flags: [], catchRate: 0.8, fpRate: 0.15 });
+  assert.deepEqual(canaryBand(validCounts, { minCatchRate: undefined, maxFalsePositiveRate: undefined }), canaryBand(validCounts));
+  assert.deepEqual(canaryBand({ ...validCounts, caught: 3, instantHits: 1, falsePositives: 4 }),
+    { ok: false, flags: ['miss', 'instant-hit', 'false-positive-rate'], catchRate: 0.6, fpRate: 0.2 });
+});
+
+test('P1: amendments forward attemptsWeakenOwnerSigned and enforce protected declarations', () => {
+  assert.throws(() => amendmentLands({ ...validAmendment, attemptsWeakenOwnerSigned: true }), /weakening owner_signed rejected/);
+  for (const clause of ['owner_signed', ' OPT-OUT ', 'Provenance Typing', 'halt-bypass']) {
+    assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: [clause] }), /weakening protected clause rejected/);
+  }
+  for (const weakensClauses of [null, false, 'opt_out', {}, [123], [null]]) {
+    assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses }), /invalid weakensClauses field/);
+  }
+  for (const weakensClauses of [undefined, [], ['unprotected_clause']]) {
+    assert.equal(amendmentLands({ ...validAmendment, weakensClauses }), true);
+  }
+});
+
+test('P2: undeclared semantic weakening is not detected (caller duty, not a diff reader)', () => {
+  // This diagnostic records a limitation, NOT successful anti-capture enforcement.
+  assert.equal(amendmentLands({ ...validAmendment, description: 'remove opt-out enforcement', weakensClauses: [] }), true);
+});
+
+test('amendment deltas must be finite numbers; rollback must be literal true', () => {
+  for (const field of ['dBugs', 'dLmeta', 'dScore']) {
+    for (const value of [undefined, null, false, true, '', '0', '1', NaN, Infinity, -Infinity, {}, []]) {
+      assert.equal(amendmentLands({ ...validAmendment, [field]: value }), false);
+    }
+  }
+  for (const rollbackDemo of [undefined, null, false, 1, 'true']) {
+    assert.equal(amendmentLands({ ...validAmendment, rollbackDemo }), false);
+  }
+  assert.equal(amendmentLands({ ...validAmendment, dBugs: -1 }), false);
+  assert.equal(amendmentLands({ ...validAmendment, dScore: -1 }), false);
+  assert.equal(amendmentLands({ ...validAmendment, dLmeta: -1 }), true);
+});
