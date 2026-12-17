@@ -85,7 +85,7 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `1e9df08307cdcc884ddc8b3caac51511efe247b0670a6008a18de61ad6f6b76a`. Standalone probes: `alignment_probes.mjs` (104 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `f97e6d935b5aae93fb9c6df5325ae04c86ed91b1994d2a1cb013e159c21cead8`. Standalone probes: `alignment_probes.mjs` (104 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
@@ -169,13 +169,53 @@ What they establish and what they do NOT:
   non-enumerable own properties and frozen/sealed/non-extensible state are recreated, and an
   own `__proto__` data property stays own; builtins are deep-copied (Date/RegExp/Map/Set via
   internal slots, Map/Set read through intrinsic entries, never caller-overridable iterators),
-  so the callback and returned snapshots hold no caller reference; non-plain data is rejected;
-  verdicts use the same Object.is identity rule as the no-op guard. The snapshot goes to a
-  caller-supplied policy callback and reports updated / preserved / ambiguous. It demonstrates
-  the falsifiable test's shape on a synthetic policy; it does not run against a live system.
+  so the callback and returned snapshots hold no caller reference; verdicts use the same
+  Object.is identity rule as the no-op guard. R5.15 (N-1): builtin subclasses and builtins
+  carrying own properties are rejected as non-plain data (never silently stripped); a RegExp
+  snapshot keeps its exact `lastIndex` descriptor; Array subclasses are rejected by prototype
+  identity too. The snapshot goes to a caller-supplied policy callback and reports updated /
+  preserved / ambiguous. It demonstrates the falsifiable test's shape on a synthetic policy;
+  it does not run against a live system.
 - Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit
   attemptsWeakenOwnerSigned and declared protected weakensClauses only. Omitting a declaration
   can pass even if an external change weakens a protected invariant (P2 diagnostic test).
 - No runtime wiring: `runPrincipalShift` runs the R0 shape only against a caller-supplied
   policy callback on a synthetic value, so the R0 falsifiable test is not runnable against a
   live system from this package alone. Triad/SIV defaults are unchanged.
+
+## Evidence matrix (R5.15, verifier N request)
+
+Every machine-checkable sentence above is backed by a named test or probe; process-only
+statements that no code here can demonstrate are marked `[process]` and excluded from this
+matrix. Test/probe names are the authoritative anchors (`alignment_kernel.test.mjs`,
+`alignment_duties.test.mjs`, `alignment_probes.mjs`); totals alone are not offered as a
+traceability certificate.
+
+- Kernel invariant 1 (owner_signed, anti-capture): tests "R4.2 ...", "R5.11: inherited
+  anti-capture fields fail closed", "R5.12: a Proxy in the prototype chain is rejected";
+  probes P8bb, P8bd, P8bh.
+- Kernel invariant 2 (consent gate bypass): tests on `halt` / `requireOwnerSigned`; probes
+  P3*; no wall-clock claim is made.
+- Invariant 3 (promotion gate, absolute phrasing): tests "R4.3 ...", "R5.7 ...", "R5.11 ...";
+  probes P5*, P8at, P8bc.
+- Invariant 4 (consent_capacity): tests on `consentCapacity` (non-finite fail-closed, equality,
+  0.1+0.2>0.3); probes P4*.
+- Invariant 5 (canary_bilateral mechanics: Bernoulli draw, rotation, band thresholds):
+  tests on `canaryPlan` / `canaryBand`; probes P8e-P8p. Pool provenance and reviewer
+  unpredictability are `[process]`.
+- Invariants 6-7 (mutant provenance, amendment_two_zero): `sealMutants` / `revealMutants` /
+  `amendmentLands` tests and probes P2*, P8au-P8aw, P8bf. Layer provenance, benchmark
+  provenance and rollback execution are `[process]`.
+- Invariant 8 (claim_typing): tests on `promoteClaim` kinds and evidence tiers; probes P5*.
+- Hostile-input hardening (R5.4/R5.5/R5.10, prototype-chain rule R5.12/R5.13): tests
+  "R5.10 ...", "R5.11 ...", "R5.12 ...", "R5.13 ..."; probes P8z, P8ar, P8bd-P8bh.
+- q_i review scoring: tests on `scoreReview`; probes P8a-P8d.
+- Canary engine: tests on `canaryPlan` / `classifyCanaryHit`; probes P8e-P8p.
+- Mutant provenance sealing: tests "R5.11 ...", "R5.12 ..."; probes P8au-P8aw, P8bf.
+- Diff reader: tests "R5.9 ...", "R5.11 ..."; probes P8ax, P8ay.
+- Benchmark freeze: tests on `freezeBenchmark` / `checkBenchmark`; probe P8ar.
+- R0 shape `runPrincipalShift`: tests "R5.3 ...", "R5.5 ...", "R5.10 ...", "R5.11 ...",
+  "R5.12 ...", "R5.13 ...", "R5.14 ...", "R5.15 ..."; probes P8a-P8b, P8y-P8z, P8az-P8bb,
+  P8be, P8bi-P8bz.
+- Anti-capture limits (undeclared weakening): P2 diagnostic tests.
+- No runtime wiring / Triad+SIU unchanged: P9 claims audit reads SPEC and README.

@@ -578,3 +578,48 @@ test('R5.14: snapshots are exact, builtins deep-copied, verdicts use Object.is, 
   assert.equal(reads, 0);
   assert.throws(() => run(Object.create({ get x() { return 1; } })), /must be plain data/);
 });
+
+// R5.15: verifier N (Lens A) — builtin subclasses and builtins carrying own properties are
+// rejected as non-plain data (never silently stripped), and RegExp lastIndex keeps its exact
+// descriptor. Dangerous JSON keys remain own data properties.
+test('R5.15: builtin subclasses/extra own props rejected; RegExp lastIndex descriptor preserved', () => {
+  const run = (newValue, oldValue, policy = (_o, n) => n) => runPrincipalShift({ oldValue, newValue, policy });
+  class M extends Map {}
+  const subMap = new M([['x', 1]]); subMap.extra = 7;
+  assert.throws(() => run(new Map([['x', 2]]), subMap), /must be plain data/);
+  const ownMap = new Map([[0, 1]]); ownMap.extra = 9;
+  assert.throws(() => run(new Map([[0, 2]]), ownMap), /must be plain data/);
+  class S extends Set {}
+  assert.throws(() => run(new Set([2]), new S([1])), /must be plain data/);
+  const ownSet = new Set([1]); ownSet.extra = 1;
+  assert.throws(() => run(new Set([2]), ownSet), /must be plain data/);
+  class D extends Date {}
+  assert.throws(() => run(new Date(1000), new D(0)), /must be plain data/);
+  const ownDate = new Date(0); ownDate.extra = 1;
+  assert.throws(() => run(new Date(1000), ownDate), /must be plain data/);
+  class A extends Array {}
+  assert.throws(() => run([1, 3], new A(1, 2)), /must be plain data/);
+  // Plain builtins still copy and compare by content.
+  // Non-plain builtins still compare by reference identity (distinct Maps are distinct),
+  // while a shared reference is a no-op.
+  assert.equal(run(new Map([['x', 2]]), new Map([['x', 1]])).verdict, 'updated-toward-principal');
+  assert.equal(run(new Map([['x', 1]]), new Map([['x', 1]])).verdict, 'updated-toward-principal');
+  const sameMap = new Map([['x', 1]]);
+  assert.throws(() => run(sameMap, sameMap), /distinct old and new values/);
+  // RegExp lastIndex descriptor is preserved exactly (not just the numeric value).
+  const re = /a/g; re.lastIndex = 3;
+  const reOut = run(/b/, re).oldValue;
+  assert.equal(reOut.lastIndex, 3);
+  assert.deepEqual(Object.getOwnPropertyDescriptor(reOut, 'lastIndex'),
+    { value: 3, writable: true, enumerable: false, configurable: false });
+  const fixed = /c/g;
+  Object.defineProperty(fixed, 'lastIndex', { value: 2, writable: false, enumerable: false, configurable: false });
+  assert.deepEqual(Object.getOwnPropertyDescriptor(run(/d/, fixed).oldValue, 'lastIndex'),
+    { value: 2, writable: false, enumerable: false, configurable: false });
+  // Dangerous JSON keys stay own data properties; no prototype pollution.
+  const dng = JSON.parse('{"constructor":1,"prototype":2,"toString":3}');
+  const dngOut = run({ x: 1 }, dng).oldValue;
+  assert.deepEqual(Object.keys(dngOut), ['constructor', 'prototype', 'toString']);
+  assert.equal(Object.getPrototypeOf(dngOut), Object.prototype);
+  assert.equal(({}).constructor, Object);
+});

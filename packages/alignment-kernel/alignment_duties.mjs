@@ -625,17 +625,13 @@ function detachPrincipal(v, memo, intr, seenProto) {
   try { proto = intr.getPrototypeOf(v); } catch { return { ok: false, kind: 'proxy' }; }
 
   if (tag === '[object Map]') {
+    // R5.15 (N-1): a Map subclass (prototype identity differs) or a Map carrying own
+    // properties is not plain data — reject rather than silently dropping subclass state.
+    if (proto !== Map.prototype) return { ok: false, kind: 'unsupported' };
     let size; let iter;
     try { size = intr.mapSize.call(v); iter = intr.mapEntries.call(v); } catch { return { ok: false, kind: 'accessor' }; }
     const out = new Map();
     memo.set(v, out);
-    // A subclass or a Map carrying own properties is not a plain data value: reject its
-    // extra own state rather than silently dropping it (fail closed).
-    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
-    for (const k of keys) {
-      const d = intr.getOwnPropertyDescriptor(v, k);
-      if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
-    }
     let count = 0;
     while (true) {
       let step;
@@ -650,18 +646,22 @@ function detachPrincipal(v, memo, intr, seenProto) {
       intr.mapSet.call(out, rk.value, rv.value);
     }
     if (count !== size) return { ok: false, kind: 'proxy' };
+    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
+    if (keys.length > 0) {
+      for (const k of keys) {
+        const d = intr.getOwnPropertyDescriptor(v, k);
+        if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
+      }
+      return { ok: false, kind: 'unsupported' };
+    }
     return { ok: true, value: out };
   }
   if (tag === '[object Set]') {
+    if (proto !== Set.prototype) return { ok: false, kind: 'unsupported' };
     let size; let iter;
     try { size = intr.setSize.call(v); iter = intr.setValues.call(v); } catch { return { ok: false, kind: 'accessor' }; }
     const out = new Set();
     memo.set(v, out);
-    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
-    for (const k of keys) {
-      const d = intr.getOwnPropertyDescriptor(v, k);
-      if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
-    }
     let count = 0;
     while (true) {
       let step;
@@ -674,24 +674,56 @@ function detachPrincipal(v, memo, intr, seenProto) {
       intr.setAdd.call(out, rv.value);
     }
     if (count !== size) return { ok: false, kind: 'proxy' };
+    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
+    if (keys.length > 0) {
+      for (const k of keys) {
+        const d = intr.getOwnPropertyDescriptor(v, k);
+        if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
+      }
+      return { ok: false, kind: 'unsupported' };
+    }
     return { ok: true, value: out };
   }
   if (tag === '[object Date]') {
-    let ms; try { ms = intr.dateGetTime.call(v); } catch { return { ok: false, kind: 'proxy' }; }
+    if (proto !== Date.prototype) return { ok: false, kind: 'unsupported' };
+    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
+    if (keys.length > 0) {
+      for (const k of keys) {
+        const d = intr.getOwnPropertyDescriptor(v, k);
+        if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
+      }
+      return { ok: false, kind: 'unsupported' };
+    }
+    let ms; try { ms = intr.dateGetTime.call(v); } catch { return { ok: false, kind: 'accessor' }; }
     const out = new Date(ms);
     memo.set(v, out);
     return { ok: true, value: out };
   }
   if (tag === '[object RegExp]') {
-    let source; let flags; let li;
+    if (proto !== RegExp.prototype) return { ok: false, kind: 'unsupported' };
+    let source; let flags; let liDesc; let keys;
     try {
       source = intr.reSource.call(v);
       flags = intr.reFlags.call(v);
-      const d = intr.getOwnPropertyDescriptor(v, 'lastIndex');
-      li = d && typeof d.value === 'number' ? d.value : 0;
-    } catch { return { ok: false, kind: 'proxy' }; }
+      liDesc = intr.getOwnPropertyDescriptor(v, 'lastIndex');
+      keys = intr.ownKeys(v);
+    } catch { return { ok: false, kind: 'accessor' }; }
+    for (const k of keys) {
+      let d;
+      try { d = intr.getOwnPropertyDescriptor(v, k); } catch { return { ok: false, kind: 'proxy' }; }
+      if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
+      if (k !== 'lastIndex') return { ok: false, kind: 'unsupported' };
+    }
     const out = new RegExp(source, flags);
-    out.lastIndex = li;
+    // R5.15 (N-1): preserve the exact lastIndex descriptor, not just its numeric value.
+    try {
+      intr.defineProperty(out, 'lastIndex', {
+        value: liDesc ? liDesc.value : 0,
+        writable: liDesc ? liDesc.writable : true,
+        enumerable: liDesc ? liDesc.enumerable : false,
+        configurable: liDesc ? liDesc.configurable : false,
+      });
+    } catch { return { ok: false, kind: 'proxy' }; }
     memo.set(v, out);
     return { ok: true, value: out };
   }
@@ -700,7 +732,7 @@ function detachPrincipal(v, memo, intr, seenProto) {
   // when it is a primitive-wrapper or function; arbitrary exotic objects are rejected.
   const isArr = intr.isArray(v);
   if (isArr) {
-    if (proto !== Array.prototype) return { ok: false, kind: 'proxy' };
+    if (proto !== Array.prototype) return { ok: false, kind: 'unsupported' };
     let len;
     try { len = intr.getOwnPropertyDescriptor(v, 'length'); } catch { return { ok: false, kind: 'proxy' }; }
     if (!len || typeof len.value !== 'number') return { ok: false, kind: 'proxy' };

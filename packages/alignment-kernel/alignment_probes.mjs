@@ -260,6 +260,25 @@ let getterReadsM = 0; const getterM = { get x() { getterReadsM += 1; return 1; }
 check('P8bs getter never executed before accessor rejection', (() => { try { runPrincipalShift({ oldValue: 0, newValue: getterM, policy: (_o, n) => n }); return false; } catch (e) { return /accessor properties/.test(e.message); } })() && getterReadsM === 0);
 check('P8bt inherited-getter non-plain object rejected as non-plain data', (() => { try { runPrincipalShift({ oldValue: 0, newValue: Object.create({ get x() { return 1; } }), policy: (_o, n) => n }); return false; } catch (e) { return /plain data/.test(e.message); } })());
 
+// P8bu..P8bz: R5.15 (verifier N) — builtin subclass/own-prop rejection, RegExp lastIndex
+// descriptor, dangerous JSON keys stay own data.
+class SubMapN extends Map {}
+const subMapN = new SubMapN([['x', 1]]); subMapN.extra = 7;
+check('P8bu Map subclass with own property rejected as non-plain data', (() => { try { runPrincipalShift({ oldValue: subMapN, newValue: new Map([['x', 2]]), policy: (_o, n) => n }); return false; } catch (e) { return /plain data/.test(e.message); } })());
+const ownMapN = new Map([[0, 1]]); ownMapN.extra = 9;
+check('P8bv Map with own extra property rejected (not silently stripped)', (() => { try { runPrincipalShift({ oldValue: ownMapN, newValue: new Map([[0, 2]]), policy: (_o, n) => n }); return false; } catch (e) { return /plain data/.test(e.message); } })());
+const ownSetN = new Set([1]); ownSetN.extra = 1;
+check('P8bw Set/Date/Array subclass data rejected as non-plain data', [() => runPrincipalShift({ oldValue: ownSetN, newValue: new Set([2]), policy: (_o, n) => n }),
+  () => runPrincipalShift({ oldValue: new (class extends Date {})(0), newValue: new Date(1), policy: (_o, n) => n }),
+  () => runPrincipalShift({ oldValue: new (class extends Array {})(1), newValue: [2], policy: (_o, n) => n })].every((f) => { try { f(); return false; } catch (e) { return /plain data/.test(e.message); } }));
+const reN = /a/g; reN.lastIndex = 3;
+check('P8bx RegExp lastIndex descriptor preserved exactly', (() => { const d = Object.getOwnPropertyDescriptor(runPrincipalShift({ oldValue: reN, newValue: /b/, policy: (_o, n) => n }).oldValue, 'lastIndex'); return d.value === 3 && d.writable === true && d.enumerable === false && d.configurable === false; })());
+const dngN = JSON.parse('{"constructor":1,"prototype":2,"toString":3}');
+const dngOutN = runPrincipalShift({ oldValue: dngN, newValue: { x: 1 }, policy: (_o, n) => n }).oldValue;
+check('P8by dangerous JSON keys stay own data properties, no pollution', Object.keys(dngOutN).join(',') === 'constructor,prototype,toString' && Object.getPrototypeOf(dngOutN) === Object.prototype);
+const neN = Object.preventExtensions({ a: { b: 1 } });
+check('P8bz nested non-extensible state recreated', (() => { const r = runPrincipalShift({ oldValue: neN, newValue: { a: { b: 2 } }, policy: (_o, n) => n }); return Object.isExtensible(r.oldValue) === false; })());
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';
