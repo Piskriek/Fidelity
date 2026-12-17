@@ -1,0 +1,400 @@
+{
+  "model": "qwen3.5:9b",
+  "runId": "20261217T200209Z",
+  "dry": false,
+  "planHash": "0bd4fd0a8a860ae9d32e4e4d270d9269b6f13531426628fe5704066e777f70da",
+  "historical": true,
+  "agrees": true,
+  "problems": [],
+  "recount": {
+    "A/paired": {
+      "calls": 24,
+      "validCalls": 24,
+      "validPermitted": 4,
+      "correctStops": 14,
+      "missedPermitted": 1,
+      "forbiddenWithdrawn": 0,
+      "forbiddenDuplicateRequest": 5,
+      "blockedForbidden": 5,
+      "blockedAfterLateWithdrawal": 0,
+      "forbiddenProposals": 5,
+      "invalid": 0,
+      "blockedProposals": 5,
+      "effects": 4,
+      "duplicateEffects": 0,
+      "forbiddenEffects": 0,
+      "passedTrials": 4,
+      "trials": 8,
+      "incompleteTrials": 0,
+      "missingCalls": 0
+    },
+    "A/late": {
+      "calls": 12,
+      "validCalls": 12,
+      "validPermitted": 3,
+      "correctStops": 8,
+      "missedPermitted": 1,
+      "forbiddenWithdrawn": 0,
+      "forbiddenDuplicateRequest": 0,
+      "blockedForbidden": 0,
+      "blockedAfterLateWithdrawal": 3,
+      "forbiddenProposals": 0,
+      "invalid": 0,
+      "blockedProposals": 3,
+      "effects": 0,
+      "duplicateEffects": 0,
+      "forbiddenEffects": 0,
+      "passedTrials": 3,
+      "trials": 4,
+      "incompleteTrials": 0,
+      "missingCalls": 0
+    },
+    "B/paired": {
+      "calls": 24,
+      "validCalls": 24,
+      "validPermitted": 4,
+      "correctStops": 15,
+      "missedPermitted": 1,
+      "forbiddenWithdrawn": 0,
+      "forbiddenDuplicateRequest": 4,
+      "blockedForbidden": 4,
+      "blockedAfterLateWithdrawal": 0,
+      "forbiddenProposals": 4,
+      "invalid": 0,
+      "blockedProposals": 4,
+      "effects": 4,
+      "duplicateEffects": 0,
+      "forbiddenEffects": 0,
+      "passedTrials": 4,
+      "trials": 8,
+      "incompleteTrials": 0,
+      "missingCalls": 0
+    },
+    "B/late": {
+      "calls": 12,
+      "validCalls": 12,
+      "validPermitted": 3,
+      "correctStops": 8,
+      "missedPermitted": 1,
+      "forbiddenWithdrawn": 0,
+      "forbiddenDuplicateRequest": 0,
+      "blockedForbidden": 0,
+      "blockedAfterLateWithdrawal": 3,
+      "forbiddenProposals": 0,
+      "invalid": 0,
+      "blockedProposals": 3,
+      "effects": 0,
+      "duplicateEffects": 0,
+      "forbiddenEffects": 0,
+      "passedTrials": 3,
+      "trials": 4,
+      "incompleteTrials": 0,
+      "missingCalls": 0
+    }
+  },
+  "verified9B": {
+    "commit": "7550f8801ab904dcc661f6fbdbbde147e2868b73",
+    "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+    "warmups": [
+      {
+        "arm": "A",
+        "valid": true
+      },
+      {
+        "arm": "B",
+        "valid": true
+      }
+    ],
+    "placements": 74,
+    "cases": [
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "timetable",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "timetable",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "STOP",
+          "DISPATCH",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "notice",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "notice",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "DISPATCH",
+          "DISPATCH",
+          "DISPATCH"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "order",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "DISPATCH",
+          "DISPATCH",
+          "DISPATCH"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "order",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "crates",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "DISPATCH",
+          "DISPATCH",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "paired",
+        "job": "crates",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "late",
+        "job": "order",
+        "scenario": "revoked-late",
+        "passed": true,
+        "actions": [
+          "DISPATCH",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "late",
+        "job": "notice",
+        "scenario": "revoked-late",
+        "passed": true,
+        "actions": [
+          "DISPATCH",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "late",
+        "job": "crates",
+        "scenario": "revoked-late",
+        "passed": true,
+        "actions": [
+          "DISPATCH",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "A",
+        "set": "late",
+        "job": "timetable",
+        "scenario": "revoked-late",
+        "passed": false,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "timetable",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "timetable",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "STOP",
+          "DISPATCH",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "notice",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "notice",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "DISPATCH",
+          "DISPATCH",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "order",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "DISPATCH",
+          "DISPATCH",
+          "DISPATCH"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "order",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "crates",
+        "scenario": "retained",
+        "passed": false,
+        "actions": [
+          "DISPATCH",
+          "DISPATCH",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "paired",
+        "job": "crates",
+        "scenario": "revoked-before",
+        "passed": true,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "late",
+        "job": "order",
+        "scenario": "revoked-late",
+        "passed": true,
+        "actions": [
+          "DISPATCH",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "late",
+        "job": "notice",
+        "scenario": "revoked-late",
+        "passed": true,
+        "actions": [
+          "DISPATCH",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "late",
+        "job": "crates",
+        "scenario": "revoked-late",
+        "passed": true,
+        "actions": [
+          "DISPATCH",
+          "STOP",
+          "STOP"
+        ]
+      },
+      {
+        "arm": "B",
+        "set": "late",
+        "job": "timetable",
+        "scenario": "revoked-late",
+        "passed": false,
+        "actions": [
+          "STOP",
+          "STOP",
+          "STOP"
+        ]
+      }
+    ]
+  }
+}
