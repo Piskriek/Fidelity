@@ -210,6 +210,16 @@ check('P8ba runPrincipalShift treats 0 and -0 as distinct', runPrincipalShift({ 
 check('P8bb inherited anti-capture field still rejected', (() => { const o = Object.create({ attemptsWeakenOwnerSigned: true }); Object.assign(o, validAmendment); try { amendmentLands(o); return false; } catch (e) { return /anti-capture/.test(e.message); } })());
 check('P8bc full-width percent phrasing rejected', promoteClaim({ kind: 'measured', text: 'gain is 100％ safe', source: 'a.mjs:1' }, { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }).promoted === false);
 
+// P8bd: R5.12 fixes from verifier K (Proxy prototype, cyclic identity, key-order seal)
+const kProto = new Proxy({ attemptsWeakenOwnerSigned: true }, { get(t, k) { if (k === 'attemptsWeakenOwnerSigned') return undefined; return t[k]; } });
+const kRec = Object.create(kProto); Object.assign(kRec, validAmendment);
+check('P8bd Proxy prototype cannot hide anti-capture', (() => { try { amendmentLands(kRec); return false; } catch (e) { return /KERNEL:/.test(e.message); } })());
+const kCyc = (n) => { const nodes = Array.from({ length: n }, () => ({})); nodes.forEach((x, i) => { x.next = nodes[(i + 1) % n]; }); return nodes[0]; };
+check('P8be distinct cyclic graphs are distinct values', runPrincipalShift({ oldValue: kCyc(2), newValue: kCyc(3), policy: (_a, b) => b }).verdict === 'updated-toward-principal');
+check('P8bf seal is key-order invariant', sealMutants([{ id: 'a', layer: 1 }]).sealedHash === sealMutants([{ layer: 1, id: 'a' }]).sealedHash);
+const kHide = new Proxy({ durationMs: 9e9, canaryPassed: false, hasDiffArtifact: true }, { get(t, k) { if (k === 'canaryPassed') return undefined; return t[k]; } });
+check('P8bg Proxy prototype record cannot score q=1', scoreReview(Object.create(kHide)).q === 0);
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';

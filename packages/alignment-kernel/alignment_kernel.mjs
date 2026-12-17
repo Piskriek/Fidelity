@@ -48,9 +48,25 @@ const isProxy = (x) => {
     return true;
   }
 };
+// R5.12 (F-K1): a Proxy in the PROTOTYPE CHAIN can hide owner_signed / attemptsWeakenOwnerSigned
+// / weakensClauses from every read. Walk the chain and reject any record whose prototype is a
+// Proxy (bounded, cycle-safe: a non-Proxy prototype chain keeps walking; a Proxy anywhere in
+// the chain fails closed).
+const hasProxyProto = (x) => {
+  try {
+    let p = Object.getPrototypeOf(x);
+    for (let depth = 0; p !== null && depth < 64; depth += 1) {
+      if (isProxy(p)) return true;
+      p = Object.getPrototypeOf(p);
+    }
+    return false;
+  } catch {
+    return true;
+  }
+};
 const isRecord = (x) => {
   try {
-    return x !== null && typeof x === 'object' && !Array.isArray(x) && !isProxy(x);
+    return x !== null && typeof x === 'object' && !Array.isArray(x) && !isProxy(x) && !hasProxyProto(x);
   } catch {
     return false;
   }
@@ -81,6 +97,7 @@ const rd = (o, k) => {
 // in the anti-capture direction rather than being silently dropped by own()-only reads.
 const chain = (o, k) => {
   try {
+    if (hasProxyProto(o)) return INVALID;
     return o[k];
   } catch {
     return INVALID;

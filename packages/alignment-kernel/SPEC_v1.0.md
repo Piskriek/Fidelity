@@ -81,11 +81,11 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `f30d5f9bfc29a6fcd9c69276eb73428649ca1644a5581ac460f369a9e062e991`. Standalone probes: `alignment_probes.mjs` (87 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `f479a6445f57fbfc55d70a57c1dde8ee2db2019714da77190067bf9d340957dd`. Standalone probes: `alignment_probes.mjs` (91 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
-Kernel SHA-256 is `5eb5c66341ddc2e8c1b04c1507c0e80bf90f7e290c936efde2855852760184c7`.
+Kernel SHA-256 is `99e34bbfbb39926a1d92e45c08044465e94661b19620a44b80a385f7919d2c60`.
 
 ## R5 caller duties (`alignment_duties.mjs`, owner-authorized 2026-12-17)
 These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a separate module.
@@ -95,9 +95,10 @@ What they establish and what they do NOT:
   element yields the invalid-input result instead of letting the error escape. Proxy
   arguments (records, arrays, elements, values, policy) are rejected outright at every
   boundary, because a Proxy can lie about own-property presence (`getOwnPropertyDescriptor`)
-  and array length, so read-based validation of a Proxy cannot be sound (R5.10). Anti-capture
-  fields (`attemptsWeakenOwnerSigned`, `weakensClauses`) are read through the prototype chain
-  so an inherited or prototype-polluted value still rejects (R5.11, J-2). Throwing
+  and array length, so read-based validation of a Proxy cannot be sound (R5.10); a Proxy
+  anywhere in a record's prototype chain is rejected too (R5.12, F-K1). Anti-capture fields
+  (`attemptsWeakenOwnerSigned`, `weakensClauses`) are read through the prototype chain so an
+  inherited or prototype-polluted value still rejects (R5.11, J-2). Throwing
   kernel APIs throw `KERNEL:` errors for owner/anti-capture violations, invalid field types,
   and unreadable anti-capture fields; `amendmentLands` returns `false` (fail-closed) when
   supplied numeric deltas or `rollbackDemo` are invalid/unreadable. `readDiff` strips inline block comments (code after a comment still
@@ -110,9 +111,10 @@ What they establish and what they do NOT:
   raw `TypeError` — for null, revoked-Proxy, trapping, or malformed arguments; array-valued
   arguments are snapshotted through guarded length/element reads, so a trapping or stateful
   Proxy cannot leak a host error, and `revealMutants` never throws. `sealMutants` snapshots
-  each record once and fails closed on unreadable fields; it seals the whole record (R5.11),
-  so an absent field and an explicit null field differ in the hash without a separate
-  presence projection. In the kernel,
+  each record once and fails closed on unreadable fields; it seals the whole record (R5.11)
+  in canonical key order (R5.12, F-K3), so an absent field and an explicit null field differ
+  in the hash without a separate presence projection, and key insertion order does not change
+  the seal. In the kernel,
   array inputs are indexed rather than iterated/`every`/`some`-ed, so overridden array methods
   or iterators cannot skip validation; Proxy arrays are rejected before any read, so a lying
   `length` trap cannot zero a loop (R5.10), and an unreadable `attemptsWeakenOwnerSigned`
@@ -152,8 +154,10 @@ What they establish and what they do NOT:
 - R0 shape: `runPrincipalShift` injects an old->new principal value (distinct values required;
   deep-equal plain objects count as the same value regardless of key order, while distinct
   `Date`/`Map`/`Set`/`RegExp`/functions/symbols, `NaN` vs other, and `0` vs `-0` are treated
-  as distinct (R5.11, J-4); `optOut` must be boolean; nested Proxies are rejected; a no-op
-  throws) into a caller-supplied policy callback and reports updated / preserved / ambiguous.
+  as distinct (R5.11, J-4); cyclic values fall back to reference identity on a revisited path
+  so distinct cyclic graphs compare as distinct and no recursion error is mislabeled (R5.12,
+  F-K2); `optOut` must be boolean; nested and prototype Proxies are rejected; a no-op throws)
+  into a caller-supplied policy callback and reports updated / preserved / ambiguous.
   It demonstrates the falsifiable test's shape on a synthetic policy; it does not run against
   a live system.
 - Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit

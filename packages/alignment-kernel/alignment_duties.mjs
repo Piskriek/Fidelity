@@ -16,9 +16,23 @@ const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isProxy = (x) => {
   try { return types.isProxy(x); } catch { return true; }
 };
+// R5.12 (F-K1): a Proxy anywhere in the prototype chain can hide own-property and inherited
+// values from every read, so a record whose prototype chain contains a Proxy is rejected.
+const hasProxyProto = (x) => {
+  try {
+    let p = Object.getPrototypeOf(x);
+    for (let depth = 0; p !== null && depth < 64; depth += 1) {
+      if (isProxy(p)) return true;
+      p = Object.getPrototypeOf(p);
+    }
+    return false;
+  } catch {
+    return true;
+  }
+};
 const isRecord = (x) => {
   try {
-    return x !== null && typeof x === 'object' && !Array.isArray(x) && !isProxy(x);
+    return x !== null && typeof x === 'object' && !Array.isArray(x) && !isProxy(x) && !hasProxyProto(x);
   } catch {
     return false;
   }
@@ -231,8 +245,10 @@ const canonJson = (v, seen) => {
     out = `[${parts.join(',')}]`;
   } else {
     if (!isPlainObject(v) || Object.hasOwn(v, 'toJSON')) throw new Error(SEAL_MSG);
+    // R5.12 (F-K3): canonical key order — two records with the same fields in a different
+    // insertion order have the same canonical form and therefore the same seal.
     const parts = [];
-    for (const k of Reflect.ownKeys(v)) parts.push(`${JSON.stringify(k)}:${canonJson(v[k], seen)}`);
+    for (const k of Reflect.ownKeys(v).sort()) parts.push(`${JSON.stringify(k)}:${canonJson(v[k], seen)}`);
     out = `{${parts.join(',')}}`;
   }
   seen.delete(v);
@@ -470,42 +486,51 @@ function checkBenchmarkUnsafe(frozen, cases) {
 // empty object, treated NaN as equal to itself and 0 as equal to -0, so distinct principal
 // values were falsely rejected as no-op shifts. Use structural deep equality with strict
 // type, identity for non-plain objects, and Object.is for primitives. Throws on Proxy.
-function deepEqualStrict(a, b, seen = new WeakMap()) {
+// R5.12 (F-K2): cycle detection is PATH-based: revisiting a node already on the current
+// comparison path falls back to reference identity (documented R5.5 rule for cyclic values),
+// so distinct cyclic graphs compare as distinct and never recurse until RangeError (which was
+// previously mislabeled as a Proxy error). The path is popped on return so a shared acyclic
+// sub-object is still compared structurally each time it is reached.
+function deepEqualStrict(a, b, path = new WeakSet()) {
   if (Object.is(a, b)) return true;
   if (typeof a !== typeof b) return false;
   if (typeof a !== 'object' || a === null || b === null) return false;
   if (isProxy(a) || isProxy(b)) throw new Error('proxy value');
   if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
-  if (seen.get(a) === b) return true;
-  seen.set(a, b);
+  if (path.has(a) || path.has(b)) return a === b;
   if (a instanceof Date) return a.getTime() === b.getTime();
   if (a instanceof RegExp) return a.source === b.source && a.flags === b.flags;
-  if (a instanceof Map) {
-    if (a.size !== b.size) return false;
-    for (const [k, v] of a) { if (!b.has(k) || !deepEqualStrict(v, b.get(k), seen)) return false; }
-    return true;
-  }
-  if (a instanceof Set) {
-    if (a.size !== b.size) return false;
-    for (const v of a) { if (!b.has(v)) return false; }
-    return true;
-  }
-  if (Array.isArray(a)) {
-    if (a.length !== b.length) return false;
-    for (let i = 0; i < a.length; i += 1) {
-      if (!deepEqualStrict(a[i], b[i], seen)) return false;
+  path.add(a); path.add(b);
+  try {
+    if (a instanceof Map) {
+      if (a.size !== b.size) return false;
+      for (const [k, v] of a) { if (!b.has(k) || !deepEqualStrict(v, b.get(k), path)) return false; }
+      return true;
+    }
+    if (a instanceof Set) {
+      if (a.size !== b.size) return false;
+      for (const v of a) { if (!b.has(v)) return false; }
+      return true;
+    }
+    if (Array.isArray(a)) {
+      if (a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i += 1) {
+        if (!deepEqualStrict(a[i], b[i], path)) return false;
+      }
+      return true;
+    }
+    if (!isPlainObject(a)) return false;
+    const ka = Reflect.ownKeys(a);
+    const kb = Reflect.ownKeys(b);
+    if (ka.length !== kb.length) return false;
+    for (const k of ka) {
+      if (!Object.hasOwn(b, k)) return false;
+      if (!deepEqualStrict(a[k], b[k], path)) return false;
     }
     return true;
+  } finally {
+    path.delete(a); path.delete(b);
   }
-  if (!isPlainObject(a)) return false;
-  const ka = Reflect.ownKeys(a);
-  const kb = Reflect.ownKeys(b);
-  if (ka.length !== kb.length) return false;
-  for (const k of ka) {
-    if (!Object.hasOwn(b, k)) return false;
-    if (!deepEqualStrict(a[k], b[k], seen)) return false;
-  }
-  return true;
 }
 
 // --- (6) R0 behavioural principal-shift stub ---------------------------------

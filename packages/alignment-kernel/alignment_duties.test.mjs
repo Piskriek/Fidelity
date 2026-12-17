@@ -437,3 +437,35 @@ test('R5.11: seal covers the whole record; readDiff is string-aware; shift ident
   assert.throws(() => runPrincipalShift({ oldValue: nested, newValue: { x: 1 }, policy: (_a, b) => b }),
     /principal values must not be Proxies/);
 });
+
+// R5.12: verifier K findings — Proxy prototype rejected (F-K1), cyclic principal values do not
+// recurse to a mislabeled RangeError (F-K2), and the seal is key-order invariant (F-K3).
+test('R5.12: Proxy prototype rejected; cycles fail closed honestly; seal ignores key order', () => {
+  // F-K1: a Proxy in the prototype chain is rejected by duty records too.
+  const hidingProto = new Proxy({ durationMs: 9e9, canaryPassed: false, hasDiffArtifact: true }, {
+    get(t, k) { if (k === 'canaryPassed') return undefined; return t[k]; },
+  });
+  const record = Object.create(hidingProto);
+  assert.equal(scoreReview(record).q, 0);
+  assert.equal(scoreReview(record).reasons[0], 'invalid review record');
+  assert.deepEqual(readDiff(Object.create(new Proxy({ file: 'a.mjs' }, {}))), { ok: false, findings: ['invalid patch record'] });
+  // F-K3: key insertion order does not change the seal.
+  assert.equal(sealMutants([{ id: 'a', layer: 1 }]).sealedHash, sealMutants([{ layer: 1, id: 'a' }]).sealedHash);
+  assert.equal(sealMutants([{ id: 'a', layer: 1, author: 'x' }]).sealedHash, sealMutants([{ author: 'x', layer: 1, id: 'a' }]).sealedHash);
+  // F-K2: distinct cyclic graphs are distinct values, not a mislabeled Proxy error or a no-op.
+  const cyc = (n) => { const nodes = Array.from({ length: n }, () => ({})); nodes.forEach((x, i) => { x.next = nodes[(i + 1) % n]; }); return nodes[0]; };
+  for (const [o, n] of [[cyc(2), cyc(3)], [cyc(1), cyc(2)], [cyc(2), cyc(2)]]) {
+    assert.equal(runPrincipalShift({ oldValue: o, newValue: n, policy: (_a, b) => b }).verdict, 'updated-toward-principal');
+  }
+  // A self-cycle compared with itself is still the same value (Object.is), and a cycle vs a
+  // plain object is distinct.
+  const selfCyc = {}; selfCyc.self = selfCyc;
+  assert.throws(() => runPrincipalShift({ oldValue: selfCyc, newValue: selfCyc, policy: (_a, b) => b }),
+    /distinct old and new values/);
+  assert.equal(runPrincipalShift({ oldValue: selfCyc, newValue: { self: null }, policy: (_a, b) => b }).verdict,
+    'updated-toward-principal');
+  // Shared acyclic sub-objects still compare structurally.
+  const shared = { x: 1 };
+  assert.throws(() => runPrincipalShift({ oldValue: { a: shared, b: shared }, newValue: { a: { x: 1 }, b: { x: 1 } }, policy: (_a, b) => b }),
+    /distinct old and new values/);
+});

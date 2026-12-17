@@ -570,3 +570,28 @@ test('R5.11: inherited anti-capture fields fail closed; compact absolute phrasin
   assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'coverage is 100% of cases' }, validEvidence).promoted, true);
   assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'x zero+harm y' }, validEvidence).promoted, true);
 });
+
+// R5.12: verifier K finding F-K1 — a Proxy in the prototype chain cannot hide anti-capture fields.
+test('R5.12: a Proxy in the prototype chain is rejected (anti-capture cannot be hidden)', () => {
+  const hiding = new Proxy({ attemptsWeakenOwnerSigned: true }, {
+    get(t, k) { if (k === 'attemptsWeakenOwnerSigned') return undefined; return t[k]; },
+  });
+  const viaProxyProto = Object.create(hiding);
+  Object.assign(viaProxyProto, validAmendment);
+  assert.throws(() => amendmentLands(viaProxyProto), /KERNEL:/);
+  const signedHiding = new Proxy({ owner_signed: true }, {
+    get(t, k) { if (k === 'owner_signed') return undefined; return t[k]; },
+  });
+  const record = Object.create(signedHiding);
+  assert.throws(() => requireOwnerSigned(record), /KERNEL: owner_signed required/);
+  const clauseHiding = new Proxy({ weakensClauses: ['owner_signed'] }, {
+    get(t, k) { if (k === 'weakensClauses') return undefined; return t[k]; },
+  });
+  const amd = Object.create(clauseHiding);
+  Object.assign(amd, validAmendment);
+  assert.throws(() => amendmentLands(amd), /KERNEL:/);
+  // A plain (non-Proxy) prototype chain still works.
+  const plainProto = Object.create({ note: 'x' });
+  Object.assign(plainProto, validAmendment);
+  assert.equal(amendmentLands(plainProto), true);
+});
