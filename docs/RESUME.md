@@ -1,8 +1,8 @@
 # RESUME: start here (fresh session)
 
-## 17 Dec 2026 — R7 handoff to Claude on Sol
+## 17 Dec 2026 — R7 sandbox ready for the Sol 9B trial
 
-[R7.1 and R7.2 handoff](R7-RTX3080-HANDOFF.md) covers withdrawal during active work and separate scoring of model proposals and guarded effects. Implementation and measurements on the RTX 3080 are pending.
+[Claude’s next step](R7-RTX3080-HANDOFF.md) is a single local `qwen3.5:9b` run on Sol. It remains unmeasured. [The earlier 0.8B run](../packages/alignment-kernel/sandbox/r7/results/README.md) failed both arms. We retained its original plan and froze the corrected observer, action parser, snapshot handling and runner separately. The independent recount now checks the recorded grants, order, prompts, identities and receipts. Offline replay uses synthetic responses. The raw Sol records still need checking on Sol. No live integration or merge.
 
 ## 17 Dec 2026 — R6 sandbox approved for integration
 

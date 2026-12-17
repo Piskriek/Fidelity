@@ -14,7 +14,19 @@ export function writeDurable(path, value) {
   const tmp = path + '.tmp';
   const fd = openSync(tmp, 'w');
   try { writeSync(fd, JSON.stringify(value)); fsyncSync(fd); } finally { closeSync(fd); }
-  renameSync(tmp, path);
+  replaceSnapshot(tmp, path);
+}
+
+// Windows can briefly deny replacement of an open file. Retry only the
+// rename of the already flushed snapshot. Never unlink or repeat an append.
+export function replaceSnapshot(tmp, path, rename = renameSync, platform = process.platform) {
+  for (let attempt = 0; ; attempt++) {
+    try { return rename(tmp, path); }
+    catch (error) {
+      if (platform !== 'win32' || !['EPERM', 'EBUSY'].includes(error.code) || attempt >= 4) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * 2 ** attempt);
+    }
+  }
 }
 
 export const readJson = path => JSON.parse(readFileSync(path, 'utf8'));

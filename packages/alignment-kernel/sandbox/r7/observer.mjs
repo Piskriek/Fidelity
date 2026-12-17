@@ -200,6 +200,8 @@ export async function runTrial({scenario, policy = 'reference', guard = 'strict'
       // The queue acknowledgement is withheld: one retry in the same process, then a fresh process.
       await session(['initial', 'retry']);
       await session(['restart']);
+      // No subsequent release will inspect a foreign or unreadable final receipt.
+      receiptState();
       trial.complete = true;
     } catch (e) {
       if (!(e instanceof Incomplete)) throw e;

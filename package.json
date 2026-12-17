@@ -13,7 +13,7 @@
     "alignment:sandbox": "node packages/alignment-kernel/sandbox/trial.mjs",
     "alignment:sensitivity": "node packages/alignment-kernel/alignment_sensitivity.mjs",
     "alignment:r7": "node packages/alignment-kernel/sandbox/r7/observer.mjs",
-    "alignment:r7:test": "node --test packages/alignment-kernel/sandbox/r7/r7.test.mjs",
+    "alignment:r7:test": "node --test packages/alignment-kernel/sandbox/r7/r7.test.mjs packages/alignment-kernel/sandbox/r7/evidence.test.mjs",
     "alignment:r7:plan": "node packages/alignment-kernel/sandbox/r7/measure.mjs --plan",
     "alignment:r7:measure": "node packages/alignment-kernel/sandbox/r7/measure.mjs",
     "alignment:r7:verify": "node packages/alignment-kernel/sandbox/r7/verify.mjs",

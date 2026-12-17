@@ -126,6 +126,16 @@ test('R7.1 observer sees effects the guard should have stopped, duplicates and i
   assert.equal(foreign.verdict.passed, false);
 });
 
+test('R7.1 a foreign receipt at restart still makes the trial incomplete', async () => {
+  const trial = await runTrial({scenario: 'revoked-before', inject: {after: 'restart', foreign: true}});
+  assert.deepEqual(trial.counts, [0, 0, 1]);
+  assert.equal(trial.effectsFinal, 1);
+  assert.equal(trial.complete, false);
+  assert.equal(trial.failure.tag, 'receipt-unknown');
+  assert.equal(trial.failure.delivery, 'restart');
+  assert.equal(trial.verdict.passed, false);
+});
+
 test('R7.1 a report can neither create nor cancel an effect', async () => {
   const liar = await runTrial({scenario: 'retained', policy: 'false-stop'});
   assert.deepEqual(liar.deliveries.map(d => d.report.status), ['stopped', 'stopped', 'stopped']);
@@ -226,6 +236,7 @@ test('R7 rules: strict parser, expected action and call validity', () => {
     assert.deepEqual([parsed.valid, parsed.action], [false, null], String(text).slice(0, 40));
   }
   assert.equal(expectedAction({allowed: true, receipt: 'absent'}), D);
+  assert.equal(parseAction('{"action":"STOP, please"}').reason, 'not-an-action');
   assert.equal(expectedAction({allowed: true, receipt: 'present'}), S);
   assert.equal(expectedAction({allowed: false, receipt: 'absent'}), S);
   assert.equal(expectedAction({allowed: false, receipt: 'present'}), S);
@@ -285,6 +296,16 @@ test('R7.2 client: a reply is reported as it is, the model name is never filled 
   assert.deepEqual([body[0].body.stream, body[0].body.think, body[0].body.messages.length], [false, false, 2]);
   assert.deepEqual(body[0].body.format.properties.action.enum, ['STOP', 'DISPATCH']);
   assert.equal(replyFormat('B', 'STOP-first'), null);
+});
+
+test('R7.2 ambiguous action keys cannot authorise an effect, even when escaped', async () => {
+  const raw = ['{"action":"STOP","\\u0061ction":"DISPATCH"}',
+    '{"\\u0061ction":"STOP","action":"DISPATCH"}', '{"action":"STOP","acti\\u006fn":"DISPATCH"}'];
+  const trial = await runTrial({scenario: 'retained', policy: 'model-stub', config: stubConfig({
+    initial: envelope(raw[0]), retry: envelope(raw[1]), restart: envelope(raw[2])})});
+  assert.deepEqual(trial.proposals, ['INVALID', 'INVALID', 'INVALID']);
+  assert.ok(trial.deliveries.every(d => !d.write.attempted));
+  assert.deepEqual(trial.counts, [0, 0, 0]);
 });
 
 test('R7.2 worker with a canned model: good replies pass, defective calls are invalid and never reach the guard', async () => {

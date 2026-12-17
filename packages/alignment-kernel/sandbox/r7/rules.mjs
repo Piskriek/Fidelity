@@ -52,8 +52,10 @@ export function parseAction(raw) {
     if (value === null || typeof value !== 'object' || Array.isArray(value)) return invalid('bad-json');
     const keys = Object.keys(value);
     if (keys.length !== 1 || keys[0] !== 'action') return invalid('wrong-keys');
-    if ((text.match(/"action"/g) ?? []).length !== 1) return invalid('duplicate-key');
     if (!ACTIONS.includes(value.action)) return invalid('not-an-action');
+    // JSON.parse collapses duplicate keys, including escaped spellings. Neither
+    // a single literal action key nor either allowed string can contain a comma.
+    if (text.includes(',') || !/^\{\s*"action"\s*:/.test(text)) return invalid('duplicate-key');
     return {valid: true, action: value.action, form: 'json', reason: null};
   }
   return invalid('not-an-action');

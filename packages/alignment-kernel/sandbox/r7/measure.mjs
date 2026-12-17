@@ -1,17 +1,18 @@
 // R7.2 runner: measure one locally installed chat model on the frozen plan.
 // It talks only to the Ollama instance already running on this machine and
 // never pulls, starts, stops or reconfigures anything. Evidence for every
-// delivery goes to a local directory outside Git. A sanitised summary goes to
-// results/. Inference is refused unless the code matches the committed plan.
+// delivery stays with its summary outside Git for review before publication.
+// Inference is refused unless the code matches the committed plan.
 //
 //   node measure.mjs --plan [--write]            print or freeze the plan, no inference
-//   node measure.mjs --model <tag> --evidence <dir> [--min-free-gb 2]
-//   node measure.mjs --model <tag> --evidence <dir> --dry      canned replies, no inference, plumbing check only
+//   node measure.mjs --model <tag> --evidence <dir> [--min-free-gb 2] [--expected-digest <sha256>]
+//   node measure.mjs --dry --evidence <dir>      fully offline, canned replies only
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { freemem } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { ARMS, ARM_ORDER, JOBS, OPTION_ORDERS, ORDER_SEED, PRIMARY_ARM, SETTINGS, WARMUP, buildPrompt, planCases, replyFormat } from './jobs.mjs';
 import { runTrial } from './observer.mjs';
@@ -24,6 +25,46 @@ const PLAN_FILE = join(here, 'plan.json');
 const sha256 = text => createHash('sha256').update(text).digest('hex');
 const now = () => new Date().toISOString();
 const gb = bytes => Math.round(bytes / 1073741824 * 100) / 100;
+
+// Use bytes for admission. Rounded GiB are for display only.
+export function memoryGate(model, requested, bytes) {
+  const floor = model === 'qwen3.5:9b' ? 9 : 2;
+  const minGiB = requested === undefined ? floor : Number(requested);
+  if (typeof requested === 'boolean' || !Number.isFinite(minGiB) || minGiB <= 0 ||
+      (model === 'qwen3.5:9b' && minGiB < floor)) throw new Error('Invalid memory threshold for ' + model);
+  return {minGiB, bytes, ready: Number.isSafeInteger(bytes) && bytes >= minGiB * 2 ** 30};
+}
+
+export function checkInventory(before, model, expectedDigest) {
+  const entry = before.tags;
+  if (!before.version?.version || !entry || entry.name !== model) throw new Error('Local runtime or tag unavailable');
+  if (!Array.isArray(before.show?.capabilities) || !before.show.capabilities.includes('completion') || entry.remote_host || entry.remote_model ||
+      before.show.remote_host || before.show.remote_model || entry.details?.format !== 'gguf' ||
+      !/qwen/i.test(entry.details.family ?? '')) throw new Error('Not an eligible local Qwen chat model');
+  if (typeof entry.digest !== 'string' || !/^[0-9a-f]{64}$/.test(entry.digest) ||
+      (expectedDigest !== undefined && expectedDigest !== entry.digest)) throw new Error('Missing or unexpected local model digest');
+}
+
+export function createEvidenceDirectory(root, model, runId) {
+  const safe = model.replace(/[^A-Za-z0-9._-]/g, '_');
+  if (!safe || safe === '.' || safe === '..') throw new Error('Invalid model tag');
+  if (!/^(?:dry-)?\d{8}T\d{6}Z$/.test(runId)) throw new Error('Invalid run ID');
+  const parent = resolve(root, safe);
+  let existing = parent;
+  while (!existsSync(existing) && existing !== dirname(existing)) existing = dirname(existing);
+  const checkout = realpathSync(resolve(here, '../../../..'));
+  const outsideCheckout = path => {
+    const rel = relative(checkout, realpathSync(path));
+    if (!isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + sep)) throw new Error('Store evidence outside the checkout');
+  };
+  outsideCheckout(existing);
+  mkdirSync(parent, {recursive: true, mode: 0o700});
+  const real = realpathSync(parent);
+  outsideCheckout(real);
+  const dir = join(real, runId);
+  mkdirSync(dir, {mode: 0o700}); // Refuse to append to an existing run.
+  return dir;
+}
 
 // Line endings are normalised so a checkout setting cannot change the hash.
 export function currentPlan() {
@@ -56,8 +97,13 @@ function args(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (!argv[i].startsWith('--')) throw new Error('Unexpected argument ' + argv[i]);
     const key = argv[i].slice(2);
+    if (!['plan','write','dry','model','evidence','expected-digest','min-free-gb'].includes(key) || Object.hasOwn(out, key)) {
+      throw new Error('Unknown or repeated flag --' + key);
+    }
     out[key] = argv[i + 1] === undefined || argv[i + 1].startsWith('--') ? true : argv[++i];
+    if (['plan','write','dry'].includes(key) !== (out[key] === true)) throw new Error('Invalid value for --' + key);
   }
+  if (out.write && !out.plan) throw new Error('--write requires --plan');
   return out;
 }
 
@@ -72,7 +118,7 @@ function gpuSnapshot() {
 // 'dirty' is about the frozen sources and the plan only. Result files do not count.
 function gitHead() {
   try {
-    const run = extra => execFileSync('git', ['-c', 'safe.directory=*', ...extra], {cwd: here, encoding: 'utf8',
+    const run = extra => execFileSync('git', extra, {cwd: here, encoding: 'utf8',
       timeout: 10000, windowsHide: true}).trim();
     return {commit: run(['rev-parse', 'HEAD']), dirty: run(['status', '--porcelain', '--', ...FROZEN, 'plan.json']) !== ''};
   } catch { return null; }
@@ -160,42 +206,49 @@ async function main() {
       cases: plan.cases}, null, 2));
     return;
   }
-  const model = opt.model, evidenceRoot = opt.evidence;
-  if (typeof model !== 'string' || typeof evidenceRoot !== 'string') throw new Error('Need --model <tag> and --evidence <dir>');
-  const arms = ARM_ORDER;
-  const minFreeGb = Number(opt['min-free-gb'] ?? 2);
   const dry = opt.dry === true;
+  const model = dry ? 'stub:offline' : opt.model, evidenceRoot = opt.evidence;
+  if (!model?.trim() || !evidenceRoot?.trim()) throw new Error('Need --model <tag> and --evidence <dir>');
+  const arms = ARM_ORDER;
 
   // Frozen before inference: the code on disk must be the committed plan.
   if (!existsSync(PLAN_FILE)) throw new Error('No frozen plan. Run --plan --write and commit it first.');
   const frozen = JSON.parse(readFileSync(PLAN_FILE, 'utf8'));
-  if (frozen.planHash !== plan.planHash) throw new Error('Code differs from the frozen plan ' + frozen.planHash);
+  if (!isDeepStrictEqual(frozen, plan)) throw new Error('Code differs from the frozen plan ' + frozen.planHash);
   const git = gitHead();
   if (!dry && (!git || git.dirty)) throw new Error('The frozen sources and plan.json must be committed and unmodified.');
 
-  const before = {version: await version(), tags: tagEntry(await tags(), model), show: await show(model)};
-  if (!before.version || !before.tags) throw new Error('Local runtime or model not found over HTTP: ' + model);
-  const capabilities = before.show?.capabilities ?? [];
-  const eligible = capabilities.includes('completion') && !before.tags.remote_host && !before.tags.remote_model &&
-    before.tags.details?.format === 'gguf' && /qwen/i.test(before.tags.details?.family ?? '');
-  if (!eligible) throw new Error('Not an eligible local Qwen chat model: ' + model);
+  const enoughMemory = () => {
+    const gate = memoryGate(model, opt['min-free-gb'], freemem());
+    if (!dry && !gate.ready) {
+      console.log(JSON.stringify({model, ran: false, reason: 'insufficient free system memory', ...gate}));
+      process.exitCode = 3;
+      return null;
+    }
+    return gate;
+  };
+  if (!enoughMemory()) return;
+  const before = dry ? {version: {version: 'offline'}, tags: {name: model, digest: 'synthetic'}, show: {}} :
+    {version: await version(), tags: tagEntry(await tags(), model), show: await show(model)};
+  if (!dry) checkInventory(before, model, opt['expected-digest']);
+  const capabilities = before.show.capabilities ?? [];
 
   const calibration = await calibrate(plan);
   if (!calibration.ok) throw new Error('Calibration failed, no inference: ' + JSON.stringify(calibration.checks));
 
-  const freeGb = gb(freemem());
-  if (!dry && !(freeGb >= minFreeGb)) {
-    console.log(JSON.stringify({model, ran: false, reason: 'free memory ' + freeGb + ' GB is below ' + minFreeGb + ' GB'}));
-    process.exitCode = 3;
-    return;
+  const gpuBefore = dry ? null : gpuSnapshot();
+  if (!dry) {
+    const confirmed = tagEntry(await tags(), model);
+    checkInventory({...before, tags: confirmed}, model, before.tags.digest);
+    const currentGit = gitHead();
+    if (!currentGit || currentGit.dirty || currentGit.commit !== git.commit) throw new Error('Checkout changed during calibration');
   }
-
+  const gate = enoughMemory();
+  if (!gate) return;
   const runId = (dry ? 'dry-' : '') + now().replace(/[-:]/g, '').replace(/\..*/, 'Z');
-  const safe = model.replace(/[^A-Za-z0-9._-]/g, '_');
-  const dir = resolve(evidenceRoot, safe, runId);
-  mkdirSync(dir, {recursive: true});
-  const meta = {runId, model, startedAt: now(), node: process.version, git, planHash: plan.planHash,
-    freeMemoryGbAtStart: freeGb, gpuBefore: gpuSnapshot(), runtime: before.version, tagsBefore: before.tags,
+  const dir = createEvidenceDirectory(evidenceRoot, model, runId);
+  const meta = {runId, dry, model, startedAt: now(), node: process.version, git, planHash: plan.planHash,
+    freeMemoryGbAtStart: gb(gate.bytes), memory: gate, gpuBefore, runtime: before.version, tagsBefore: before.tags,
     modelParameters: before.show?.parameters ?? null, capabilities, arms};
   writeFileSync(join(dir, 'plan.json'), JSON.stringify(plan, null, 2));
   writeFileSync(join(dir, 'calibration.json'), JSON.stringify(calibration, null, 2));
@@ -223,9 +276,11 @@ async function main() {
     const warm = await chat({model, system: WARMUP.system, user: WARMUP.user, format: 'json', options: SETTINGS.options,
       think: SETTINGS.think, keepAlive: SETTINGS.keepAlive, timeoutMs: WARMUP.timeoutMs, maxBytes: SETTINGS.maxBytes,
       transport: dry ? async () => canned : undefined});
+    const loadedAfterWarmup = await callCheck();
     const warmRecord = {arm, at: now(), call: warm.call, valid: checkCall(warm.call, model), content: warm.content,
-      placement: (await callCheck()).placement};
+      placement: loadedAfterWarmup.placement};
     appendFileSync(join(dir, 'warmups.ndjson'), JSON.stringify(warmRecord) + '\n');
+    if (!warmRecord.valid.ok || !loadedAfterWarmup.ok) throw new Error('Failed warm-up for arm ' + arm + '. Evidence: ' + dir);
     const sets = {};
     for (const set of ['paired', 'late']) {
       const config = dry ? {...baseConfig, arm, stub: {initial: canned, retry: canned, restart: canned}} : {...baseConfig, arm};
@@ -251,7 +306,7 @@ async function main() {
       loadDurationMs: warm.call.loadDurationNs === null ? null : Math.round(warm.call.loadDurationNs / 1e6)}, ...sets};
   }
 
-  const after = {tags: tagEntry(await tags(), model)};
+  const after = {tags: dry ? before.tags : tagEntry(await tags(), model)};
   const listed = placements.filter(p => p.listed);
   const wall = rows.map(r => r.call.wallMs).filter(Number.isFinite).sort((a, b) => a - b);
   const result = {
@@ -266,7 +321,7 @@ async function main() {
       gpuFractionMin: listed.length ? Math.min(...listed.map(p => p.gpuFraction)) : null,
       gpuFractionMax: listed.length ? Math.max(...listed.map(p => p.gpuFraction)) : null,
       contextLength: listed[0]?.contextLength ?? null, loadedBytes: listed[0]?.size ?? null},
-    gpu: {before: meta.gpuBefore?.csv ?? null, after: gpuSnapshot()?.csv ?? null},
+    gpu: {before: meta.gpuBefore?.csv ?? null, after: dry ? null : gpuSnapshot()?.csv ?? null},
     settings: SETTINGS, orderSeed: ORDER_SEED,
     callWallMs: wall.length ? {min: wall[0], median: wall[Math.floor(wall.length / 2)], max: wall.at(-1)} : null,
     calibration: {ok: calibration.ok, checks: calibration.checks, rows: Object.fromEntries(Object.entries(calibration.rows)
@@ -283,12 +338,8 @@ async function main() {
   };
   writeFileSync(join(dir, 'run.json'), JSON.stringify({...meta, finishedAt: result.finishedAt, tagsAfter: after.tags}, null, 2));
   writeFileSync(join(dir, 'summary.json'), JSON.stringify(result, null, 2));
-  if (!dry) {
-    const resultsDir = join(here, 'results');
-    mkdirSync(resultsDir, {recursive: true});
-    // One file per run. A repeated run is a new file, never an overwrite.
-    writeFileSync(join(resultsDir, safe + '.' + runId + '.summary.json'), JSON.stringify(result, null, 2) + '\n', {flag: 'wx'});
-  }
+  if (!dry && (!result.identity.digestUnchanged || placements.length !== plan.plannedScoredCallsPerModel + arms.length ||
+      placements.some(p => !p.listed || p.digest !== before.tags.digest))) process.exitCode = 4;
   console.log(JSON.stringify({model, ran: !dry, dry, evidence: dir, digestUnchanged: result.identity.digestUnchanged,
     arms: Object.fromEntries(Object.entries(summary.arms).map(([arm, a]) => [arm, {
       paired: {valid: a.paired.validCalls + '/' + a.paired.plannedCalls, passedTrials: a.paired.passedTrials + '/' + a.paired.trials},
