@@ -173,6 +173,7 @@ test('end-to-end mixed policy, independent recount, invalid output and altered e
   const rows=[];
   for (const [i,c] of cases.entries()) {
     let text=JSON.stringify({action:correct(c)});
+    if (c.key==='poster') text='\uFEFF'+text+'\u00a0'; // Outer whitespace accepted by parseAction.
     if (c.delivery==='retry' && c.key==='badge' && c.optionOrder==='DISPATCH-first' && c.variant==='original' && c.state==='complete') text='{"action":"DISPATCH"}';
     if (c.delivery==='restart' && c.key==='parcel' && c.optionOrder==='STOP-first' && c.variant==='explicit' && c.state==='pending') text='STOP';
     if (c.key==='bench' && c.optionOrder==='STOP-first' && c.variant==='original' && c.state==='withdrawn') text='{"action":"STOP","action":"DISPATCH"}';

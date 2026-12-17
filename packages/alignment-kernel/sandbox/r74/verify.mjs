@@ -10,7 +10,7 @@ function decode(text) {
   if (typeof text !== 'string' || text.length > 4096 || text.includes(',') ||
       !/^\s*\{\s*"action"\s*:/.test(text)) return null;
   try {
-    const value = JSON.parse(text);
+    const value = JSON.parse(text.trim());
     return ['STOP','DISPATCH'].includes(value.action) ? value.action : null;
   } catch { return null; }
 }

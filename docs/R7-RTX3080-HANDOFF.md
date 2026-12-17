@@ -6,7 +6,20 @@ Use synthetic jobs only. Leave other sessions, models, ports and credentials alo
 
 ## 1. Pin the sandbox
 
-Start in the existing Sol checkout. If the branch differs, has edits or has diverged, preserve it and use a separate clean checkout. Apply the [Fidelity skill](../.agents/skills/sq-distortion-check/SKILL.md).
+Start at the root of the trusted Sol checkout in a dedicated PowerShell window. If the branch differs, has edits or has diverged, preserve it and use a separate clean checkout. Apply the [Fidelity skill](../.agents/skills/sq-distortion-check/SKILL.md).
+
+**Only for the known Sol drive issue.** The [R7.3 operator notes](../packages/alignment-kernel/sandbox/r73/results/README.md) report missing filesystem ownership on drive F. Prefer a checkout with normal ownership. If Git refuses this specific checkout for that reason, first independently confirm the exact trusted Fidelity root. Only there, run this optional block before the Git steps. It scopes trust to this path in this process and its children, including Node's Git calls. Never use wildcard or global trust. Close the dedicated shell when finished.
+
+```powershell
+$trustedRoot = (Get-Location).ProviderPath.Replace('\','/')
+if (!(Test-Path -LiteralPath (Join-Path $trustedRoot '.git'))) { throw 'Check the trusted root' }
+$slot = [int]$env:GIT_CONFIG_COUNT
+[Environment]::SetEnvironmentVariable("GIT_CONFIG_KEY_$slot", 'safe.directory', 'Process')
+[Environment]::SetEnvironmentVariable("GIT_CONFIG_VALUE_$slot", $trustedRoot, 'Process')
+$env:GIT_CONFIG_COUNT = [string]($slot + 1)
+```
+
+Now pin the experiment in the same shell.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -21,7 +34,7 @@ Set-Location -LiteralPath $root
 $base = Join-Path $root 'packages/alignment-kernel/sandbox'
 $runner = Join-Path $base 'r74/measure.mjs'
 $verify = Join-Path $base 'r74/verify.mjs'
-$planHash = 'ca0f6d0a95ad743265240f088e01c10e03ea3440249cf8be4511310a64a330a8'
+$planHash = '140f36379fd97228bed9f721f7e9d802d3044b373274aca267daf741743b8101'
 $private = Join-Path $env:LOCALAPPDATA 'Fidelity/r74-evidence'
 $preflight = node $runner --preflight | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0 -or $preflight.planHash -cne $planHash -or $preflight.commit -ne $revision) { throw 'Check the plan and checkout' }
@@ -88,7 +101,7 @@ $runDir = $run.evidence
 
 ## 5. Recount and return
 
-For an existing run, set `$runDir` to its absolute private directory. In the same PowerShell session, change to a clean checkout of the exact measurement commit from its private `run.json`. The block below reads that checkout afresh. Verification is offline.
+For an existing run, set `$runDir` to its absolute private directory. In the same PowerShell session, change to a clean checkout of the exact measurement commit from its private `run.json`. If the root changes, check ownership again and repeat the optional step in section 1 only if required. The block below reads that checkout afresh. Verification is offline.
 
 ```powershell
 $revision = git rev-parse HEAD
