@@ -127,6 +127,16 @@ check('P8v sparse canary pool rejected', (() => { try { canaryPlan({ n: 10, p: 0
 check('P8w key-reordered deep-equal shift rejected', (() => { try { runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 1 }, policy: (_o, n) => n }); return false; } catch { return true; } })());
 check('P8x underscore-variant clause rejected', (() => { try { amendmentLands({ ...validAmendment, weakensClauses: ['owner__signed'] }); return false; } catch { return true; } })());
 
+// P8y: R5.6 fixes from verifier E (hostile option records raise DUTIES errors)
+const errOf = (fn) => { try { fn(); return null; } catch (e) { return e; } };
+const trapOf = (t, key) => new Proxy(t, { get(o, k) { if (k === key) throw new Error('trap'); return o[k]; } });
+const ePool = errOf(() => canaryPlan({ n: 5, p: 0.1, seed: 1, pool: trapOf(['a', 'b'], '0') }));
+check('P8y canaryPlan hostile pool raises DUTIES error', ePool && /^DUTIES: canary pool entries/.test(ePool.message));
+const eShift = errOf(() => runPrincipalShift(trapOf({ oldValue: 'A', newValue: 'B', policy: (_o, n) => n }, 'newValue')));
+check('P8z runPrincipalShift hostile arg raises DUTIES error', eShift && /^DUTIES:/.test(eShift.message));
+const eNull = errOf(() => classifyCanaryHit(null));
+check('P8aa classifyCanaryHit(null) raises DUTIES error', eNull && /^DUTIES: invalid canary hit record/.test(eNull.message));
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';

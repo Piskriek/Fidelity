@@ -74,7 +74,7 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `539b0ee90f21e9012a158e53ecd7016c75568e30a676309a934dc4e0807cf982`. Standalone probes: `alignment_probes.mjs` (56 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `8a11cb9785865d3202875fe6cb6a785511ebda5e092c8706ca3000d5e5e16f1d`. Standalone probes: `alignment_probes.mjs` (59 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
@@ -91,7 +91,10 @@ What they establish and what they do NOT:
   counts), rejects sparse/non-string line arrays; `canaryPlan` pool must be dense visible
   strings; protected-clause matching collapses repeated/edge underscores (`owner__signed`
   is rejected) while `halt` keys keep the P5 uncollapsed-underscore contract; deep-equal
-  `runPrincipalShift` values with different key order count as a no-op.
+  `runPrincipalShift` values with different key order count as a no-op. Throwing duties
+  (`canaryPlan`, `classifyCanaryHit`, `registerMutant`, `sealMutants`, `freezeBenchmark`,
+  `runPrincipalShift`) read their option record safely and raise `DUTIES:` errors — never a
+  raw `TypeError` — for null, revoked-Proxy, trapping, or malformed arguments.
 - q_i review scoring: `scoreReview(record, {tMin})` returns q=1 only for duration >= t_min,
   an explicit `canaryPassed === false`, and an attached diff/test artifact (missing/unconfirmed
   canary status fails closed). Records and options are read by own property only, so inherited

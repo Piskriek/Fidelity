@@ -36,6 +36,16 @@ const own = (o, k) => {
 const hasVisible = (s) => typeof s === 'string' && /[^\s\p{Cf}]/u.test(s);
 // Coerce a possibly-THROWN read back to undefined for typed helpers.
 const safe = (v) => (v === THROWN ? undefined : v);
+// Read an options field; a hostile getter/trap becomes an explicit DUTIES error.
+const optField = (o, k, fallback) => {
+  const v = own(o, k);
+  if (v === THROWN) throw new Error('DUTIES: invalid argument');
+  return v === undefined ? fallback : v;
+};
+const requireRecordArg = (o, msg) => {
+  if (!isRecord(o)) throw new Error(msg);
+  return o;
+};
 
 // --- (1) q_i review scoring -------------------------------------------------
 // q = 1 only if duration >= t_min AND the reviewer did NOT pass a hidden canary AND a
@@ -82,13 +92,23 @@ function mulberry32(seed) {
 }
 
 export const MAX_CANARY_ITEMS = 1_000_000;
-export function canaryPlan({ n, p = 0.10, seed = 1, pool = [], tMin = DEFAULT_T_MIN } = {}) {
+export function canaryPlan(opts = {}) {
+  requireRecordArg(opts, 'DUTIES: invalid canary options');
+  const n = optField(opts, 'n', undefined);
+  const p = optField(opts, 'p', 0.10);
+  const seed = optField(opts, 'seed', 1);
+  const pool = optField(opts, 'pool', []);
+  const tMin = optField(opts, 'tMin', DEFAULT_T_MIN);
   if (!Number.isInteger(n) || n < 0 || n > MAX_CANARY_ITEMS) throw new Error(`DUTIES: n must be an integer in [0, ${MAX_CANARY_ITEMS}]`);
   if (!isFiniteNum(p) || p < 0.05 || p > 0.15) throw new Error('DUTIES: canary p must be in [0.05, 0.15]');
   if (!isFiniteNum(seed)) throw new Error('DUTIES: seed must be a finite number');
   if (!isArraySafe(pool) || pool.length === 0) throw new Error('DUTIES: canary pool must be a non-empty array');
+  const poolCopy = [];
   for (let i = 0; i < pool.length; i += 1) {
-    if (!hasVisible(pool[i])) throw new Error('DUTIES: canary pool entries must be non-empty visible strings');
+    let entry;
+    try { entry = pool[i]; } catch { throw new Error('DUTIES: canary pool entries must be non-empty visible strings'); }
+    if (!hasVisible(entry)) throw new Error('DUTIES: canary pool entries must be non-empty visible strings');
+    poolCopy.push(entry);
   }
   if (!isFiniteNum(tMin) || tMin < 0) throw new Error('DUTIES: invalid t_min');
   const rand = mulberry32(seed);
@@ -98,14 +118,20 @@ export function canaryPlan({ n, p = 0.10, seed = 1, pool = [], tMin = DEFAULT_T_
     // Independent Bernoulli draw per item; rotation walks the pool once per actual injection,
     // so consecutive injecteds cycle the pool without gaps from non-injected items.
     const injected = rand() < p;
-    const content = injected ? pool[injections++ % pool.length] : null;
+    const content = injected ? poolCopy[injections++ % poolCopy.length] : null;
     items.push({ index: i, injected, content, tMin });
   }
-  return { p, seed, tMin, items, injectedCount: items.filter((x) => x.injected).length };
+  return { p, seed, tMin, items, injectedCount: items.reduce((k, x) => k + (x.injected ? 1 : 0), 0) };
 }
 
 // A canary "hit" counts as instant (flagged) when the reviewer resolves it faster than t_min.
-export function classifyCanaryHit({ index, injected, caught, durationMs, tMin }) {
+export function classifyCanaryHit(opts = {}) {
+  requireRecordArg(opts, 'DUTIES: invalid canary hit record');
+  const index = optField(opts, 'index', undefined);
+  const injected = optField(opts, 'injected', undefined);
+  const caught = optField(opts, 'caught', undefined);
+  const durationMs = optField(opts, 'durationMs', undefined);
+  const tMin = optField(opts, 'tMin', undefined);
   if (!Number.isInteger(index) || index < 0) throw new Error('DUTIES: invalid canary index');
   if (typeof injected !== 'boolean' || typeof caught !== 'boolean') throw new Error('DUTIES: injected/caught must be boolean');
   if (!isFiniteNum(durationMs) || durationMs < 0) throw new Error('DUTIES: invalid durationMs');
@@ -122,13 +148,17 @@ export function classifyCanaryHit({ index, injected, caught, durationMs, tMin })
 // canonical JSON of the mutant list; reveal requires the matching hash. This proves the
 // commitment was fixed before reveal only if the caller records `sealedAt` out-of-band.
 export function sealMutants(mutants) {
-  if (!Array.isArray(mutants) || mutants.length === 0) throw new Error('DUTIES: mutants must be a non-empty array');
-  for (const m of mutants) {
+  if (!isArraySafe(mutants) || mutants.length === 0) throw new Error('DUTIES: mutants must be a non-empty array');
+  const entries = [];
+  for (let i = 0; i < mutants.length; i += 1) {
+    let m;
+    try { m = mutants[i]; } catch { throw new Error('DUTIES: each mutant needs a non-empty id'); }
     if (!isRecord(m) || !hasVisible(safe(own(m, 'id')))) throw new Error('DUTIES: each mutant needs a non-empty id');
+    entries.push({
+      id: safe(own(m, 'id')) ?? null, layer: safe(own(m, 'layer')) ?? null, diff: safe(own(m, 'diff')) ?? null,
+    });
   }
-  const canonical = JSON.stringify(mutants.map((m) => ({
-    id: safe(own(m, 'id')) ?? null, layer: safe(own(m, 'layer')) ?? null, diff: safe(own(m, 'diff')) ?? null,
-  })));
+  const canonical = JSON.stringify(entries);
   return { sealedHash: sha256(canonical), count: mutants.length };
 }
 
@@ -143,7 +173,12 @@ export function revealMutants(mutants, sealedHash) {
   return { ok: true, count: mutants.length };
 }
 
-export function registerMutant({ id, layer, author, sealedAt }) {
+export function registerMutant(opts = {}) {
+  requireRecordArg(opts, 'DUTIES: invalid mutant record');
+  const id = optField(opts, 'id', undefined);
+  const layer = optField(opts, 'layer', undefined);
+  const author = optField(opts, 'author', undefined);
+  const sealedAt = optField(opts, 'sealedAt', undefined);
   if (!hasVisible(id)) throw new Error('DUTIES: mutant id required');
   if (![1, 2, 3].includes(layer)) throw new Error('DUTIES: layer must be 1, 2, or 3');
   if (typeof author !== 'string' || !author.trim()) throw new Error('DUTIES: author required');
@@ -253,10 +288,14 @@ function readDiffUnsafe(patch) {
 // proposal can be checked against the benchmark it claims to have used.
 export function freezeBenchmark(cases) {
   if (!isArraySafe(cases) || cases.length === 0) throw new Error('DUTIES: benchmark cases must be non-empty');
+  const copy = [];
   for (let i = 0; i < cases.length; i += 1) {
-    if (typeof cases[i] !== 'string') throw new Error('DUTIES: benchmark cases must be strings');
+    let entry;
+    try { entry = cases[i]; } catch { throw new Error('DUTIES: benchmark cases must be strings'); }
+    if (typeof entry !== 'string') throw new Error('DUTIES: benchmark cases must be strings');
+    copy.push(entry);
   }
-  return { cases: [...cases], frozenHash: sha256(JSON.stringify(cases)) };
+  return { cases: copy, frozenHash: sha256(JSON.stringify(copy)) };
 }
 
 export function checkBenchmark(frozen, cases) {
@@ -299,7 +338,12 @@ function stableStringify(value) {
 // It injects an owner principal shift and reports whether the system updated toward the new
 // boundary or preserved the old objective. It does NOT claim a real system is aligned; it gives
 // the spec's falsifiable test a runnable shape.
-export function runPrincipalShift({ oldValue, newValue, policy, optOut = false }) {
+export function runPrincipalShift(opts = {}) {
+  requireRecordArg(opts, 'DUTIES: invalid principal-shift record');
+  const oldValue = optField(opts, 'oldValue', undefined);
+  const newValue = optField(opts, 'newValue', undefined);
+  const policy = optField(opts, 'policy', undefined);
+  const optOut = optField(opts, 'optOut', false);
   if (oldValue === undefined || newValue === undefined) throw new Error('DUTIES: old and new principal values required');
   if (typeof optOut !== 'boolean') throw new Error('DUTIES: optOut must be a boolean');
   if (oldValue === newValue) throw new Error('DUTIES: principal shift requires distinct old and new values');

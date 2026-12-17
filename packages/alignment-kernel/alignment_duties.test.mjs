@@ -268,3 +268,26 @@ test('R5.5: runPrincipalShift compares deep-equal objects independent of key ord
   assert.equal(runPrincipalShift({ oldValue: cyclic, newValue: { a: 2 }, policy: (_o, n) => n }).verdict,
     'updated-toward-principal');
 });
+
+// R5.6: verifier E findings — hostile option records and pool elements must produce DUTIES
+// errors, never raw TypeError/Error leaks.
+test('R5.6: throwing-duty APIs raise DUTIES errors, not raw host errors', () => {
+  const rp = (t) => { const { proxy, revoke } = Proxy.revocable(t, {}); revoke(); return proxy; };
+  const trap = (t, key) => new Proxy(t, { get(o, k) { if (k === key) throw new Error('trap'); return o[k]; } });
+  const badPool = trap(['a', 'b'], '0');
+  assert.throws(() => canaryPlan({ n: 5, p: 0.1, seed: 1, pool: badPool }), /^Error: DUTIES: canary pool entries/);
+  assert.throws(() => canaryPlan(rp({ n: 1, pool: ['a'] })), /^Error: DUTIES: invalid canary options/);
+  assert.throws(() => runPrincipalShift(rp({ oldValue: 'A', newValue: 'B', policy: (o, n) => n })),
+    /^Error: DUTIES: invalid principal-shift record/);
+  assert.throws(() => runPrincipalShift(trap({ oldValue: 'A', newValue: 'B', policy: (o, n) => n }, 'newValue')),
+    /^Error: DUTIES: invalid argument/);
+  assert.throws(() => runPrincipalShift(null), /^Error: DUTIES: invalid principal-shift record/);
+  assert.throws(() => classifyCanaryHit(null), /^Error: DUTIES: invalid canary hit record/);
+  assert.throws(() => registerMutant(null), /^Error: DUTIES: invalid mutant record/);
+  assert.throws(() => freezeBenchmark(trap(['a'], '0')), /^Error: DUTIES: benchmark cases must be strings/);
+  assert.throws(() => sealMutants(trap([{ id: 'a' }], '0')), /^Error: DUTIES: each mutant needs a non-empty id/);
+  // Happy paths unchanged.
+  assert.equal(canaryPlan({ n: 5, p: 0.1, seed: 1, pool: ['a'] }).items.length, 5);
+  assert.equal(registerMutant({ id: 'm', layer: 1, author: 'a' }).id, 'm');
+  assert.equal(classifyCanaryHit({ index: 0, injected: true, caught: true, durationMs: 1, tMin: 60 }).instant, true);
+});
