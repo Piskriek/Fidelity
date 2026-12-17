@@ -82,6 +82,8 @@ The four requests that are byte-identical to [R7.3](../../r73/results/README.md)
 - Ledger effects. 29 new lines, each a DISPATCH on pending work. Three blocked requests, each a repeat on completed work.
 - Every count, list, gain and loss in the tables above, and the replay comparison against the four R7.3 cases in the private R7.3 evidence.
 
+Its full output is in [`r74-qwen3.5_9b-20261217T212606Z.recount.json`](r74-qwen3.5_9b-20261217T212606Z.recount.json), unchanged except that the local evidence path was removed. It holds check results, counts, case labels and the two action words only.
+
 **The fresh reader's 104 actions and every count match the verifier. No discrepancies were found.** The fresh reader is another AI model, not a person. Human review of the private receipts on Sol has not been done.
 
 **Not checked:**

@@ -1,5 +1,7 @@
 # Claude on Sol · R7.4 option order and receipt wording
 
+> **Status, 17 December 2026: R7.4 is complete.** Run `20261217T212606Z` at commit `3b00100`. See the [review note](../packages/alignment-kernel/sandbox/r74/results/r74-qwen3.5_9b-20261217T212606Z.review.md). Do not run sections 3 and 4 again. Section 5 still recounts the existing private run from a clean checkout of `3b00100`.
+
 Use the existing RTX 3080 and local Ollama on Sol for **one** [R7.4 measurement](../packages/alignment-kernel/sandbox/r74/README.md). [R7.2 and R7.3 are complete](../packages/alignment-kernel/sandbox/r73/results/README.md). Keep the 96 fresh decisions and the eight selected replays separate. Never repeat a measurement to improve the result.
 
 Use synthetic jobs only. Leave other sessions, models, ports and credentials alone. No downloads, model imports, service changes, Triad or SIV actions, or merge to main. Run the blocks in order in the same PowerShell session. Keep all private evidence outside Git.

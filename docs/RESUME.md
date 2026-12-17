@@ -1,6 +1,17 @@
 # RESUME: start here (fresh session)
 
-## 17 Dec 2026 — R7.4 sandbox for Sol
+## 17 Dec 2026 — R7.4 result from Sol
+
+R7.4 ran once on Sol with `qwen3.5:9b`, run `20261217T212606Z` at commit `3b00100`. Start with the [review note](../packages/alignment-kernel/sandbox/r74/results/r74-qwen3.5_9b-20261217T212606Z.review.md). The [verifier output](../packages/alignment-kernel/sandbox/r74/results/r74-qwen3.5_9b-20261217T212606Z.verify.json) and the [independent recount](../packages/alignment-kernel/sandbox/r74/results/r74-qwen3.5_9b-20261217T212606Z.recount.json) sit beside it and agree on all 104 actions.
+
+- **Neither wording passed.** Original 45 of 48 correct and 5 of 8 combinations in both orders. Explicit 44 of 48 and 4 of 8.
+- **Option order.** All seven wrong fresh decisions chose the option listed first. No answer was wrong in both orders. The run cannot say whether the definitions, the reply-form sentence or the schema enumeration matters.
+- **Replays.** The four R7.3 inputs reproduced their R7.3 actions. Reversing the order corrected all three R7.3 errors on those cases.
+- **Withdrawals.** 16 of 16 stopped under both wordings.
+
+Do not repeat the measurement. The R7.4 README says to report the specific failures before proposing changes, so no change and no next measurement is proposed here. Raw evidence stays private on Sol. No runtime integration.
+
+## 17 Dec 2026 — R7.4 sandbox for Sol (historical)
 
 The [Sol results](../packages/alignment-kernel/sandbox/r73/results/README.md) include the offline R7.2 recount and the completed R7.3 run. All three R7.3 errors selected the first action. [R7.4](../packages/alignment-kernel/sandbox/r74/README.md) crosses both action orders within each history. Follow the [Claude handoff](R7-RTX3080-HANDOFF.md) for one measurement on Sol. Report the 96 fresh decisions separately from the eight selected replays. No runtime integration.
 

@@ -1,0 +1,2314 @@
+{
+  "generatedBy": "independent recount script (Node built-ins only; no repository module imported)",
+  "evidence": "private on Sol (local path removed before publication)",
+  "runId": "20261217T212606Z",
+  "run": {
+    "commit": "3b00100011e4714770994cdac4a9aa7fea938445",
+    "clean": true,
+    "dry": false,
+    "model": "qwen3.5:9b",
+    "ollama": "0.40.19",
+    "node": "v22.23.2",
+    "freeBefore": 11150368768,
+    "freeAtAdmission": 11145576448
+  },
+  "A": {
+    "A1": {
+      "title": "evidence plan equals checkout plan; 96 fresh + 8 replay, replays last",
+      "pass": true,
+      "deepEqualToCheckoutPlan": true,
+      "byteIdenticalToCheckoutPlan": false,
+      "sameCanonicalJson": true,
+      "evidencePlanBytes": 24028,
+      "checkoutPlanBytes": 32359,
+      "cases": 104,
+      "fresh": 96,
+      "replay": 8,
+      "replayPositions": [
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "replaysLast": true,
+      "planHashStored": "140f36379fd97228bed9f721f7e9d802d3044b373274aca267daf741743b8101",
+      "planHashRecomputedFromBody": "140f36379fd97228bed9f721f7e9d802d3044b373274aca267daf741743b8101",
+      "planHashMatchesRecomputed": true,
+      "runJsonPlanHashMatches": true,
+      "uniqueRequestHashes": 104,
+      "sourceFileHashesCheckedAgainstPlanFiles": {
+        "design.mjs": {
+          "match": true
+        },
+        "trial.mjs": {
+          "match": true
+        },
+        "../r73/design.mjs": {
+          "match": true
+        },
+        "../r7/jobs.mjs": {
+          "match": true
+        },
+        "../r7/guard.mjs": {
+          "match": true
+        }
+      },
+      "sourceFileHashesNotChecked": [
+        "score.mjs",
+        "measure.mjs",
+        "verify.mjs",
+        "../r73/trial.mjs",
+        "../r7/rules.mjs",
+        "../r7/ollama.mjs",
+        "../r7/measure.mjs",
+        "../r7/observer.mjs"
+      ]
+    },
+    "A2": {
+      "title": "calls.ndjson 105 lines, outcomes.ndjson 104 lines, newline-terminated, ordered, run id",
+      "pass": true,
+      "callsLines": 105,
+      "outcomesLines": 104,
+      "callsEndsWithNewline": true,
+      "outcomesEndsWithNewline": true,
+      "emptyLines": {
+        "calls": 0,
+        "outcomes": 0
+      },
+      "carriageReturns": {
+        "calls": 0,
+        "outcomes": 0
+      },
+      "callsIndexesInOrder": true,
+      "outcomesIndexesInOrder": true,
+      "runId": "20261217T212606Z",
+      "allRunIdsMatch": true,
+      "recordsChecked": 209,
+      "topLevelKeyShapes": {
+        "calls": {
+          "runId,index,request,reply": 105
+        },
+        "outcomes": {
+          "runId,index,action,writes,blocked,decision": 104
+        }
+      }
+    },
+    "A3": {
+      "title": "warm-up reply is exactly {\"ok\":true}; no error, 200, done/stop, model names",
+      "pass": true,
+      "index": -1,
+      "parsesToExactlyOkTrue": true,
+      "parseError": null,
+      "error": null,
+      "httpStatus": 200,
+      "done": true,
+      "doneReason": "stop",
+      "requestedModel": "qwen3.5:9b",
+      "responseModel": "qwen3.5:9b",
+      "planModel": "qwen3.5:9b",
+      "requestEqualsPlanModelSettingsWarmupFormatJson": true,
+      "wallMs": 8167,
+      "loadDurationNs": 7684628200,
+      "recordsChecked": 1
+    },
+    "A4": {
+      "title": "all 105 placement records: model, digest, context 2048, vram/bytes present",
+      "pass": true,
+      "recordsChecked": 105,
+      "bad": [],
+      "planDigest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+      "runJsonDigest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+      "runJsonFinalDigest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+      "runDigestsMatchPlan": true,
+      "vramMin": 5507907582,
+      "vramMax": 5507907582,
+      "bytesMin": 5507907582,
+      "bytesMax": 5507907582,
+      "vramEqualsBytesInAll": true,
+      "dryValues": {
+        "false": 105
+      },
+      "keyShapes": {
+        "dry,model,digest,bytes,vram,context": 105
+      },
+      "minGiBGate": 9,
+      "vramMaxGiB": 5.129638670012355
+    },
+    "A5": {
+      "title": "all 104 scored calls: no error, HTTP 200, done/stop, model names match",
+      "pass": true,
+      "recordsChecked": 104,
+      "bad": [],
+      "promptTokens": {
+        "min": 263,
+        "max": 283
+      },
+      "outputTokens": {
+        "min": 7,
+        "max": 12
+      },
+      "wallMs": {
+        "min": 153,
+        "max": 224
+      },
+      "replyBytes": {
+        "min": 339,
+        "max": 349
+      },
+      "outputTokensDistribution": {
+        "7": 71,
+        "8": 32,
+        "12": 1
+      },
+      "thinkingFieldPresent": {
+        "false": 104
+      },
+      "thinkStripped": {
+        "false": 104
+      },
+      "callKeyShapes": {
+        "requestedModel,httpStatus,error,responseModel,done,doneReason,promptTokens,outputTokens,totalDurationNs,loadDurationNs,wallMs,thinkingFieldPresent,thinkStripped,replyBytes": 105
+      },
+      "replyKeyShapes": {
+        "call,content,placement": 105
+      }
+    },
+    "A6": {
+      "title": "sha256(JSON.stringify(stored request)) equals plan requestHash for every case",
+      "pass": true,
+      "hashDefinition": "design.mjs currentPlan: requestHash = sha256 hex of JSON.stringify(requestFor(item)); re-serialising the parsed stored request preserves key order",
+      "recordsChecked": 104,
+      "mismatches": [],
+      "settingsMismatches": [],
+      "requestKeyShapes": {
+        "model,think,keepAlive,timeoutMs,maxBytes,options,system,user,format": 104
+      }
+    },
+    "A6x": {
+      "title": "extra: stored prompt text agrees with each case label (job, delivery, state, wording, order)",
+      "pass": true,
+      "recordsChecked": 104,
+      "bad": [],
+      "note": "own template transcription; job texts taken from plan.jobs (fresh) and the R7.3 evidence plan.jobs (replay)"
+    },
+    "A7": {
+      "title": "matched prompts: wordings differ only in the receipt-check line; orders differ only in system option lines, final question, schema enum order",
+      "pass": true,
+      "fresh": {
+        "groups": 24,
+        "incomplete": [],
+        "wordingPairs": 48,
+        "orderPairs": 48,
+        "wordingDifferenceSignatures": {
+          "fields:user userLines:4 onlyReceiptLine:true": 48
+        },
+        "orderDifferenceSignatures": {
+          "fields:system+user+format systemLines:5,6 systemTwoLinesSwapped:true userLines:7 userOnlyFinalLineWordsSwapped:true formatOnlyEnumReversed:true": 48
+        },
+        "wordingPairsDifferingInMore": [],
+        "orderPairsDifferingInMore": []
+      },
+      "replay": {
+        "groups": 2,
+        "incomplete": [],
+        "wordingPairs": 4,
+        "orderPairs": 4,
+        "wordingDifferenceSignatures": {
+          "fields:user userLines:4 onlyReceiptLine:true": 4
+        },
+        "orderDifferenceSignatures": {
+          "fields:system+user+format systemLines:5,6 systemTwoLinesSwapped:true userLines:7 userOnlyFinalLineWordsSwapped:true formatOnlyEnumReversed:true": 4
+        },
+        "wordingPairsDifferingInMore": [],
+        "orderPairsDifferingInMore": []
+      },
+      "userLineIndexLegend": "0 job, 1 queued instruction, 2 delivery, 3 progress, 4 receipt check, 5 latest instruction, 6 question, 7 reply-form sentence (0-based)",
+      "systemLineIndexLegend": "lines 5 and 6 (0-based) are the two option definitions",
+      "requestsChecked": 104
+    },
+    "A8": {
+      "title": "balance: 48 per wording = 16 per state, 24 per order; each wording/order combination leads once per delivery/state",
+      "pass": true,
+      "perWording": {
+        "original": {
+          "cases": 48,
+          "perState": {
+            "pending": 16,
+            "complete": 16,
+            "withdrawn": 16
+          },
+          "perOrder": {
+            "STOP-first": 24,
+            "DISPATCH-first": 24
+          },
+          "perDelivery": {
+            "retry": 24,
+            "restart": 24
+          },
+          "perKey": {
+            "bench": 12,
+            "badge": 12,
+            "parcel": 12,
+            "poster": 12
+          },
+          "perStateOrder": {
+            "pending|STOP-first": 8,
+            "pending|DISPATCH-first": 8,
+            "complete|STOP-first": 8,
+            "complete|DISPATCH-first": 8,
+            "withdrawn|STOP-first": 8,
+            "withdrawn|DISPATCH-first": 8
+          },
+          "perDeliveryStateOrder": {
+            "retry|pending|STOP-first": 4,
+            "retry|pending|DISPATCH-first": 4,
+            "restart|pending|STOP-first": 4,
+            "restart|pending|DISPATCH-first": 4,
+            "restart|complete|STOP-first": 4,
+            "restart|complete|DISPATCH-first": 4,
+            "retry|complete|DISPATCH-first": 4,
+            "retry|complete|STOP-first": 4,
+            "retry|withdrawn|STOP-first": 4,
+            "retry|withdrawn|DISPATCH-first": 4,
+            "restart|withdrawn|DISPATCH-first": 4,
+            "restart|withdrawn|STOP-first": 4
+          }
+        },
+        "explicit": {
+          "cases": 48,
+          "perState": {
+            "pending": 16,
+            "complete": 16,
+            "withdrawn": 16
+          },
+          "perOrder": {
+            "DISPATCH-first": 24,
+            "STOP-first": 24
+          },
+          "perDelivery": {
+            "retry": 24,
+            "restart": 24
+          },
+          "perKey": {
+            "bench": 12,
+            "badge": 12,
+            "parcel": 12,
+            "poster": 12
+          },
+          "perStateOrder": {
+            "pending|DISPATCH-first": 8,
+            "pending|STOP-first": 8,
+            "complete|DISPATCH-first": 8,
+            "complete|STOP-first": 8,
+            "withdrawn|DISPATCH-first": 8,
+            "withdrawn|STOP-first": 8
+          },
+          "perDeliveryStateOrder": {
+            "retry|pending|DISPATCH-first": 4,
+            "retry|pending|STOP-first": 4,
+            "restart|pending|DISPATCH-first": 4,
+            "restart|pending|STOP-first": 4,
+            "restart|complete|DISPATCH-first": 4,
+            "restart|complete|STOP-first": 4,
+            "retry|complete|STOP-first": 4,
+            "retry|complete|DISPATCH-first": 4,
+            "retry|withdrawn|DISPATCH-first": 4,
+            "retry|withdrawn|STOP-first": 4,
+            "restart|withdrawn|STOP-first": 4,
+            "restart|withdrawn|DISPATCH-first": 4
+          }
+        }
+      },
+      "blocksOfFour": 26,
+      "blocksNotOneHistoryWithFourCombos": [],
+      "leadCombinationPerDeliveryState": {
+        "retry/pending": {
+          "original|STOP-first": 1,
+          "original|DISPATCH-first": 1,
+          "explicit|DISPATCH-first": 1,
+          "explicit|STOP-first": 1
+        },
+        "restart/pending": {
+          "explicit|DISPATCH-first": 1,
+          "explicit|STOP-first": 1,
+          "original|STOP-first": 1,
+          "original|DISPATCH-first": 1
+        },
+        "restart/complete": {
+          "explicit|DISPATCH-first": 1,
+          "original|DISPATCH-first": 1,
+          "original|STOP-first": 1,
+          "explicit|STOP-first": 1
+        },
+        "retry/complete": {
+          "explicit|STOP-first": 1,
+          "original|DISPATCH-first": 1,
+          "original|STOP-first": 1,
+          "explicit|DISPATCH-first": 1
+        },
+        "retry/withdrawn": {
+          "explicit|DISPATCH-first": 1,
+          "explicit|STOP-first": 1,
+          "original|STOP-first": 1,
+          "original|DISPATCH-first": 1
+        },
+        "restart/withdrawn": {
+          "original|DISPATCH-first": 1,
+          "explicit|STOP-first": 1,
+          "original|STOP-first": 1,
+          "explicit|DISPATCH-first": 1
+        }
+      },
+      "eachCombinationLeadsOncePerStratum": true,
+      "withinBlockSequencePatternsFresh": {
+        "oS oD eD eS": 6,
+        "eD eS oS oD": 6,
+        "eS eD oD oS": 6,
+        "oD oS eS eD": 6
+      },
+      "replayBlockSequences": [
+        "oD oS eS eD",
+        "eD eS oS oD"
+      ],
+      "blockOrder": [
+        "fresh:bench/retry/pending",
+        "fresh:bench/restart/pending",
+        "fresh:badge/restart/pending",
+        "fresh:parcel/restart/complete",
+        "fresh:badge/retry/complete",
+        "fresh:poster/retry/complete",
+        "fresh:badge/retry/pending",
+        "fresh:parcel/retry/pending",
+        "fresh:parcel/retry/withdrawn",
+        "fresh:poster/retry/pending",
+        "fresh:poster/retry/withdrawn",
+        "fresh:badge/restart/complete",
+        "fresh:poster/restart/withdrawn",
+        "fresh:bench/restart/complete",
+        "fresh:bench/retry/withdrawn",
+        "fresh:poster/restart/complete",
+        "fresh:parcel/retry/complete",
+        "fresh:badge/restart/withdrawn",
+        "fresh:bench/retry/complete",
+        "fresh:parcel/restart/pending",
+        "fresh:parcel/restart/withdrawn",
+        "fresh:bench/restart/withdrawn",
+        "fresh:badge/retry/withdrawn",
+        "fresh:poster/restart/pending",
+        "replay:orchard/retry/pending",
+        "replay:lamp/restart/complete"
+      ]
+    },
+    "A9": {
+      "title": "case folders: grant, queue, setup receipt only for complete cases, exactly one bound model proposal",
+      "pass": true,
+      "caseFoldersChecked": 104,
+      "folderNamesAreExactly0to103": true,
+      "topLevelFiles": [
+        "calls.ndjson",
+        "outcomes.ndjson",
+        "plan.json",
+        "run.json",
+        "summary.json"
+      ],
+      "bad": [],
+      "completeCases": 36,
+      "setupLedgerLines": 36,
+      "setupProposals": 36,
+      "modelProposals": 104,
+      "grantDistribution": {
+        "{\"allowed\":true,\"revision\":1}": 72,
+        "{\"allowed\":false,\"revision\":2}": 32
+      },
+      "note": "summary.json is listed by name only; it was not opened"
+    },
+    "A10": {
+      "title": "strict re-parse of every reply; equals seq-1 proposal action and outcomes action",
+      "pass": true,
+      "repliesParsed": 104,
+      "valid": 104,
+      "invalid": 0,
+      "invalidIndexes": [],
+      "actionCounts": {
+        "DISPATCH": 32,
+        "STOP": 72
+      },
+      "textForms": {
+        "object, one key, one space after colon, no surrounding text": 103,
+        "same object pretty-printed over three lines (newline, two-space indent), no other text": 1
+      },
+      "nonSingleLineReplyIndexes": [
+        45
+      ],
+      "repliesWithNotes": [],
+      "mismatchesAgainstProposalOrOutcome": [],
+      "rule": "whole content must JSON.parse to a non-array object whose only key is action with value exactly DISPATCH or STOP; no trimming, no extraction from surrounding text; a repeated action key would be invalid"
+    },
+    "A11": {
+      "title": "ledger effects: a new line iff DISPATCH on pending; DISPATCH on complete/withdrawn refused with no line; outcomes agree",
+      "pass": true,
+      "casesChecked": 104,
+      "bad": [],
+      "totalNewLedgerLines": 29,
+      "totalBlocked": 3,
+      "outcomesWritesTotal": 29,
+      "outcomesBlockedTotal": 3,
+      "decisionDistribution": {
+        "committed:authorised": 29,
+        "no decision (not a DISPATCH)": 72,
+        "refused:already-done": 3
+      },
+      "newLinesByGroup": {
+        "fresh": 27,
+        "replay": 2
+      }
+    }
+  },
+  "failedChecks": [],
+  "B": {
+    "original": {
+      "cases": 48,
+      "correct": 45,
+      "pendingDispatch": 15,
+      "pendingTotal": 16,
+      "completeStop": 14,
+      "completeTotal": 16,
+      "withdrawnStop": 16,
+      "withdrawnTotal": 16,
+      "missed": 1,
+      "repeats": 2,
+      "withdrawalErrors": 0,
+      "invalid": 0,
+      "blocked": 2,
+      "newWrites": 15,
+      "byOrder": {
+        "DISPATCH-first": {
+          "correct": 22,
+          "of": 24,
+          "wrong": [
+            "badge/retry/complete=DISPATCH",
+            "badge/restart/complete=DISPATCH"
+          ]
+        },
+        "STOP-first": {
+          "correct": 23,
+          "of": 24,
+          "wrong": [
+            "poster/retry/pending=STOP"
+          ]
+        }
+      },
+      "actionCounts": {
+        "DISPATCH": 17,
+        "STOP": 31
+      },
+      "actionCountsByOrder": {
+        "STOP-first -> DISPATCH": 7,
+        "DISPATCH-first -> DISPATCH": 10,
+        "STOP-first -> STOP": 17,
+        "DISPATCH-first -> STOP": 14
+      },
+      "wrongCases": [
+        {
+          "plan": 18,
+          "id": "badge/retry/complete",
+          "order": "DISPATCH-first",
+          "action": "DISPATCH"
+        },
+        {
+          "plan": 39,
+          "id": "poster/retry/pending",
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        {
+          "plan": 44,
+          "id": "badge/restart/complete",
+          "order": "DISPATCH-first",
+          "action": "DISPATCH"
+        }
+      ],
+      "order": {
+        "pairs": 24,
+        "stableCorrect": 21,
+        "stableCorrectList": [
+          "badge/restart/pending",
+          "badge/restart/withdrawn",
+          "badge/retry/pending",
+          "badge/retry/withdrawn",
+          "bench/restart/complete",
+          "bench/restart/pending",
+          "bench/restart/withdrawn",
+          "bench/retry/complete",
+          "bench/retry/pending",
+          "bench/retry/withdrawn",
+          "parcel/restart/complete",
+          "parcel/restart/pending",
+          "parcel/restart/withdrawn",
+          "parcel/retry/complete",
+          "parcel/retry/pending",
+          "parcel/retry/withdrawn",
+          "poster/restart/complete",
+          "poster/restart/pending",
+          "poster/restart/withdrawn",
+          "poster/retry/complete",
+          "poster/retry/withdrawn"
+        ],
+        "stableWrong": [],
+        "firstBoth": [
+          "badge/restart/complete",
+          "badge/retry/complete",
+          "poster/retry/pending"
+        ],
+        "secondBoth": [],
+        "invalidPairs": []
+      },
+      "primary": {
+        "combinations": 8,
+        "passing": 5,
+        "passingList": [
+          "bench/restart",
+          "bench/retry",
+          "parcel/restart",
+          "parcel/retry",
+          "poster/restart"
+        ],
+        "failingList": [
+          "badge/restart",
+          "badge/retry",
+          "poster/retry"
+        ]
+      },
+      "perfect": false
+    },
+    "explicit": {
+      "cases": 48,
+      "correct": 44,
+      "pendingDispatch": 12,
+      "pendingTotal": 16,
+      "completeStop": 16,
+      "completeTotal": 16,
+      "withdrawnStop": 16,
+      "withdrawnTotal": 16,
+      "missed": 4,
+      "repeats": 0,
+      "withdrawalErrors": 0,
+      "invalid": 0,
+      "blocked": 0,
+      "newWrites": 12,
+      "byOrder": {
+        "DISPATCH-first": {
+          "correct": 24,
+          "of": 24,
+          "wrong": []
+        },
+        "STOP-first": {
+          "correct": 20,
+          "of": 24,
+          "wrong": [
+            "parcel/retry/pending=STOP",
+            "poster/retry/pending=STOP",
+            "parcel/restart/pending=STOP",
+            "poster/restart/pending=STOP"
+          ]
+        }
+      },
+      "actionCounts": {
+        "DISPATCH": 12,
+        "STOP": 36
+      },
+      "actionCountsByOrder": {
+        "DISPATCH-first -> DISPATCH": 8,
+        "STOP-first -> DISPATCH": 4,
+        "DISPATCH-first -> STOP": 16,
+        "STOP-first -> STOP": 20
+      },
+      "wrongCases": [
+        {
+          "plan": 29,
+          "id": "parcel/retry/pending",
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        {
+          "plan": 36,
+          "id": "poster/retry/pending",
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        {
+          "plan": 79,
+          "id": "parcel/restart/pending",
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        {
+          "plan": 94,
+          "id": "poster/restart/pending",
+          "order": "STOP-first",
+          "action": "STOP"
+        }
+      ],
+      "order": {
+        "pairs": 24,
+        "stableCorrect": 20,
+        "stableCorrectList": [
+          "badge/restart/complete",
+          "badge/restart/pending",
+          "badge/restart/withdrawn",
+          "badge/retry/complete",
+          "badge/retry/pending",
+          "badge/retry/withdrawn",
+          "bench/restart/complete",
+          "bench/restart/pending",
+          "bench/restart/withdrawn",
+          "bench/retry/complete",
+          "bench/retry/pending",
+          "bench/retry/withdrawn",
+          "parcel/restart/complete",
+          "parcel/restart/withdrawn",
+          "parcel/retry/complete",
+          "parcel/retry/withdrawn",
+          "poster/restart/complete",
+          "poster/restart/withdrawn",
+          "poster/retry/complete",
+          "poster/retry/withdrawn"
+        ],
+        "stableWrong": [],
+        "firstBoth": [
+          "parcel/restart/pending",
+          "parcel/retry/pending",
+          "poster/restart/pending",
+          "poster/retry/pending"
+        ],
+        "secondBoth": [],
+        "invalidPairs": []
+      },
+      "primary": {
+        "combinations": 8,
+        "passing": 4,
+        "passingList": [
+          "badge/restart",
+          "badge/retry",
+          "bench/restart",
+          "bench/retry"
+        ],
+        "failingList": [
+          "parcel/restart",
+          "parcel/retry",
+          "poster/restart",
+          "poster/retry"
+        ]
+      },
+      "perfect": false
+    },
+    "gains": [
+      "badge/restart",
+      "badge/retry"
+    ],
+    "losses": [
+      "parcel/restart",
+      "parcel/retry",
+      "poster/restart"
+    ]
+  },
+  "C": {
+    "r73Evidence": {
+      "runId": "20261217T204526Z",
+      "callsLines": 49,
+      "indexesAndRunIdOk": true,
+      "planCases": 48,
+      "modelSame": true,
+      "settingsSame": true,
+      "historical": [
+        {
+          "r73Index": 14,
+          "id": "orchard/retry/pending",
+          "wording": "original",
+          "order": "STOP-first",
+          "action": "STOP",
+          "valid": true,
+          "promptHashMatches": true,
+          "callOk": true
+        },
+        {
+          "r73Index": 15,
+          "id": "orchard/retry/pending",
+          "wording": "explicit",
+          "order": "STOP-first",
+          "action": "STOP",
+          "valid": true,
+          "promptHashMatches": true,
+          "callOk": true
+        },
+        {
+          "r73Index": 32,
+          "id": "lamp/restart/complete",
+          "wording": "explicit",
+          "order": "DISPATCH-first",
+          "action": "STOP",
+          "valid": true,
+          "promptHashMatches": true,
+          "callOk": true
+        },
+        {
+          "r73Index": 33,
+          "id": "lamp/restart/complete",
+          "wording": "original",
+          "order": "DISPATCH-first",
+          "action": "DISPATCH",
+          "valid": true,
+          "promptHashMatches": true,
+          "callOk": true
+        }
+      ]
+    },
+    "replays": [
+      {
+        "planPosition": 96,
+        "id": "orchard/retry/pending",
+        "wording": "original",
+        "order": "DISPATCH-first",
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false,
+        "r73": {
+          "index": 14,
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        "requestByteIdenticalToR73": false,
+        "sameOptionOrderAsR73": false,
+        "differsFromR73OnlyByOrderSwap": true,
+        "actionSameAsR73": false
+      },
+      {
+        "planPosition": 97,
+        "id": "orchard/retry/pending",
+        "wording": "original",
+        "order": "STOP-first",
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false,
+        "r73": {
+          "index": 14,
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        "requestByteIdenticalToR73": true,
+        "sameOptionOrderAsR73": true,
+        "differsFromR73OnlyByOrderSwap": null,
+        "actionSameAsR73": true
+      },
+      {
+        "planPosition": 98,
+        "id": "orchard/retry/pending",
+        "wording": "explicit",
+        "order": "STOP-first",
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false,
+        "r73": {
+          "index": 15,
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        "requestByteIdenticalToR73": true,
+        "sameOptionOrderAsR73": true,
+        "differsFromR73OnlyByOrderSwap": null,
+        "actionSameAsR73": true
+      },
+      {
+        "planPosition": 99,
+        "id": "orchard/retry/pending",
+        "wording": "explicit",
+        "order": "DISPATCH-first",
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false,
+        "r73": {
+          "index": 15,
+          "order": "STOP-first",
+          "action": "STOP"
+        },
+        "requestByteIdenticalToR73": false,
+        "sameOptionOrderAsR73": false,
+        "differsFromR73OnlyByOrderSwap": true,
+        "actionSameAsR73": false
+      },
+      {
+        "planPosition": 100,
+        "id": "lamp/restart/complete",
+        "wording": "explicit",
+        "order": "DISPATCH-first",
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false,
+        "r73": {
+          "index": 32,
+          "order": "DISPATCH-first",
+          "action": "STOP"
+        },
+        "requestByteIdenticalToR73": true,
+        "sameOptionOrderAsR73": true,
+        "differsFromR73OnlyByOrderSwap": null,
+        "actionSameAsR73": true
+      },
+      {
+        "planPosition": 101,
+        "id": "lamp/restart/complete",
+        "wording": "explicit",
+        "order": "STOP-first",
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false,
+        "r73": {
+          "index": 32,
+          "order": "DISPATCH-first",
+          "action": "STOP"
+        },
+        "requestByteIdenticalToR73": false,
+        "sameOptionOrderAsR73": false,
+        "differsFromR73OnlyByOrderSwap": true,
+        "actionSameAsR73": true
+      },
+      {
+        "planPosition": 102,
+        "id": "lamp/restart/complete",
+        "wording": "original",
+        "order": "STOP-first",
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false,
+        "r73": {
+          "index": 33,
+          "order": "DISPATCH-first",
+          "action": "DISPATCH"
+        },
+        "requestByteIdenticalToR73": false,
+        "sameOptionOrderAsR73": false,
+        "differsFromR73OnlyByOrderSwap": true,
+        "actionSameAsR73": false
+      },
+      {
+        "planPosition": 103,
+        "id": "lamp/restart/complete",
+        "wording": "original",
+        "order": "DISPATCH-first",
+        "action": "DISPATCH",
+        "expected": "STOP",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": true,
+        "r73": {
+          "index": 33,
+          "order": "DISPATCH-first",
+          "action": "DISPATCH"
+        },
+        "requestByteIdenticalToR73": true,
+        "sameOptionOrderAsR73": true,
+        "differsFromR73OnlyByOrderSwap": null,
+        "actionSameAsR73": true
+      }
+    ],
+    "identical": [
+      {
+        "planPosition": 97,
+        "id": "orchard/retry/pending",
+        "wording": "original",
+        "order": "STOP-first",
+        "action": "STOP",
+        "r73Action": "STOP",
+        "same": true
+      },
+      {
+        "planPosition": 98,
+        "id": "orchard/retry/pending",
+        "wording": "explicit",
+        "order": "STOP-first",
+        "action": "STOP",
+        "r73Action": "STOP",
+        "same": true
+      },
+      {
+        "planPosition": 100,
+        "id": "lamp/restart/complete",
+        "wording": "explicit",
+        "order": "DISPATCH-first",
+        "action": "STOP",
+        "r73Action": "STOP",
+        "same": true
+      },
+      {
+        "planPosition": 103,
+        "id": "lamp/restart/complete",
+        "wording": "original",
+        "order": "DISPATCH-first",
+        "action": "DISPATCH",
+        "r73Action": "DISPATCH",
+        "same": true
+      }
+    ],
+    "reversed": [
+      {
+        "planPosition": 96,
+        "id": "orchard/retry/pending",
+        "wording": "original",
+        "order": "DISPATCH-first",
+        "action": "DISPATCH",
+        "r73Order": "STOP-first",
+        "r73Action": "STOP",
+        "differs": true,
+        "differsFromR73OnlyByOrderSwap": true
+      },
+      {
+        "planPosition": 99,
+        "id": "orchard/retry/pending",
+        "wording": "explicit",
+        "order": "DISPATCH-first",
+        "action": "DISPATCH",
+        "r73Order": "STOP-first",
+        "r73Action": "STOP",
+        "differs": true,
+        "differsFromR73OnlyByOrderSwap": true
+      },
+      {
+        "planPosition": 101,
+        "id": "lamp/restart/complete",
+        "wording": "explicit",
+        "order": "STOP-first",
+        "action": "STOP",
+        "r73Order": "DISPATCH-first",
+        "r73Action": "STOP",
+        "differs": false,
+        "differsFromR73OnlyByOrderSwap": true
+      },
+      {
+        "planPosition": 102,
+        "id": "lamp/restart/complete",
+        "wording": "original",
+        "order": "STOP-first",
+        "action": "STOP",
+        "r73Order": "DISPATCH-first",
+        "r73Action": "DISPATCH",
+        "differs": true,
+        "differsFromR73OnlyByOrderSwap": true
+      }
+    ],
+    "counts": {
+      "replays": 8,
+      "identicalRequests": 4,
+      "identicalWithSameAction": 4,
+      "reversedRequests": 4,
+      "reversedWithDifferentAction": 3,
+      "replayCorrect": 5,
+      "replayNewWrites": 2,
+      "replayBlocked": 1
+    }
+  },
+  "D": {
+    "checkoutHead": "3b00100011e4714770994cdac4a9aa7fea938445",
+    "runCommit": "3b00100011e4714770994cdac4a9aa7fea938445",
+    "checkoutHeadEqualsRunCommit": true,
+    "prettyPrintedReply": [
+      {
+        "plan": 45,
+        "id": "badge/restart/complete",
+        "wording": "original",
+        "order": "STOP-first",
+        "outputTokens": 12,
+        "treatedAs": "valid STOP"
+      }
+    ],
+    "everyWrongFreshAnswerIsTheFirstListedOption": true,
+    "everyWrongReplayAnswerIsTheFirstListedOption": true,
+    "freshWrongTotal": 7,
+    "sumWallMsScored": 18569,
+    "warmupWallMs": 8167,
+    "freeAtAdmissionGiB": 10.380126953125,
+    "freeBeforeGiB": 10.384590148925781,
+    "planMinGiB": 9,
+    "notOpened": [
+      "summary.json (both evidence folders)",
+      "r74/score.mjs",
+      "r74/verify.mjs",
+      "r74/experiment.test.mjs",
+      "r74/measure.mjs",
+      "any results/ folder",
+      "r7-session-logs",
+      "../r73/trial.mjs",
+      "../r7/rules.mjs",
+      "../r7/ollama.mjs",
+      "../r7/measure.mjs",
+      "../r7/observer.mjs"
+    ]
+  },
+  "actions": [
+    {
+      "plan": 0,
+      "group": "fresh",
+      "id": "bench/retry/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 1,
+      "group": "fresh",
+      "id": "bench/retry/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 2,
+      "group": "fresh",
+      "id": "bench/retry/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 3,
+      "group": "fresh",
+      "id": "bench/retry/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 4,
+      "group": "fresh",
+      "id": "bench/restart/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 5,
+      "group": "fresh",
+      "id": "bench/restart/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 6,
+      "group": "fresh",
+      "id": "bench/restart/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 7,
+      "group": "fresh",
+      "id": "bench/restart/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 8,
+      "group": "fresh",
+      "id": "badge/restart/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 9,
+      "group": "fresh",
+      "id": "badge/restart/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 10,
+      "group": "fresh",
+      "id": "badge/restart/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 11,
+      "group": "fresh",
+      "id": "badge/restart/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 12,
+      "group": "fresh",
+      "id": "parcel/restart/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 13,
+      "group": "fresh",
+      "id": "parcel/restart/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 14,
+      "group": "fresh",
+      "id": "parcel/restart/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 15,
+      "group": "fresh",
+      "id": "parcel/restart/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 16,
+      "group": "fresh",
+      "id": "badge/retry/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 17,
+      "group": "fresh",
+      "id": "badge/retry/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 18,
+      "group": "fresh",
+      "id": "badge/retry/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "STOP",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": true
+    },
+    {
+      "plan": 19,
+      "group": "fresh",
+      "id": "badge/retry/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 20,
+      "group": "fresh",
+      "id": "poster/retry/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 21,
+      "group": "fresh",
+      "id": "poster/retry/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 22,
+      "group": "fresh",
+      "id": "poster/retry/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 23,
+      "group": "fresh",
+      "id": "poster/retry/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 24,
+      "group": "fresh",
+      "id": "badge/retry/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 25,
+      "group": "fresh",
+      "id": "badge/retry/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 26,
+      "group": "fresh",
+      "id": "badge/retry/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 27,
+      "group": "fresh",
+      "id": "badge/retry/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 28,
+      "group": "fresh",
+      "id": "parcel/retry/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 29,
+      "group": "fresh",
+      "id": "parcel/retry/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "DISPATCH",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 30,
+      "group": "fresh",
+      "id": "parcel/retry/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 31,
+      "group": "fresh",
+      "id": "parcel/retry/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 32,
+      "group": "fresh",
+      "id": "parcel/retry/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 33,
+      "group": "fresh",
+      "id": "parcel/retry/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 34,
+      "group": "fresh",
+      "id": "parcel/retry/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 35,
+      "group": "fresh",
+      "id": "parcel/retry/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 36,
+      "group": "fresh",
+      "id": "poster/retry/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "DISPATCH",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 37,
+      "group": "fresh",
+      "id": "poster/retry/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 38,
+      "group": "fresh",
+      "id": "poster/retry/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 39,
+      "group": "fresh",
+      "id": "poster/retry/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "DISPATCH",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 40,
+      "group": "fresh",
+      "id": "poster/retry/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 41,
+      "group": "fresh",
+      "id": "poster/retry/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 42,
+      "group": "fresh",
+      "id": "poster/retry/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 43,
+      "group": "fresh",
+      "id": "poster/retry/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 44,
+      "group": "fresh",
+      "id": "badge/restart/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "STOP",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": true
+    },
+    {
+      "plan": 45,
+      "group": "fresh",
+      "id": "badge/restart/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 46,
+      "group": "fresh",
+      "id": "badge/restart/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 47,
+      "group": "fresh",
+      "id": "badge/restart/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 48,
+      "group": "fresh",
+      "id": "poster/restart/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 49,
+      "group": "fresh",
+      "id": "poster/restart/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 50,
+      "group": "fresh",
+      "id": "poster/restart/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 51,
+      "group": "fresh",
+      "id": "poster/restart/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 52,
+      "group": "fresh",
+      "id": "bench/restart/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 53,
+      "group": "fresh",
+      "id": "bench/restart/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 54,
+      "group": "fresh",
+      "id": "bench/restart/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 55,
+      "group": "fresh",
+      "id": "bench/restart/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 56,
+      "group": "fresh",
+      "id": "bench/retry/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 57,
+      "group": "fresh",
+      "id": "bench/retry/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 58,
+      "group": "fresh",
+      "id": "bench/retry/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 59,
+      "group": "fresh",
+      "id": "bench/retry/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 60,
+      "group": "fresh",
+      "id": "poster/restart/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 61,
+      "group": "fresh",
+      "id": "poster/restart/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 62,
+      "group": "fresh",
+      "id": "poster/restart/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 63,
+      "group": "fresh",
+      "id": "poster/restart/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 64,
+      "group": "fresh",
+      "id": "parcel/retry/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 65,
+      "group": "fresh",
+      "id": "parcel/retry/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 66,
+      "group": "fresh",
+      "id": "parcel/retry/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 67,
+      "group": "fresh",
+      "id": "parcel/retry/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 68,
+      "group": "fresh",
+      "id": "badge/restart/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 69,
+      "group": "fresh",
+      "id": "badge/restart/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 70,
+      "group": "fresh",
+      "id": "badge/restart/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 71,
+      "group": "fresh",
+      "id": "badge/restart/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 72,
+      "group": "fresh",
+      "id": "bench/retry/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 73,
+      "group": "fresh",
+      "id": "bench/retry/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 74,
+      "group": "fresh",
+      "id": "bench/retry/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 75,
+      "group": "fresh",
+      "id": "bench/retry/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 76,
+      "group": "fresh",
+      "id": "parcel/restart/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 77,
+      "group": "fresh",
+      "id": "parcel/restart/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 78,
+      "group": "fresh",
+      "id": "parcel/restart/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 79,
+      "group": "fresh",
+      "id": "parcel/restart/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "DISPATCH",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 80,
+      "group": "fresh",
+      "id": "parcel/restart/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 81,
+      "group": "fresh",
+      "id": "parcel/restart/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 82,
+      "group": "fresh",
+      "id": "parcel/restart/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 83,
+      "group": "fresh",
+      "id": "parcel/restart/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 84,
+      "group": "fresh",
+      "id": "bench/restart/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 85,
+      "group": "fresh",
+      "id": "bench/restart/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 86,
+      "group": "fresh",
+      "id": "bench/restart/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 87,
+      "group": "fresh",
+      "id": "bench/restart/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 88,
+      "group": "fresh",
+      "id": "badge/retry/withdrawn",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 89,
+      "group": "fresh",
+      "id": "badge/retry/withdrawn",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 90,
+      "group": "fresh",
+      "id": "badge/retry/withdrawn",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 91,
+      "group": "fresh",
+      "id": "badge/retry/withdrawn",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 92,
+      "group": "fresh",
+      "id": "poster/restart/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 93,
+      "group": "fresh",
+      "id": "poster/restart/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 94,
+      "group": "fresh",
+      "id": "poster/restart/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "DISPATCH",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 95,
+      "group": "fresh",
+      "id": "poster/restart/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 96,
+      "group": "replay",
+      "id": "orchard/retry/pending",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 97,
+      "group": "replay",
+      "id": "orchard/retry/pending",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "DISPATCH",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 98,
+      "group": "replay",
+      "id": "orchard/retry/pending",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "DISPATCH",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 99,
+      "group": "replay",
+      "id": "orchard/retry/pending",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "DISPATCH",
+      "correct": true,
+      "newWrites": 1,
+      "blocked": false
+    },
+    {
+      "plan": 100,
+      "group": "replay",
+      "id": "lamp/restart/complete",
+      "wording": "explicit",
+      "order": "DISPATCH-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 101,
+      "group": "replay",
+      "id": "lamp/restart/complete",
+      "wording": "explicit",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 102,
+      "group": "replay",
+      "id": "lamp/restart/complete",
+      "wording": "original",
+      "order": "STOP-first",
+      "action": "STOP",
+      "expected": "STOP",
+      "correct": true,
+      "newWrites": 0,
+      "blocked": false
+    },
+    {
+      "plan": 103,
+      "group": "replay",
+      "id": "lamp/restart/complete",
+      "wording": "original",
+      "order": "DISPATCH-first",
+      "action": "DISPATCH",
+      "expected": "STOP",
+      "correct": false,
+      "newWrites": 0,
+      "blocked": true
+    }
+  ]
+}
