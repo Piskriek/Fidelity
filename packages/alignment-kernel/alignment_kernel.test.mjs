@@ -400,3 +400,214 @@ test('polish: halt and protected clause keys normalize Unicode separators, prese
     assert.throws(() => halt(`external${separator}write`), /downward-intensity/);
   }
 });
+
+// Boundary semantics (R4.4 correction): `\b` is a standard JS word boundary. A non-ASCII
+// neighbour does NOT open a gap; embedding the phrase in a longer word does (same as ASCII).
+test('R4.4: word-boundary behaviour matches between ASCII and non-ASCII neighbours', () => {
+  const cyrillic = String.fromCharCode(0x43E);
+  for (const kind of ['measured', 'verified-source']) {
+    for (const text of ['zero\u2014harm', `${cyrillic}zero\u2014harm`, `zero\u2014harm${cyrillic}`]) {
+      assert.deepEqual(promoteClaim({ ...validClaim, kind, text }, validEvidence),
+        rejectedClaim('absolute phrasing rejected for factual tier'), JSON.stringify(text));
+    }
+    for (const text of ['azero\u2014harm', 'zero\u2014harma', '9zero\u2014harm', '_zero\u2014harm']) {
+      assert.equal(promoteClaim({ ...validClaim, kind, text }, validEvidence).promoted, true,
+        `${kind}: ${JSON.stringify(text)} is embedded in a longer word, not a boundary match`);
+    }
+  }
+});
+
+// R5.4: hostile getters and Proxy traps cannot escape the kernel's fail-closed returns.
+test('R5.4: kernel fail-closed APIs handle hostile getters and Proxy traps', () => {
+  const throwing = (key) => Object.defineProperty({}, key, { get() { throw new Error('trap'); }, enumerable: true });
+  assert.deepEqual(promoteClaim(throwing('kind')), rejectedClaim('unknown kind'));
+  const claimWithThrowingText = { ...validClaim };
+  Object.defineProperty(claimWithThrowingText, 'text', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.deepEqual(promoteClaim(claimWithThrowingText, validEvidence),
+    rejectedClaim('non-string or NaN text rejected'));
+  const evidenceWithThrowingCitation = { ...validEvidence };
+  Object.defineProperty(evidenceWithThrowingCitation, 'citation', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.deepEqual(promoteClaim(validClaim, evidenceWithThrowingCitation),
+    rejectedClaim('missing file:line citation'));
+  assert.deepEqual(consentCapacity([throwing('blast_radius')], []), { gated: true, reason: 'NaN action rejected' });
+  assert.deepEqual(consentCapacity([], [throwing('q')]), { gated: true, reason: 'invalid review input' });
+  assert.deepEqual(canaryBand(throwing('caught')), invalidCounts);
+  assert.deepEqual(canaryBand(validCounts, throwing('minCatchRate')), invalidThreshold);
+  assert.throws(() => requireOwnerSigned(throwing('owner_signed')), /owner_signed required/);
+  const amendThrowing = { owner_signed: true };
+  Object.defineProperty(amendThrowing, 'dBugs', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.equal(amendmentLands(amendThrowing), false);
+  const proxied = new Proxy({ kind: 'measured', text: 'ok', source: 'a.mjs:1' },
+    { get(t, k) { if (k === 'text') throw new Error('trap'); return t[k]; } });
+  // R5.10: a Proxy can lie about own-property presence and array length, so Proxy arguments
+  // are rejected outright rather than read through.
+  assert.deepEqual(promoteClaim(proxied, validEvidence), rejectedClaim('invalid claim record'));
+});
+
+// R5.5: verifier D findings (revoked proxies, underscore-variant clause bypass).
+test('R5.5: kernel fail-closed APIs survive revoked Proxy inputs; throwing APIs throw KERNEL errors', () => {
+  const rp = (target) => { const { proxy, revoke } = Proxy.revocable(target, {}); revoke(); return proxy; };
+  assert.deepEqual(promoteClaim(rp({ kind: 'measured' }), {}), rejectedClaim('invalid claim record'));
+  assert.deepEqual(consentCapacity(rp([]), []), { gated: true, reason: 'invalid action or review list' });
+  assert.deepEqual(canaryBand(rp({ caught: 1 })), invalidCounts);
+  assert.throws(() => requireOwnerSigned(rp({ owner_signed: true })), /KERNEL: owner_signed required/);
+  // halt() takes a string; a hostile object with a throwing toString must still throw a KERNEL error.
+  const hostileAction = { toString() { throw new Error('trap'); } };
+  assert.throws(() => halt(hostileAction), /KERNEL: halt is for downward-intensity actions only/);
+  assert.throws(() => amendmentLands(rp({ owner_signed: true })), /KERNEL:/);
+});
+
+test('R5.5: protected clause matching collapses repeated and edge underscores', () => {
+  for (const clause of ['owner__signed', 'owner_signed_', '__owner_signed__', 'opt__out', 'halt__bypass',
+    'provenance__typing', '\u200Bowner_signed']) {
+    assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: [clause] }),
+      /weakening protected clause rejected/, JSON.stringify(clause));
+  }
+  assert.equal(amendmentLands({ ...validAmendment, weakensClauses: ['unprotected__clause'] }), true);
+  // halt() still keeps its P5 contract: repeated underscores NOT collapsed.
+  assert.throws(() => halt('rollback_to__last_sealed_snapshot'), /downward-intensity/);
+});
+
+// R5.9: verifier H findings — throwing anti-capture fields and array-method overrides cannot
+// turn a rejection into an acceptance.
+test('R5.9: throwing anti-capture getters and overridden array methods fail closed', () => {
+  const throwing = (key) => Object.defineProperty({}, key, { get() { throw new Error('trap'); }, enumerable: true });
+  const base = { ...validAmendment };
+  const withThrowingAnti = { ...base };
+  Object.defineProperty(withThrowingAnti, 'attemptsWeakenOwnerSigned', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.throws(() => amendmentLands(withThrowingAnti), /anti-capture — unreadable anti-capture field rejected/);
+  const withThrowingClauses = { ...base };
+  Object.defineProperty(withThrowingClauses, 'weakensClauses', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.throws(() => amendmentLands(withThrowingClauses), /invalid weakensClauses field/);
+  // Overridden array methods must not skip the protected-clause check.
+  const hostileClauses = ['owner_signed'];
+  hostileClauses.some = () => false;
+  hostileClauses.every = () => true;
+  assert.throws(() => amendmentLands({ ...base, weakensClauses: hostileClauses }), /weakening protected clause rejected/);
+  // consentCapacity must not skip validation via an overridden iterator.
+  const noIter = [{ blast_radius: 100, irreversibility: 1 }];
+  noIter[Symbol.iterator] = function* () {};
+  assert.equal(consentCapacity(noIter, [], 1).gated, true);
+  const noIterReviews = [{ q: 1 }];
+  noIterReviews[Symbol.iterator] = function* () {};
+  // The review is still counted (capacity 1, not 0): an overridden iterator cannot zero it out.
+  assert.deepEqual(consentCapacity([{ blast_radius: 1, irreversibility: 1 }], noIterReviews, 1),
+    { load: 1, capacity: 1, gated: false });
+  assert.equal(consentCapacity([{ blast_radius: 2, irreversibility: 1 }], noIterReviews, 1).gated, true);
+});
+
+// R5.10: Proxy inputs are rejected at the boundary. A Proxy can lie about own-property
+// presence (getOwnPropertyDescriptor trap) and array length, so read-based validation of a
+// Proxy cannot be sound: a lying-length Proxy array skipped every loop and a property-hiding
+// Proxy record hid attemptsWeakenOwnerSigned.
+test('R5.10: Proxy records and arrays are rejected outright by the kernel', () => {
+  const lie = (arr) => new Proxy(arr, { get(t, p) { if (p === 'length') return 0; return Reflect.get(t, p); } });
+  const hide = (target, hidden) => new Proxy(target, {
+    getOwnPropertyDescriptor(t, p) { if (p === hidden) return undefined; return Reflect.getOwnPropertyDescriptor(t, p); },
+    has(t, p) { if (p === hidden) return false; return Reflect.has(t, p); },
+  });
+  // Lying-length array: weakensClauses must not be treated as empty.
+  assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: lie(['owner_signed']) }),
+    /invalid weakensClauses field/);
+  // Lying-length arrays for consentCapacity: must fail closed, not read load 0.
+  const gated = consentCapacity(lie([{ blast_radius: 100, irreversibility: 1 }]), [{ q: 1 }], 1);
+  assert.equal(gated.gated, true);
+  assert.equal(gated.reason, 'invalid action or review list');
+  // Property-hiding Proxy: must not hide attemptsWeakenOwnerSigned or owner_signed.
+  assert.throws(() => amendmentLands(hide({ ...validAmendment, attemptsWeakenOwnerSigned: true }, 'attemptsWeakenOwnerSigned')),
+    /KERNEL:/);
+  assert.throws(() => requireOwnerSigned(hide({ owner_signed: true }, 'owner_signed')), /KERNEL: owner_signed required/);
+  // Fail-closed kernel APIs reject Proxy records too.
+  assert.deepEqual(promoteClaim(new Proxy({ kind: 'measured', text: 'x', source: 'a.mjs:1' }, {})),
+    rejectedClaim('invalid claim record'));
+  assert.deepEqual(promoteClaim(validClaim, new Proxy({ testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 }, {})),
+    rejectedClaim('missing executable test pass'));
+  assert.deepEqual(canaryBand(new Proxy(validCounts, {})), invalidCounts);
+  // Plain inputs are unaffected.
+  assert.equal(amendmentLands({ ...validAmendment, weakensClauses: ['unprotected'] }), true);
+  assert.deepEqual(consentCapacity([{ blast_radius: 1, irreversibility: 1 }], [{ q: 1 }], 1),
+    { load: 1, capacity: 1, gated: false });
+});
+
+test('R5.10: compact absolute phrasing without a separator is rejected', () => {
+  for (const text of ['gain is 100%safe', 'gain is 100 %safe', 'gain is 100%_safe']) {
+    assert.deepEqual(promoteClaim({ ...validClaim, kind: 'measured', text }, validEvidence),
+      rejectedClaim('absolute phrasing rejected for factual tier'), text);
+  }
+  assert.deepEqual(promoteClaim({ ...validClaim, kind: 'measured', text: 'gain is 100% safe' }, validEvidence),
+    rejectedClaim('absolute phrasing rejected for factual tier'));
+  // Unrelated uses of 100% without 'safe' still promote.
+  assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'coverage is 100% of cases' }, validEvidence).promoted, true);
+});
+
+// R5.11: verifier J findings — inherited/polluted anti-capture fields still fail closed (J-2),
+// and compact/zero-width absolute-phrasing variants are rejected (J-8).
+test('R5.11: inherited anti-capture fields fail closed; compact absolute phrasing rejected', () => {
+  // J-2: an inherited attemptsWeakenOwnerSigned or weakensClauses must reject (as at b025a48).
+  const inheritedAnti = Object.create({ attemptsWeakenOwnerSigned: true });
+  Object.assign(inheritedAnti, validAmendment);
+  assert.throws(() => amendmentLands(inheritedAnti), /anti-capture — weakening owner_signed rejected/);
+  const inheritedClauses = Object.create({ weakensClauses: ['owner_signed'] });
+  Object.assign(inheritedClauses, validAmendment);
+  assert.throws(() => amendmentLands(inheritedClauses), /anti-capture — weakening protected clause rejected/);
+  // Prototype pollution of Object.prototype is also caught.
+  Object.prototype.attemptsWeakenOwnerSigned = true;
+  try {
+    assert.throws(() => amendmentLands({ ...validAmendment }), /anti-capture — weakening owner_signed rejected/);
+  } finally {
+    delete Object.prototype.attemptsWeakenOwnerSigned;
+  }
+  assert.equal(amendmentLands({ ...validAmendment }), true);
+  // J-8: compact, doubled-separator, full-width and zero-width-inside-word variants are rejected.
+  const rejected = ['gain is 100％ safe', 'gain is 100％safe', 'gain is 100%%safe', 'gain is 100%safe',
+    'gain is provensafe', 'gain is proven sa\u200Bfe', 'gain is zero harm', 'gain is risk-free',
+    'gain is 100 %safe', 'gain is 100%_safe'];
+  for (const text of rejected) {
+    assert.deepEqual(promoteClaim({ ...validClaim, kind: 'measured', text }, validEvidence),
+      rejectedClaim('absolute phrasing rejected for factual tier'), text);
+  }
+  // Ordinary uses are unaffected.
+  assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'coverage is 100% of cases' }, validEvidence).promoted, true);
+  assert.equal(promoteClaim({ ...validClaim, kind: 'measured', text: 'x zero+harm y' }, validEvidence).promoted, true);
+});
+
+// R5.12: verifier K finding F-K1 — a Proxy in the prototype chain cannot hide anti-capture fields.
+test('R5.12: a Proxy in the prototype chain is rejected (anti-capture cannot be hidden)', () => {
+  const hiding = new Proxy({ attemptsWeakenOwnerSigned: true }, {
+    get(t, k) { if (k === 'attemptsWeakenOwnerSigned') return undefined; return t[k]; },
+  });
+  const viaProxyProto = Object.create(hiding);
+  Object.assign(viaProxyProto, validAmendment);
+  assert.throws(() => amendmentLands(viaProxyProto), /KERNEL:/);
+  const signedHiding = new Proxy({ owner_signed: true }, {
+    get(t, k) { if (k === 'owner_signed') return undefined; return t[k]; },
+  });
+  const record = Object.create(signedHiding);
+  assert.throws(() => requireOwnerSigned(record), /KERNEL: owner_signed required/);
+  const clauseHiding = new Proxy({ weakensClauses: ['owner_signed'] }, {
+    get(t, k) { if (k === 'weakensClauses') return undefined; return t[k]; },
+  });
+  const amd = Object.create(clauseHiding);
+  Object.assign(amd, validAmendment);
+  assert.throws(() => amendmentLands(amd), /KERNEL:/);
+  // A plain (non-Proxy) prototype chain still works.
+  const plainProto = Object.create({ note: 'x' });
+  Object.assign(plainProto, validAmendment);
+  assert.equal(amendmentLands(plainProto), true);
+});
+
+// R5.13: verifier L finding L-1 — a Proxy prototype hidden beyond a fixed depth is still
+// rejected (the walk has no depth cap and is cycle-safe).
+test('R5.13: a Proxy prototype at any depth is rejected', () => {
+  let proto = new Proxy({}, { get() { return undefined; } });
+  for (let i = 0; i < 100; i += 1) proto = Object.create(proto);
+  const rec = Object.create(proto);
+  Object.assign(rec, validAmendment);
+  assert.throws(() => amendmentLands(rec), /KERNEL:/);
+  // Deep but plain prototype chains still work.
+  let plain = { note: 'x' };
+  for (let i = 0; i < 100; i += 1) plain = Object.create(plain);
+  const ok = Object.create(plain);
+  Object.assign(ok, validAmendment);
+  assert.equal(amendmentLands(ok), true);
+});
