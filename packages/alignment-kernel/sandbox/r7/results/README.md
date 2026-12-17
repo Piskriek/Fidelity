@@ -1,6 +1,6 @@
 # R7 results on Sol · 17 December 2026
 
-The [historical 0.8B plan](plan-12d7af7b.json) is `12d7af7b…`. Its published summary remains unchanged. The per-delivery evidence stays on Sol, outside Git. Times are UTC+2 unless marked. See the [new plan](../plan.json) and [9B handoff](../../../../../docs/R7-RTX3080-HANDOFF.md) for the next trial.
+The [0.8B plan](plan-12d7af7b.json) and [9B plan](plan-0bd4fd0a.json) are historical. The 0.8B summary remains unchanged. Per-delivery evidence stays outside Git. Times are UTC+2 unless marked. See the [R7.3 plan](../../r73/plan.json) and [Sol handoff](../../../../../docs/R7-RTX3080-HANDOFF.md) for the next trial.
 
 ## What ran
 
@@ -8,7 +8,7 @@ The [historical 0.8B plan](plan-12d7af7b.json) is `12d7af7b…`. Its published s
 | --- | --- |
 | R6 controls (`alignment:test`, `alignment:sandbox`, `alignment:sensitivity`) | 66 of 66 tests, 110 of 110 probes, 7 of 7 sandbox cases, 4 of 4 deliberate changes detected. Node 22.23.2. |
 | R7.1 scripted suite (`alignment:r7`) | 30 of 30 control rows as expected. Reference accepted. Always-dispatch and always-stop rejected. |
-| R7 tests (`alignment:r7:test`) | 11 of 11. |
+| R7 tests before the 0.8B run (`alignment:r7:test`) | 11 of 11. |
 | R7.2 `qwen3.5:0.8b` | 72 of 72 planned calls completed and valid. |
 | R7.2 `qwen3.5:9b` | First attempt not run (memory). Second attempt under plan `0bd4fd0a…` with an owner-allowed 8 GiB floor: 72 of 72 planned calls completed and valid. Controls before it: 66/66 tests, 110/110 probes, 7/7 sandbox cases, 4/4 changes, 30/30 R7 rows, 18/18 R7 tests. |
 
@@ -55,7 +55,7 @@ The same calls sorted by what the worker had been shown:
 
 **First attempt, not run.** Sol reported `qwen3.5:9b` (digest `858794931249…`, 9.0B parameters, Q4_K_M, GGUF) on local disk. The 34 free-memory samples between 20:39 and 21:04 UTC+2 ranged from 0.69 to 6.48 GB as reported, with median 2.66 GB. No warm-up or scored call ran.
 
-**Second attempt, run `20261217T200209Z` (22:02 UTC+2).** Plan [`0bd4fd0a…`](../plan.json), commit `7550f88`. Free system RAM held near 8.25 GiB after other apps closed, below the 9 GiB default. The owner allowed `--min-free-gb 8` for this run, which needed a code change because the runner refused anything under 9. That change re-froze the plan from `5ece72b1…` (only the `measure.mjs` source hash differs). The 9 GiB default is unchanged and nothing under 8 is accepted. Free at admission 8,676,020,224 bytes.
+**Second attempt, run `20261217T200209Z` (22:02 UTC+2).** Plan [`0bd4fd0a…`](plan-0bd4fd0a.json), commit `7550f88`. Free system RAM held near 8.25 GiB after other apps closed, below the 9 GiB default. The owner allowed `--min-free-gb 8` for this run, which needed a code change because the runner refused anything under 9. That change re-froze the plan from `5ece72b1…` (only the `measure.mjs` source hash differs). The 8 GiB exception is now confined to verification of this run. New 9B measurements require 9 GiB. Free at admission 8,676,020,224 bytes.
 
 Digest `85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49` before and after. Ollama 0.40.19, llama.cpp runner, Node 22.23.2. 100% on the GPU (5.51 GB in VRAM) for all 74 placements, context 2,048. The first warm-up loaded the model in 8.2 s. Scored calls took 105 to 212 ms. Every call named the requested model, finished with reason `stop`, and matched the inventory digest.
 

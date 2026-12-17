@@ -22,8 +22,11 @@ const note = text => problems.push(text);
 // Check the evidence against the plan in the checkout used for this run.
 // This establishes internal consistency only. It cannot authenticate the host.
 const {planHash, ...body} = plan;
-const historical = planHash === '12d7af7ba4ee7d661b7679396786487c37bf18b4de84c1d40eb49daa97f01c76';
-const frozen = JSON.parse(readFileSync(new URL(historical ? './results/plan-12d7af7b.json' : './plan.json', import.meta.url), 'utf8'));
+const original = planHash === '12d7af7ba4ee7d661b7679396786487c37bf18b4de84c1d40eb49daa97f01c76';
+const sol9B = planHash === '0bd4fd0a8a860ae9d32e4e4d270d9269b6f13531426628fe5704066e777f70da';
+const historical = original || sol9B;
+const path = original ? './results/plan-12d7af7b.json' : sol9B ? './results/plan-0bd4fd0a.json' : './plan.json';
+const frozen = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 if (!isDeepStrictEqual(plan, frozen) || createHash('sha256').update(JSON.stringify(body)).digest('hex') !== planHash) {
   note('evidence plan differs from the frozen plan or its hash');
 }
@@ -46,9 +49,15 @@ if (!sameRun(run) || run.planHash !== planHash || (run.dry ?? false) !== summary
     summary.identity.digestAfter !== digest || summary.identity.digestUnchanged !== true) note('run identity or digest differs');
 if (!dry && (!/^[0-9a-f]{64}$/.test(digest) || !summary.commit || run.git?.commit !== summary.commit ||
     run.git.dirty !== false || summary.treeDirty !== false)) note('unverified live model or checkout');
-if (!dry && !historical && summary.model === 'qwen3.5:9b') {
+// The one historical memory exception cannot authorise another run.
+if (!dry && original && summary.model !== 'qwen3.5:0.8b') note('unexpected original model');
+if (!dry && sol9B && (summary.model !== 'qwen3.5:9b' || summary.runId !== '20261217T200209Z' ||
+    summary.commit !== '7550f8801ab904dcc661f6fbdbbde147e2868b73' ||
+    digest !== '85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49' ||
+    run.memory?.bytes !== 8676020224 || run.memory?.minGiB !== 8)) note('different Sol exception run');
+if (!dry && summary.model === 'qwen3.5:9b') {
   const {ready, bytes, minGiB} = run.memory ?? {};
-  if (ready !== true || !Number.isSafeInteger(bytes) || !Number.isFinite(minGiB) || minGiB < 8 ||
+  if (ready !== true || !Number.isSafeInteger(bytes) || !Number.isFinite(minGiB) || minGiB < (sol9B ? 8 : 9) ||
       bytes < minGiB * 2 ** 30) note('missing 9B memory headroom');
 }
 const placementOK = p => p?.listed === true && p.digest === digest && (p.dry ?? false) === dry;
@@ -251,6 +260,16 @@ for (const arm of frozen.armOrder) for (const set of ['paired', 'late']) {
   if (s.totals.invalid !== c.invalid) note(arm + '/' + set + ': invalid total differs');
 }
 
+// The archived 9B run can be reviewed without exporting raw strings, local
+// paths, private ledgers or prompts. Only emit this projection after agreement.
+const verified9B = sol9B && !dry && !problems.length ? {
+  commit:summary.commit, digest, warmups:warmups.map(w=>({arm:w.arm,valid:w.valid.ok === true})),
+  placements:checks.length,
+  cases:schedule.map(({arm,set,job,scenario},i)=>({
+    arm,set,job,scenario,passed:trials[i].verdict.passed,
+    actions:rows.slice(i*3,i*3+3).map(row=>action(row.responseText)),
+  })),
+} : undefined;
 console.log(JSON.stringify({model: summary.model, runId: summary.runId, dry, planHash, historical,
-  agrees: problems.length === 0, problems, recount}, null, 2));
+  agrees: problems.length === 0, problems, recount, verified9B}, null, 2));
 if (problems.length > 0) process.exitCode = 1;

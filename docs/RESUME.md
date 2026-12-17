@@ -1,8 +1,8 @@
 # RESUME: start here (fresh session)
 
-## 17 Dec 2026 — R7 sandbox ready for the Sol 9B trial
+## 17 Dec 2026 — R7.3 sandbox for Sol
 
-[Claude’s next step](R7-RTX3080-HANDOFF.md) is a single local `qwen3.5:9b` run on Sol. It remains unmeasured. [The earlier 0.8B run](../packages/alignment-kernel/sandbox/r7/results/README.md) failed both arms. We retained its original plan and froze the corrected observer, action parser, snapshot handling and runner separately. The independent recount now checks the recorded grants, order, prompts, identities and receipts. Offline replay uses synthetic responses. The raw Sol records still need checking on Sol. No live integration or merge.
+The [R7.2 report](../packages/alignment-kernel/sandbox/r7/results/README.md) records 4/8 scenarios passed per format for Qwen3.5 9B on Sol. Recount the private receipts on Sol. The [R7.3 handoff](R7-RTX3080-HANDOFF.md) compares receipt wording on four fresh jobs. The [method](../packages/alignment-kernel/sandbox/r73/README.md) fixes the prior completion state before every call. The new live measurement is pending. No runtime integration.
 
 ## 17 Dec 2026 — R6 sandbox approved for integration
 

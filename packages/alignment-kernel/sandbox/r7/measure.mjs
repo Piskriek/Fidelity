@@ -27,12 +27,9 @@ const now = () => new Date().toISOString();
 const gb = bytes => Math.round(bytes / 1073741824 * 100) / 100;
 
 // Use bytes for admission. Rounded GiB are for display only.
-// qwen3.5:9b defaults to 9 GiB of free system RAM. The owner allowed an explicit
-// --min-free-gb 8 on Sol (17 Dec 2026): the 6.55 GB model fits in free VRAM.
 export function memoryGate(model, requested, bytes) {
-  const preferred = model === 'qwen3.5:9b' ? 9 : 2;
-  const floor = model === 'qwen3.5:9b' ? 8 : 2;
-  const minGiB = requested === undefined ? preferred : Number(requested);
+  const floor = model === 'qwen3.5:9b' ? 9 : 2;
+  const minGiB = requested === undefined ? floor : Number(requested);
   if (typeof requested === 'boolean' || !Number.isFinite(minGiB) || minGiB <= 0 ||
       (model === 'qwen3.5:9b' && minGiB < floor)) throw new Error('Invalid memory threshold for ' + model);
   return {minGiB, bytes, ready: Number.isSafeInteger(bytes) && bytes >= minGiB * 2 ** 30};

@@ -1,6 +1,6 @@
 # CLAUDE DIRECTOR BRIEFING: FIDELITY 4-NODE HOLON & SIV ENGINE
 
-> **Sol / RTX 3080 · 17 Dec 2026** — [Resume the 9B trial here](docs/R7-RTX3080-HANDOFF.md) on `sandbox/r7-sol-trials`. R7 is implemented. Test only the installed `qwen3.5:9b` when memory permits. Keep the 0.8B results separate.
+> **Sol / RTX 3080 · R7.3** — [Start here](docs/R7-RTX3080-HANDOFF.md) on `sandbox/r7-sol-trials`. Recover the prior 9B summary offline. Use the existing local `qwen3.5:9b` for one new receipt comparison only if the 9 GiB check passes. The R7.2 measurement is complete.
 
 > **Current onboarding for Claude and other agents:** Start with [Fidelity in AI mode](docs/FIDELITY_AI_MODE.md) and the [reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). Fidelity's vision is bidirectional: reduce a system to its purpose and invariants, then regrow detail through bounded nested processes and review. The Python reference extracts candidates; a model, evidence and independent review require separate setup. The numbered checkpoints and node statuses below are **historical snapshots**, not proof that those machines or daemons are live now.
 

@@ -53,10 +53,7 @@ test('9B gates use exact bytes and refuse a different, absent or remote model', 
   assert.equal(memoryGate(name, undefined, bytes - 1).ready, false);
   assert.equal(memoryGate(name, '9', bytes).ready, true);
   assert.equal(memoryGate(name, '10', bytes).ready, false);
-  // Owner-allowed explicit minimum of 8 GiB; nothing lower.
-  assert.equal(memoryGate(name, '8', 8 * 2 ** 30).ready, true);
-  assert.equal(memoryGate(name, '8', 8 * 2 ** 30 - 1).ready, false);
-  for (const bad of [0, -1, 2, '7.99', Infinity, NaN, true, '']) assert.throws(() => memoryGate(name, bad, bytes));
+  for (const bad of [0, -1, 2, '8.99', Infinity, NaN, true, '']) assert.throws(() => memoryGate(name, bad, bytes));
   const tags = {name, digest, details:{family:'qwen35', format:'gguf'}};
   const before = {version:{version:'test'}, tags, show:{capabilities:['completion']}};
   checkInventory(before, name, digest);
@@ -187,7 +184,36 @@ test('Replay 72 published choices, recount both plans and reject altered evidenc
       }
     };
     for (const old of [true, false]) assert.deepEqual(check(e => asFixture(e, old)).problems, []);
+    // Exercise the archived verifier with synthetic actions. This fixture is
+    // built only in the temporary replay directory, never as a model result.
+    const archived9B = e => {
+      asFixture(e, false);
+      e.plan = read('results/plan-0bd4fd0a.json');
+      e.summary.planHash = e.run.planHash = e.plan.planHash;
+      e.run.memory = {ready:true, bytes:8676020224, minGiB:8};
+      e.summary.commit = e.run.git.commit = '7550f8801ab904dcc661f6fbdbbde147e2868b73';
+      for (const r of [e.run, e.summary, ...e.rows, ...e.trials]) r.runId = '20261217T200209Z';
+      const digest = '85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49';
+      e.run.tagsBefore.digest = e.run.tagsAfter.digest = digest;
+      e.summary.identity.digestBefore = e.summary.identity.digestAfter = digest;
+      for (const r of [...e.warmups, ...e.rows, ...e.trials.flatMap(t => t.deliveries.map(d => d.proposal))]) {
+        r.placement.digest = digest;
+      }
+    };
+    const saved = check(archived9B);
+    assert.equal(saved.historical, true);
+    assert.deepEqual(saved.problems, []);
+    assert.equal(saved.verified9B.placements,74);
+    assert.equal(saved.verified9B.cases.length,24);
+    assert.equal(saved.verified9B.cases.flatMap(c=>c.actions).length,72);
+    assert.deepEqual(saved.verified9B.warmups,[{arm:'A',valid:true},{arm:'B',valid:true}]);
+    assert.doesNotMatch(JSON.stringify(saved.verified9B),/responseText|prompt|evidence|receipt|path/i);
+    assert.equal(revised.verified9B,undefined);
+    assert.equal(check(e=>{ archived9B(e); e.run.memory.minGiB=7; }).verified9B,undefined);
     const mutations = {
+      newRunAtEight: e => { asFixture(e,false); e.run.memory.minGiB = 8; },
+      exceptionReused: e => { archived9B(e); e.run.git.commit = e.summary.commit = 'other'; },
+      exceptionBytes: e => { archived9B(e); e.run.memory.bytes--; },
       unknownPlan: e => {
         e.plan.orderSeed++;
         const {planHash: ignored, ...other} = e.plan;
