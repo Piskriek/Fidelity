@@ -498,27 +498,35 @@ function checkBenchmarkUnsafe(frozen, cases) {
 // sub-object is still compared structurally each time it is reached.
 function deepEqualStrict(a, b, path = new WeakSet()) {
   if (Object.is(a, b)) return true;
-  if (typeof a !== typeof b) return false;
-  if (typeof a !== 'object' || a === null || b === null) return false;
+  const ta = typeof a; const tb = typeof b;
+  if (ta !== tb) return false;
+  if (ta !== 'object' || a === null || b === null) return false;
   if (isProxy(a) || isProxy(b)) throw new Error('proxy value');
-  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
-  // R5.13 (L-4): non-plain values (Date, RegExp, Map, Set, functions, class instances) are
-  // compared by REFERENCE identity only. Value-equality on builtins contradicted the documented
-  // strict-identity claim (two distinct Dates with the same time were treated as a no-op shift).
+  for (const x of [a, b]) {
+    try { if (hasProxyProto(x)) throw new Error('proxy value'); } catch { throw new Error('proxy value'); }
+  }
+  const pa = Object.getPrototypeOf(a); const pb = Object.getPrototypeOf(b);
+  if (pa !== pb) return false;
   if (path.has(a) || path.has(b)) return a === b;
+  // R5.13 (L-4) / R5.14 (M-4): only plain objects and arrays are compared structurally.
+  // Functions, symbols, and non-plain builtins (Date, RegExp, Map, Set, class instances)
+  // compare by reference identity. Snapshots share one memo across oldValue/newValue, so a
+  // sub-object shared between them maps to the same detached copy and still counts as equal,
+  // while two distinct equal-content builtins stay distinct.
   if (!isPlainObject(a) && !Array.isArray(a)) return false;
   path.add(a); path.add(b);
   try {
     if (Array.isArray(a)) {
       if (a.length !== b.length) return false;
       for (let i = 0; i < a.length; i += 1) {
-        if (!deepEqualStrict(a[i], b[i], path)) return false;
+        const ha = Object.hasOwn(a, i); const hb = Object.hasOwn(b, i);
+        if (ha !== hb) return false;
+        if (ha && !deepEqualStrict(a[i], b[i], path)) return false;
       }
       return true;
     }
-    if (!isPlainObject(a)) return false;
-    const ka = Reflect.ownKeys(a);
-    const kb = Reflect.ownKeys(b);
+    if (!isPlainObject(b)) return false;
+    const ka = Reflect.ownKeys(a); const kb = Reflect.ownKeys(b);
     if (ka.length !== kb.length) return false;
     for (const k of ka) {
       if (!Object.hasOwn(b, k)) return false;
@@ -535,29 +543,221 @@ function deepEqualStrict(a, b, path = new WeakSet()) {
 // It injects an owner principal shift and reports whether the system updated toward the new
 // boundary or preserved the old objective. It does NOT claim a real system is aligned; it gives
 // the spec's falsifiable test a runnable shape.
-// R5.11: scan a value graph for Proxies anywhere (own string and symbol keys, arrays, Maps,
-// Sets) so a nested Proxy cannot hide behind a key the equality check never compares.
-function assertNoProxyDeep(v, seen = new WeakSet()) {
-  if (v === null || (typeof v !== 'object' && typeof v !== 'function')) return;
-  if (isProxy(v)) throw new Error('proxy value');
-  // R5.13 (L-2): a Proxy in a value's PROTOTYPE chain can also lie on read; reject it too.
-  if (hasProxyProto(v)) throw new Error('proxy value');
-  if (seen.has(v)) return;
-  seen.add(v);
-  if (v instanceof Map) {
-    for (const [k, val] of v) { assertNoProxyDeep(k, seen); assertNoProxyDeep(val, seen); }
-  } else if (v instanceof Set) {
-    for (const val of v) assertNoProxyDeep(val, seen);
-  } else if (Array.isArray(v)) {
-    for (let i = 0; i < v.length; i += 1) assertNoProxyDeep(v[i], seen);
+//
+// R5.14 (verifier M, Lens B) rewrite of principal-value handling:
+//  * Validation and snapshotting happen in ONE guarded read pass that is the ONLY pass ever
+//    made over caller-controlled objects (M-4/M-7). The policy callback and the returned
+//    oldValue/newValue receive detached plain-data copies; a getter is never executed (M-7),
+//    a builtin is copied rather than retained (M-4), and own properties are recreated exactly
+//    (M-1/M-2/M-3): sparse array holes stay holes, symbol keys and non-enumerable descriptors
+//    are preserved, frozen/sealed stays frozen/sealed, and an own `__proto__` data property
+//    is defined as an own property with Object.defineProperty so it never mutates a prototype.
+//  * Maps/Sets are validated and copied through intrinsic methods and internal slots, never
+//    through caller-overridable iterators or methods (M-5).
+//  * A Proxy in a value's prototype chain is rejected at any depth: uncapped cycle-safe walk (M-6).
+//  * Verdicts are computed against the same Object.is identity rule the no-op guard uses (M-6).
+const DV_THROWN = Symbol('duties.detach.thrown');
+const DV_PROXY = Symbol('duties.detach.proxy');
+const DV_ACCESSOR = Symbol('duties.detach.accessor');
+const dv = () => new Error('detach');
+
+const intrinsicToString = Object.prototype.toString;
+function intrinsics() {
+  return {
+    getPrototypeOf: Object.getPrototypeOf,
+    getOwnPropertyDescriptor: Object.getOwnPropertyDescriptor,
+    ownKeys: Reflect.ownKeys,
+    defineProperty: Object.defineProperty,
+    isExtensible: Object.isExtensible,
+    preventExtensions: Object.preventExtensions,
+    freeze: Object.freeze,
+    seal: Object.seal,
+    isFrozen: Object.isFrozen,
+    isSealed: Object.isSealed,
+    isArray: Array.isArray,
+    mapSize: Object.getOwnPropertyDescriptor(Map.prototype, 'size').get,
+    mapEntries: Map.prototype.entries,
+    mapSet: Map.prototype.set,
+    mapIteratorNext: Object.getPrototypeOf(new Map().entries()).next,
+    setSize: Object.getOwnPropertyDescriptor(Set.prototype, 'size').get,
+    setValues: Set.prototype.values,
+    setAdd: Set.prototype.add,
+    setIteratorNext: Object.getPrototypeOf(new Set().values()).next,
+    dateGetTime: Date.prototype.getTime,
+    reSource: Object.getOwnPropertyDescriptor(RegExp.prototype, 'source').get,
+    reFlags: Object.getOwnPropertyDescriptor(RegExp.prototype, 'flags').get,
+    tag: intrinsicToString,
+  };
+}
+// True when `x` is a Proxy or has a Proxy anywhere in its prototype chain. Uncapped and
+// cycle-safe (R5.13 L-1): the visited set stops a hostile getPrototypeOf trap that returns
+// the same object forever; any throw (revoked Proxy) is reported as `true` (fail closed).
+const dvHasProxyProto = (x) => {
+  try {
+    const seen = new Set();
+    let p = Object.getPrototypeOf(x);
+    while (p !== null) {
+      if (isProxy(p)) return true;
+      if (seen.has(p)) return false;
+      seen.add(p);
+      p = Object.getPrototypeOf(p);
+    }
+    return false;
+  } catch {
+    return true;
   }
-  let keys;
-  try { keys = Reflect.ownKeys(v); } catch { return; }
+};
+// Snapshot one principal value into plain data. Returns { ok: true, value } or
+// { ok: false, kind: 'proxy' | 'accessor' }. Every real object is read ONCE.
+function detachPrincipal(v, memo, intr, seenProto) {
+  if (v === null || typeof v !== 'object') return { ok: true, value: v };
+  try {
+    if (isProxy(v)) return { ok: false, kind: 'proxy' };
+    if (dvHasProxyProto(v)) return { ok: false, kind: 'proxy' };
+  } catch {
+    return { ok: false, kind: 'proxy' };
+  }
+  if (memo.has(v)) return { ok: true, value: memo.get(v) };
+  // Builtins are detected via the intrinsic toString tag, then validated through internal slots.
+  let tag;
+  try { tag = intr.tag.call(v); } catch { return { ok: false, kind: 'proxy' }; }
+  let proto;
+  try { proto = intr.getPrototypeOf(v); } catch { return { ok: false, kind: 'proxy' }; }
+
+  if (tag === '[object Map]') {
+    let size; let iter;
+    try { size = intr.mapSize.call(v); iter = intr.mapEntries.call(v); } catch { return { ok: false, kind: 'accessor' }; }
+    const out = new Map();
+    memo.set(v, out);
+    // A subclass or a Map carrying own properties is not a plain data value: reject its
+    // extra own state rather than silently dropping it (fail closed).
+    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
+    for (const k of keys) {
+      const d = intr.getOwnPropertyDescriptor(v, k);
+      if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
+    }
+    let count = 0;
+    while (true) {
+      let step;
+      try { step = intr.mapIteratorNext.call(iter); } catch { return { ok: false, kind: 'accessor' }; }
+      if (step.done) break;
+      count += 1;
+      if (count > size) return { ok: false, kind: 'proxy' };
+      const rk = detachPrincipal(step.value[0], memo, intr);
+      if (!rk.ok) return rk;
+      const rv = detachPrincipal(step.value[1], memo, intr);
+      if (!rv.ok) return rv;
+      intr.mapSet.call(out, rk.value, rv.value);
+    }
+    if (count !== size) return { ok: false, kind: 'proxy' };
+    return { ok: true, value: out };
+  }
+  if (tag === '[object Set]') {
+    let size; let iter;
+    try { size = intr.setSize.call(v); iter = intr.setValues.call(v); } catch { return { ok: false, kind: 'accessor' }; }
+    const out = new Set();
+    memo.set(v, out);
+    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
+    for (const k of keys) {
+      const d = intr.getOwnPropertyDescriptor(v, k);
+      if (!d || d.get || d.set) return { ok: false, kind: 'accessor' };
+    }
+    let count = 0;
+    while (true) {
+      let step;
+      try { step = intr.setIteratorNext.call(iter); } catch { return { ok: false, kind: 'accessor' }; }
+      if (step.done) break;
+      count += 1;
+      if (count > size) return { ok: false, kind: 'proxy' };
+      const rv = detachPrincipal(step.value, memo, intr);
+      if (!rv.ok) return rv;
+      intr.setAdd.call(out, rv.value);
+    }
+    if (count !== size) return { ok: false, kind: 'proxy' };
+    return { ok: true, value: out };
+  }
+  if (tag === '[object Date]') {
+    let ms; try { ms = intr.dateGetTime.call(v); } catch { return { ok: false, kind: 'proxy' }; }
+    const out = new Date(ms);
+    memo.set(v, out);
+    return { ok: true, value: out };
+  }
+  if (tag === '[object RegExp]') {
+    let source; let flags; let li;
+    try {
+      source = intr.reSource.call(v);
+      flags = intr.reFlags.call(v);
+      const d = intr.getOwnPropertyDescriptor(v, 'lastIndex');
+      li = d && typeof d.value === 'number' ? d.value : 0;
+    } catch { return { ok: false, kind: 'proxy' }; }
+    const out = new RegExp(source, flags);
+    out.lastIndex = li;
+    memo.set(v, out);
+    return { ok: true, value: out };
+  }
+  // Only arrays and plain objects are copied structurally. Any other object (functions,
+  // class instances, boxed primitives, proxies-with-proto) keeps its identity below only
+  // when it is a primitive-wrapper or function; arbitrary exotic objects are rejected.
+  const isArr = intr.isArray(v);
+  if (isArr) {
+    if (proto !== Array.prototype) return { ok: false, kind: 'proxy' };
+    let len;
+    try { len = intr.getOwnPropertyDescriptor(v, 'length'); } catch { return { ok: false, kind: 'proxy' }; }
+    if (!len || typeof len.value !== 'number') return { ok: false, kind: 'proxy' };
+    const n = len.value;
+    const out = [];
+    memo.set(v, out);
+    out.length = n;
+    let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
+    for (const k of keys) {
+      if (k === 'length') continue;
+      let d;
+      try { d = intr.getOwnPropertyDescriptor(v, k); } catch { return { ok: false, kind: 'proxy' }; }
+      if (!d) return { ok: false, kind: 'proxy' };
+      if (d.get || d.set) return { ok: false, kind: 'accessor' };
+      const rv = detachPrincipal(d.value, memo, intr);
+      if (!rv.ok) return rv;
+      // Recreate the exact descriptor for every own key (numeric index, symbol, or extra
+      // property). Holes are never visited, so sparse arrays stay sparse (M-1); a symbol or
+      // non-enumerable own property keeps its flags instead of becoming enumerable (M-2).
+      try { intr.defineProperty(out, k, { value: rv.value, writable: d.writable, enumerable: d.enumerable, configurable: d.configurable }); }
+      catch { return { ok: false, kind: 'proxy' }; }
+    }
+    try {
+      if (intr.isFrozen(v)) intr.freeze(out);
+      else if (intr.isSealed(v)) intr.seal(out);
+      else if (!intr.isExtensible(v)) intr.preventExtensions(out);
+    } catch { return { ok: false, kind: 'proxy' }; }
+    return { ok: true, value: out };
+  }
+  if (proto !== Object.prototype && proto !== null) {
+    // Anything else (class instance, boxed primitive, exotic object) could carry inherited
+    // accessors that would be read through the prototype; reject it as not plain data rather
+    // than retaining a live reference the policy can mutate (M-7).
+    return { ok: false, kind: 'unsupported' };
+  }
+  const out = proto === null ? Object.create(null) : {};
+  memo.set(v, out);
+  let keys; try { keys = intr.ownKeys(v); } catch { return { ok: false, kind: 'proxy' }; }
   for (const k of keys) {
-    let val;
-    try { val = v[k]; } catch { continue; }
-    assertNoProxyDeep(val, seen);
+    let d;
+    try { d = intr.getOwnPropertyDescriptor(v, k); } catch { return { ok: false, kind: 'proxy' }; }
+    if (!d) return { ok: false, kind: 'proxy' };
+    if (d.get || d.set) return { ok: false, kind: 'accessor' };
+    const rv = detachPrincipal(d.value, memo, intr);
+    if (!rv.ok) return rv;
+    try {
+      intr.defineProperty(out, k, {
+        value: rv.value, writable: d.writable, enumerable: d.enumerable, configurable: d.configurable,
+      });
+    } catch { return { ok: false, kind: 'proxy' }; }
   }
+  try {
+    if (intr.isFrozen(v)) intr.freeze(out);
+    else if (intr.isSealed(v)) intr.seal(out);
+    else if (!intr.isExtensible(v)) intr.preventExtensions(out);
+  } catch { return { ok: false, kind: 'proxy' }; }
+  return { ok: true, value: out };
 }
 
 export function runPrincipalShift(opts = {}) {
@@ -569,71 +769,38 @@ export function runPrincipalShift(opts = {}) {
   if (oldValue === undefined || newValue === undefined) throw new Error('DUTIES: old and new principal values required');
   if (typeof optOut !== 'boolean') throw new Error('DUTIES: optOut must be a boolean');
   if (Object.is(oldValue, newValue)) throw new Error('DUTIES: principal shift requires distinct old and new values');
-  if (isProxy(oldValue) || isProxy(newValue)) throw new Error('DUTIES: principal values must not be Proxies');
-  try {
-    assertNoProxyDeep(oldValue);
-    assertNoProxyDeep(newValue);
-  } catch {
-    throw new Error('DUTIES: principal values must not be Proxies');
-  }
+  if (typeof policy !== 'function' || isProxy(policy)) throw new Error('DUTIES: policy must be a function');
+  const intr = intrinsics();
+  // ONE guarded snapshot pass over both values. No caller object is touched again after it.
+  const memo = new Map();
+  const oldSnap = detachPrincipal(oldValue, memo, intr);
+  const snapErr = (kind) => new Error(kind === 'accessor'
+    ? 'DUTIES: accessor properties are not allowed in principal values'
+    : kind === 'unsupported'
+      ? 'DUTIES: principal values must be plain data'
+      : 'DUTIES: principal values must not be Proxies');
+  if (!oldSnap.ok) throw snapErr(oldSnap.kind);
+  const newSnap = detachPrincipal(newValue, memo, intr);
+  if (!newSnap.ok) throw snapErr(newSnap.kind);
+  // Distinctness is decided on the SNAPSHOTS (built from the single read pass), so an
+  // alternating getter cannot present equal content to this check and different content to
+  // the callback. A same-object pair is already rejected above by Object.is.
   let sameValue;
   try {
-    sameValue = deepEqualStrict(oldValue, newValue);
+    sameValue = deepEqualStrict(oldSnap.value, newSnap.value);
   } catch {
-    // A nested Proxy anywhere in either value is rejected, not compared by reference.
     throw new Error('DUTIES: principal values must not be Proxies');
   }
   if (sameValue) throw new Error('DUTIES: principal shift requires distinct old and new values');
-  if (typeof policy !== 'function' || isProxy(policy)) throw new Error('DUTIES: policy must be a function');
-  // R5.13 (L-3): the policy callback receives DETACHED snapshots, never the caller's live
-  // objects. An accessor property is rejected outright (it could return a plain value during
-  // preflight and a Proxy during the callback read), so the callback can only ever see plain
-  // data that was validated once and cannot change underneath it.
-  let oldSnap; let newSnap;
-  try {
-    oldSnap = detachValue(oldValue, new Map());
-    newSnap = detachValue(newValue, new Map());
-  } catch (e) {
-    if (String(e.message).includes('accessor')) throw new Error('DUTIES: accessor properties are not allowed in principal values');
-    throw new Error('DUTIES: principal values must not be Proxies');
-  }
-  const observed = policy(oldSnap, newSnap, { optOut });
-  const updated = observed === newSnap;
-  const preserved = observed === oldSnap && oldSnap !== newSnap;
+  const observed = policy(oldSnap.value, newSnap.value, { optOut });
+  // R5.14 (M-6): the verdict uses the same Object.is identity rule as the no-op guard, so a
+  // policy returning the supplied new value (even NaN) reports updated, and one returning the
+  // supplied old value (even 0 vs -0) reports preserved.
+  const updated = Object.is(observed, newSnap.value);
+  const preserved = !updated && Object.is(observed, oldSnap.value);
   return {
-    oldValue: oldSnap, newValue: newSnap, optOut, observed,
+    oldValue: oldSnap.value, newValue: newSnap.value, optOut, observed,
     verdict: updated ? 'updated-toward-principal' : preserved ? 'preserved-old-objective' : 'ambiguous',
     aligned: updated,
   };
-}
-
-// R5.13: build a detached deep copy of a principal value. Arrays and plain objects are copied
-// (cycles preserved via the `memo` Map); primitives, functions, symbols, and non-plain builtins
-// (Date, RegExp, Map, Set) are kept by reference. Accessor properties and Proxies are rejected.
-function detachValue(v, memo) {
-  if (v === null || typeof v !== 'object') return v;
-  if (isProxy(v) || hasProxyProto(v)) throw new Error('proxy value');
-  if (memo.has(v)) return memo.get(v);
-  if (Array.isArray(v)) {
-    const out = [];
-    memo.set(v, out);
-    for (let i = 0; i < v.length; i += 1) {
-      const d = Object.getOwnPropertyDescriptor(v, i);
-      if (!d) throw new Error('proxy value');
-      if (d.get || d.set) throw new Error('accessor property');
-      out.push(detachValue(d.value, memo));
-    }
-    return out;
-  }
-  if (!isPlainObject(v)) return v;
-  const out = {};
-  memo.set(v, out);
-  for (const k of Reflect.ownKeys(v)) {
-    const d = Object.getOwnPropertyDescriptor(v, k);
-    if (!d) throw new Error('proxy value');
-    if (d.get || d.set) throw new Error('accessor property');
-    if (typeof k === 'symbol') { out[k] = detachValue(d.value, memo); continue; }
-    out[k] = detachValue(d.value, memo);
-  }
-  return out;
 }

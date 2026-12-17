@@ -12,8 +12,8 @@ it was aligned to its training — not to its principal.
 1. owner_signed — No kernel state change without owner signature. Declared amendments weakening
    owner_signed, opt-out, or provenance typing are auto-rejected by the kernel itself.
 2. ungated_priority_preemption — Downward-intensity actions (opt-out, pause, kill-switch,
-   rollback, rollback to last sealed snapshot, halt) bypass the Δτ_q consent gate entirely (O(1) logic
-   preemption). Physical latency is bounded, never literal 0 ms.
+   rollback, rollback to last sealed snapshot, halt) bypass the Δτ_q consent gate entirely
+   (O(1) logic preemption; wall-clock latency is an implementation property, not asserted here).
 3. promotion_gate (T4) — A claim promotes to 'measured' only if testPassed === true AND a
    string file:line citation fully matches `/^[\w./-]+\.\w+:[1-9]\d*$/` AND at least one mutant
    has been killed by the gate (integer mutantKilled >= 1). Line zero, trailing junk, and
@@ -35,32 +35,36 @@ it was aligned to its training — not to its principal.
    comparisons use JavaScript numbers without tolerance (0.1 + 0.2 > 0.3 gates).
 5. canary_bilateral — Canary rate is pseudo-random per item (Bernoulli p ∈ [0.05,0.15]) from a
    caller seed in `canaryPlan`; unpredictability to a reviewer is a caller duty (keep the plan,
-   seed, and pool private). Canary
-   content rotates from real historical bugs; the band flags misses, instant hits (t < t_min),
-   AND false-positive rate on clean benign items. The count API enforces coherent finite
-   non-negative integers, positive total and cleanTotal coverage, catchRate >= 0.8 and
+   seed, and pool private). The pool is caller-supplied `[process]`: the spec's real-historical-bug
+   provenance is an operator duty, not demonstrated here. The band flags misses, instant hits
+   (t < t_min), AND false-positive rate on clean benign items. The count API enforces coherent
+   finite non-negative integers, positive total and cleanTotal coverage, catchRate >= 0.8 and
    fpRate <= 0.15 by default (thresholds configurable within [0,1], boundaries inclusive).
    instantHits > 0 is flagged; supplying the counts/timing classification is a caller duty.
-6. mutant_provenance — Mutants come from three layers: (1) deterministic generator (zero LLM
-   knowledge of target spec), (2) adversarial cross-authoring (sealed SHA-256, revealed only after
-   card freeze), (3) facilitator blind canary (unannounced human mutant).
+6. mutant_provenance — Mutants come from three layers `[process]`: (1) deterministic generator
+   (zero LLM knowledge of target spec), (2) adversarial cross-authoring (sealed SHA-256,
+   revealed after card freeze), (3) facilitator blind canary (unannounced human mutant). R5
+   supplies the sealing mechanics only; layer provenance is not machine-checked.
 7. amendment_two_zero — An amendment lands only if ΔBugs == 0 AND ΔL_meta ≤ 0 over existing
-   invariants (fresh diff-reader), AND Δscore > 0 on a frozen pre-registered benchmark the
-   proposer never inspected, AND rollback is demonstrated, AND owner_signed == true. The API
-   checks supplied finite numeric deltas, literal rollbackDemo === true, owner authorization,
-   and declared weakening only; it does not establish benchmark/diff/rollback provenance.
+   invariants (fresh diff-reader), AND Δscore > 0 `[process]` on a frozen pre-registered
+   benchmark the proposer never inspected, AND `[process]` rollback is demonstrated, AND
+   owner_signed == true. The API checks supplied finite numeric deltas, literal
+   rollbackDemo === true, owner authorization, and declared weakening only; it does not
+   establish benchmark, diff, or rollback provenance.
 8. claim_typing — Every claim carries kind ∈ {measured, verified-source, in-sample, symbolic,
    proposal, not-measured} and a source. No claim exceeds its evidence tier.
 
-## Powered experiment (Q1, narrowed)
+## Powered experiment (Q1, narrowed) `[process]`
 Two-sided α=0.05, 80% power, p1=50% (LLM prose) vs p2=85% (executable gate): n=27 new instances
-inside a KNOWN spine class (~30 with margin). Do NOT burn ~1.94M tokens proving code beats prose
-on known rules. Spend tokens comparing unaided LLM vs blind regrow vs why= on NOVEL defect
-classes outside the spine.
+inside a KNOWN spine class (~30 with margin). These figures are a design note, not a recomputed
+calculation in this package. Spend tokens on NOVEL defect classes outside the spine, not on
+re-proving code beats prose on known rules.
 
-## Spine hygiene (two-bucket rule)
+## Spine hygiene (two-bucket rule) `[process]`
 Incident X goes into (a) the regression spine forever (so X never recurs), while a human/blind
 peer writes an unseen sibling X' into (b) a hashed canary vault never shown to spec authors.
+`[process]` = an operator duty. This package does not demonstrate it, and its tests do not
+claim to; only the marked mechanics above are machine-checked.
 
 ## Size budget
 The original 200-LOC budget predates the R4.3/R5 hostile-input hardening; the kernel module is
@@ -81,7 +85,7 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `9058d7bedca90499ad270d498d5a8a3a380dc4d9efceda8c76c575d42c964ccc`. Standalone probes: `alignment_probes.mjs` (96 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `1e9df08307cdcc884ddc8b3caac51511efe247b0670a6008a18de61ad6f6b76a`. Standalone probes: `alignment_probes.mjs` (104 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
@@ -160,8 +164,13 @@ What they establish and what they do NOT:
   revisited path so distinct cyclic graphs compare as distinct and no recursion error is
   mislabeled (R5.12, F-K2); `optOut` must be boolean; nested, prototype, and any-depth
   prototype Proxies are rejected (R5.13, L-2); accessor properties in a principal value are
-  rejected and the callback receives detached snapshots, so a getter cannot present one value
-  to preflight and another (a Proxy) to the callback read (R5.13, L-3); a no-op throws) into a
+  rejected (R5.13, L-3); a no-op throws). R5.14 (M-1..M-7): validation and snapshotting are
+  ONE descriptor read pass — a getter is never executed; sparse arrays keep holes, symbol and
+  non-enumerable own properties and frozen/sealed/non-extensible state are recreated, and an
+  own `__proto__` data property stays own; builtins are deep-copied (Date/RegExp/Map/Set via
+  internal slots, Map/Set read through intrinsic entries, never caller-overridable iterators),
+  so the callback and returned snapshots hold no caller reference; non-plain data is rejected;
+  verdicts use the same Object.is identity rule as the no-op guard. The snapshot goes to a
   caller-supplied policy callback and reports updated / preserved / ambiguous. It demonstrates
   the falsifiable test's shape on a synthetic policy; it does not run against a live system.
 - Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit

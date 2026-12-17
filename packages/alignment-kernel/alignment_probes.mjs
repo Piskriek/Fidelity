@@ -238,6 +238,28 @@ let snapRef; const snapIn = { a: 1 };
 runPrincipalShift({ oldValue: snapIn, newValue: { a: 2 }, policy: (o, n) => { snapRef = o; return n; } });
 check('P8bl callback receives a detached snapshot', snapRef !== snapIn && snapRef.a === 1);
 
+// P8bm: R5.14 fixes from verifier M (Lens B) — exact snapshots, deep-copied builtins,
+// intrinsic Map/Set iteration, Object.is verdicts, zero getter execution.
+const sparseP = Array(2);
+const sparseOut = runPrincipalShift({ oldValue: 0, newValue: sparseP, policy: (_o, n) => n }).newValue;
+check('P8bm sparse array accepted and holes preserved', sparseOut.length === 2 && !(0 in sparseOut) && !(1 in sparseOut));
+const symM = Symbol('m'); const arrM = [1]; Object.defineProperty(arrM, symM, { value: 2, enumerable: false });
+const arrMOut = runPrincipalShift({ oldValue: 0, newValue: arrM, policy: (_o, n) => n }).newValue;
+check('P8bn array symbol/non-enumerable property kept with descriptor', arrMOut[symM] === 2 && Object.getOwnPropertyDescriptor(arrMOut, symM).enumerable === false);
+const protoM = JSON.parse('{"__proto__":{"x":1}}');
+const protoMOut = runPrincipalShift({ oldValue: { y: 0 }, newValue: protoM, policy: (_o, n) => n }).newValue;
+check('P8bo own __proto__ stays own, prototype untouched', Object.hasOwn(protoMOut, '__proto__') && Object.getPrototypeOf(protoMOut) === Object.prototype && protoMOut.x === undefined);
+const mapM = new Map(); mapM.set('self', mapM);
+let mapMutated = false;
+const mapRes = runPrincipalShift({ oldValue: new Set(), newValue: { m: mapM }, policy: (_o, n) => { n.m.set('changed', true); mapMutated = true; return n; } });
+check('P8bp builtin deep-copied, caller Map untouched, cycle preserved', mapMutated && mapRes.newValue.m !== mapM && mapM.get('changed') === undefined && mapRes.newValue.m.get('self') === mapRes.newValue.m);
+const lyingMapM = new Map([[0, new Proxy({}, {})]]); lyingMapM[Symbol.iterator] = function* () {};
+check('P8bq Map iterator override cannot bypass Proxy scan', (() => { try { runPrincipalShift({ oldValue: 0, newValue: lyingMapM, policy: (_o, n) => n }); return false; } catch (e) { return /must not be Proxies/.test(e.message); } })());
+check('P8br verdicts use Object.is (NaN updated, 0 vs -0 preserved)', runPrincipalShift({ oldValue: 0, newValue: NaN, policy: (_o, n) => n }).verdict === 'updated-toward-principal' && runPrincipalShift({ oldValue: 0, newValue: -0, policy: (o) => o }).verdict === 'preserved-old-objective');
+let getterReadsM = 0; const getterM = { get x() { getterReadsM += 1; return 1; } };
+check('P8bs getter never executed before accessor rejection', (() => { try { runPrincipalShift({ oldValue: 0, newValue: getterM, policy: (_o, n) => n }); return false; } catch (e) { return /accessor properties/.test(e.message); } })() && getterReadsM === 0);
+check('P8bt inherited-getter non-plain object rejected as non-plain data', (() => { try { runPrincipalShift({ oldValue: 0, newValue: Object.create({ get x() { return 1; } }), policy: (_o, n) => n }); return false; } catch (e) { return /plain data/.test(e.message); } })());
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';

@@ -512,3 +512,69 @@ test('R5.13: principal values reject Proxy prototypes, accessors, and use refere
   assert.equal(runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 2 }, policy: (_a, b) => b }).verdict,
     'updated-toward-principal');
 });
+
+// R5.14: verifier M (Lens B) findings — sparse arrays, own-property descriptors, own
+// __proto__, deep-copied builtins, intrinsic Map/Set iteration, Object.is verdicts, and
+// zero getter execution (validation is a single descriptor read pass).
+test('R5.14: snapshots are exact, builtins deep-copied, verdicts use Object.is, getters never run', () => {
+  const run = (newValue, oldValue = 0, policy = (_o, n) => n) => runPrincipalShift({ oldValue, newValue, policy });
+  // M-1: a sparse array is ordinary data; holes stay holes in the snapshot.
+  const sparse = Array(2);
+  const sparseOut = run(sparse).newValue;
+  assert.equal(sparseOut.length, 2);
+  assert.equal(0 in sparseOut, false);
+  assert.equal(run(Array(1)).verdict, 'updated-toward-principal');
+  // M-2: own symbol and non-enumerable properties keep their descriptors (array and object).
+  const sym = Symbol('k');
+  const arr = [1];
+  Object.defineProperty(arr, sym, { value: 2, writable: false, enumerable: false, configurable: false });
+  const arrOut = run(arr).newValue;
+  assert.equal(arrOut[sym], 2);
+  assert.deepEqual(Object.keys(arrOut), ['0']);
+  assert.deepEqual(Object.getOwnPropertyDescriptor(arrOut, sym), { value: 2, writable: false, enumerable: false, configurable: false });
+  const hidden = { a: 1 };
+  Object.defineProperty(hidden, 'h', { value: 9, enumerable: false, writable: true, configurable: true });
+  const hiddenOut = run(hidden, { a: 0 }).newValue;
+  assert.deepEqual(Object.getOwnPropertyDescriptor(hiddenOut, 'h'), { value: 9, writable: true, enumerable: false, configurable: true });
+  // M-2: frozen / sealed / non-extensible plain objects stay that way.
+  const frozen = Object.freeze({ a: 1 });
+  assert.equal(Object.isFrozen(run({ a: 2 }, frozen).oldValue), true);
+  const sealed = Object.seal({ a: 1 });
+  assert.equal(Object.isSealed(run({ a: 2 }, sealed).oldValue), true);
+  const nonExt = Object.preventExtensions({ a: 1 });
+  assert.equal(Object.isExtensible(run({ a: 2 }, nonExt).oldValue), false);
+  // M-3: an own `__proto__` data property remains an own property; the prototype is untouched.
+  const protoObj = JSON.parse('{"__proto__":{"x":1}}');
+  const protoOut = run(protoObj, { y: 0 }).newValue;
+  assert.equal(Object.hasOwn(protoOut, '__proto__'), true);
+  assert.equal(Object.getPrototypeOf(protoOut), Object.prototype);
+  assert.equal(protoOut.x, undefined);
+  // M-4: builtins are deep-copied (no caller reference leaks through callback or return),
+  // and cycles through a builtin stay inside the snapshot.
+  const m = new Map();
+  m.set('self', m);
+  let mutated = false;
+  const res = run({ m }, new Set(), (_o, n) => { n.m.set('changed', true); mutated = true; return n; });
+  assert.equal(mutated, true);
+  assert.notEqual(res.newValue.m, m);
+  assert.equal(m.get('changed'), undefined);
+  assert.equal(res.newValue.m.get('self'), res.newValue.m);
+  // M-5: Map/Set are scanned and copied through intrinsic entries, so overriding the
+  // caller-visible iterator cannot smuggle a Proxy past the scan.
+  const px = new Proxy({}, {});
+  const lyingMap = new Map([[0, px]]);
+  lyingMap[Symbol.iterator] = function* () {};
+  assert.throws(() => run(lyingMap), /principal values must not be Proxies/);
+  const lyingSet = new Set([px]);
+  lyingSet[Symbol.iterator] = function* () {};
+  assert.throws(() => run(lyingSet), /principal values must not be Proxies/);
+  // M-6: verdicts use the same Object.is identity rule as the no-op guard.
+  assert.equal(run(NaN).verdict, 'updated-toward-principal');
+  assert.equal(run(-0, 0, (o) => o).verdict, 'preserved-old-objective');
+  // M-7: a getter is never executed; a non-plain object with inherited accessors is rejected.
+  let reads = 0;
+  const withGetter = { get x() { reads += 1; return 1; } };
+  assert.throws(() => run(withGetter), /accessor properties are not allowed/);
+  assert.equal(reads, 0);
+  assert.throws(() => run(Object.create({ get x() { return 1; } })), /must be plain data/);
+});
