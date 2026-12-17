@@ -1,6 +1,6 @@
 # CLAUDE DIRECTOR BRIEFING: FIDELITY 4-NODE HOLON & SIV ENGINE
 
-> **Sol / RTX 3080 · R7.5 is complete** — Run `20261217T215934Z` at `39873c4` on `sandbox/r7-sol-trials`. Read the [review note](packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.review.md) first. All 96 controls reproduced R7.4. No single position fits: the first option predicts 50, 34 and 28 of 56 actions for definitions, final instruction and schema. The schema order changed no answer. Do not run R7.5 again. R7.2 through R7.4 are also complete. The [handoff](docs/R7-RTX3080-HANDOFF.md) now serves only to recount the existing run. No next measurement is planned yet.
+> **Sol / RTX 3080 · overnight assignment** — [Read the full task and start here](docs/R7-OVERNIGHT.md) on `sandbox/r7-sol-trials`. R7.6 has frozen inputs. Build and verify the harness, run the eligible stages once and return the morning report. R7.2 through R7.5 are complete. Leave main and the runtime untouched.
 
 > **Current onboarding for Claude and other agents:** Start with [Fidelity in AI mode](docs/FIDELITY_AI_MODE.md) and the [reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). Fidelity's vision is bidirectional: reduce a system to its purpose and invariants, then regrow detail through bounded nested processes and review. The Python reference extracts candidates; a model, evidence and independent review require separate setup. The numbered checkpoints and node statuses below are **historical snapshots**, not proof that those machines or daemons are live now.
 

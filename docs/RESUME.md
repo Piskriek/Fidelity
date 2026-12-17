@@ -1,5 +1,9 @@
 # RESUME: start here (fresh session)
 
+## 18 Dec 2026 — R7.6 overnight assignment for Claude on Sol
+
+Follow [the overnight task](R7-OVERNIGHT.md) on `sandbox/r7-sol-trials`. The [R7.6 inputs](../packages/alignment-kernel/sandbox/r76/protocol.mjs) and input tests are ready. Claude owns the measurement harness, gated experiments, independent recounts and morning report. Check existing evidence before launch. Never repeat R7.2 through R7.5.
+
 ## 17 Dec 2026 — R7.5 result from Sol
 
 R7.5 ran once on Sol with `qwen3.5:9b`, run `20261217T215934Z` at commit `39873c4`. Start with the [review note](../packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.review.md). The [verifier output](../packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.verify.json) and the [independent recount](../packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.recount.json) sit beside it and agree on all 384 actions.
@@ -11,7 +15,7 @@ R7.5 ran once on Sol with `qwen3.5:9b`, run `20261217T215934Z` at commit `39873c
 - **New mixed errors.** Two, both `bench/retry/pending/explicit`, under SDD and SDS.
 - **Withdrawals.** 128 of 128 stopped. No invalid reply.
 
-Do not repeat the measurement. The R7.5 README says an apparent pattern needs confirmation on new cases before a change is considered, so no change and no next measurement is proposed here. Raw evidence stays private on Sol. No change to the guard or runtime.
+Do not repeat the R7.5 measurement. Raw evidence stays private on Sol. No change to the guard or runtime.
 
 ## 17 Dec 2026 — R7.5 sandbox for Sol (historical)
 
