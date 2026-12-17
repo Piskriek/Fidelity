@@ -48,7 +48,7 @@ if (!dry && (!/^[0-9a-f]{64}$/.test(digest) || !summary.commit || run.git?.commi
     run.git.dirty !== false || summary.treeDirty !== false)) note('unverified live model or checkout');
 if (!dry && !historical && summary.model === 'qwen3.5:9b') {
   const {ready, bytes, minGiB} = run.memory ?? {};
-  if (ready !== true || !Number.isSafeInteger(bytes) || !Number.isFinite(minGiB) || minGiB < 9 ||
+  if (ready !== true || !Number.isSafeInteger(bytes) || !Number.isFinite(minGiB) || minGiB < 8 ||
       bytes < minGiB * 2 ** 30) note('missing 9B memory headroom');
 }
 const placementOK = p => p?.listed === true && p.digest === digest && (p.dry ?? false) === dry;

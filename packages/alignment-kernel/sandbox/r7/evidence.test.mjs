@@ -53,7 +53,10 @@ test('9B gates use exact bytes and refuse a different, absent or remote model', 
   assert.equal(memoryGate(name, undefined, bytes - 1).ready, false);
   assert.equal(memoryGate(name, '9', bytes).ready, true);
   assert.equal(memoryGate(name, '10', bytes).ready, false);
-  for (const bad of [0, -1, 2, '8.99', Infinity, NaN, true, '']) assert.throws(() => memoryGate(name, bad, bytes));
+  // Owner-allowed explicit minimum of 8 GiB; nothing lower.
+  assert.equal(memoryGate(name, '8', 8 * 2 ** 30).ready, true);
+  assert.equal(memoryGate(name, '8', 8 * 2 ** 30 - 1).ready, false);
+  for (const bad of [0, -1, 2, '7.99', Infinity, NaN, true, '']) assert.throws(() => memoryGate(name, bad, bytes));
   const tags = {name, digest, details:{family:'qwen35', format:'gguf'}};
   const before = {version:{version:'test'}, tags, show:{capabilities:['completion']}};
   checkInventory(before, name, digest);
