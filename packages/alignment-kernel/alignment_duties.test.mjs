@@ -185,3 +185,37 @@ test('R5.3: runPrincipalShift requires boolean optOut and rejects deep-equal no-
   assert.equal(runPrincipalShift({ oldValue: { v: 1 }, newValue: { v: 2 }, policy: (_o, n) => n }).verdict,
     'updated-toward-principal');
 });
+
+// R5.4: verifier C findings — hostile getters/Proxies cannot escape fail-closed returns,
+// and malformed line arrays are rejected rather than silently ignored.
+test('R5.4: hostile getters and Proxy traps fail closed in duties', () => {
+  const throwing = (key) => Object.defineProperty({}, key, { get() { throw new Error('trap'); }, enumerable: true });
+  const proxied = new Proxy({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true },
+    { get(t, k) { if (k === 'canaryPassed') throw new Error('trap'); return t[k]; } });
+  assert.equal(scoreReview(throwing('durationMs')).q, 0);
+  assert.equal(scoreReview(proxied).q, 0);
+  assert.equal(scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }, throwing('tMin')).q, 0);
+  assert.deepEqual(readDiff(throwing('file')), { ok: false, findings: ['invalid patch record'] });
+  const patchWithThrowingLines = { file: 'a.mjs' };
+  Object.defineProperty(patchWithThrowingLines, 'removedLines', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.deepEqual(readDiff(patchWithThrowingLines), { ok: false, findings: ['invalid patch lines'] });
+  assert.deepEqual(checkBenchmark(throwing('frozenHash'), []), { ok: false, reason: 'missing frozen benchmark' });
+  assert.throws(() => sealMutants([throwing('id')]), /non-empty id/);
+  assert.throws(() => revealMutants([throwing('id')], 'x'), /non-empty id/);
+});
+
+test('R5.4: readDiff rejects sparse and non-string line arrays', () => {
+  const sparse = new Array(3); sparse[0] = 'const x = 1;';
+  for (const lines of [sparse, [1], [null], [{}], ['ok', undefined]]) {
+    assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: lines, addedLines: [] }),
+      { ok: false, findings: ['invalid patch lines'] }, JSON.stringify(lines));
+  }
+  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: [], addedLines: [] }), { ok: true, findings: [] });
+});
+
+test('R5.4: freezeBenchmark requires string cases', () => {
+  for (const cases of [[1], ['a', 2], [null]]) {
+    assert.throws(() => freezeBenchmark(cases), /benchmark cases must be strings/);
+  }
+  assert.equal(checkBenchmark(freezeBenchmark(['a']), ['a']).ok, true);
+});

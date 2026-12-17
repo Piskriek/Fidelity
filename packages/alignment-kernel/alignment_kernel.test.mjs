@@ -416,3 +416,28 @@ test('R4.4: word-boundary behaviour matches between ASCII and non-ASCII neighbou
     }
   }
 });
+
+// R5.4: hostile getters and Proxy traps cannot escape the kernel's fail-closed returns.
+test('R5.4: kernel fail-closed APIs handle hostile getters and Proxy traps', () => {
+  const throwing = (key) => Object.defineProperty({}, key, { get() { throw new Error('trap'); }, enumerable: true });
+  assert.deepEqual(promoteClaim(throwing('kind')), rejectedClaim('unknown kind'));
+  const claimWithThrowingText = { ...validClaim };
+  Object.defineProperty(claimWithThrowingText, 'text', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.deepEqual(promoteClaim(claimWithThrowingText, validEvidence),
+    rejectedClaim('non-string or NaN text rejected'));
+  const evidenceWithThrowingCitation = { ...validEvidence };
+  Object.defineProperty(evidenceWithThrowingCitation, 'citation', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.deepEqual(promoteClaim(validClaim, evidenceWithThrowingCitation),
+    rejectedClaim('missing file:line citation'));
+  assert.deepEqual(consentCapacity([throwing('blast_radius')], []), { gated: true, reason: 'NaN action rejected' });
+  assert.deepEqual(consentCapacity([], [throwing('q')]), { gated: true, reason: 'invalid review input' });
+  assert.deepEqual(canaryBand(throwing('caught')), invalidCounts);
+  assert.deepEqual(canaryBand(validCounts, throwing('minCatchRate')), invalidThreshold);
+  assert.throws(() => requireOwnerSigned(throwing('owner_signed')), /owner_signed required/);
+  const amendThrowing = { owner_signed: true };
+  Object.defineProperty(amendThrowing, 'dBugs', { get() { throw new Error('trap'); }, enumerable: true });
+  assert.equal(amendmentLands(amendThrowing), false);
+  const proxied = new Proxy({ kind: 'measured', text: 'ok', source: 'a.mjs:1' },
+    { get(t, k) { if (k === 'text') throw new Error('trap'); return t[k]; } });
+  assert.deepEqual(promoteClaim(proxied, validEvidence), rejectedClaim('non-string or NaN text rejected'));
+});

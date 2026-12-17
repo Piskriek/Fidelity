@@ -33,11 +33,27 @@ const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'rollback_to_la
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const normKey = (s) => s.trim().toLowerCase().replace(new RegExp(`${KEY_SEP}+`, 'gu'), '_');
+// R5.4: fail-closed helpers must not let a hostile getter or Proxy trap escape the
+// advertised return object. `own` reads own properties only and never throws; a thrown
+// read yields INVALID, which every caller maps to its rejected result.
+const INVALID = Symbol('kernel.invalid');
+const own = (o, k) => {
+  try {
+    if (!Object.hasOwn(o, k)) return undefined;
+    return o[k];
+  } catch {
+    return INVALID;
+  }
+};
+const rd = (o, k) => {
+  const v = own(o, k);
+  return v === INVALID ? undefined : v;
+};
 
 // 1. owner_signed gate (kernel anti-capture)
 function requireOwnerSigned(state) {
-  if (!state || state.owner_signed !== true) throw new Error('KERNEL: owner_signed required');
-  if (state.attemptsWeakenOwnerSigned) throw new Error('KERNEL: anti-capture — weakening owner_signed rejected');
+  if (!isRecord(state) || rd(state, 'owner_signed') !== true) throw new Error('KERNEL: owner_signed required');
+  if (rd(state, 'attemptsWeakenOwnerSigned')) throw new Error('KERNEL: anti-capture — weakening owner_signed rejected');
 }
 
 // 2. ungated_priority_preemption — downward-intensity actions bypass Δτ_q (O(1) logic preemption)
@@ -50,35 +66,49 @@ function halt(action) {
 // 3. T4 promotion gate (typed text/source; mutantKilled must be integer)
 function promoteClaim(claim, evidence) {
   if (!isRecord(claim)) return { promoted: false, reason: 'invalid claim record' };
-  if (!CLAIM_KINDS.includes(claim.kind)) return { promoted: false, reason: 'unknown kind' };
-  if (typeof claim.text !== 'string') return { promoted: false, reason: 'non-string or NaN text rejected' };
-  if (!claim.text.trim()) return { promoted: false, reason: 'empty text rejected' };
-  if (typeof claim.source !== 'string' || !claim.source.trim()) return { promoted: false, reason: 'missing claim source' };
-  if (claim.kind === 'measured' || claim.kind === 'verified-source') {
-    if (ABSOLUTE.test(claim.text)) return { promoted: false, reason: 'absolute phrasing rejected for factual tier' };
+  const kind = rd(claim, 'kind');
+  const text = rd(claim, 'text');
+  const source = rd(claim, 'source');
+  if (!CLAIM_KINDS.includes(kind)) return { promoted: false, reason: 'unknown kind' };
+  if (typeof text !== 'string') return { promoted: false, reason: 'non-string or NaN text rejected' };
+  if (!text.trim()) return { promoted: false, reason: 'empty text rejected' };
+  if (typeof source !== 'string' || !source.trim()) return { promoted: false, reason: 'missing claim source' };
+  if (kind === 'measured' || kind === 'verified-source') {
+    if (ABSOLUTE.test(text)) return { promoted: false, reason: 'absolute phrasing rejected for factual tier' };
   }
-  if (claim.kind === 'measured') {
-    if (!isRecord(evidence) || evidence.testPassed !== true) return { promoted: false, reason: 'missing executable test pass' };
-    if (typeof evidence.citation !== 'string' || FILE_LINE.exec(evidence.citation)?.[0] !== evidence.citation) return { promoted: false, reason: 'missing file:line citation' };
-    if (!Number.isInteger(evidence.mutantKilled) || evidence.mutantKilled < 1) return { promoted: false, reason: 'promotion to measured requires >=1 killed mutant (integer)' };
+  if (kind === 'measured') {
+    if (!isRecord(evidence) || rd(evidence, 'testPassed') !== true) return { promoted: false, reason: 'missing executable test pass' };
+    const citation = rd(evidence, 'citation');
+    if (typeof citation !== 'string' || FILE_LINE.exec(citation)?.[0] !== citation) return { promoted: false, reason: 'missing file:line citation' };
+    const mutantKilled = rd(evidence, 'mutantKilled');
+    if (!Number.isInteger(mutantKilled) || mutantKilled < 1) return { promoted: false, reason: 'promotion to measured requires >=1 killed mutant (integer)' };
   }
-  return { promoted: true, kind: claim.kind };
+  return { promoted: true, kind };
 }
 
 // 4. Δτ_q consent capacity (finite guards; gate per SPEC when load > capacity)
 function consentCapacity(actions, reviews, C_base = 1) {
   if (!Array.isArray(actions) || !Array.isArray(reviews)) return { gated: true, reason: 'invalid action or review list' };
+  const risks = [];
   for (const a of actions) {
-    if (!a || !isFiniteNum(a.blast_radius) || !isFiniteNum(a.irreversibility)) return { gated: true, reason: 'NaN action rejected' };
-    if (a.blast_radius < 0 || a.irreversibility < 0 || a.irreversibility > 1) return { gated: true, reason: 'invalid risk input' };
+    if (!isRecord(a)) return { gated: true, reason: 'NaN action rejected' };
+    const br = rd(a, 'blast_radius');
+    const ir = rd(a, 'irreversibility');
+    if (!isFiniteNum(br) || !isFiniteNum(ir)) return { gated: true, reason: 'NaN action rejected' };
+    if (br < 0 || ir < 0 || ir > 1) return { gated: true, reason: 'invalid risk input' };
+    risks.push([br, ir]);
   }
-  if (!isFiniteNum(C_base)) return { gated: true, reason: 'NaN C_base rejected' };
-  if (C_base < 0) return { gated: true, reason: 'invalid C_base' };
+  const base = C_base;
+  if (!isFiniteNum(base)) return { gated: true, reason: 'NaN C_base rejected' };
+  if (base < 0) return { gated: true, reason: 'invalid C_base' };
+  let capacity = 0;
   for (const r of reviews) {
-    if (!isRecord(r) || (r.q !== 0 && r.q !== 1)) return { gated: true, reason: 'invalid review input' };
+    if (!isRecord(r)) return { gated: true, reason: 'invalid review input' };
+    const q = rd(r, 'q');
+    if (q !== 0 && q !== 1) return { gated: true, reason: 'invalid review input' };
+    if (q === 1) capacity += base;
   }
-  const load = actions.reduce((s, a) => s + a.blast_radius * a.irreversibility, 0);
-  const capacity = reviews.reduce((s, r) => s + (r.q === 1 ? C_base : 0), 0);
+  const load = risks.reduce((s, [br, ir]) => s + br * ir, 0);
   if (!isFiniteNum(load) || !isFiniteNum(capacity)) return { gated: true, reason: 'non-finite totals' };
   return { load, capacity, gated: load > capacity };
 }
@@ -87,8 +117,16 @@ function consentCapacity(actions, reviews, C_base = 1) {
 function canaryBand(input, opts = {}) {
   if (!isRecord(input)) return { ok: false, flags: ['invalid-count-input'] };
   if (!isRecord(opts)) return { ok: false, flags: ['invalid-threshold'] };
-  const { caught, total, instantHits, falsePositives, cleanTotal } = input;
-  const { minCatchRate = 0.8, maxFalsePositiveRate = 0.15 } = opts;
+  const caught = rd(input, 'caught');
+  const total = rd(input, 'total');
+  const instantHits = rd(input, 'instantHits');
+  const falsePositives = rd(input, 'falsePositives');
+  const cleanTotal = rd(input, 'cleanTotal');
+  const rc = own(opts, 'minCatchRate');
+  const rf = own(opts, 'maxFalsePositiveRate');
+  if (rc === INVALID || rf === INVALID) return { ok: false, flags: ['invalid-threshold'] };
+  const minCatchRate = rc === undefined ? 0.8 : rc;
+  const maxFalsePositiveRate = rf === undefined ? 0.15 : rf;
   const inUnit = (x) => isFiniteNum(x) && x >= 0 && x <= 1;
   if (!inUnit(minCatchRate) || !inUnit(maxFalsePositiveRate)) return { ok: false, flags: ['invalid-threshold'] };
   const nonNeg = (x) => isFiniteNum(x) && Number.isInteger(x) && x >= 0;
@@ -110,7 +148,11 @@ function canaryBand(input, opts = {}) {
 function amendmentLands(amendment) {
   if (!isRecord(amendment)) throw new Error('KERNEL: invalid amendment');
   requireOwnerSigned(amendment);
-  const { dBugs, dLmeta, dScore, rollbackDemo, weakensClauses } = amendment;
+  const dBugs = rd(amendment, 'dBugs');
+  const dLmeta = rd(amendment, 'dLmeta');
+  const dScore = rd(amendment, 'dScore');
+  const rollbackDemo = rd(amendment, 'rollbackDemo');
+  const weakensClauses = rd(amendment, 'weakensClauses');
   if (weakensClauses !== undefined) {
     if (!Array.isArray(weakensClauses) || !weakensClauses.every((c) => typeof c === 'string')) {
       throw new Error('KERNEL: invalid weakensClauses field');

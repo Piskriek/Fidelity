@@ -74,15 +74,18 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `ae805a81431c86af41dd4d351b653718cc70c2d42229f3ccd664b78fafdc2cd7`. Standalone probes: `alignment_probes.mjs` (43 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `59a4cdf76a78e5333bf995c26cd22bee96eab448e55d12ac97be10a7452aeb71`. Standalone probes: `alignment_probes.mjs` (50 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
-Kernel SHA-256 is `d7e70c9ab10c0e21b08a1582c56d5095483bac6c5beb36bbe87fb542a99c3c46`.
+Kernel SHA-256 is `3e88ef95b0c6e1f59bf2194954d6f81bac2e48183b6be34b54780eca05a19e7a`.
 
 ## R5 caller duties (`alignment_duties.mjs`, owner-authorized 2026-12-17)
 These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a separate module.
 What they establish and what they do NOT:
+- Hostile-input hardening (R5.4): every fail-closed API reads own properties through a
+  try/catch read, so a throwing getter or Proxy trap yields the invalid-input result instead
+  of letting the error escape; `readDiff` rejects sparse and non-string line arrays.
 - q_i review scoring: `scoreReview(record, {tMin})` returns q=1 only for duration >= t_min,
   an explicit `canaryPassed === false`, and an attached diff/test artifact (missing/unconfirmed
   canary status fails closed). Records and options are read by own property only, so inherited

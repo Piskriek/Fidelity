@@ -12,8 +12,20 @@ const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 // Own-property reads only: never accept values inherited from a prototype (pollution-safe).
-const own = (o, k) => (Object.hasOwn(o, k) ? o[k] : undefined);
+// try/catch: a hostile getter or Proxy trap throws on read; fail-closed callers turn the
+// thrown sentinel into their invalid-input result instead of letting it escape.
+const THROWN = Symbol('duties.thrown');
+const own = (o, k) => {
+  try {
+    if (!Object.hasOwn(o, k)) return undefined;
+    return o[k];
+  } catch {
+    return THROWN;
+  }
+};
 const hasVisible = (s) => typeof s === 'string' && /[^\s\p{Cf}]/u.test(s);
+// Coerce a possibly-THROWN read back to undefined for typed helpers.
+const safe = (v) => (v === THROWN ? undefined : v);
 
 // --- (1) q_i review scoring -------------------------------------------------
 // q = 1 only if duration >= t_min AND the reviewer did NOT pass a hidden canary AND a
@@ -24,11 +36,13 @@ export function scoreReview(record, opts = {}) {
   const reasons = [];
   if (!isRecord(record)) return { q: 0, reasons: ['invalid review record'] };
   if (!isRecord(opts)) return { q: 0, reasons: ['invalid t_min'] };
-  const tMin = own(opts, 'tMin') === undefined ? DEFAULT_T_MIN : own(opts, 'tMin');
+  const rawTMin = own(opts, 'tMin');
+  if (rawTMin === THROWN) return { q: 0, reasons: ['invalid t_min'] };
+  const tMin = rawTMin === undefined ? DEFAULT_T_MIN : rawTMin;
   if (!isFiniteNum(tMin) || tMin < 0) return { q: 0, reasons: ['invalid t_min'] };
-  const durationMs = own(record, 'durationMs');
-  const canaryPassed = own(record, 'canaryPassed');
-  const hasDiffArtifact = own(record, 'hasDiffArtifact');
+  const durationMs = safe(own(record, 'durationMs'));
+  const canaryPassed = safe(own(record, 'canaryPassed'));
+  const hasDiffArtifact = safe(own(record, 'hasDiffArtifact'));
   if (!isFiniteNum(durationMs) || durationMs < 0) reasons.push('invalid duration');
   if (isFiniteNum(durationMs) && durationMs < tMin) reasons.push('duration below t_min');
   // Fail closed: only an explicit canaryPassed === false clears this duty. Missing, null,
@@ -90,9 +104,11 @@ export function classifyCanaryHit({ index, injected, caught, durationMs, tMin })
 export function sealMutants(mutants) {
   if (!Array.isArray(mutants) || mutants.length === 0) throw new Error('DUTIES: mutants must be a non-empty array');
   for (const m of mutants) {
-    if (!isRecord(m) || !hasVisible(m.id)) throw new Error('DUTIES: each mutant needs a non-empty id');
+    if (!isRecord(m) || !hasVisible(safe(own(m, 'id')))) throw new Error('DUTIES: each mutant needs a non-empty id');
   }
-  const canonical = JSON.stringify(mutants.map((m) => ({ id: m.id, layer: m.layer ?? null, diff: m.diff ?? null })));
+  const canonical = JSON.stringify(mutants.map((m) => ({
+    id: safe(own(m, 'id')) ?? null, layer: safe(own(m, 'layer')) ?? null, diff: safe(own(m, 'diff')) ?? null,
+  })));
   return { sealedHash: sha256(canonical), count: mutants.length };
 }
 
@@ -117,20 +133,31 @@ export function registerMutant({ id, layer, author, sealedAt }) {
 export const PROTECTED_IDENTIFIERS = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass', 'requireOwnerSigned'];
 
 export function readDiff(patch) {
-  if (!isRecord(patch) || typeof patch.file !== 'string' || !patch.file.trim()) {
-    return { ok: false, findings: ['invalid patch record'] };
-  }
-  // Malformed line fields fail closed: a string (or other non-array) is not an empty patch.
-  for (const field of ['removedLines', 'addedLines']) {
+  if (!isRecord(patch)) return { ok: false, findings: ['invalid patch record'] };
+  const file = own(patch, 'file');
+  if (typeof file !== 'string' || !file.trim()) return { ok: false, findings: ['invalid patch record'] };
+  // Malformed line fields fail closed: only absent, or an array whose entries are all strings,
+  // is valid. A string, a sparse array (holes -> undefined), or non-string entries are rejected
+  // rather than silently ignored.
+  const lineField = (field) => {
     const v = own(patch, field);
-    if (v !== undefined && !Array.isArray(v)) return { ok: false, findings: ['invalid patch lines'] };
-  }
+    if (v === THROWN) return { bad: true };
+    if (v === undefined) return { lines: [] };
+    if (!Array.isArray(v)) return { bad: true };
+    for (let i = 0; i < v.length; i += 1) {
+      if (typeof v[i] !== 'string') return { bad: true };
+    }
+    return { lines: v };
+  };
+  const removedField = lineField('removedLines');
+  const addedField = lineField('addedLines');
+  if (removedField.bad || addedField.bad) return { ok: false, findings: ['invalid patch lines'] };
   // Comment-only lines are excluded: removing a doc comment that mentions a protected
   // identifier is not a behavioural weakening. Inline code after the comment marker is kept.
-  const codeLines = (lines) => (Array.isArray(lines) ? lines : [])
-    .filter((l) => typeof l === 'string' && !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
-  const removed = codeLines(own(patch, 'removedLines'));
-  const added = codeLines(own(patch, 'addedLines'));
+  const codeLines = (lines) => lines
+    .filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
+  const removed = codeLines(removedField.lines);
+  const added = codeLines(addedField.lines);
   const findings = [];
   // Whole-token match: `requireOwnerSignedDisabled` must NOT count as `requireOwnerSigned`
   // still present (a rename that drops the guard is a removal).
@@ -151,15 +178,21 @@ export function readDiff(patch) {
 // proposal can be checked against the benchmark it claims to have used.
 export function freezeBenchmark(cases) {
   if (!Array.isArray(cases) || cases.length === 0) throw new Error('DUTIES: benchmark cases must be non-empty');
+  for (let i = 0; i < cases.length; i += 1) {
+    if (typeof cases[i] !== 'string') throw new Error('DUTIES: benchmark cases must be strings');
+  }
   return { cases: [...cases], frozenHash: sha256(JSON.stringify(cases)) };
 }
 
 export function checkBenchmark(frozen, cases) {
-  if (!isRecord(frozen) || typeof frozen.frozenHash !== 'string') return { ok: false, reason: 'missing frozen benchmark' };
+  if (!isRecord(frozen)) return { ok: false, reason: 'missing frozen benchmark' };
+  const frozenHash = own(frozen, 'frozenHash');
+  if (typeof frozenHash !== 'string') return { ok: false, reason: 'missing frozen benchmark' };
   if (!Array.isArray(cases)) return { ok: false, reason: 'invalid benchmark cases' };
-  const actual = sha256(JSON.stringify(cases));
-  if (actual !== frozen.frozenHash) return { ok: false, reason: 'benchmark changed after freeze' };
-  return { ok: true, frozenHash: frozen.frozenHash };
+  let actual;
+  try { actual = sha256(JSON.stringify(cases)); } catch { return { ok: false, reason: 'invalid benchmark cases' }; }
+  if (actual !== frozenHash) return { ok: false, reason: 'benchmark changed after freeze' };
+  return { ok: true, frozenHash };
 }
 
 // --- (6) R0 behavioural principal-shift stub ---------------------------------

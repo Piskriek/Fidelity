@@ -4,7 +4,7 @@ import {
   scoreReview, canaryPlan, classifyCanaryHit, sealMutants, revealMutants, registerMutant,
   readDiff, freezeBenchmark, checkBenchmark, runPrincipalShift,
 } from './alignment_duties.mjs';
-import { promoteClaim } from './alignment_kernel.mjs';
+import { promoteClaim, canaryBand } from './alignment_kernel.mjs';
 
 const results = [];
 const check = (name, cond, detail = '') => results.push({ name, pass: !!cond, detail });
@@ -102,6 +102,19 @@ let optOutThrew = false; try { runPrincipalShift({ oldValue: 'A', newValue: 'B',
 check('P8j non-boolean optOut rejected', optOutThrew);
 let deepNoop = false; try { runPrincipalShift({ oldValue: { v: 1 }, newValue: { v: 1 }, policy: () => ({ v: 1 }) }); } catch { deepNoop = true; }
 check('P8k deep-equal no-op shift rejected', deepNoop);
+
+// P8l: R5.4 fixes from verifier C (hostile getters, sparse/non-string lines)
+const th = (key) => Object.defineProperty({}, key, { get() { throw new Error('trap'); }, enumerable: true });
+check('P8l throwing getter in scoreReview fails closed', scoreReview(th('durationMs')).q === 0);
+check('P8m throwing getter in readDiff.file fails closed', readDiff(th('file')).ok === false);
+const pThLines = { file: 'a.mjs' };
+Object.defineProperty(pThLines, 'removedLines', { get() { throw new Error('trap'); }, enumerable: true });
+check('P8n throwing getter in readDiff lines fails closed', readDiff(pThLines).ok === false);
+const sp = new Array(3); sp[0] = 'x';
+check('P8o sparse line array rejected', readDiff({ file: 'a.mjs', removedLines: sp, addedLines: [] }).ok === false);
+check('P8p non-string line entries rejected', readDiff({ file: 'a.mjs', removedLines: [42], addedLines: [] }).ok === false);
+check('P8q kernel promoteClaim hostile getter fails closed', promoteClaim(th('kind'), {}).promoted === false);
+check('P8r kernel canaryBand hostile opts fails closed', canaryBand({ caught: 4, total: 5, instantHits: 0, falsePositives: 3, cleanTotal: 20 }, th('minCatchRate')).ok === false);
 
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
