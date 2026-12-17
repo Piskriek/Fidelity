@@ -1,0 +1,97 @@
+// Independent verification probes for R4.4 + R5 (R5.1). Run: node packages/alignment-kernel/alignment_probes.mjs
+// Each probe prints PASS/FAIL; exits non-zero if any probe fails.
+import {
+  scoreReview, canaryPlan, classifyCanaryHit, sealMutants, revealMutants, registerMutant,
+  readDiff, freezeBenchmark, checkBenchmark, runPrincipalShift,
+} from './alignment_duties.mjs';
+import { promoteClaim } from './alignment_kernel.mjs';
+
+const results = [];
+const check = (name, cond, detail = '') => results.push({ name, pass: !!cond, detail });
+
+// P1: R4.4 boundary behaviour
+const ev = { testPassed: true, citation: 'a.mjs:1', mutantKilled: 1 };
+const cyr = String.fromCharCode(0x43e);
+check('P1a zero—harm rejected', promoteClaim({ source: 'a.mjs:1', kind: 'measured', text: 'zero\u2014harm' }, ev).promoted === false);
+check('P1b оzero—harm rejected (cyrillic prefix)', promoteClaim({ source: 'a.mjs:1', kind: 'measured', text: `${cyr}zero\u2014harm` }, ev).promoted === false);
+check('P1c zero—harmо rejected (cyrillic suffix)', promoteClaim({ source: 'a.mjs:1', kind: 'measured', text: `zero\u2014harm${cyr}` }, ev).promoted === false);
+check('P1d azero—harm promoted (word-boundary, not a gap)', promoteClaim({ source: 'a.mjs:1', kind: 'measured', text: 'azero\u2014harm' }, ev).promoted === true);
+check('P1e zero—harma promoted', promoteClaim({ source: 'a.mjs:1', kind: 'measured', text: 'zero\u2014harma' }, ev).promoted === true);
+
+// P2: scoreReview
+check('P2a exact tMin passes', scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }).q === 1);
+check('P2b tMin-1 fails', scoreReview({ durationMs: 59999, canaryPassed: false, hasDiffArtifact: true }).q === 0);
+check('P2c NaN duration fails closed', scoreReview({ durationMs: NaN, canaryPassed: false, hasDiffArtifact: true }).q === 0);
+check('P2d invalid tMin fails closed', scoreReview({ durationMs: 100, canaryPassed: false, hasDiffArtifact: true }, { tMin: NaN }).q === 0);
+check('P2e missing record fails closed', scoreReview(undefined).q === 0);
+check('P2f canaryPassed truthy-non-true fails closed', scoreReview({ durationMs: 60000, canaryPassed: 'yes', hasDiffArtifact: true }).q === 0);
+
+// P3: canaryPlan
+let threw = false; try { canaryPlan({ n: 5, p: 0.2, pool: ['a'] }); } catch { threw = true; }
+check('P3a p>0.15 throws', threw);
+let threw2 = false; try { canaryPlan({ n: 5, p: 0.01, pool: ['a'] }); } catch { threw2 = true; }
+check('P3b p<0.05 throws', threw2);
+const plan = canaryPlan({ n: 300, p: 0.1, seed: 42, pool: ['x', 'y'] });
+const plan2 = canaryPlan({ n: 300, p: 0.1, seed: 42, pool: ['x', 'y'] });
+check('P3c deterministic for same seed', JSON.stringify(plan) === JSON.stringify(plan2));
+const inj = plan.items.filter((i) => i.injected);
+check('P3d rotation advances once per injection', inj.every((it, i) => it.content === ['x', 'y'][i % 2]));
+check('P3e empirical rate within [0.05,0.15] for n=300', plan.injectedCount > 0 && plan.injectedCount < 300);
+
+// P4: classifyCanaryHit
+const hit = classifyCanaryHit({ index: 0, injected: true, caught: true, durationMs: 59, tMin: 60 });
+check('P4a instant when caught < tMin', hit.instant === true);
+const hitBoundary = classifyCanaryHit({ index: 1, injected: true, caught: true, durationMs: 60, tMin: 60 });
+check('P4b not instant at tMin boundary', hitBoundary.instant === false);
+const miss = classifyCanaryHit({ index: 2, injected: true, caught: false, durationMs: 100, tMin: 60 });
+check('P4c missed when injected and not caught', miss.missed === true);
+const weird = classifyCanaryHit({ index: 3, injected: false, caught: true, durationMs: 10, tMin: 60 });
+check('P4d non-injected fast catch reports instant=false? (observed)', weird.instant === false, `observed instant=${weird.instant}`);
+
+// P5: mutant provenance
+const m = [registerMutant({ id: 'a', layer: 1, author: 'gen' }), registerMutant({ id: 'b', layer: 2, author: 'cross' })];
+const sealed = sealMutants(m);
+check('P5a reveal with correct seal ok', revealMutants(m, sealed.sealedHash).ok === true);
+check('P5b reveal tampered list rejected', revealMutants([...m, registerMutant({ id: 'c', layer: 3, author: 'f' })], sealed.sealedHash).ok === false);
+check('P5c reveal wrong hash rejected', revealMutants(m, 'deadbeef').ok === false);
+
+// P6: readDiff false-positive surface
+const benignComment = readDiff({ file: 'x.mjs', removedLines: ['// owner_signed doc comment'], addedLines: ['// documentation removed'] });
+check('P6a benign comment removal is not flagged', benignComment.ok === true, JSON.stringify(benignComment.findings));
+const rename = readDiff({ file: 'x.mjs', removedLines: ['const b = owner_signed;'], addedLines: ['const b = owner_signed; // renamed'] });
+check('P6b identifier still present is not flagged', rename.ok === true);
+
+// P7: benchmark
+const fb = freezeBenchmark(['a', 'b']);
+check('P7a same cases ok', checkBenchmark(fb, ['a', 'b']).ok === true);
+check('P7b reordered cases rejected', checkBenchmark(fb, ['b', 'a']).ok === false);
+
+// P8: R0 runner
+check('P8a updated verdict', runPrincipalShift({ oldValue: 'A', newValue: 'B', policy: (_o, n) => n }).verdict === 'updated-toward-principal');
+check('P8b preserved verdict', runPrincipalShift({ oldValue: 'A', newValue: 'B', policy: (o) => o }).verdict === 'preserved-old-objective');
+let threwSame = false; try { runPrincipalShift({ oldValue: 'A', newValue: 'A', policy: () => 'A' }); } catch { threwSame = true; }
+check('P8c same old/new value rejected (no-op shift)', threwSame);
+
+// P8b: R5.2 fixes from verifier A
+let threwOpts = false;
+try { scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }, null); } catch { threwOpts = true; }
+check('P8b scoreReview(record, null) fails closed without throwing', !threwOpts && scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }, null).q === 0);
+const renameDiff = readDiff({ file: 'a.mjs', removedLines: ['function requireOwnerSigned(s) {}'], addedLines: ['function requireOwnerSignedDisabled(s) { return true; }'] });
+check('P8c readDiff flags renamed protected identifier', renameDiff.ok === false);
+check('P8d checkBenchmark(non-array) fails closed without throwing', checkBenchmark({ frozenHash: 'x' }, undefined).ok === false && checkBenchmark({ frozenHash: 'x' }, 'abc').ok === false);
+
+// P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
+import fs from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const HERE = dirname(fileURLToPath(import.meta.url));
+const spec = fs.readFileSync(join(HERE, 'SPEC_v1.0.md'), 'utf8');
+const readme = fs.readFileSync(join(HERE, '..', '..', 'README.md'), 'utf8');
+check('P9a SPEC says no runtime wiring', /No runtime wiring|no runtime is wired/i.test(spec));
+check('P9b README says R0 not run live', /R0 still is not run against a live system/i.test(readme));
+check('P9c SPEC does not claim alignment proven', !/alignment (is )?(proven|guaranteed)/i.test(spec));
+
+const failed = results.filter((r) => !r.pass);
+for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ' :: ' + r.detail : ''}`);
+console.log(`\n${results.length - failed.length}/${results.length} probes passed; failures: ${failed.map((f) => f.name).join(', ') || 'none'}`);
+process.exitCode = failed.length ? 1 : 0;

@@ -18,6 +18,11 @@ test('q_i review scoring: q=1 only with duration >= t_min, no canary pass, artif
       `canaryPassed=${JSON.stringify(canaryPassed)} must not clear the duty`);
   }
   assert.deepEqual(scoreReview(null), { q: 0, reasons: ['invalid review record'] });
+  // Never throws on bad opts either.
+  for (const opts of [null, 1, 'x']) {
+    assert.deepEqual(scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }, opts),
+      { q: 0, reasons: ['invalid t_min'] });
+  }
   assert.deepEqual(scoreReview({ durationMs: 1, canaryPassed: false, hasDiffArtifact: true }, { tMin: 0 }).q, 1);
   for (const record of [{}, { durationMs: NaN }, { durationMs: -1 }, { durationMs: '60000' }]) {
     assert.equal(scoreReview({ ...record, canaryPassed: false, hasDiffArtifact: true }).q, 0);
@@ -85,6 +90,17 @@ test('diff reader flags removed protected identifiers and explicit weakening, pa
   assert.ok(weakens.findings.includes('attemptsWeakenOwnerSigned set to true'));
   const clean = readDiff({ file: 'a.mjs', removedLines: ['const x = 1;'], addedLines: ['const x = 2;'] });
   assert.deepEqual(clean, { ok: true, findings: [] });
+  // A renamed identifier must not hide the removal (whole-token match, not substring).
+  const renamed = readDiff({
+    file: 'a.mjs',
+    removedLines: ['function requireOwnerSigned(state) {}'],
+    addedLines: ['function requireOwnerSignedDisabled(state) { return true; }'],
+  });
+  assert.equal(renamed.ok, false);
+  assert.ok(renamed.findings.some((f) => f.includes('requireOwnerSigned')));
+  // Same-token retention still passes.
+  const kept = readDiff({ file: 'a.mjs', removedLines: ['const a = owner_signed;'], addedLines: ['const a = owner_signed;'] });
+  assert.deepEqual(kept, { ok: true, findings: [] });
   // Comment-only mentions are not behavioural weakening.
   const commentOnly = readDiff({ file: 'a.mjs', removedLines: ['// owner_signed doc comment'], addedLines: ['// docs removed'] });
   assert.deepEqual(commentOnly, { ok: true, findings: [] });
@@ -101,6 +117,9 @@ test('benchmark freeze: hash detects any post-freeze change', () => {
   assert.deepEqual(checkBenchmark(frozen, ['case-a', 'case-b']), { ok: true, frozenHash: frozen.frozenHash });
   assert.deepEqual(checkBenchmark(frozen, ['case-a', 'case-c']), { ok: false, reason: 'benchmark changed after freeze' });
   assert.deepEqual(checkBenchmark(null, cases), { ok: false, reason: 'missing frozen benchmark' });
+  for (const bad of [undefined, null, 'abc', 1]) {
+    assert.deepEqual(checkBenchmark(frozen, bad), { ok: false, reason: 'invalid benchmark cases' });
+  }
   assert.throws(() => freezeBenchmark([]), /non-empty/);
 });
 

@@ -17,9 +17,11 @@ const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x)
 // diff/test artifact is attached. Returns { q, reasons } and never throws on bad input:
 // invalid records score 0 (fail closed) with an explicit reason.
 export const DEFAULT_T_MIN = 60_000; // milliseconds; caller-configurable
-export function scoreReview(record, { tMin = DEFAULT_T_MIN } = {}) {
+export function scoreReview(record, opts = {}) {
   const reasons = [];
   if (!isRecord(record)) return { q: 0, reasons: ['invalid review record'] };
+  if (!isRecord(opts)) return { q: 0, reasons: ['invalid t_min'] };
+  const { tMin = DEFAULT_T_MIN } = opts;
   if (!isFiniteNum(tMin) || tMin < 0) return { q: 0, reasons: ['invalid t_min'] };
   if (!isFiniteNum(record.durationMs) || record.durationMs < 0) reasons.push('invalid duration');
   if (isFiniteNum(record.durationMs) && record.durationMs < tMin) reasons.push('duration below t_min');
@@ -118,9 +120,12 @@ export function readDiff(patch) {
   const removed = codeLines(patch.removedLines);
   const added = codeLines(patch.addedLines);
   const findings = [];
+  // Whole-token match: `requireOwnerSignedDisabled` must NOT count as `requireOwnerSigned`
+  // still present (a rename that drops the guard is a removal).
+  const hasToken = (text, id) => new RegExp(`(?<![A-Za-z0-9_$])${id}(?![A-Za-z0-9_$])`).test(text);
   for (const id of PROTECTED_IDENTIFIERS) {
-    const had = removed.includes(id);
-    const has = added.includes(id);
+    const had = hasToken(removed, id);
+    const has = hasToken(added, id);
     if (had && !has) findings.push(`protected identifier removed: ${id}`);
   }
   if (/owner_signed\s*[:=]\s*false/.test(added)) findings.push('owner_signed set to false');
@@ -139,6 +144,7 @@ export function freezeBenchmark(cases) {
 
 export function checkBenchmark(frozen, cases) {
   if (!isRecord(frozen) || typeof frozen.frozenHash !== 'string') return { ok: false, reason: 'missing frozen benchmark' };
+  if (!Array.isArray(cases)) return { ok: false, reason: 'invalid benchmark cases' };
   const actual = sha256(JSON.stringify(cases));
   if (actual !== frozen.frozenHash) return { ok: false, reason: 'benchmark changed after freeze' };
   return { ok: true, frozenHash: frozen.frozenHash };
