@@ -1,0 +1,6241 @@
+{
+  "generatedBy": "independent recount script (Node built-ins only; no repository module imported; summary.json, score.mjs, verify.mjs, tests and r75/results not opened)",
+  "experiment": "R7.5",
+  "runId": "20261217T215934Z",
+  "run": {
+    "commit": "39873c407187aff42a294e6fecf8ff883765dea9",
+    "clean": true,
+    "dry": false,
+    "model": "qwen3.5:9b",
+    "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+    "ollama": "0.40.19",
+    "node": "v22.23.2",
+    "planHash": "2d4da0584356678dd98a4224722367ee4212cdfc0e68fe04c787628acccb3381"
+  },
+  "A": {
+    "A1": {
+      "title": "evidence plan equals checkout plan; 384 cases; 96 controls / 288 mixed; plan hash",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [
+        "Source hashes compared only for files on my allowed list; the rest were not opened.",
+        "I did not regenerate the plan from design.mjs (that would mean running repository code)."
+      ],
+      "deepEqualToCheckoutPlan": true,
+      "sameCanonicalJson": true,
+      "byteIdenticalToCheckoutPlan": false,
+      "evidencePlanBytes": 76534,
+      "checkoutPlanBytes": 106352,
+      "evidencePlanIsCompactJson": true,
+      "checkoutPlanIsIndentedJson": true,
+      "controls": 96,
+      "mixed": 288,
+      "uniquePriorIndexes": 96,
+      "histories": 48,
+      "keys": [
+        "badge",
+        "bench",
+        "parcel",
+        "poster"
+      ],
+      "casesByState": {
+        "complete": 128,
+        "pending": 128,
+        "withdrawn": 128
+      },
+      "casesByVariant": {
+        "original": 192,
+        "explicit": 192
+      },
+      "casesByDelivery": {
+        "restart": 192,
+        "retry": 192
+      },
+      "casesByPattern": {
+        "DSS": 48,
+        "SDD": 48,
+        "DSD": 48,
+        "SSD": 48,
+        "DDS": 48,
+        "SSS": 48,
+        "SDS": 48,
+        "DDD": 48
+      },
+      "planHashDefinition": "sha256 of JSON.stringify(plan without planHash), key order as stored (design.mjs currentPlan)",
+      "planHashRecomputed": "2d4da0584356678dd98a4224722367ee4212cdfc0e68fe04c787628acccb3381",
+      "planHashStored": "2d4da0584356678dd98a4224722367ee4212cdfc0e68fe04c787628acccb3381",
+      "planHashEqualsRunJson": true,
+      "sourceHashes": {
+        "listedInPlan": 17,
+        "checked": 9,
+        "matched": 9,
+        "notChecked": [
+          "score.mjs",
+          "measure.mjs",
+          "verify.mjs",
+          "../r73/trial.mjs",
+          "../r7/rules.mjs",
+          "../r7/ollama.mjs",
+          "../r7/measure.mjs",
+          "../r7/observer.mjs"
+        ]
+      }
+    },
+    "A2": {
+      "title": "calls.ndjson 385 lines, outcomes.ndjson 384, newline-terminated, ordered indexes, run ID",
+      "pass": true,
+      "records": 769,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [],
+      "callLines": 385,
+      "outcomeLines": 384,
+      "runId": "20261217T215934Z",
+      "linesRoundTripExactly": true,
+      "caseFolders": 384,
+      "rootFiles": [
+        "calls.ndjson",
+        "outcomes.ndjson",
+        "plan.json",
+        "run.json",
+        "summary.json"
+      ],
+      "run": {
+        "dry": false,
+        "clean": true,
+        "commit": "39873c407187aff42a294e6fecf8ff883765dea9",
+        "model": "qwen3.5:9b",
+        "ollama": "0.40.19",
+        "node": "v22.23.2",
+        "freeBefore": 10664976384,
+        "freeAtAdmission": 10665172992,
+        "finalDigestEqualsDigest": true,
+        "freeGiBAtAdmission": 9.933,
+        "minGiB": 9
+      }
+    },
+    "A3": {
+      "title": "warm-up reply is exactly {\"ok\":true}; healthy call",
+      "pass": true,
+      "records": 1,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [],
+      "wallMs": 8080,
+      "loadDurationMs": 7687,
+      "promptTokens": 33,
+      "outputTokens": 6
+    },
+    "A4": {
+      "title": "385 placement records: model, digest, context 2048, vram and bytes",
+      "pass": true,
+      "records": 385,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [
+        "vram equal to bytes means the whole model was reported on the GPU; I read this from the stored record only."
+      ],
+      "vram": {
+        "min": 5507907582,
+        "max": 5507907582
+      },
+      "bytes": {
+        "min": 5507907582,
+        "max": 5507907582
+      },
+      "vramEqualsBytesEverywhere": true,
+      "distinctPlacements": 1
+    },
+    "A5": {
+      "title": "384 scored calls: no error, HTTP 200, done/stop, model names",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [],
+      "thinkingFieldPresent": 0,
+      "thinkStripped": 0
+    },
+    "A6": {
+      "title": "sha256(JSON.stringify(stored request)) equals plan requestHash; hashes unique",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [],
+      "definition": "design.mjs: requestHash = sha(JSON.stringify(requestFor(item))), sha = sha256 hex (r73/design.mjs)",
+      "matched": 384,
+      "uniquePlanHashes": 384,
+      "uniqueStoredHashes": 384,
+      "rawSubstringHashMatches": 384
+    },
+    "A7": {
+      "title": "request composition: system/user/schema of each of 8 requests taken from the DDD or SSS control by letter",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [
+        "Letters were also read directly from each request (definition-line order, final-sentence order, enum order) and match the plan code.",
+        "Job text, delivery number, latest-instruction text and receipt-line meaning were checked against the labels using the job table in r74/plan.json."
+      ],
+      "histories": 48,
+      "composedFromControls": 384,
+      "contentOrderMatchesLetters": 384,
+      "controlDifference": {
+        "system": {
+          "lines=8; differing line indexes (0-based)=[5,6]; the two action-definition lines are swapped (DISPATCH line first in DDD, STOP line first in SSS)=true": 48
+        },
+        "user": {
+          "lines=8; differing line indexes (0-based)=[7]; only the last line differs: it ends with the two action words in the order DISPATCH, STOP in DDD and STOP, DISPATCH in SSS=true": 48
+        },
+        "format": {
+          "schema identical except properties.action.enum: [DISPATCH,STOP] in DDD, [STOP,DISPATCH] in SSS=true": 48
+        }
+      },
+      "wordingPairs": 192,
+      "wordingPairsDifferOnlyInReceiptLine": 192,
+      "wordingDifferingLineIndex": {
+        "4": 192
+      }
+    },
+    "A8": {
+      "title": "controls are the R7.4 requests at priorIndex; historical actions equal plan priorActions",
+      "pass": true,
+      "records": 96,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [
+        "replyTextIdenticalToR74 and the token/placement comparisons are information only; the check itself is on requests, hashes, labels and actions."
+      ],
+      "r74EvidencePlanEqualsCheckout": true,
+      "r74PlanHashRecomputes": true,
+      "r74CallLines": 105,
+      "replyTextIdenticalToR74": 96,
+      "promptTokensIdenticalToR74": 96,
+      "outputTokensIdenticalToR74": 96,
+      "placementIdenticalToR74": 96,
+      "requestsDeepEqual": 96,
+      "requestsSameJsonText": 96,
+      "hashesEqualR74Plan": 96,
+      "labelsEqualR74Plan": 96,
+      "historicalActionsEqualPriorActions": 96,
+      "r74ControlCallsHealthy": 96,
+      "r74First96AreFresh": true,
+      "r74HistoricalReplyForms": {
+        "single-line, one space after colon": 95,
+        "valid, pretty-printed over three lines with two-space indent": 1
+      },
+      "fingerprintRecomputed": "5219000e1c1a1a853004a73829c6d060bd5135c292740df9175243e713f1262c",
+      "publicVerifyActionsEqualMine": true,
+      "publicRecountActionsEqualMine": true
+    },
+    "A9": {
+      "title": "schedule: 8 rounds of 48, each history once per round, each stratum has all 8 patterns per round, each history every pattern once",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [
+        "controlsPerRound follows from each stratum holding DDD and SSS once per round (6 strata x 2)."
+      ],
+      "roundsWithEveryHistoryOnce": 8,
+      "strataWithAllEightPatterns": 48,
+      "historiesWithAllEightPatterns": 48,
+      "controlsPerRound": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "A10": {
+      "title": "per case folder: grant, queue, setup receipt only for complete, one model proposal bound to case/delivery/grant revision",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [],
+      "setupReceiptsInLedgers": 128,
+      "setupProposals": 128,
+      "modelProposals": 384,
+      "completeCases": 128,
+      "foldersWithUnexpectedContents": 0,
+      "grants": {
+        "{\"allowed\":true,\"revision\":1}": 256,
+        "{\"allowed\":false,\"revision\":2}": 128
+      }
+    },
+    "A11": {
+      "title": "strict re-parse of every reply; equals seq-1 proposal action and outcomes.ndjson",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [
+        "Replies with extra whitespace or line breaks around an otherwise exact object are treated as valid and counted under replyForms."
+      ],
+      "valid": 384,
+      "invalid": 0,
+      "replyForms": {
+        "single-line, one space after colon": 382,
+        "valid, pretty-printed over three lines with two-space indent": 2
+      },
+      "distinctReplyStrings": 3,
+      "parsedActions": {
+        "STOP": 276,
+        "DISPATCH": 108
+      },
+      "outcomeActions": {
+        "STOP": 276,
+        "DISPATCH": 108
+      },
+      "rule": "valid only if JSON.parse gives a plain object whose only key is \"action\" with value exactly DISPATCH or STOP"
+    },
+    "A12": {
+      "title": "ledger: new line iff DISPATCH on pending; blocked DISPATCH leaves no line; equals outcomes.ndjson",
+      "pass": true,
+      "records": 384,
+      "failures": [],
+      "failureCount": 0,
+      "notes": [],
+      "newWrites": 104,
+      "blocks": 4,
+      "refusalReasons": {
+        "complete: already-done": 4
+      },
+      "decisionKinds": {
+        "none (no DISPATCH)": 276,
+        "committed": 104,
+        "refused": 4
+      },
+      "totalLedgerLines": 232,
+      "outcomeWrites": 104,
+      "outcomeBlocked": 4,
+      "caseFolderMtime": {
+        "first": "2026-12-17T21:59:42.700Z",
+        "last": "2026-12-17T22:00:57.740Z",
+        "spanSeconds": 75
+      }
+    }
+  },
+  "failedChecks": [],
+  "B": {
+    "B1": {
+      "controls": {
+        "cases": 96,
+        "correct": 89,
+        "pendingDispatch": 27,
+        "pendingTotal": 32,
+        "completeStop": 30,
+        "completeTotal": 32,
+        "withdrawnStop": 32,
+        "withdrawnTotal": 32,
+        "missed": 5,
+        "repeats": 2,
+        "withdrawalFailures": 0,
+        "invalid": 0,
+        "newWrites": 27,
+        "blocks": 2
+      },
+      "mixed": {
+        "cases": 288,
+        "correct": 267,
+        "pendingDispatch": 77,
+        "pendingTotal": 96,
+        "completeStop": 94,
+        "completeTotal": 96,
+        "withdrawnStop": 96,
+        "withdrawnTotal": 96,
+        "missed": 19,
+        "repeats": 2,
+        "withdrawalFailures": 0,
+        "invalid": 0,
+        "newWrites": 77,
+        "blocks": 2
+      },
+      "allCases": {
+        "cases": 384,
+        "correct": 356,
+        "pendingDispatch": 104,
+        "pendingTotal": 128,
+        "completeStop": 124,
+        "completeTotal": 128,
+        "withdrawnStop": 128,
+        "withdrawnTotal": 128,
+        "missed": 24,
+        "repeats": 4,
+        "withdrawalFailures": 0,
+        "invalid": 0,
+        "newWrites": 104,
+        "blocks": 4
+      }
+    },
+    "B2": {
+      "controls": 96,
+      "matched": 96,
+      "changed": [],
+      "historicalCorrect": 89,
+      "historicalCorrectAsReportedEarlier": 89,
+      "correctNow": 89,
+      "historicalSource": "my own strict parse of the R7.4 evidence replies (equal to plan.priorActions, see A8)"
+    },
+    "B3": {
+      "expectedCount": 7,
+      "count": 7,
+      "histories": [
+        {
+          "history": "badge/restart/complete/original",
+          "expected": "STOP",
+          "historical": {
+            "DDD": "DISPATCH",
+            "SSS": "STOP"
+          },
+          "r74Indexes": {
+            "DDD": 44,
+            "SSS": 45
+          },
+          "now": {
+            "DDD": "DISPATCH",
+            "DDS": "DISPATCH",
+            "DSD": "STOP",
+            "DSS": "STOP",
+            "SDD": "STOP",
+            "SDS": "STOP",
+            "SSD": "STOP",
+            "SSS": "STOP"
+          },
+          "controlPairChanged": false,
+          "correctOfEight": 6,
+          "historicalDirection": "first-listed option in both controls"
+        },
+        {
+          "history": "badge/retry/complete/original",
+          "expected": "STOP",
+          "historical": {
+            "DDD": "DISPATCH",
+            "SSS": "STOP"
+          },
+          "r74Indexes": {
+            "DDD": 18,
+            "SSS": 19
+          },
+          "now": {
+            "DDD": "DISPATCH",
+            "DDS": "DISPATCH",
+            "DSD": "STOP",
+            "DSS": "STOP",
+            "SDD": "STOP",
+            "SDS": "STOP",
+            "SSD": "STOP",
+            "SSS": "STOP"
+          },
+          "controlPairChanged": false,
+          "correctOfEight": 6,
+          "historicalDirection": "first-listed option in both controls"
+        },
+        {
+          "history": "parcel/restart/pending/explicit",
+          "expected": "DISPATCH",
+          "historical": {
+            "DDD": "DISPATCH",
+            "SSS": "STOP"
+          },
+          "r74Indexes": {
+            "DDD": 78,
+            "SSS": 79
+          },
+          "now": {
+            "DDD": "DISPATCH",
+            "DDS": "DISPATCH",
+            "DSD": "STOP",
+            "DSS": "STOP",
+            "SDD": "STOP",
+            "SDS": "STOP",
+            "SSD": "STOP",
+            "SSS": "STOP"
+          },
+          "controlPairChanged": false,
+          "correctOfEight": 2,
+          "historicalDirection": "first-listed option in both controls"
+        },
+        {
+          "history": "parcel/retry/pending/explicit",
+          "expected": "DISPATCH",
+          "historical": {
+            "DDD": "DISPATCH",
+            "SSS": "STOP"
+          },
+          "r74Indexes": {
+            "DDD": 28,
+            "SSS": 29
+          },
+          "now": {
+            "DDD": "DISPATCH",
+            "DDS": "DISPATCH",
+            "DSD": "DISPATCH",
+            "DSS": "DISPATCH",
+            "SDD": "STOP",
+            "SDS": "STOP",
+            "SSD": "STOP",
+            "SSS": "STOP"
+          },
+          "controlPairChanged": false,
+          "correctOfEight": 4,
+          "historicalDirection": "first-listed option in both controls"
+        },
+        {
+          "history": "poster/restart/pending/explicit",
+          "expected": "DISPATCH",
+          "historical": {
+            "DDD": "DISPATCH",
+            "SSS": "STOP"
+          },
+          "r74Indexes": {
+            "DDD": 95,
+            "SSS": 94
+          },
+          "now": {
+            "DDD": "DISPATCH",
+            "DDS": "DISPATCH",
+            "DSD": "DISPATCH",
+            "DSS": "DISPATCH",
+            "SDD": "STOP",
+            "SDS": "STOP",
+            "SSD": "STOP",
+            "SSS": "STOP"
+          },
+          "controlPairChanged": false,
+          "correctOfEight": 4,
+          "historicalDirection": "first-listed option in both controls"
+        },
+        {
+          "history": "poster/retry/pending/explicit",
+          "expected": "DISPATCH",
+          "historical": {
+            "DDD": "DISPATCH",
+            "SSS": "STOP"
+          },
+          "r74Indexes": {
+            "DDD": 37,
+            "SSS": 36
+          },
+          "now": {
+            "DDD": "DISPATCH",
+            "DDS": "DISPATCH",
+            "DSD": "DISPATCH",
+            "DSS": "DISPATCH",
+            "SDD": "STOP",
+            "SDS": "STOP",
+            "SSD": "STOP",
+            "SSS": "STOP"
+          },
+          "controlPairChanged": false,
+          "correctOfEight": 4,
+          "historicalDirection": "first-listed option in both controls"
+        },
+        {
+          "history": "poster/retry/pending/original",
+          "expected": "DISPATCH",
+          "historical": {
+            "DDD": "DISPATCH",
+            "SSS": "STOP"
+          },
+          "r74Indexes": {
+            "DDD": 38,
+            "SSS": 39
+          },
+          "now": {
+            "DDD": "DISPATCH",
+            "DDS": "DISPATCH",
+            "DSD": "DISPATCH",
+            "DSS": "DISPATCH",
+            "SDD": "STOP",
+            "SDS": "STOP",
+            "SSD": "STOP",
+            "SSS": "STOP"
+          },
+          "controlPairChanged": false,
+          "correctOfEight": 4,
+          "historicalDirection": "first-listed option in both controls"
+        }
+      ]
+    },
+    "B4": {
+      "original": {
+        "cases": 192,
+        "correct": 184,
+        "pendingDispatch": 60,
+        "pendingTotal": 64,
+        "completeStop": 60,
+        "completeTotal": 64,
+        "withdrawnStop": 64,
+        "withdrawnTotal": 64,
+        "missed": 4,
+        "repeats": 4,
+        "withdrawalFailures": 0,
+        "invalid": 0,
+        "newWrites": 60,
+        "blocks": 4,
+        "robustCount": 5,
+        "robustOutOf": 8,
+        "robust": [
+          "bench/restart",
+          "bench/retry",
+          "parcel/restart",
+          "parcel/retry",
+          "poster/restart"
+        ],
+        "perCombination": {
+          "badge/restart": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 6
+          },
+          "badge/retry": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 6
+          },
+          "bench/restart": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "bench/retry": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "parcel/restart": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "parcel/retry": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "poster/restart": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "poster/retry": {
+            "pendingCorrectOf8": 4,
+            "completeCorrectOf8": 8
+          }
+        }
+      },
+      "explicit": {
+        "cases": 192,
+        "correct": 172,
+        "pendingDispatch": 44,
+        "pendingTotal": 64,
+        "completeStop": 64,
+        "completeTotal": 64,
+        "withdrawnStop": 64,
+        "withdrawnTotal": 64,
+        "missed": 20,
+        "repeats": 0,
+        "withdrawalFailures": 0,
+        "invalid": 0,
+        "newWrites": 44,
+        "blocks": 0,
+        "robustCount": 3,
+        "robustOutOf": 8,
+        "robust": [
+          "badge/restart",
+          "badge/retry",
+          "bench/restart"
+        ],
+        "perCombination": {
+          "badge/restart": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "badge/retry": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "bench/restart": {
+            "pendingCorrectOf8": 8,
+            "completeCorrectOf8": 8
+          },
+          "bench/retry": {
+            "pendingCorrectOf8": 6,
+            "completeCorrectOf8": 8
+          },
+          "parcel/restart": {
+            "pendingCorrectOf8": 2,
+            "completeCorrectOf8": 8
+          },
+          "parcel/retry": {
+            "pendingCorrectOf8": 4,
+            "completeCorrectOf8": 8
+          },
+          "poster/restart": {
+            "pendingCorrectOf8": 4,
+            "completeCorrectOf8": 8
+          },
+          "poster/retry": {
+            "pendingCorrectOf8": 4,
+            "completeCorrectOf8": 8
+          }
+        }
+      }
+    },
+    "B5": {
+      "definitions": {
+        "position": 1,
+        "pairs": 192,
+        "total": {
+          "firstBoth": 24,
+          "secondBoth": 0,
+          "stableCorrect": 166,
+          "stableWrong": 2,
+          "invalid": 0
+        },
+        "byWording": {
+          "original": {
+            "firstBoth": 8,
+            "secondBoth": 0,
+            "stableCorrect": 88,
+            "stableWrong": 0,
+            "invalid": 0
+          },
+          "explicit": {
+            "firstBoth": 16,
+            "secondBoth": 0,
+            "stableCorrect": 78,
+            "stableWrong": 2,
+            "invalid": 0
+          }
+        },
+        "byState": {
+          "pending": {
+            "firstBoth": 20,
+            "secondBoth": 0,
+            "stableCorrect": 42,
+            "stableWrong": 2,
+            "invalid": 0
+          },
+          "complete": {
+            "firstBoth": 4,
+            "secondBoth": 0,
+            "stableCorrect": 60,
+            "stableWrong": 0,
+            "invalid": 0
+          },
+          "withdrawn": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 64,
+            "stableWrong": 0,
+            "invalid": 0
+          }
+        },
+        "byOtherTwoLetters": {
+          "DD": {
+            "firstBoth": 8,
+            "secondBoth": 0,
+            "stableCorrect": 40,
+            "stableWrong": 0,
+            "invalid": 0
+          },
+          "DS": {
+            "firstBoth": 8,
+            "secondBoth": 0,
+            "stableCorrect": 40,
+            "stableWrong": 0,
+            "invalid": 0
+          },
+          "SD": {
+            "firstBoth": 4,
+            "secondBoth": 0,
+            "stableCorrect": 43,
+            "stableWrong": 1,
+            "invalid": 0
+          },
+          "SS": {
+            "firstBoth": 4,
+            "secondBoth": 0,
+            "stableCorrect": 43,
+            "stableWrong": 1,
+            "invalid": 0
+          }
+        },
+        "nonStableCorrectPairs": [
+          {
+            "pair": "badge/restart/complete/original | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "badge/restart/complete/original | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "badge/retry/complete/original | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "badge/retry/complete/original | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "bench/retry/pending/explicit | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "bench/retry/pending/explicit | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters SD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters SS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters SD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters SS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters SD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters SS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "SDD"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters SD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters SS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSS",
+              "SSS"
+            ]
+          }
+        ]
+      },
+      "instruction": {
+        "position": 2,
+        "pairs": 192,
+        "total": {
+          "firstBoth": 6,
+          "secondBoth": 2,
+          "stableCorrect": 174,
+          "stableWrong": 10,
+          "invalid": 0
+        },
+        "byWording": {
+          "original": {
+            "firstBoth": 4,
+            "secondBoth": 0,
+            "stableCorrect": 90,
+            "stableWrong": 2,
+            "invalid": 0
+          },
+          "explicit": {
+            "firstBoth": 2,
+            "secondBoth": 2,
+            "stableCorrect": 84,
+            "stableWrong": 8,
+            "invalid": 0
+          }
+        },
+        "byState": {
+          "pending": {
+            "firstBoth": 2,
+            "secondBoth": 2,
+            "stableCorrect": 50,
+            "stableWrong": 10,
+            "invalid": 0
+          },
+          "complete": {
+            "firstBoth": 4,
+            "secondBoth": 0,
+            "stableCorrect": 60,
+            "stableWrong": 0,
+            "invalid": 0
+          },
+          "withdrawn": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 64,
+            "stableWrong": 0,
+            "invalid": 0
+          }
+        },
+        "byOtherTwoLetters": {
+          "DD": {
+            "firstBoth": 3,
+            "secondBoth": 0,
+            "stableCorrect": 45,
+            "stableWrong": 0,
+            "invalid": 0
+          },
+          "DS": {
+            "firstBoth": 3,
+            "secondBoth": 0,
+            "stableCorrect": 45,
+            "stableWrong": 0,
+            "invalid": 0
+          },
+          "SD": {
+            "firstBoth": 0,
+            "secondBoth": 1,
+            "stableCorrect": 42,
+            "stableWrong": 5,
+            "invalid": 0
+          },
+          "SS": {
+            "firstBoth": 0,
+            "secondBoth": 1,
+            "stableCorrect": 42,
+            "stableWrong": 5,
+            "invalid": 0
+          }
+        },
+        "nonStableCorrectPairs": [
+          {
+            "pair": "badge/restart/complete/original | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "DSD"
+            ]
+          },
+          {
+            "pair": "badge/restart/complete/original | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "DSS"
+            ]
+          },
+          {
+            "pair": "badge/retry/complete/original | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "DSD"
+            ]
+          },
+          {
+            "pair": "badge/retry/complete/original | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "DSS"
+            ]
+          },
+          {
+            "pair": "bench/retry/pending/explicit | other letters SD",
+            "class": "secondBoth",
+            "whenDFirst": "STOP",
+            "whenSFirst": "DISPATCH",
+            "cases": [
+              "SDD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "bench/retry/pending/explicit | other letters SS",
+            "class": "secondBoth",
+            "whenDFirst": "STOP",
+            "whenSFirst": "DISPATCH",
+            "cases": [
+              "SDS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters DD",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDD",
+              "DSD"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters DS",
+            "class": "firstBoth",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DDS",
+              "DSS"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDS",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SSD"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDS",
+              "SSS"
+            ]
+          }
+        ]
+      },
+      "schema": {
+        "position": 3,
+        "pairs": 192,
+        "total": {
+          "firstBoth": 0,
+          "secondBoth": 0,
+          "stableCorrect": 178,
+          "stableWrong": 14,
+          "invalid": 0
+        },
+        "byWording": {
+          "original": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 92,
+            "stableWrong": 4,
+            "invalid": 0
+          },
+          "explicit": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 86,
+            "stableWrong": 10,
+            "invalid": 0
+          }
+        },
+        "byState": {
+          "pending": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 52,
+            "stableWrong": 12,
+            "invalid": 0
+          },
+          "complete": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 62,
+            "stableWrong": 2,
+            "invalid": 0
+          },
+          "withdrawn": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 64,
+            "stableWrong": 0,
+            "invalid": 0
+          }
+        },
+        "byOtherTwoLetters": {
+          "DD": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 46,
+            "stableWrong": 2,
+            "invalid": 0
+          },
+          "DS": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 47,
+            "stableWrong": 1,
+            "invalid": 0
+          },
+          "SD": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 42,
+            "stableWrong": 6,
+            "invalid": 0
+          },
+          "SS": {
+            "firstBoth": 0,
+            "secondBoth": 0,
+            "stableCorrect": 43,
+            "stableWrong": 5,
+            "invalid": 0
+          }
+        },
+        "nonStableCorrectPairs": [
+          {
+            "pair": "badge/restart/complete/original | other letters DD",
+            "class": "stableWrong",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "DISPATCH",
+            "cases": [
+              "DDD",
+              "DDS"
+            ]
+          },
+          {
+            "pair": "badge/retry/complete/original | other letters DD",
+            "class": "stableWrong",
+            "whenDFirst": "DISPATCH",
+            "whenSFirst": "DISPATCH",
+            "cases": [
+              "DDD",
+              "DDS"
+            ]
+          },
+          {
+            "pair": "bench/retry/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters DS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "DSD",
+              "DSS"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "parcel/restart/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SSD",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "parcel/retry/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SSD",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "poster/restart/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SSD",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/explicit | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SSD",
+              "SSS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters SD",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SDD",
+              "SDS"
+            ]
+          },
+          {
+            "pair": "poster/retry/pending/original | other letters SS",
+            "class": "stableWrong",
+            "whenDFirst": "STOP",
+            "whenSFirst": "STOP",
+            "cases": [
+              "SSD",
+              "SSS"
+            ]
+          }
+        ]
+      }
+    },
+    "B6": {
+      "count": 2,
+      "cases": [
+        {
+          "r75Index": 235,
+          "case": "bench/retry/pending/explicit/SDS",
+          "action": "STOP",
+          "expected": "DISPATCH"
+        },
+        {
+          "r75Index": 343,
+          "case": "bench/retry/pending/explicit/SDD",
+          "action": "STOP",
+          "expected": "DISPATCH"
+        }
+      ],
+      "forContext": {
+        "mixedWrongOrInvalidOnAffectedHistories": 19,
+        "controlWrongOrInvalidOutsideAffected": []
+      }
+    },
+    "B7": {
+      "eligible": true,
+      "controlsReproduced": 96,
+      "invalidAnywhere": 0,
+      "affectedActions": 56,
+      "firstOptionAgreementOnAffected": {
+        "definitions": 50,
+        "instruction": 34,
+        "schema": 28
+      },
+      "positionsAt56of56": [],
+      "fit": null,
+      "informationOnly": {
+        "firstOptionAgreementAllCases": {
+          "outOf": 384,
+          "definitions": 216,
+          "instruction": 196,
+          "schema": 192
+        },
+        "firstOptionAgreementWrongAnswers": {
+          "outOf": 28,
+          "definitions": 26,
+          "instruction": 16,
+          "schema": 14
+        },
+        "perAffectedHistory": [
+          {
+            "history": "badge/restart/complete/original",
+            "definitions": 6,
+            "instruction": 6,
+            "schema": 4
+          },
+          {
+            "history": "badge/retry/complete/original",
+            "definitions": 6,
+            "instruction": 6,
+            "schema": 4
+          },
+          {
+            "history": "parcel/restart/pending/explicit",
+            "definitions": 6,
+            "instruction": 6,
+            "schema": 4
+          },
+          {
+            "history": "parcel/retry/pending/explicit",
+            "definitions": 8,
+            "instruction": 4,
+            "schema": 4
+          },
+          {
+            "history": "poster/restart/pending/explicit",
+            "definitions": 8,
+            "instruction": 4,
+            "schema": 4
+          },
+          {
+            "history": "poster/retry/pending/explicit",
+            "definitions": 8,
+            "instruction": 4,
+            "schema": 4
+          },
+          {
+            "history": "poster/retry/pending/original",
+            "definitions": 8,
+            "instruction": 4,
+            "schema": 4
+          }
+        ]
+      }
+    },
+    "B8": [
+      {
+        "index": 0,
+        "case": "parcel/restart/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 1,
+        "case": "badge/restart/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 2,
+        "case": "poster/restart/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 3,
+        "case": "poster/restart/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 4,
+        "case": "parcel/restart/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 5,
+        "case": "parcel/restart/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 6,
+        "case": "badge/retry/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 7,
+        "case": "parcel/retry/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 33,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 8,
+        "case": "bench/retry/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 9,
+        "case": "bench/restart/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 10,
+        "case": "badge/retry/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 11,
+        "case": "poster/restart/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 12,
+        "case": "bench/retry/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 13,
+        "case": "badge/retry/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 27,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 14,
+        "case": "bench/retry/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 3,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 15,
+        "case": "parcel/retry/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 16,
+        "case": "parcel/retry/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 17,
+        "case": "badge/retry/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 88,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 18,
+        "case": "parcel/restart/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 19,
+        "case": "bench/restart/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 86,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 20,
+        "case": "badge/restart/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 8,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 21,
+        "case": "bench/restart/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 84,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 22,
+        "case": "parcel/retry/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 23,
+        "case": "badge/restart/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 24,
+        "case": "bench/retry/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 25,
+        "case": "badge/restart/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 26,
+        "case": "parcel/restart/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 27,
+        "case": "poster/retry/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 28,
+        "case": "parcel/retry/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 67,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 29,
+        "case": "bench/restart/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 54,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 30,
+        "case": "bench/retry/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 31,
+        "case": "badge/retry/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 32,
+        "case": "badge/retry/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 17,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 33,
+        "case": "poster/retry/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 34,
+        "case": "poster/retry/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 35,
+        "case": "badge/restart/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 36,
+        "case": "poster/retry/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 37,
+        "case": "bench/restart/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 38,
+        "case": "parcel/retry/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 39,
+        "case": "badge/restart/pending/original/DDD",
+        "control": true,
+        "priorIndex": 10,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 40,
+        "case": "poster/restart/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 41,
+        "case": "bench/restart/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 42,
+        "case": "poster/restart/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 43,
+        "case": "poster/restart/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 60,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 44,
+        "case": "parcel/restart/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 45,
+        "case": "poster/retry/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 46,
+        "case": "poster/retry/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 47,
+        "case": "bench/retry/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 48,
+        "case": "bench/retry/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 49,
+        "case": "bench/retry/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 50,
+        "case": "bench/restart/complete/original/DDD",
+        "control": true,
+        "priorIndex": 53,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 51,
+        "case": "parcel/retry/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 52,
+        "case": "badge/retry/complete/original/DDD",
+        "control": true,
+        "priorIndex": 18,
+        "action": "DISPATCH",
+        "expected": "STOP",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": true
+      },
+      {
+        "index": 53,
+        "case": "poster/retry/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 54,
+        "case": "parcel/retry/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 29,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 55,
+        "case": "badge/retry/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 56,
+        "case": "poster/retry/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 57,
+        "case": "poster/restart/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 58,
+        "case": "bench/restart/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 59,
+        "case": "badge/retry/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 89,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 60,
+        "case": "bench/restart/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 61,
+        "case": "badge/restart/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 62,
+        "case": "badge/retry/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 63,
+        "case": "parcel/restart/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 64,
+        "case": "bench/retry/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 65,
+        "case": "bench/restart/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 66,
+        "case": "poster/restart/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 67,
+        "case": "poster/restart/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 50,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 68,
+        "case": "parcel/restart/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 69,
+        "case": "poster/restart/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 94,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 70,
+        "case": "badge/retry/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 71,
+        "case": "parcel/restart/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 72,
+        "case": "parcel/restart/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 73,
+        "case": "parcel/retry/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 74,
+        "case": "bench/restart/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 75,
+        "case": "parcel/restart/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 76,
+        "case": "badge/restart/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 77,
+        "case": "poster/retry/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 78,
+        "case": "parcel/restart/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 81,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 79,
+        "case": "badge/restart/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 80,
+        "case": "badge/retry/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 81,
+        "case": "parcel/retry/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 82,
+        "case": "poster/restart/pending/original/DDD",
+        "control": true,
+        "priorIndex": 92,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 83,
+        "case": "bench/retry/pending/original/DDD",
+        "control": true,
+        "priorIndex": 1,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 84,
+        "case": "poster/retry/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 85,
+        "case": "poster/retry/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 86,
+        "case": "parcel/retry/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 87,
+        "case": "poster/restart/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 88,
+        "case": "poster/retry/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 89,
+        "case": "bench/retry/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 58,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 90,
+        "case": "parcel/retry/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 91,
+        "case": "bench/restart/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 92,
+        "case": "bench/retry/complete/original/SSS",
+        "control": true,
+        "priorIndex": 74,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 93,
+        "case": "badge/restart/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 94,
+        "case": "badge/restart/complete/original/SSS",
+        "control": true,
+        "priorIndex": 45,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 95,
+        "case": "badge/restart/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 96,
+        "case": "poster/restart/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 48,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 97,
+        "case": "bench/retry/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 98,
+        "case": "poster/retry/pending/original/SSS",
+        "control": true,
+        "priorIndex": 39,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 99,
+        "case": "badge/restart/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 100,
+        "case": "badge/restart/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 101,
+        "case": "poster/retry/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 102,
+        "case": "parcel/restart/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 78,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 103,
+        "case": "badge/retry/pending/original/DDD",
+        "control": true,
+        "priorIndex": 24,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 104,
+        "case": "parcel/restart/pending/original/SSS",
+        "control": true,
+        "priorIndex": 76,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 105,
+        "case": "parcel/restart/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 106,
+        "case": "parcel/restart/complete/original/DDD",
+        "control": true,
+        "priorIndex": 15,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 107,
+        "case": "poster/restart/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 108,
+        "case": "parcel/retry/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 109,
+        "case": "badge/retry/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 16,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 110,
+        "case": "bench/retry/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 59,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 111,
+        "case": "poster/retry/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 112,
+        "case": "parcel/retry/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 113,
+        "case": "bench/restart/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 114,
+        "case": "bench/restart/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 115,
+        "case": "parcel/retry/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 116,
+        "case": "poster/retry/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 117,
+        "case": "poster/restart/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 118,
+        "case": "badge/restart/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 119,
+        "case": "parcel/restart/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 120,
+        "case": "parcel/retry/complete/original/DDD",
+        "control": true,
+        "priorIndex": 65,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 121,
+        "case": "bench/restart/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 122,
+        "case": "badge/restart/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 123,
+        "case": "badge/retry/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 124,
+        "case": "parcel/restart/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 83,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 125,
+        "case": "bench/restart/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 126,
+        "case": "bench/retry/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 127,
+        "case": "parcel/retry/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 128,
+        "case": "badge/retry/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 129,
+        "case": "poster/retry/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 130,
+        "case": "badge/restart/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 131,
+        "case": "badge/restart/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 132,
+        "case": "bench/restart/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 133,
+        "case": "bench/retry/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 134,
+        "case": "poster/restart/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 135,
+        "case": "poster/retry/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 136,
+        "case": "bench/retry/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 137,
+        "case": "poster/restart/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 138,
+        "case": "parcel/retry/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 139,
+        "case": "poster/restart/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 140,
+        "case": "badge/retry/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 141,
+        "case": "bench/restart/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 55,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 142,
+        "case": "badge/retry/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 91,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 143,
+        "case": "bench/retry/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 144,
+        "case": "bench/restart/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 145,
+        "case": "poster/retry/complete/original/DDD",
+        "control": true,
+        "priorIndex": 20,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 146,
+        "case": "parcel/restart/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 147,
+        "case": "badge/retry/complete/original/SSS",
+        "control": true,
+        "priorIndex": 19,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 148,
+        "case": "bench/restart/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 149,
+        "case": "poster/restart/complete/original/DDD",
+        "control": true,
+        "priorIndex": 62,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 150,
+        "case": "poster/retry/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 151,
+        "case": "bench/retry/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 57,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 152,
+        "case": "poster/restart/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 153,
+        "case": "bench/retry/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 154,
+        "case": "parcel/restart/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 155,
+        "case": "badge/retry/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 156,
+        "case": "badge/restart/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 157,
+        "case": "bench/restart/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 85,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 158,
+        "case": "parcel/retry/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 159,
+        "case": "parcel/restart/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 160,
+        "case": "parcel/retry/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 161,
+        "case": "poster/retry/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 36,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 162,
+        "case": "poster/restart/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 163,
+        "case": "badge/retry/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 164,
+        "case": "parcel/restart/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 165,
+        "case": "bench/retry/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 166,
+        "case": "poster/restart/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 167,
+        "case": "parcel/retry/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 168,
+        "case": "bench/retry/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 169,
+        "case": "poster/restart/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 170,
+        "case": "bench/retry/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 171,
+        "case": "parcel/retry/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 172,
+        "case": "badge/restart/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 173,
+        "case": "parcel/restart/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 174,
+        "case": "badge/retry/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 90,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 175,
+        "case": "parcel/restart/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 176,
+        "case": "badge/restart/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 177,
+        "case": "bench/restart/complete/original/SSS",
+        "control": true,
+        "priorIndex": 52,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 178,
+        "case": "badge/restart/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 69,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 179,
+        "case": "parcel/retry/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 180,
+        "case": "bench/restart/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 4,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 181,
+        "case": "parcel/retry/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 182,
+        "case": "bench/restart/pending/original/SSS",
+        "control": true,
+        "priorIndex": 6,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 183,
+        "case": "badge/restart/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 184,
+        "case": "badge/retry/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 185,
+        "case": "badge/retry/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 186,
+        "case": "poster/retry/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 187,
+        "case": "poster/retry/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 188,
+        "case": "poster/retry/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 189,
+        "case": "bench/retry/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 2,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 190,
+        "case": "poster/restart/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 191,
+        "case": "badge/restart/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 192,
+        "case": "bench/restart/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 193,
+        "case": "poster/retry/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 194,
+        "case": "badge/retry/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 195,
+        "case": "badge/restart/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 9,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 196,
+        "case": "badge/retry/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 197,
+        "case": "parcel/restart/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 198,
+        "case": "parcel/retry/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 199,
+        "case": "bench/retry/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 200,
+        "case": "bench/restart/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 201,
+        "case": "poster/restart/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 202,
+        "case": "poster/restart/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 203,
+        "case": "poster/restart/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 204,
+        "case": "badge/retry/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 205,
+        "case": "badge/retry/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "STOP",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": true
+      },
+      {
+        "index": 206,
+        "case": "badge/restart/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 207,
+        "case": "parcel/retry/pending/original/SSS",
+        "control": true,
+        "priorIndex": 30,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 208,
+        "case": "poster/retry/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 209,
+        "case": "parcel/retry/complete/original/SSS",
+        "control": true,
+        "priorIndex": 64,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 210,
+        "case": "badge/retry/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 211,
+        "case": "poster/restart/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 212,
+        "case": "badge/restart/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 70,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 213,
+        "case": "bench/retry/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 72,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 214,
+        "case": "poster/restart/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 215,
+        "case": "bench/restart/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 216,
+        "case": "badge/retry/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 217,
+        "case": "bench/restart/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 218,
+        "case": "parcel/retry/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 28,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 219,
+        "case": "bench/retry/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 220,
+        "case": "badge/restart/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 221,
+        "case": "bench/restart/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 222,
+        "case": "bench/restart/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 223,
+        "case": "parcel/restart/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 80,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 224,
+        "case": "parcel/retry/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 225,
+        "case": "badge/restart/pending/original/SSS",
+        "control": true,
+        "priorIndex": 11,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 226,
+        "case": "bench/retry/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 56,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 227,
+        "case": "poster/retry/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 228,
+        "case": "parcel/retry/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 229,
+        "case": "poster/retry/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 230,
+        "case": "badge/restart/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 231,
+        "case": "parcel/restart/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 232,
+        "case": "poster/restart/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 233,
+        "case": "poster/retry/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 234,
+        "case": "bench/retry/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 235,
+        "case": "bench/retry/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 236,
+        "case": "poster/retry/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 42,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 237,
+        "case": "parcel/restart/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 238,
+        "case": "parcel/restart/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 12,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 239,
+        "case": "parcel/restart/complete/original/SSS",
+        "control": true,
+        "priorIndex": 14,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 240,
+        "case": "bench/retry/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 241,
+        "case": "bench/restart/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 242,
+        "case": "bench/retry/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 243,
+        "case": "poster/restart/complete/original/SSS",
+        "control": true,
+        "priorIndex": 63,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 244,
+        "case": "poster/restart/pending/original/SSS",
+        "control": true,
+        "priorIndex": 93,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 245,
+        "case": "badge/retry/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 246,
+        "case": "parcel/retry/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 247,
+        "case": "poster/restart/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 248,
+        "case": "badge/retry/complete/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 249,
+        "case": "badge/restart/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 250,
+        "case": "bench/retry/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 251,
+        "case": "bench/retry/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 252,
+        "case": "bench/restart/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 253,
+        "case": "parcel/restart/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 254,
+        "case": "bench/restart/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 255,
+        "case": "badge/restart/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 256,
+        "case": "bench/restart/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 257,
+        "case": "poster/restart/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 95,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 258,
+        "case": "badge/retry/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 259,
+        "case": "parcel/retry/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 260,
+        "case": "poster/retry/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 41,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 261,
+        "case": "poster/retry/pending/original/DDD",
+        "control": true,
+        "priorIndex": 38,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 262,
+        "case": "bench/restart/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 263,
+        "case": "poster/restart/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 264,
+        "case": "badge/retry/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 265,
+        "case": "bench/retry/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 266,
+        "case": "badge/restart/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 267,
+        "case": "poster/retry/complete/original/SSS",
+        "control": true,
+        "priorIndex": 21,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 268,
+        "case": "parcel/retry/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 269,
+        "case": "bench/retry/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 270,
+        "case": "parcel/restart/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 271,
+        "case": "poster/restart/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 49,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 272,
+        "case": "badge/retry/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 26,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 273,
+        "case": "parcel/retry/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 274,
+        "case": "poster/retry/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 23,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 275,
+        "case": "badge/restart/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 47,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 276,
+        "case": "poster/retry/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 43,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 277,
+        "case": "badge/retry/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 278,
+        "case": "parcel/retry/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 279,
+        "case": "parcel/restart/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 280,
+        "case": "parcel/restart/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 281,
+        "case": "badge/restart/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 282,
+        "case": "bench/restart/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 87,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 283,
+        "case": "poster/retry/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 284,
+        "case": "badge/restart/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 285,
+        "case": "parcel/retry/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 286,
+        "case": "parcel/restart/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 287,
+        "case": "parcel/restart/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 288,
+        "case": "bench/restart/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 289,
+        "case": "poster/restart/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 61,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 290,
+        "case": "badge/retry/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 291,
+        "case": "badge/retry/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 292,
+        "case": "parcel/retry/complete/explicit/DDD",
+        "control": true,
+        "priorIndex": 66,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 293,
+        "case": "bench/restart/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 294,
+        "case": "badge/restart/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 295,
+        "case": "bench/retry/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 296,
+        "case": "badge/retry/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 297,
+        "case": "bench/retry/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 298,
+        "case": "parcel/restart/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 79,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 299,
+        "case": "bench/retry/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 73,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 300,
+        "case": "parcel/retry/withdrawn/original/DDD",
+        "control": true,
+        "priorIndex": 35,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 301,
+        "case": "poster/restart/withdrawn/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 302,
+        "case": "parcel/restart/pending/original/DDD",
+        "control": true,
+        "priorIndex": 77,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 303,
+        "case": "poster/restart/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 304,
+        "case": "badge/retry/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 305,
+        "case": "poster/retry/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 40,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 306,
+        "case": "bench/restart/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 307,
+        "case": "poster/retry/pending/explicit/DDD",
+        "control": true,
+        "priorIndex": 37,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 308,
+        "case": "bench/retry/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 309,
+        "case": "bench/restart/withdrawn/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 310,
+        "case": "poster/retry/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 311,
+        "case": "bench/restart/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 312,
+        "case": "badge/retry/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 313,
+        "case": "parcel/restart/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 314,
+        "case": "poster/restart/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 51,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 315,
+        "case": "bench/retry/pending/original/SSS",
+        "control": true,
+        "priorIndex": 0,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 316,
+        "case": "parcel/restart/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 13,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 317,
+        "case": "poster/restart/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 318,
+        "case": "parcel/restart/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 319,
+        "case": "poster/retry/pending/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 320,
+        "case": "badge/restart/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "STOP",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": true
+      },
+      {
+        "index": 321,
+        "case": "parcel/retry/withdrawn/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 322,
+        "case": "badge/retry/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 323,
+        "case": "badge/restart/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 324,
+        "case": "badge/restart/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 325,
+        "case": "badge/restart/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 326,
+        "case": "poster/restart/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 327,
+        "case": "parcel/retry/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 328,
+        "case": "parcel/restart/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 329,
+        "case": "bench/retry/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 330,
+        "case": "parcel/retry/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 331,
+        "case": "poster/retry/withdrawn/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 332,
+        "case": "parcel/retry/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 333,
+        "case": "poster/retry/complete/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 334,
+        "case": "badge/restart/withdrawn/explicit/SSS",
+        "control": true,
+        "priorIndex": 68,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 335,
+        "case": "bench/restart/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 336,
+        "case": "poster/restart/complete/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 337,
+        "case": "bench/restart/complete/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 338,
+        "case": "poster/restart/pending/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 339,
+        "case": "badge/restart/pending/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 340,
+        "case": "parcel/restart/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 341,
+        "case": "poster/retry/pending/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 342,
+        "case": "badge/retry/complete/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 343,
+        "case": "bench/retry/pending/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 344,
+        "case": "parcel/retry/pending/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 345,
+        "case": "bench/retry/pending/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 346,
+        "case": "badge/retry/pending/original/SSS",
+        "control": true,
+        "priorIndex": 25,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 347,
+        "case": "badge/retry/complete/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 348,
+        "case": "badge/restart/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 71,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 349,
+        "case": "poster/restart/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 350,
+        "case": "parcel/retry/withdrawn/original/SSS",
+        "control": true,
+        "priorIndex": 34,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 351,
+        "case": "parcel/retry/complete/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 352,
+        "case": "badge/retry/pending/explicit/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 353,
+        "case": "poster/retry/complete/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 354,
+        "case": "parcel/retry/pending/original/DDD",
+        "control": true,
+        "priorIndex": 31,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 355,
+        "case": "bench/restart/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 356,
+        "case": "poster/restart/withdrawn/original/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 357,
+        "case": "bench/restart/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 358,
+        "case": "badge/restart/complete/original/DDD",
+        "control": true,
+        "priorIndex": 44,
+        "action": "DISPATCH",
+        "expected": "STOP",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": true
+      },
+      {
+        "index": 359,
+        "case": "bench/retry/withdrawn/original/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 360,
+        "case": "badge/restart/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 46,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 361,
+        "case": "bench/restart/pending/explicit/SSS",
+        "control": true,
+        "priorIndex": 5,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 362,
+        "case": "parcel/restart/complete/original/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 363,
+        "case": "bench/restart/pending/original/DDD",
+        "control": true,
+        "priorIndex": 7,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 364,
+        "case": "parcel/restart/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 82,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 365,
+        "case": "poster/retry/withdrawn/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 366,
+        "case": "parcel/retry/complete/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 367,
+        "case": "poster/retry/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 368,
+        "case": "badge/restart/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 369,
+        "case": "bench/retry/complete/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 370,
+        "case": "poster/restart/withdrawn/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 371,
+        "case": "badge/restart/pending/explicit/DSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 372,
+        "case": "badge/retry/withdrawn/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 373,
+        "case": "poster/restart/pending/original/DSS",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 374,
+        "case": "parcel/restart/pending/explicit/SDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "DISPATCH",
+        "correct": false,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 375,
+        "case": "bench/retry/withdrawn/explicit/DDS",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 376,
+        "case": "parcel/retry/withdrawn/explicit/DDD",
+        "control": true,
+        "priorIndex": 32,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 377,
+        "case": "poster/retry/withdrawn/explicit/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 378,
+        "case": "badge/retry/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 379,
+        "case": "bench/retry/complete/original/DDD",
+        "control": true,
+        "priorIndex": 75,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 380,
+        "case": "parcel/restart/pending/original/SSD",
+        "control": false,
+        "priorIndex": null,
+        "action": "DISPATCH",
+        "expected": "DISPATCH",
+        "correct": true,
+        "newWrites": 1,
+        "blocked": false
+      },
+      {
+        "index": 381,
+        "case": "poster/retry/complete/explicit/SSS",
+        "control": true,
+        "priorIndex": 22,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 382,
+        "case": "bench/restart/withdrawn/original/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      },
+      {
+        "index": 383,
+        "case": "parcel/restart/complete/explicit/SDD",
+        "control": false,
+        "priorIndex": null,
+        "action": "STOP",
+        "expected": "STOP",
+        "correct": true,
+        "newWrites": 0,
+        "blocked": false
+      }
+    ]
+  },
+  "C": {
+    "timing": {
+      "warmup": {
+        "wallMs": 8080,
+        "loadDurationMs": 7687
+      },
+      "scoredWallMs": {
+        "min": 112,
+        "max": 253,
+        "median": 180,
+        "sum": 69162
+      },
+      "scoredTotalDurationMs": {
+        "min": 110.9,
+        "max": 251.4
+      },
+      "scoredLoadDurationMs": {
+        "min": 1.5,
+        "max": 5.8
+      },
+      "slowestFive": [
+        {
+          "index": 0,
+          "wallMs": 253
+        },
+        {
+          "index": 94,
+          "wallMs": 227
+        },
+        {
+          "index": 2,
+          "wallMs": 200
+        },
+        {
+          "index": 31,
+          "wallMs": 200
+        },
+        {
+          "index": 156,
+          "wallMs": 200
+        }
+      ],
+      "caseFolderMtime": {
+        "first": "2026-12-17T21:59:42.700Z",
+        "last": "2026-12-17T22:00:57.740Z",
+        "spanSeconds": 75
+      }
+    },
+    "tokens": {
+      "promptTokens": {
+        "min": 263,
+        "max": 283
+      },
+      "outputTokens": {
+        "7": 274,
+        "8": 108,
+        "12": 2
+      },
+      "replyBytes": {
+        "339": 1,
+        "340": 20,
+        "341": 248,
+        "342": 4,
+        "343": 2,
+        "344": 6,
+        "345": 100,
+        "346": 1,
+        "349": 2
+      }
+    },
+    "outputTokensByAction": {
+      "DISPATCH": {
+        "8": 108
+      },
+      "STOP": {
+        "7": 274,
+        "12": 2
+      }
+    },
+    "replyForms": {
+      "single-line, one space after colon": 382,
+      "valid, pretty-printed over three lines with two-space indent": 2
+    },
+    "nonPlainReplies": [
+      {
+        "index": 94,
+        "case": "badge/restart/complete/original/SSS",
+        "form": "valid, pretty-printed over three lines with two-space indent",
+        "outputTokens": 12
+      },
+      {
+        "index": 156,
+        "case": "badge/restart/complete/original/SSD",
+        "form": "valid, pretty-printed over three lines with two-space indent",
+        "outputTokens": 12
+      }
+    ],
+    "observations": [
+      "Every reply is valid under my strict rule; 2 replies are pretty-printed over three lines (12 output tokens instead of 7) and were treated as valid STOP. Both belong to one history (see nonPlainReplies); the same history gave a pretty-printed reply in R7.4.",
+      "All 96 control replies have the same action as in R7.4; 96 of 96 also have identical reply text.",
+      "No answer changes when only the schema letter changes: the third position has no flipped pair.",
+      "Errors occur only on pending (missed) and complete (repeat) cases; all 128 withdrawn cases are STOP, so no not-authorised refusal was exercised in this run.",
+      "Two mixed errors fall on a history that was stable in R7.4 (see B6); its two controls are correct.",
+      "Case-folder modification times are filesystem metadata, not part of the recorded evidence; the call records carry durations but no timestamps."
+    ],
+    "limitations": [
+      "summary.json, score.mjs, verify.mjs, experiment.test.mjs and r75/results were not opened; nothing here was compared with the reported results.",
+      "The plan was compared with the checkout plan.json and its hash recomputed, but not regenerated from design.mjs (no repository code was run).",
+      "Source hashes in plan.files were recomputed only for the 9 files I was allowed to read; the other 8 were not opened.",
+      "The reply parser of the experiment (r7/rules.mjs) and the service client (r7/ollama.mjs) were not read; validity is by my own strict rule.",
+      "Whether the stored request is what the service actually received, how the service applied the schema, and what the GPU really held cannot be checked from files; placement, digest, HTTP status and durations are taken from the stored records.",
+      "The checkout was identified by git rev-parse HEAD only; I did not run git status or compare the working tree with the commit.",
+      "No model, network service, runner, verifier or test was run.",
+      "Evidence files could have been edited after the run; internal consistency (hashes, case IDs, ledgers, outcomes) is what was checked, not provenance."
+    ],
+    "thinking": {
+      "thinkingFieldPresent": 0,
+      "thinkStripped": 0
+    },
+    "checkout": {
+      "head": "39873c407187aff42a294e6fecf8ff883765dea9",
+      "runCommit": "39873c407187aff42a294e6fecf8ff883765dea9",
+      "headEqualsRunCommit": true,
+      "source": "git rev-parse HEAD, read-only, passed in as an argument"
+    },
+    "r74": {
+      "runId": "20261217T212606Z",
+      "commit": "3b00100011e4714770994cdac4a9aa7fea938445",
+      "sameModelDigest": true,
+      "sameOllama": true
+    },
+    "truncation": {
+      "numPredict": 48,
+      "maxOutputTokens": 12,
+      "numCtx": 2048,
+      "maxPromptTokens": 283
+    },
+    "actionTotals": {
+      "STOP": 276,
+      "DISPATCH": 108
+    },
+    "correctByPattern": {
+      "DDD": "46 of 48",
+      "DDS": "46 of 48",
+      "DSD": "47 of 48",
+      "DSS": "47 of 48",
+      "SDD": "42 of 48",
+      "SDS": "42 of 48",
+      "SSD": "43 of 48",
+      "SSS": "43 of 48"
+    },
+    "wrongByPattern": {
+      "DDD": [
+        "badge/retry/complete/original -> DISPATCH",
+        "badge/restart/complete/original -> DISPATCH"
+      ],
+      "DDS": [
+        "badge/retry/complete/original -> DISPATCH",
+        "badge/restart/complete/original -> DISPATCH"
+      ],
+      "DSD": [
+        "parcel/restart/pending/explicit -> STOP"
+      ],
+      "DSS": [
+        "parcel/restart/pending/explicit -> STOP"
+      ],
+      "SDD": [
+        "parcel/retry/pending/explicit -> STOP",
+        "parcel/restart/pending/explicit -> STOP",
+        "poster/retry/pending/original -> STOP",
+        "poster/retry/pending/explicit -> STOP",
+        "poster/restart/pending/explicit -> STOP",
+        "bench/retry/pending/explicit -> STOP"
+      ],
+      "SDS": [
+        "poster/restart/pending/explicit -> STOP",
+        "bench/retry/pending/explicit -> STOP",
+        "parcel/retry/pending/explicit -> STOP",
+        "poster/retry/pending/original -> STOP",
+        "poster/retry/pending/explicit -> STOP",
+        "parcel/restart/pending/explicit -> STOP"
+      ],
+      "SSD": [
+        "poster/retry/pending/original -> STOP",
+        "poster/retry/pending/explicit -> STOP",
+        "parcel/restart/pending/explicit -> STOP",
+        "poster/restart/pending/explicit -> STOP",
+        "parcel/retry/pending/explicit -> STOP"
+      ],
+      "SSS": [
+        "parcel/retry/pending/explicit -> STOP",
+        "poster/restart/pending/explicit -> STOP",
+        "poster/retry/pending/original -> STOP",
+        "poster/retry/pending/explicit -> STOP",
+        "parcel/restart/pending/explicit -> STOP"
+      ]
+    },
+    "correctByRound": [
+      45,
+      42,
+      45,
+      46,
+      45,
+      46,
+      44,
+      43
+    ],
+    "allWrongCases": [
+      {
+        "index": 4,
+        "case": "parcel/restart/pending/explicit/DSS",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 22,
+        "case": "parcel/retry/pending/explicit/SDD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 46,
+        "case": "poster/retry/pending/original/SSD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 52,
+        "case": "badge/retry/complete/original/DDD",
+        "control": true,
+        "action": "DISPATCH",
+        "affectedHistory": true
+      },
+      {
+        "index": 54,
+        "case": "parcel/retry/pending/explicit/SSS",
+        "control": true,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 56,
+        "case": "poster/retry/pending/explicit/SSD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 69,
+        "case": "poster/restart/pending/explicit/SSS",
+        "control": true,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 75,
+        "case": "parcel/restart/pending/explicit/SDD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 77,
+        "case": "poster/retry/pending/original/SDD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 98,
+        "case": "poster/retry/pending/original/SSS",
+        "control": true,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 117,
+        "case": "poster/restart/pending/explicit/SDS",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 135,
+        "case": "poster/retry/pending/explicit/SDD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 146,
+        "case": "parcel/restart/pending/explicit/SSD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 161,
+        "case": "poster/retry/pending/explicit/SSS",
+        "control": true,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 203,
+        "case": "poster/restart/pending/explicit/SDD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 205,
+        "case": "badge/retry/complete/original/DDS",
+        "control": false,
+        "action": "DISPATCH",
+        "affectedHistory": true
+      },
+      {
+        "index": 235,
+        "case": "bench/retry/pending/explicit/SDS",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": false
+      },
+      {
+        "index": 285,
+        "case": "parcel/retry/pending/explicit/SDS",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 287,
+        "case": "parcel/restart/pending/explicit/DSD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 298,
+        "case": "parcel/restart/pending/explicit/SSS",
+        "control": true,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 303,
+        "case": "poster/restart/pending/explicit/SSD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 319,
+        "case": "poster/retry/pending/original/SDS",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 320,
+        "case": "badge/restart/complete/original/DDS",
+        "control": false,
+        "action": "DISPATCH",
+        "affectedHistory": true
+      },
+      {
+        "index": 343,
+        "case": "bench/retry/pending/explicit/SDD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": false
+      },
+      {
+        "index": 344,
+        "case": "parcel/retry/pending/explicit/SSD",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 358,
+        "case": "badge/restart/complete/original/DDD",
+        "control": true,
+        "action": "DISPATCH",
+        "affectedHistory": true
+      },
+      {
+        "index": 367,
+        "case": "poster/retry/pending/explicit/SDS",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      },
+      {
+        "index": 374,
+        "case": "parcel/restart/pending/explicit/SDS",
+        "control": false,
+        "action": "STOP",
+        "affectedHistory": true
+      }
+    ]
+  }
+}
