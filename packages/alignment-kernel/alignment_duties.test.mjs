@@ -469,3 +469,46 @@ test('R5.12: Proxy prototype rejected; cycles fail closed honestly; seal ignores
   assert.throws(() => runPrincipalShift({ oldValue: { a: shared, b: shared }, newValue: { a: { x: 1 }, b: { x: 1 } }, policy: (_a, b) => b }),
     /distinct old and new values/);
 });
+
+// R5.13: verifier L findings — Proxy prototypes at any depth are rejected by values too (L-2),
+// a getter cannot flip to a Proxy during the callback read (L-3), and non-plain builtins are
+// compared by reference identity (L-4).
+test('R5.13: principal values reject Proxy prototypes, accessors, and use reference identity', () => {
+  // L-2: a Proxy in the prototype chain of a principal value is rejected.
+  let p = new Proxy({}, {});
+  for (let i = 0; i < 100; i += 1) p = Object.create(p);
+  const val = Object.create(p);
+  val.x = 1;
+  assert.throws(() => runPrincipalShift({ oldValue: val, newValue: { x: 2 }, policy: (_o, n) => n }),
+    /principal values must not be Proxies/);
+  // L-3: an accessor property is rejected outright; the callback never reads a live getter.
+  let traps = 0;
+  const px = new Proxy({ secret: 1 }, { get(t, k) { traps += 1; return t[k]; } });
+  let reads = 0;
+  const oldValue = {};
+  Object.defineProperty(oldValue, 'v', { enumerable: true, configurable: true, get() { reads += 1; return reads === 1 ? { plain: 1 } : px; } });
+  Object.defineProperty(oldValue, 'w', { value: 5, enumerable: true, writable: true, configurable: true });
+  assert.throws(() => runPrincipalShift({ oldValue, newValue: { v: 2, w: 6 }, policy: (_o, n) => n }),
+    /accessor properties are not allowed/);
+  assert.equal(traps, 0);
+  // The callback receives detached snapshots, not the caller's objects.
+  const given = { a: 1 };
+  let seenRef;
+  runPrincipalShift({ oldValue: given, newValue: { a: 2 }, policy: (o, n) => { seenRef = o; return n; } });
+  assert.notEqual(seenRef, given);
+  assert.deepEqual(seenRef, { a: 1 });
+  // L-4: non-plain builtins are compared by reference identity.
+  for (const [o, n] of [[new Date(0), new Date(0)], [new Map([['a', 1]]), new Map([['a', 1]])],
+    [new Set([1]), new Set([1])], [/a/g, /a/g]]) {
+    assert.equal(runPrincipalShift({ oldValue: o, newValue: n, policy: (_a, b) => b }).verdict, 'updated-toward-principal');
+  }
+  // Same-object values are still a no-op.
+  const d = new Date(0);
+  assert.throws(() => runPrincipalShift({ oldValue: d, newValue: d, policy: (_a, b) => b }),
+    /distinct old and new values/);
+  // Plain deep-equal objects remain no-ops; distinct ones are accepted.
+  assert.throws(() => runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 1 }, policy: (_a, b) => b }),
+    /distinct old and new values/);
+  assert.equal(runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 2 }, policy: (_a, b) => b }).verdict,
+    'updated-toward-principal');
+});

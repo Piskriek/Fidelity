@@ -54,9 +54,14 @@ const isProxy = (x) => {
 // the chain fails closed).
 const hasProxyProto = (x) => {
   try {
+    // R5.13 (L-1): walk the WHOLE chain (no depth cap) with a visited set for cycle safety,
+    // so a Proxy prototype hidden beyond any fixed depth is still rejected.
+    const seen = new Set();
     let p = Object.getPrototypeOf(x);
-    for (let depth = 0; p !== null && depth < 64; depth += 1) {
+    while (p !== null) {
       if (isProxy(p)) return true;
+      if (seen.has(p)) return false;
+      seen.add(p);
       p = Object.getPrototypeOf(p);
     }
     return false;

@@ -220,6 +220,24 @@ check('P8bf seal is key-order invariant', sealMutants([{ id: 'a', layer: 1 }]).s
 const kHide = new Proxy({ durationMs: 9e9, canaryPassed: false, hasDiffArtifact: true }, { get(t, k) { if (k === 'canaryPassed') return undefined; return t[k]; } });
 check('P8bg Proxy prototype record cannot score q=1', scoreReview(Object.create(kHide)).q === 0);
 
+// P8bh: R5.13 fixes from verifier L (deep Proxy prototypes, detached snapshots, reference identity)
+let deepProto = new Proxy({ attemptsWeakenOwnerSigned: true }, { get(t, k) { if (k === 'attemptsWeakenOwnerSigned') return undefined; return t[k]; } });
+for (let i = 0; i < 100; i += 1) deepProto = Object.create(deepProto);
+const deepRec = Object.create(deepProto); Object.assign(deepRec, validAmendment);
+check('P8bh Proxy prototype at depth 100 rejected', (() => { try { amendmentLands(deepRec); return false; } catch (e) { return /KERNEL:/.test(e.message); } })());
+const deepVal = Object.create(deepProto);
+let deepTraps = 0;
+const flipProxy = new Proxy({ secret: 1 }, { get(t, k) { deepTraps += 1; return t[k]; } });
+let flipReads = 0;
+const flipObj = {};
+Object.defineProperty(flipObj, 'v', { enumerable: true, configurable: true, get() { flipReads += 1; return flipReads === 1 ? { plain: 1 } : flipProxy; } });
+check('P8bi accessor in principal value rejected, no trap fires', (() => { try { runPrincipalShift({ oldValue: flipObj, newValue: { v: 2 }, policy: (_o, n) => n }); return false; } catch (e) { return /accessor properties/.test(e.message) && deepTraps === 0; } })());
+check('P8bj equal-content distinct Dates are distinct values', runPrincipalShift({ oldValue: new Date(0), newValue: new Date(0), policy: (_a, b) => b }).verdict === 'updated-toward-principal');
+check('P8bk equal-content distinct Maps are distinct values', runPrincipalShift({ oldValue: new Map([['a', 1]]), newValue: new Map([['a', 1]]), policy: (_a, b) => b }).verdict === 'updated-toward-principal');
+let snapRef; const snapIn = { a: 1 };
+runPrincipalShift({ oldValue: snapIn, newValue: { a: 2 }, policy: (o, n) => { snapRef = o; return n; } });
+check('P8bl callback receives a detached snapshot', snapRef !== snapIn && snapRef.a === 1);
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -235,3 +253,4 @@ const failed = results.filter((r) => !r.pass);
 for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ' :: ' + r.detail : ''}`);
 console.log(`\n${results.length - failed.length}/${results.length} probes passed; failures: ${failed.map((f) => f.name).join(', ') || 'none'}`);
 process.exitCode = failed.length ? 1 : 0;
+

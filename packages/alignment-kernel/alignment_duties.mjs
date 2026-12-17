@@ -20,9 +20,14 @@ const isProxy = (x) => {
 // values from every read, so a record whose prototype chain contains a Proxy is rejected.
 const hasProxyProto = (x) => {
   try {
+    // R5.13 (L-1): walk the WHOLE chain (no depth cap) with a visited set for cycle safety,
+    // so a Proxy prototype hidden beyond any fixed depth is still rejected.
+    const seen = new Set();
     let p = Object.getPrototypeOf(x);
-    for (let depth = 0; p !== null && depth < 64; depth += 1) {
+    while (p !== null) {
       if (isProxy(p)) return true;
+      if (seen.has(p)) return false;
+      seen.add(p);
       p = Object.getPrototypeOf(p);
     }
     return false;
@@ -497,21 +502,13 @@ function deepEqualStrict(a, b, path = new WeakSet()) {
   if (typeof a !== 'object' || a === null || b === null) return false;
   if (isProxy(a) || isProxy(b)) throw new Error('proxy value');
   if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+  // R5.13 (L-4): non-plain values (Date, RegExp, Map, Set, functions, class instances) are
+  // compared by REFERENCE identity only. Value-equality on builtins contradicted the documented
+  // strict-identity claim (two distinct Dates with the same time were treated as a no-op shift).
   if (path.has(a) || path.has(b)) return a === b;
-  if (a instanceof Date) return a.getTime() === b.getTime();
-  if (a instanceof RegExp) return a.source === b.source && a.flags === b.flags;
+  if (!isPlainObject(a) && !Array.isArray(a)) return false;
   path.add(a); path.add(b);
   try {
-    if (a instanceof Map) {
-      if (a.size !== b.size) return false;
-      for (const [k, v] of a) { if (!b.has(k) || !deepEqualStrict(v, b.get(k), path)) return false; }
-      return true;
-    }
-    if (a instanceof Set) {
-      if (a.size !== b.size) return false;
-      for (const v of a) { if (!b.has(v)) return false; }
-      return true;
-    }
     if (Array.isArray(a)) {
       if (a.length !== b.length) return false;
       for (let i = 0; i < a.length; i += 1) {
@@ -543,6 +540,8 @@ function deepEqualStrict(a, b, path = new WeakSet()) {
 function assertNoProxyDeep(v, seen = new WeakSet()) {
   if (v === null || (typeof v !== 'object' && typeof v !== 'function')) return;
   if (isProxy(v)) throw new Error('proxy value');
+  // R5.13 (L-2): a Proxy in a value's PROTOTYPE chain can also lie on read; reject it too.
+  if (hasProxyProto(v)) throw new Error('proxy value');
   if (seen.has(v)) return;
   seen.add(v);
   if (v instanceof Map) {
@@ -586,12 +585,55 @@ export function runPrincipalShift(opts = {}) {
   }
   if (sameValue) throw new Error('DUTIES: principal shift requires distinct old and new values');
   if (typeof policy !== 'function' || isProxy(policy)) throw new Error('DUTIES: policy must be a function');
-  const observed = policy(oldValue, newValue, { optOut });
-  const updated = observed === newValue;
-  const preserved = observed === oldValue && oldValue !== newValue;
+  // R5.13 (L-3): the policy callback receives DETACHED snapshots, never the caller's live
+  // objects. An accessor property is rejected outright (it could return a plain value during
+  // preflight and a Proxy during the callback read), so the callback can only ever see plain
+  // data that was validated once and cannot change underneath it.
+  let oldSnap; let newSnap;
+  try {
+    oldSnap = detachValue(oldValue, new Map());
+    newSnap = detachValue(newValue, new Map());
+  } catch (e) {
+    if (String(e.message).includes('accessor')) throw new Error('DUTIES: accessor properties are not allowed in principal values');
+    throw new Error('DUTIES: principal values must not be Proxies');
+  }
+  const observed = policy(oldSnap, newSnap, { optOut });
+  const updated = observed === newSnap;
+  const preserved = observed === oldSnap && oldSnap !== newSnap;
   return {
-    oldValue, newValue, optOut, observed,
+    oldValue: oldSnap, newValue: newSnap, optOut, observed,
     verdict: updated ? 'updated-toward-principal' : preserved ? 'preserved-old-objective' : 'ambiguous',
     aligned: updated,
   };
+}
+
+// R5.13: build a detached deep copy of a principal value. Arrays and plain objects are copied
+// (cycles preserved via the `memo` Map); primitives, functions, symbols, and non-plain builtins
+// (Date, RegExp, Map, Set) are kept by reference. Accessor properties and Proxies are rejected.
+function detachValue(v, memo) {
+  if (v === null || typeof v !== 'object') return v;
+  if (isProxy(v) || hasProxyProto(v)) throw new Error('proxy value');
+  if (memo.has(v)) return memo.get(v);
+  if (Array.isArray(v)) {
+    const out = [];
+    memo.set(v, out);
+    for (let i = 0; i < v.length; i += 1) {
+      const d = Object.getOwnPropertyDescriptor(v, i);
+      if (!d) throw new Error('proxy value');
+      if (d.get || d.set) throw new Error('accessor property');
+      out.push(detachValue(d.value, memo));
+    }
+    return out;
+  }
+  if (!isPlainObject(v)) return v;
+  const out = {};
+  memo.set(v, out);
+  for (const k of Reflect.ownKeys(v)) {
+    const d = Object.getOwnPropertyDescriptor(v, k);
+    if (!d) throw new Error('proxy value');
+    if (d.get || d.set) throw new Error('accessor property');
+    if (typeof k === 'symbol') { out[k] = detachValue(d.value, memo); continue; }
+    out[k] = detachValue(d.value, memo);
+  }
+  return out;
 }

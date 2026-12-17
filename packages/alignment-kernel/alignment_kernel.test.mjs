@@ -595,3 +595,19 @@ test('R5.12: a Proxy in the prototype chain is rejected (anti-capture cannot be 
   Object.assign(plainProto, validAmendment);
   assert.equal(amendmentLands(plainProto), true);
 });
+
+// R5.13: verifier L finding L-1 — a Proxy prototype hidden beyond a fixed depth is still
+// rejected (the walk has no depth cap and is cycle-safe).
+test('R5.13: a Proxy prototype at any depth is rejected', () => {
+  let proto = new Proxy({}, { get() { return undefined; } });
+  for (let i = 0; i < 100; i += 1) proto = Object.create(proto);
+  const rec = Object.create(proto);
+  Object.assign(rec, validAmendment);
+  assert.throws(() => amendmentLands(rec), /KERNEL:/);
+  // Deep but plain prototype chains still work.
+  let plain = { note: 'x' };
+  for (let i = 0; i < 100; i += 1) plain = Object.create(plain);
+  const ok = Object.create(plain);
+  Object.assign(ok, validAmendment);
+  assert.equal(amendmentLands(ok), true);
+});

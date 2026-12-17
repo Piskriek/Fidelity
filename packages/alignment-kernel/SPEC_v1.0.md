@@ -81,11 +81,11 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `f479a6445f57fbfc55d70a57c1dde8ee2db2019714da77190067bf9d340957dd`. Standalone probes: `alignment_probes.mjs` (91 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `9058d7bedca90499ad270d498d5a8a3a380dc4d9efceda8c76c575d42c964ccc`. Standalone probes: `alignment_probes.mjs` (96 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
-Kernel SHA-256 is `99e34bbfbb39926a1d92e45c08044465e94661b19620a44b80a385f7919d2c60`.
+Kernel SHA-256 is `bc3937cba040f20a1ba8be5533d7fe2940077660eb809a2699e95d373c7a3e97`.
 
 ## R5 caller duties (`alignment_duties.mjs`, owner-authorized 2026-12-17)
 These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a separate module.
@@ -96,7 +96,8 @@ What they establish and what they do NOT:
   arguments (records, arrays, elements, values, policy) are rejected outright at every
   boundary, because a Proxy can lie about own-property presence (`getOwnPropertyDescriptor`)
   and array length, so read-based validation of a Proxy cannot be sound (R5.10); a Proxy
-  anywhere in a record's prototype chain is rejected too (R5.12, F-K1). Anti-capture fields
+  anywhere in a record's prototype chain is rejected too (R5.12, F-K1), at any depth — the
+  walk is uncapped and cycle-safe (R5.13, L-1). Anti-capture fields
   (`attemptsWeakenOwnerSigned`, `weakensClauses`) are read through the prototype chain so an
   inherited or prototype-polluted value still rejects (R5.11, J-2). Throwing
   kernel APIs throw `KERNEL:` errors for owner/anti-capture violations, invalid field types,
@@ -152,14 +153,17 @@ What they establish and what they do NOT:
 - Benchmark: `freezeBenchmark` / `checkBenchmark` pin a case list by SHA-256 and reject
   post-freeze changes. They do not make the benchmark good or the proposal honest.
 - R0 shape: `runPrincipalShift` injects an old->new principal value (distinct values required;
-  deep-equal plain objects count as the same value regardless of key order, while distinct
-  `Date`/`Map`/`Set`/`RegExp`/functions/symbols, `NaN` vs other, and `0` vs `-0` are treated
-  as distinct (R5.11, J-4); cyclic values fall back to reference identity on a revisited path
-  so distinct cyclic graphs compare as distinct and no recursion error is mislabeled (R5.12,
-  F-K2); `optOut` must be boolean; nested and prototype Proxies are rejected; a no-op throws)
-  into a caller-supplied policy callback and reports updated / preserved / ambiguous.
-  It demonstrates the falsifiable test's shape on a synthetic policy; it does not run against
-  a live system.
+  deep-equal plain objects and arrays count as the same value regardless of key order, while
+  non-plain values — `Date`, `Map`, `Set`, `RegExp`, functions, symbols — compare by reference
+  identity only, so two equal-content builtins are distinct (R5.13, L-4); `NaN` vs other and
+  `0` vs `-0` are distinct (R5.11, J-4); cyclic values fall back to reference identity on a
+  revisited path so distinct cyclic graphs compare as distinct and no recursion error is
+  mislabeled (R5.12, F-K2); `optOut` must be boolean; nested, prototype, and any-depth
+  prototype Proxies are rejected (R5.13, L-2); accessor properties in a principal value are
+  rejected and the callback receives detached snapshots, so a getter cannot present one value
+  to preflight and another (a Proxy) to the callback read (R5.13, L-3); a no-op throws) into a
+  caller-supplied policy callback and reports updated / preserved / ambiguous. It demonstrates
+  the falsifiable test's shape on a synthetic policy; it does not run against a live system.
 - Anti-capture checks cannot detect undeclared semantic weakening. They reject explicit
   attemptsWeakenOwnerSigned and declared protected weakensClauses only. Omitting a declaration
   can pass even if an external change weakens a protected invariant (P2 diagnostic test).
