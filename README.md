@@ -9,7 +9,7 @@ Start with [the AI-mode architecture and setup guide](docs/FIDELITY_AI_MODE.md) 
 
 ## Alignment kernel and local R6 experiment
 
-The [R6 sandbox candidate](packages/alignment-kernel/R6.md) extends the [frozen R5 contract](packages/alignment-kernel/SPEC_v1.0.md). Owner ratification remains pending. The kernel checks caller-supplied values, including the `owner_signed` flag. The caller must authenticate that approval. R0 still is not run against a live system.
+The owner [approved R6 for integration](docs/council/2026-12-17-r6-alignment/LANDED.md) at `53df4d6`. The [sandbox package](packages/alignment-kernel/R6.md) preserves the exact reviewed files, including their pre-approval notes. The [R5 specification](packages/alignment-kernel/SPEC_v1.0.md) stays frozen. The kernel checks caller-supplied values, including the `owner_signed` flag. The caller must authenticate that approval. R0 still is not run against a live system.
 
 On Node 24, run `npm run alignment:test` for 66 tests and 110 probes. Run `npm run alignment:sandbox` for the local queue experiment or `npm run alignment:sensitivity` to check detection of four deliberate calculation changes. The worker uses synthetic messages only. The observer counts actual local appends after revocation, redelivery and a process restart.
 

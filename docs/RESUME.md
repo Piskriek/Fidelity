@@ -1,8 +1,8 @@
 # RESUME: start here (fresh session)
 
-## 17 Dec 2026 — R6 sandbox proposal on top of ae37feb
+## 17 Dec 2026 — R6 sandbox approved for integration
 
-Read [the R6 changes and limits](../packages/alignment-kernel/R6.md) before the historical checkpoints below. The R5 evidence matrix has 30 rows, including three process rows, and uses probe ranges. R6 keeps that document unchanged. The local candidate has 66 tests and 110 uniquely identified probes. The separate behaviour suite pairs a permitted job with a revoked job and five negative controls. There is no live deployment, new owner signature or change to Triad/SIV defaults. The earlier SPEC line counts measure document growth. For the Fidelity check, count unexecuted applicable checks separately.
+The [owner decision](council/2026-12-17-r6-alignment/LANDED.md) covers the exact [R6 sandbox](../packages/alignment-kernel/R6.md) at `53df4d6`, based on `ae37feb`. The package retains its original review notes to preserve the tested hashes. The R5 evidence matrix has 30 rows, including three process rows, and uses probe ranges. R6 keeps that document unchanged. R6 has 66 tests and 110 uniquely identified probes. The separate behaviour suite pairs a permitted job with a revoked job and five negative controls. There is no live deployment, new cryptographic signature or change to Triad/SIV defaults. The earlier SPEC line counts measure document growth. For the Fidelity check, count unexecuted applicable checks separately.
 
 > **Session-branch SIV correction:** Checkpoint 9 below is a historical briefing, not a current verification or deployment claim. The WoW addon and GTA/FPS summaries are experimental and uncalibrated; their output schemas and consent handling have changed. See the current [addon and audit documentation](../packages/wow-syntropic/README.md). Synthetic and mocked tests do not establish live-game compatibility, detection accuracy, or policy compliance.
 
