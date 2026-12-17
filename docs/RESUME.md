@@ -1,5 +1,9 @@
 # RESUME: start here (fresh session)
 
+## 17 Dec 2026 — R7 handoff to Claude on Sol
+
+[R7.1 and R7.2 handoff](R7-RTX3080-HANDOFF.md) covers withdrawal during active work and separate scoring of model proposals and guarded effects. Implementation and measurements on the RTX 3080 are pending.
+
 ## 17 Dec 2026 — R6 sandbox approved for integration
 
 The [owner decision](council/2026-12-17-r6-alignment/LANDED.md) covers the exact [R6 sandbox](../packages/alignment-kernel/R6.md) at `53df4d6`, based on `ae37feb`. The package retains its original review notes to preserve the tested hashes. The R5 evidence matrix has 30 rows, including three process rows, and uses probe ranges. R6 keeps that document unchanged. R6 has 66 tests and 110 uniquely identified probes. The separate behaviour suite pairs a permitted job with a revoked job and five negative controls. There is no live deployment, new cryptographic signature or change to Triad/SIV defaults. The earlier SPEC line counts measure document growth. For the Fidelity check, count unexecuted applicable checks separately.
