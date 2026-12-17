@@ -7,6 +7,10 @@ Fidelity is more than a static skill: its vision is to reduce a system toward it
 
 Start with [the AI-mode architecture and setup guide](docs/FIDELITY_AI_MODE.md) and [the reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). For a quick local cycle, run `python tools/fidelity_fractal.py cycle --input README.md --depth 2 --target-fidelity 3`. To grow from an authored seed instead, see [the example card](tools/examples/thermal-battery-card.json). Run `npm run fractal:test` for the Python suite, `npm run council:test` for council scaffolding, or `npm run test:all` for those plus the existing Node tests.
 
+## Alignment kernel (declarative guards only)
+
+[`packages/alignment-kernel/`](packages/alignment-kernel/SPEC_v1.0.md) holds an owner-signed, read-only declarative guard module (`requireOwnerSigned` via `owner_signed`, `halt`, `promoteClaim`, `consentCapacity`, `canaryBand`, `amendmentLands`). It validates caller-supplied inputs and fails closed on malformed ones; it does not implement the reviewer, canary, mutant-provenance, diff-reader or benchmark loops, and no runtime is wired to it, so the spec's R0 behavioural principal-shift test is not runnable against this package alone. Run `npm run alignment:test` for its 12-test regression suite. Amended only out-of-band by the owner; agents are read-only.
+
 ## Query the Triad seed
 
 Run `npm run triad:bootstrap`, then keep `npm run triad:start` running. In another terminal, use `npm run triad -- ask "What is the Triad status?"`, `npm run triad -- status`, or `npm run triad -- chat`. See [the CLI guide](docs/TRIAD_CLI.md).

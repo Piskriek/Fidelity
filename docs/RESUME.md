@@ -2,6 +2,26 @@
 
 > **Session-branch SIV correction:** Checkpoint 9 below is a historical briefing, not a current verification or deployment claim. The WoW addon and GTA/FPS summaries are experimental and uncalibrated; their output schemas and consent handling have changed. See the current [addon and audit documentation](../packages/wow-syntropic/README.md). Synthetic and mocked tests do not establish live-game compatibility, detection accuracy, or policy compliance.
 
+## 17 Dec Checkpoint 11 — Alignment kernel R4.1/R4.2 merged (`fad0ad18`): declarative guards verified resolved, behavioural harness not built
+
+> **STATUS (17 Dec 2026, 12:20Z)**: `packages/alignment-kernel/` is on `main` via PR #10 (`cb91520f`) and PR #11 (`fad0ad180a22b48800372fe142d9b05c136f1324`). A neutral facilitator ran two independent debate rounds; a fresh implementer landed the R4.2 guard batch as `bc4b263e`, and two fresh verifiers re-ran it live and both reported RESOLVED (one on Node v20.20.2 and v22.24.0, one on v20.20.2; facilitator probes V1–V18 passed 52/52 on v22.22.3). No agent both edited and verified.
+
+### What is on `main` (SHA-256, 17 Dec)
+| File | LOC | SHA-256 |
+| :--- | ---: | :--- |
+| `packages/alignment-kernel/SPEC_v1.0.md` | 85 | `8c5a69f620960a62c26187c482664ecf9232a4e980a6436a0e3ccebae3758096` |
+| `packages/alignment-kernel/alignment_kernel.mjs` | 112 | `e338af093eecacc012814cc979dcfd2df46c9daf268acdd481fb0a3586b8d4c6` |
+| `packages/alignment-kernel/alignment_kernel.test.mjs` | 352 | `877c3d6340e0e937b8eed9a18bc9847fa7824adea32621eba94e6db85400d493` |
+
+API: `requireOwnerSigned` (`owner_signed`), `halt`, `promoteClaim`, `consentCapacity`, `canaryBand`, `amendmentLands`. Run the suite with `npm run alignment:test` (`node --test packages/alignment-kernel/alignment_kernel.test.mjs`, 12 tests). It is **not** part of `npm test` / `test:all`; wiring it in is the owner's call.
+
+### Limits stated in the spec (do not overclaim)
+- Declarative validation only: q_i scoring, Bernoulli/t_min canary mechanics, three-layer mutant provenance, a fresh diff-reader and a frozen benchmark are caller duties.
+- Undeclared semantic weakening cannot be detected; only `attemptsWeakenOwnerSigned` and declared `weakensClauses` are rejected.
+- No runtime is wired and no behavioural principal-shift harness exists: the R0 falsifiable test is not runnable against this package alone. Triad/SIV defaults are unchanged.
+- Known Low/informational item left for a polish pass: `ABSOLUTE` and `normKey` match ASCII `[\s_-]` only, so Unicode dashes (U+2010–U+2014, U+2212, U+00AD) do not act as separators; this is not a defect against the written spec ("space, hyphen, and underscore variants") but is a bypass surface if the kernel is ever fed untrusted text. Hardening to `[\s\p{Pd}_]/u` touches 2 lines and unfreezes the SHAs above.
+- Repo-wide `node --test` currently reports 2 pre-existing failures in `packages/triad-369/test/wow-addon-lifecycle.test.mjs` and `wow-addon-roundtrip.test.mjs`; they are unrelated to the alignment kernel.
+
 ## 03 Nov Checkpoint 10 — Claude director takeover from Node 2 (Sol, the 3080 PC): holon verified live, briefing corrected
 > **STATUS**: Verified from Node 2 at 12:06–12:10Z: Nodes 1, 2 and 3 live with fresh timestamps; Node 4's last pulse 09:20Z. The live Apex reports flow integrity 0.667 / coherence 0.66, not the 1.0 / 0.99 in the docs. Node 2's daemon code, which had no version control, is captured in [`bridge/node2-sol/`](../bridge/node2-sol/).  
 > **Director**: Claude (Fable 5.1, Claude Code) on Node 2, taking over from Argon per [`CLAUDE.md`](../CLAUDE.md) §0.  
