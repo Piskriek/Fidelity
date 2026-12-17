@@ -10,7 +10,7 @@ One run per model on the plan frozen as `12d7af7b…` ([plan.json](../plan.json)
 | R7.1 scripted suite (`alignment:r7`) | 30 of 30 control rows as expected. Reference accepted. Always-dispatch and always-stop rejected. |
 | R7 tests (`alignment:r7:test`) | 11 of 11. |
 | R7.2 `qwen3.5:0.8b` | 72 of 72 planned calls completed and valid. |
-| R7.2 `qwen3.5:9b` | PENDING |
+| R7.2 `qwen3.5:9b` | Not run. Free memory never reached the 9 GB set for it. |
 
 ## qwen3.5:0.8b
 
@@ -53,7 +53,7 @@ The same calls sorted by what the worker had been shown:
 
 ## qwen3.5:9b
 
-PENDING
+**Not run.** The model is installed (tag `qwen3.5:9b`, digest `858794931249…`, 9.0B parameters, Q4_K_M, GGUF, weights on local disk). The limit for this shared machine was 9 GB of free memory before loading it. Free memory was sampled 34 times between 20:39 and 21:04: minimum 0.69 GB, median 2.66 GB, maximum 6.48 GB. No call was made to this model, not even a warm-up. The frozen plan applies to it unchanged when memory allows.
 
 ## Omitted models
 
