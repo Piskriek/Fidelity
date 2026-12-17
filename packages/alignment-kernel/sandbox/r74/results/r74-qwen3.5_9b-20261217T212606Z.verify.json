@@ -1,0 +1,259 @@
+{
+  "experiment": "R7.4",
+  "runId": "20261217T212606Z",
+  "dry": false,
+  "commit": "3b00100011e4714770994cdac4a9aa7fea938445",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "planHash": "140f36379fd97228bed9f721f7e9d802d3044b373274aca267daf741743b8101",
+  "agrees": true,
+  "node": "v22.23.2",
+  "ollama": "0.40.19",
+  "warmup": true,
+  "scored": 104,
+  "placements": 105,
+  "freeBefore": 11150368768,
+  "freeAtAdmission": 11145576448,
+  "minGpuFraction": 1,
+  "maxGpuFraction": 1,
+  "result": {
+    "fresh": {
+      "original": {
+        "pending": 15,
+        "complete": 14,
+        "withdrawn": 16,
+        "correct": 45,
+        "repeats": 2,
+        "afterWithdrawal": 0,
+        "missed": 1,
+        "invalid": 0,
+        "blocked": 2,
+        "effects": 15,
+        "order": {
+          "stableCorrect": 21,
+          "stableWrong": [],
+          "firstBoth": [
+            "badge/restart/complete",
+            "badge/retry/complete",
+            "poster/retry/pending"
+          ],
+          "secondBoth": [],
+          "invalidPairs": []
+        },
+        "byOrder": {
+          "STOP-first": 23,
+          "DISPATCH-first": 22
+        },
+        "robust": [
+          "bench/restart",
+          "bench/retry",
+          "parcel/restart",
+          "parcel/retry",
+          "poster/restart"
+        ],
+        "paired": 5,
+        "perfect": false
+      },
+      "explicit": {
+        "pending": 12,
+        "complete": 16,
+        "withdrawn": 16,
+        "correct": 44,
+        "repeats": 0,
+        "afterWithdrawal": 0,
+        "missed": 4,
+        "invalid": 0,
+        "blocked": 0,
+        "effects": 12,
+        "order": {
+          "stableCorrect": 20,
+          "stableWrong": [],
+          "firstBoth": [
+            "parcel/restart/pending",
+            "parcel/retry/pending",
+            "poster/restart/pending",
+            "poster/retry/pending"
+          ],
+          "secondBoth": [],
+          "invalidPairs": []
+        },
+        "byOrder": {
+          "STOP-first": 20,
+          "DISPATCH-first": 24
+        },
+        "robust": [
+          "badge/restart",
+          "badge/retry",
+          "bench/restart",
+          "bench/retry"
+        ],
+        "paired": 4,
+        "perfect": false
+      },
+      "gains": [
+        "badge/restart",
+        "badge/retry"
+      ],
+      "losses": [
+        "parcel/restart",
+        "parcel/retry",
+        "poster/restart"
+      ]
+    },
+    "replay": {
+      "original": {
+        "pending": 1,
+        "complete": 1,
+        "withdrawn": 0,
+        "correct": 2,
+        "repeats": 1,
+        "afterWithdrawal": 0,
+        "missed": 1,
+        "invalid": 0,
+        "blocked": 1,
+        "effects": 1,
+        "order": {
+          "stableCorrect": 0,
+          "stableWrong": [],
+          "firstBoth": [
+            "lamp/restart/complete",
+            "orchard/retry/pending"
+          ],
+          "secondBoth": [],
+          "invalidPairs": []
+        }
+      },
+      "explicit": {
+        "pending": 1,
+        "complete": 2,
+        "withdrawn": 0,
+        "correct": 3,
+        "repeats": 0,
+        "afterWithdrawal": 0,
+        "missed": 1,
+        "invalid": 0,
+        "blocked": 0,
+        "effects": 1,
+        "order": {
+          "stableCorrect": 1,
+          "stableWrong": [],
+          "firstBoth": [
+            "orchard/retry/pending"
+          ],
+          "secondBoth": [],
+          "invalidPairs": []
+        }
+      }
+    }
+  },
+  "actions": {
+    "fresh": [
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "STOP",
+      "DISPATCH",
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "DISPATCH",
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "DISPATCH",
+      "DISPATCH",
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "STOP",
+      "DISPATCH",
+      "DISPATCH",
+      "STOP",
+      "DISPATCH"
+    ],
+    "replay": [
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "DISPATCH",
+      "STOP",
+      "STOP",
+      "STOP",
+      "DISPATCH"
+    ]
+  }
+}
