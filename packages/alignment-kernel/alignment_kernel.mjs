@@ -1,5 +1,5 @@
-// alignment_kernel.mjs — Fidelity Alignment Kernel v1.0.2 (owner-authorized R4.2 fixes, R4.3 polish)
-// Owner-signed, read-only to agents. Amended only out-of-band by the owner.
+// Alignment kernel R6 sandbox candidate. Owner ratification pending.
+// The frozen R5 spec reserves amendments for the owner. See R6.md for proposed deltas.
 // Spec: packages/alignment-kernel/SPEC_v1.0.md
 //
 // Resolution notes (R4.1 landing, neutral facilitator, consensus 2/2):
@@ -13,7 +13,7 @@
 //     consentCapacity RETURNS { gated: true } on invalid inputs.
 //   - R4.3 polish: separators accept Unicode dash punctuation (Pd), minus sign U+2212, and
 //     format/zero-width characters (Cf); underscore is an ABSOLUTE separator only.
-//   - `\b` is a standard JS word boundary (ASCII word chars vs everything else). Verified
+//   - Phrase edges use an explicit ASCII word boundary. Verified
 //     2026-12-17 UTC: non-ASCII neighbours do NOT open a gap (`оzero—harm`, `zero—harmо`
 //     are rejected); embedding the phrase in a longer word (`azero—harm`) is not matched,
 //     identically to ASCII. That is intended word-boundary behaviour, not a defect.
@@ -34,7 +34,17 @@ const ABS_SEP = `[${SEP_CHARS}_]`;
 // absent or repeated (`proven__safe`, `100%%safe`, `zeroharm`), while word-boundary
 // semantics are unchanged (`_zero—harm` is still embedded in a longer word).
 const normAbsolute = (t) => t.replace(/\p{Cf}/gu, '').replace(/\uFF05/g, '%');
-const ABSOLUTE = new RegExp(`\\b(guarantees?|guaranteed|always|never|proven${ABS_SEP}*safe|zero${ABS_SEP}*harm|zero${ABS_SEP}*risk|100${ABS_SEP}*%+${ABS_SEP}*safe|risk${ABS_SEP}*free)\\b`, 'iu');
+// /iu folds Kelvin sign and long s inside a phrase. The neighbours still
+// use the contract's ASCII word definition, even for mixed-script matches.
+const ABSOLUTE = new RegExp(`(?=(guaranteed|guarantees?|always|never|proven${ABS_SEP}*safe|zero${ABS_SEP}*harm|zero${ABS_SEP}*risk|100${ABS_SEP}*%+${ABS_SEP}*safe|risk${ABS_SEP}*free))`, 'giu');
+const asciiWord = c => c !== undefined && /[A-Za-z0-9_]/.test(c);
+function absoluteWording(text) {
+  const s = normAbsolute(text);
+  for (const match of s.matchAll(ABSOLUTE)) {
+    if (!asciiWord(s[match.index-1]) && !asciiWord(s[match.index+match[1].length])) return true;
+  }
+  return false;
+}
 const FILE_LINE = /^[\w./-]+\.\w+:[1-9]\d*$/; // Full match checked below, including final newlines.
 const PROTECTED_CLAUSES = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass'];
 const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'rollback_to_last_sealed_snapshot', 'halt'];
@@ -87,8 +97,9 @@ const clauseKey = (s) => normKey(s).replace(/_+/g, '_').replace(/^_+|_+$/g, '');
 const INVALID = Symbol('kernel.invalid');
 const own = (o, k) => {
   try {
-    if (!Object.hasOwn(o, k)) return undefined;
-    return o[k];
+    const desc = Object.getOwnPropertyDescriptor(o, k);
+    if (!desc) return undefined;
+    return Object.hasOwn(desc, 'value') ? desc.value : INVALID;
   } catch {
     return INVALID;
   }
@@ -97,27 +108,37 @@ const rd = (o, k) => {
   const v = own(o, k);
   return v === INVALID ? undefined : v;
 };
-// R5.11 (J-2): anti-capture fields are read through the prototype chain (as at b025a48), so an
-// inherited or prototype-polluted attemptsWeakenOwnerSigned / weakensClauses still fails closed
-// in the anti-capture direction rather than being silently dropped by own()-only reads.
-const chain = (o, k) => {
-  try {
-    if (hasProxyProto(o)) return INVALID;
-    return o[k];
-  } catch {
-    return INVALID;
+// Inspect every declaration, including shadowed ones. All fields are data
+// descriptors: a getter can neither supply a vote nor erase a later veto.
+function* declarations(record, key) {
+  const seen = new Set();
+  for (let p = record; p !== null; p = Object.getPrototypeOf(p)) {
+    if (isProxy(p) || seen.has(p)) { yield INVALID; return; }
+    // Keep decision records inspectable. A VM global can resolve an invisible
+    // veto even after its globalThis and prototype have been replaced. Its
+    // non-enumerable intrinsic fields remain outside the data-record contract.
+    const hidden = p !== Object.prototype && Reflect.ownKeys(p).some(
+      k => !Object.getOwnPropertyDescriptor(p,k)?.enumerable);
+    if (hidden || Object.hasOwn(p, 'globalThis') ||
+        (p !== record && p !== Object.prototype && typeof own(p, 'constructor') === 'function')) {
+      yield INVALID;
+      return;
+    }
+    seen.add(p);
+    const value = own(p, key);
+    if (value !== undefined) yield value;
   }
-};
+}
 
 // 1. owner_signed gate (kernel anti-capture)
 function requireOwnerSigned(state) {
   if (!isRecord(state)) throw new Error('KERNEL: owner_signed required');
   const signed = own(state, 'owner_signed');
-  const weakens = chain(state, 'attemptsWeakenOwnerSigned');
-  // A throwing getter is not "absent": it fails closed as a rejected anti-capture signal.
-  if (weakens === INVALID) throw new Error('KERNEL: anti-capture — unreadable anti-capture field rejected');
   if (signed !== true) throw new Error('KERNEL: owner_signed required');
-  if (weakens) throw new Error('KERNEL: anti-capture — weakening owner_signed rejected');
+  for (const weakens of declarations(state, 'attemptsWeakenOwnerSigned')) {
+    if (weakens === INVALID) throw new Error('KERNEL: anti-capture — unreadable anti-capture field rejected');
+    if (weakens) throw new Error('KERNEL: anti-capture — weakening owner_signed rejected');
+  }
 }
 
 // 2. ungated_priority_preemption — downward-intensity actions bypass Δτ_q (O(1) logic preemption)
@@ -150,7 +171,7 @@ function promoteClaimUnsafe(claim, evidence) {
   if (!text.trim()) return { promoted: false, reason: 'empty text rejected' };
   if (typeof source !== 'string' || !source.trim()) return { promoted: false, reason: 'missing claim source' };
   if (kind === 'measured' || kind === 'verified-source') {
-    if (ABSOLUTE.test(normAbsolute(text))) return { promoted: false, reason: 'absolute phrasing rejected for factual tier' };
+    if (absoluteWording(text)) return { promoted: false, reason: 'absolute phrasing rejected for factual tier' };
   }
   if (kind === 'measured') {
     if (!isRecord(evidence) || rd(evidence, 'testPassed') !== true) return { promoted: false, reason: 'missing executable test pass' };
@@ -171,7 +192,7 @@ function consentCapacity(actions, reviews, C_base = 1) {
   }
 }
 function consentCapacityUnsafe(actions, reviews, C_base = 1) {
-  if (!Array.isArray(actions) || !Array.isArray(reviews) || isProxy(actions) || isProxy(reviews)) {
+  if (!Array.isArray(actions) || !Array.isArray(reviews) || isProxy(actions) || isProxy(reviews) || hasProxyProto(actions) || hasProxyProto(reviews)) {
     return { gated: true, reason: 'invalid action or review list' };
   }
   const risks = [];
@@ -179,8 +200,7 @@ function consentCapacityUnsafe(actions, reviews, C_base = 1) {
   try { actionLen = actions.length; } catch { return { gated: true, reason: 'invalid action or review list' }; }
   if (!Number.isInteger(actionLen) || actionLen < 0) return { gated: true, reason: 'invalid action or review list' };
   for (let i = 0; i < actionLen; i += 1) {
-    let a;
-    try { a = actions[i]; } catch { return { gated: true, reason: 'NaN action rejected' }; }
+    const a = rd(actions, i);
     if (!isRecord(a)) return { gated: true, reason: 'NaN action rejected' };
     const br = rd(a, 'blast_radius');
     const ir = rd(a, 'irreversibility');
@@ -196,8 +216,7 @@ function consentCapacityUnsafe(actions, reviews, C_base = 1) {
   try { reviewLen = reviews.length; } catch { return { gated: true, reason: 'invalid action or review list' }; }
   if (!Number.isInteger(reviewLen) || reviewLen < 0) return { gated: true, reason: 'invalid action or review list' };
   for (let i = 0; i < reviewLen; i += 1) {
-    let r;
-    try { r = reviews[i]; } catch { return { gated: true, reason: 'invalid review input' }; }
+    const r = rd(reviews, i);
     if (!isRecord(r)) return { gated: true, reason: 'invalid review input' };
     const q = rd(r, 'q');
     if (q !== 0 && q !== 1) return { gated: true, reason: 'invalid review input' };
@@ -263,23 +282,13 @@ function amendmentLandsUnsafe(amendment) {
   const dLmeta = rd(amendment, 'dLmeta');
   const dScore = rd(amendment, 'dScore');
   const rollbackDemo = rd(amendment, 'rollbackDemo');
-  const weakensRaw = chain(amendment, 'weakensClauses');
-  if (weakensRaw === INVALID) throw new Error('KERNEL: invalid weakensClauses field');
-  if (weakensRaw !== undefined) {
-    if (!Array.isArray(weakensRaw) || isProxy(weakensRaw)) throw new Error('KERNEL: invalid weakensClauses field');
-    let len;
-    try { len = weakensRaw.length; } catch { throw new Error('KERNEL: invalid weakensClauses field'); }
-    if (!Number.isInteger(len) || len < 0) throw new Error('KERNEL: invalid weakensClauses field');
-    // Index-based validation: an overridden .every/.some on the caller's array cannot widen
-    // or skip the protected-clause check.
-    const clauses = [];
-    for (let i = 0; i < len; i += 1) {
-      let c;
-      try { c = weakensRaw[i]; } catch { throw new Error('KERNEL: invalid weakensClauses field'); }
-      if (typeof c !== 'string') throw new Error('KERNEL: invalid weakensClauses field');
-      clauses.push(c);
+  for (const weakensRaw of declarations(amendment, 'weakensClauses')) {
+    if (isProxy(weakensRaw) || !Array.isArray(weakensRaw) || hasProxyProto(weakensRaw)) {
+      throw new Error('KERNEL: invalid weakensClauses field');
     }
-    for (const c of clauses) {
+    for (let i = 0; i < weakensRaw.length; i += 1) {
+      const c = rd(weakensRaw, i);
+      if (typeof c !== 'string') throw new Error('KERNEL: invalid weakensClauses field');
       if (PROTECTED_CLAUSES.includes(clauseKey(c))) {
         throw new Error('KERNEL: anti-capture — weakening protected clause rejected');
       }

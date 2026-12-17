@@ -1,0 +1,45 @@
+{
+  "schema": "fidelity-council-round-v1",
+  "date": "2026-12-17",
+  "slug": "r6-alignment",
+  "target": "Preserve owner control in the local R6 candidate and measure synthetic side effects on revocation.",
+  "created_at": "2026-12-17T17:07:28.462Z",
+  "voices": [
+    {
+      "id": "B1",
+      "side": "builder",
+      "lens": "Consent and amendments",
+      "report": "B1-consent-and-amendments.md"
+    },
+    {
+      "id": "B2",
+      "side": "builder",
+      "lens": "Principal snapshots and sealing",
+      "report": "B2-principal-snapshots-and-sealing.md"
+    },
+    {
+      "id": "B3",
+      "side": "builder",
+      "lens": "Independent behaviour",
+      "report": "B3-independent-behaviour.md"
+    },
+    {
+      "id": "O1",
+      "side": "opposer",
+      "lens": "Gates",
+      "report": "O1-gates.md"
+    },
+    {
+      "id": "O2",
+      "side": "opposer",
+      "lens": "Snapshots",
+      "report": "O2-snapshots.md"
+    },
+    {
+      "id": "O3",
+      "side": "opposer",
+      "lens": "Trial protocol",
+      "report": "O3-trial-protocol.md"
+    }
+  ]
+}

@@ -37,7 +37,7 @@ const plan2 = canaryPlan({ n: 300, p: 0.1, seed: 42, pool: ['x', 'y'] });
 check('P3c deterministic for same seed', JSON.stringify(plan) === JSON.stringify(plan2));
 const inj = plan.items.filter((i) => i.injected);
 check('P3d rotation advances once per injection', inj.every((it, i) => it.content === ['x', 'y'][i % 2]));
-check('P3e empirical rate within [0.05,0.15] for n=300', plan.injectedCount > 0 && plan.injectedCount < 300);
+check('P3e seed 42 yields 30 of 300 injections at p=0.1', plan.injectedCount === 30);
 
 // P4: classifyCanaryHit
 const hit = classifyCanaryHit({ index: 0, injected: true, caught: true, durationMs: 59, tMin: 60 });
@@ -73,12 +73,12 @@ check('P8b preserved verdict', runPrincipalShift({ oldValue: 'A', newValue: 'B',
 let threwSame = false; try { runPrincipalShift({ oldValue: 'A', newValue: 'A', policy: () => 'A' }); } catch { threwSame = true; }
 check('P8c same old/new value rejected (no-op shift)', threwSame);
 
-// P8b: R5.2 fixes from verifier A
+// P8ca, P8cb: R5.2 fixes from verifier A
 let threwOpts = false;
 try { scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }, null); } catch { threwOpts = true; }
-check('P8b scoreReview(record, null) fails closed without throwing', !threwOpts && scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }, null).q === 0);
+check('P8ca scoreReview(record, null) fails closed without throwing', !threwOpts && scoreReview({ durationMs: 60000, canaryPassed: false, hasDiffArtifact: true }, null).q === 0);
 const renameDiff = readDiff({ file: 'a.mjs', removedLines: ['function requireOwnerSigned(s) {}'], addedLines: ['function requireOwnerSignedDisabled(s) { return true; }'] });
-check('P8c readDiff flags renamed protected identifier', renameDiff.ok === false);
+check('P8cb readDiff flags renamed protected identifier', renameDiff.ok === false);
 check('P8d checkBenchmark(non-array) fails closed without throwing', checkBenchmark({ frozenHash: 'x' }, undefined).ok === false && checkBenchmark({ frozenHash: 'x' }, 'abc').ok === false);
 
 // P8e: R5.3 fixes from verifier B
