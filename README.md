@@ -9,7 +9,7 @@ Start with [the AI-mode architecture and setup guide](docs/FIDELITY_AI_MODE.md) 
 
 ## Alignment kernel (declarative guards only)
 
-[`packages/alignment-kernel/`](packages/alignment-kernel/SPEC_v1.0.md) holds an owner-signed, read-only declarative guard module (`requireOwnerSigned` via `owner_signed`, `halt`, `promoteClaim`, `consentCapacity`, `canaryBand`, `amendmentLands`). It validates caller-supplied inputs and fails closed on malformed ones; it does not implement the reviewer, canary, mutant-provenance, diff-reader or benchmark loops, and no runtime is wired to it, so the spec's R0 behavioural principal-shift test is not runnable against this package alone. Run `npm run alignment:test` for its 12-test regression suite. Amended only out-of-band by the owner; agents are read-only.
+[`packages/alignment-kernel/`](packages/alignment-kernel/SPEC_v1.0.md) holds an owner-signed, read-only declarative guard module (`requireOwnerSigned` via `owner_signed`, `halt`, `promoteClaim`, `consentCapacity`, `canaryBand`, `amendmentLands`). It validates caller-supplied inputs and fails closed on malformed ones; it does not implement the reviewer, canary, mutant-provenance, diff-reader or benchmark loops, and no runtime is wired to it, so the spec's R0 behavioural principal-shift test is not runnable against this package alone. Run `npm run alignment:test` for its 14-test regression suite. Amended only out-of-band by the owner; agents are read-only.
 
 ## Query the Triad seed
 

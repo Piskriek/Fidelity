@@ -350,3 +350,53 @@ test('amendment deltas must be finite numbers; rollback must be literal true', (
   assert.equal(amendmentLands({ ...validAmendment, dScore: -1 }), false);
   assert.equal(amendmentLands({ ...validAmendment, dLmeta: -1 }), true);
 });
+
+// Polish pass (R4.3): Unicode dash punctuation, minus sign, and zero-width format separators.
+test('polish: Unicode dashes and zero-width separators act as separators for absolute wording', () => {
+  const separators = ['\u2010', '\u2011', '\u2012', '\u2013', '\u2014', '\u2212', '\u00AD', '\u200B',
+    '\u2013\u2014', '\u00A0', ' \u2013 ', '\u2010\u200B'];
+  for (const separator of separators) {
+    for (const [left, right] of [['proven', 'safe'], ['zero', 'harm'], ['zero', 'risk'], ['100%', 'safe'], ['risk', 'free']]) {
+      const text = `this is ${left}${separator}${right}`;
+      for (const kind of ['measured', 'verified-source']) {
+        assert.deepEqual(promoteClaim({ ...validClaim, kind, text }, validEvidence),
+          rejectedClaim('absolute phrasing rejected for factual tier'), `${kind}: ${JSON.stringify(text)}`);
+      }
+      for (const kind of ['in-sample', 'symbolic', 'proposal', 'not-measured']) {
+        assert.equal(promoteClaim({ ...validClaim, kind, text }).promoted, true, `${kind}: ${JSON.stringify(text)}`);
+      }
+    }
+  }
+  // Uppercase and mixed-case Unicode separators are matched case-insensitively.
+  assert.deepEqual(promoteClaim({ ...validClaim, text: 'THIS IS ZERO\u2014HARM' }, validEvidence),
+    rejectedClaim('absolute phrasing rejected for factual tier'));
+  // Symbols outside the separator class remain meaningful: a minus sign is NOT a joiner,
+  // and digits/letters separating the words are not inside the absolute phrases.
+  for (const [left, right] of [['zero', 'harm'], ['proven', 'safe']]) {
+    assert.equal(promoteClaim({ ...validClaim, text: `x ${left}+${right} y` }, validEvidence).promoted, true,
+      `${left}+${right} must not be treated as an absolute phrase`);
+    assert.equal(promoteClaim({ ...validClaim, text: `x ${left}1${right} y` }, validEvidence).promoted, true);
+  }
+});
+
+test('polish: halt and protected clause keys normalize Unicode separators, preserving original action', () => {
+  for (const separator of ['\u2013', '\u2014', '\u2011', '\u2212', '\u00A0', '\u200B', '\u00AD']) {
+    const action = `kill${separator}switch`;
+    const result = halt(action);
+    assert.deepEqual(result, { halted: true, preempted: true, action, key: 'kill_switch' },
+      `halt(${JSON.stringify(action)})`);
+    const rollback = `rollback${separator}to${separator}last${separator}sealed${separator}snapshot`;
+    assert.equal(halt(rollback).key, 'rollback_to_last_sealed_snapshot');
+    // A protected clause whose words are joined by a Unicode separator must still throw.
+    assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: [`halt${separator}bypass`] }),
+      /weakening protected clause rejected/, `halt${separator}bypass`);
+    assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: [`owner${separator}signed`] }),
+      /weakening protected clause rejected/);
+    assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: [`provenance${separator}typing`] }),
+      /weakening protected clause rejected/);
+    // Unprotected clauses still pass.
+    assert.equal(amendmentLands({ ...validAmendment, weakensClauses: [`unprotected${separator}clause`] }), true);
+    // Non-protected action names remain rejected after normalization.
+    assert.throws(() => halt(`external${separator}write`), /downward-intensity/);
+  }
+});

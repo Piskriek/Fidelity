@@ -21,7 +21,8 @@ it was aligned to its training — not to its principal.
    nonempty string source (whitespace-only is empty). Non-string/NaN text is rejected with
    an explicit reason. Factual tiers (measured, verified-source) reject absolute phrasing:
    guarantees/guaranteed/always/never/proven safe/zero harm/zero risk/100% safe/risk-free,
-   including space, hyphen, and underscore variants.
+   including space, underscore, Unicode dash (Pd), minus-sign U+2212, and format/zero-width
+   (Cf, e.g. soft hyphen, zero-width space) separator variants (R4.3 polish).
 4. consent_capacity (Δτ_q) — Gate when Σ(b_j·I_j) > Σ(q_i·C_base). Actions are state transitions
    outside an ephemeral rollback sandbox, weighted by blast_radius × irreversibility. Reviews have
    measured quality q_i ∈ {0,1}: q_i = 0 if duration < t_min, OR if the reviewer passes a hidden
@@ -68,6 +69,15 @@ from the repo. The owner-authorized R4.2 fixed kernel retains this API; its SHA-
 `e338af093eecacc012814cc979dcfd2df46c9daf268acdd481fb0a3586b8d4c6`.
 Historical mutant-count claims are removed: these regression tests do not establish a
 reproducible mutation score, and no mutation script is included.
+
+R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punctuation (Pd,
+including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
+hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
+separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
+Stated limit: the `\b` anchors in `ABSOLUTE` are ASCII-only, so a non-ASCII letter (e.g. Cyrillic
+`о`, U+043E) adjacent to `zero\u2014harm` can still form a boundary gap; this polish does not
+close that class and it is not claimed to. Kernel SHA-256 is now
+`13470a489d19765f8b028c7606bd168b0a832dbb06d361a13e0f2a551476585b`.
 
 ## Deferred / implemented as caller duties
 - q_i computation from review records is not implemented; the caller supplies q (0 or 1).

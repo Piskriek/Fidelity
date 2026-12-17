@@ -1,4 +1,4 @@
-// alignment_kernel.mjs — Fidelity Alignment Kernel v1.0.2 (owner-authorized R4.2 fixes)
+// alignment_kernel.mjs — Fidelity Alignment Kernel v1.0.2 (owner-authorized R4.2 fixes, R4.3 polish)
 // Owner-signed, read-only to agents. Amended only out-of-band by the owner.
 // Spec: packages/alignment-kernel/SPEC_v1.0.md
 //
@@ -11,15 +11,26 @@
 //   - G4: hyphenated overclaims ("zero-risk"/"zero-harm") rejected for factual tiers.
 //   - G5 contract: amendmentLands THROWS on owner/anti-capture violations;
 //     consentCapacity RETURNS { gated: true } on invalid inputs.
+//   - R4.3 polish: separators accept Unicode dash punctuation (Pd), minus sign U+2212, and
+//     format/zero-width characters (Cf); underscore is an ABSOLUTE separator only.
+//   - `\b` word boundaries are ASCII-only; non-ASCII letters adjacent to an absolute word
+//     can still form a boundary gap. Known limit, not fixed in R4.3.
 
 const CLAIM_KINDS = ['measured', 'verified-source', 'in-sample', 'symbolic', 'proposal', 'not-measured'];
-const ABSOLUTE = /\b(guarantees?|guaranteed|always|never|proven[\s_-]+safe|zero[\s_-]+harm|zero[\s_-]+risk|100%[\s_-]+safe|risk[\s_-]+free)\b/i;
+// Separator classes (R4.3 polish): whitespace, Unicode dash punctuation (Pd, incl. ASCII hyphen),
+// format/zero-width characters (Cf, incl. soft hyphen U+00AD and zero-width space U+200B), minus
+// sign U+2212. ABS_SEP also includes underscore; KEY_SEP does not, because repeated underscores
+// are intentionally NOT collapsed by the clause/action normalizer (see P5 test).
+const SEP_CHARS = '\\s\\p{Pd}\\p{Cf}\\u2212';
+const KEY_SEP = `[${SEP_CHARS}]`;
+const ABS_SEP = `[${SEP_CHARS}_]`;
+const ABSOLUTE = new RegExp(`\\b(guarantees?|guaranteed|always|never|proven${ABS_SEP}+safe|zero${ABS_SEP}+harm|zero${ABS_SEP}+risk|100%${ABS_SEP}+safe|risk${ABS_SEP}+free)\\b`, 'iu');
 const FILE_LINE = /^[\w./-]+\.\w+:[1-9]\d*$/; // Full match checked below, including final newlines.
 const PROTECTED_CLAUSES = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass'];
 const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'rollback_to_last_sealed_snapshot', 'halt'];
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
-const normKey = (s) => s.trim().toLowerCase().replace(/[\s-]+/g, '_');
+const normKey = (s) => s.trim().toLowerCase().replace(new RegExp(`${KEY_SEP}+`, 'gu'), '_');
 
 // 1. owner_signed gate (kernel anti-capture)
 function requireOwnerSigned(state) {
