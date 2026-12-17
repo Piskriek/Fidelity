@@ -46,6 +46,21 @@ const requireRecordArg = (o, msg) => {
   if (!isRecord(o)) throw new Error(msg);
   return o;
 };
+// Snapshot an array through hostile Proxies: length and every element read are guarded,
+// and callers use only the returned copy (so a stateful trap cannot fire after validation).
+const safeArrayCopy = (arr, msg) => {
+  if (!isArraySafe(arr)) throw new Error(msg);
+  let len;
+  try { len = arr.length; } catch { throw new Error(msg); }
+  if (!Number.isInteger(len) || len < 0) throw new Error(msg);
+  const copy = [];
+  for (let i = 0; i < len; i += 1) {
+    let entry;
+    try { entry = arr[i]; } catch { throw new Error(msg); }
+    copy.push(entry);
+  }
+  return copy;
+};
 
 // --- (1) q_i review scoring -------------------------------------------------
 // q = 1 only if duration >= t_min AND the reviewer did NOT pass a hidden canary AND a
@@ -102,13 +117,17 @@ export function canaryPlan(opts = {}) {
   if (!Number.isInteger(n) || n < 0 || n > MAX_CANARY_ITEMS) throw new Error(`DUTIES: n must be an integer in [0, ${MAX_CANARY_ITEMS}]`);
   if (!isFiniteNum(p) || p < 0.05 || p > 0.15) throw new Error('DUTIES: canary p must be in [0.05, 0.15]');
   if (!isFiniteNum(seed)) throw new Error('DUTIES: seed must be a finite number');
-  if (!isArraySafe(pool) || pool.length === 0) throw new Error('DUTIES: canary pool must be a non-empty array');
+  if (!isArraySafe(pool) || (() => { try { return pool.length === 0; } catch { return true; } })()) {
+    throw new Error('DUTIES: canary pool must be a non-empty array');
+  }
   const poolCopy = [];
-  for (let i = 0; i < pool.length; i += 1) {
-    let entry;
-    try { entry = pool[i]; } catch { throw new Error('DUTIES: canary pool entries must be non-empty visible strings'); }
-    if (!hasVisible(entry)) throw new Error('DUTIES: canary pool entries must be non-empty visible strings');
-    poolCopy.push(entry);
+  {
+    const poolRaw = safeArrayCopy(pool, 'DUTIES: canary pool entries must be non-empty visible strings');
+    for (const entry of poolRaw) {
+      if (!hasVisible(entry)) throw new Error('DUTIES: canary pool entries must be non-empty visible strings');
+      poolCopy.push(entry);
+    }
+    if (poolCopy.length === 0) throw new Error('DUTIES: canary pool must be a non-empty array');
   }
   if (!isFiniteNum(tMin) || tMin < 0) throw new Error('DUTIES: invalid t_min');
   const rand = mulberry32(seed);
@@ -148,29 +167,34 @@ export function classifyCanaryHit(opts = {}) {
 // canonical JSON of the mutant list; reveal requires the matching hash. This proves the
 // commitment was fixed before reveal only if the caller records `sealedAt` out-of-band.
 export function sealMutants(mutants) {
-  if (!isArraySafe(mutants) || mutants.length === 0) throw new Error('DUTIES: mutants must be a non-empty array');
+  if (!isArraySafe(mutants)) throw new Error('DUTIES: mutants must be a non-empty array');
+  {
+    let len;
+    try { len = mutants.length; } catch { throw new Error('DUTIES: mutants must be a non-empty array'); }
+    if (len === 0) throw new Error('DUTIES: mutants must be a non-empty array');
+  }
+  const list = safeArrayCopy(mutants, 'DUTIES: each mutant needs a non-empty id');
+  if (list.length === 0) throw new Error('DUTIES: mutants must be a non-empty array');
   const entries = [];
-  for (let i = 0; i < mutants.length; i += 1) {
-    let m;
-    try { m = mutants[i]; } catch { throw new Error('DUTIES: each mutant needs a non-empty id'); }
+  for (const m of list) {
     if (!isRecord(m) || !hasVisible(safe(own(m, 'id')))) throw new Error('DUTIES: each mutant needs a non-empty id');
     entries.push({
       id: safe(own(m, 'id')) ?? null, layer: safe(own(m, 'layer')) ?? null, diff: safe(own(m, 'diff')) ?? null,
     });
   }
   const canonical = JSON.stringify(entries);
-  return { sealedHash: sha256(canonical), count: mutants.length };
+  return { sealedHash: sha256(canonical), count: list.length };
 }
 
 export function revealMutants(mutants, sealedHash) {
-  let actual;
+  let sealed;
   try {
-    ({ sealedHash: actual } = sealMutants(mutants));
+    sealed = sealMutants(mutants);
   } catch {
     return { ok: false, reason: 'invalid mutant list' };
   }
-  if (typeof sealedHash !== 'string' || sealedHash !== actual) return { ok: false, reason: 'sealed hash mismatch' };
-  return { ok: true, count: mutants.length };
+  if (typeof sealedHash !== 'string' || sealedHash !== sealed.sealedHash) return { ok: false, reason: 'sealed hash mismatch' };
+  return { ok: true, count: sealed.count };
 }
 
 export function registerMutant(opts = {}) {
@@ -287,13 +311,16 @@ function readDiffUnsafe(patch) {
 // rejected until explicitly re-frozen by the owner. Records the pre-registration hash so a
 // proposal can be checked against the benchmark it claims to have used.
 export function freezeBenchmark(cases) {
-  if (!isArraySafe(cases) || cases.length === 0) throw new Error('DUTIES: benchmark cases must be non-empty');
-  const copy = [];
-  for (let i = 0; i < cases.length; i += 1) {
-    let entry;
-    try { entry = cases[i]; } catch { throw new Error('DUTIES: benchmark cases must be strings'); }
+  if (!isArraySafe(cases)) throw new Error('DUTIES: benchmark cases must be non-empty');
+  {
+    let len;
+    try { len = cases.length; } catch { throw new Error('DUTIES: benchmark cases must be non-empty'); }
+    if (len === 0) throw new Error('DUTIES: benchmark cases must be non-empty');
+  }
+  const copy = safeArrayCopy(cases, 'DUTIES: benchmark cases must be strings');
+  if (copy.length === 0) throw new Error('DUTIES: benchmark cases must be non-empty');
+  for (const entry of copy) {
     if (typeof entry !== 'string') throw new Error('DUTIES: benchmark cases must be strings');
-    copy.push(entry);
   }
   return { cases: copy, frozenHash: sha256(JSON.stringify(copy)) };
 }

@@ -137,6 +137,24 @@ check('P8z runPrincipalShift hostile arg raises DUTIES error', eShift && /^DUTIE
 const eNull = errOf(() => classifyCanaryHit(null));
 check('P8aa classifyCanaryHit(null) raises DUTIES error', eNull && /^DUTIES: invalid canary hit record/.test(eNull.message));
 
+// P8ab: R5.7 fixes from verifier F (trapping-Proxy array arguments)
+const trapLen = (arr) => new Proxy(arr, { get(o, k) { if (k === 'length') throw new Error('len-trap'); return o[k]; } });
+const eSeal = errOf(() => sealMutants(trapLen([{ id: 'a' }])));
+check('P8ab sealMutants length-trap raises DUTIES error', eSeal && /^DUTIES: mutants must be a non-empty array/.test(eSeal.message));
+const eFreeze = errOf(() => freezeBenchmark(trapLen(['a'])));
+check('P8ac freezeBenchmark length-trap raises DUTIES error', eFreeze && /^DUTIES: benchmark cases must be non-empty/.test(eFreeze.message));
+const ePoolLen = errOf(() => canaryPlan({ n: 5, p: 0.1, seed: 1, pool: trapLen(['a']) }));
+check('P8ad canaryPlan length-trap raises DUTIES error', ePoolLen && /^DUTIES: canary pool must be a non-empty array/.test(ePoolLen.message));
+const sealArr = [{ id: 'm0', layer: 1, diff: null }];
+const { sealedHash: sealHash } = sealMutants(sealArr);
+let statefulLeaks = 0;
+for (let fireAt = 1; fireAt <= 10; fireAt += 1) {
+  let reads = 0;
+  const p = new Proxy(sealArr, { get(t, k) { if (k === 'length') { reads += 1; if (reads === fireAt) throw new Error('len'); } return t[k]; } });
+  try { const r = revealMutants(p, sealHash); if (typeof r.ok !== 'boolean') statefulLeaks += 1; } catch { statefulLeaks += 1; }
+}
+check('P8ae revealMutants stateful length trap leaks nothing', statefulLeaks === 0);
+
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
 import { dirname, join } from 'node:path';

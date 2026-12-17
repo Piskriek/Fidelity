@@ -291,3 +291,24 @@ test('R5.6: throwing-duty APIs raise DUTIES errors, not raw host errors', () => 
   assert.equal(registerMutant({ id: 'm', layer: 1, author: 'a' }).id, 'm');
   assert.equal(classifyCanaryHit({ index: 0, injected: true, caught: true, durationMs: 1, tMin: 60 }).instant, true);
 });
+
+// R5.7: verifier F finding F-1 — array-valued arguments that are trapping Proxies must not
+// leak host errors; revealMutants must never throw (stateful .length trap sweep).
+test('R5.7: trapping-Proxy array arguments raise DUTIES errors, never host errors', () => {
+  const trapLength = (arr) => new Proxy(arr, { get(o, k) { if (k === 'length') throw new Error('len-trap'); return o[k]; } });
+  assert.throws(() => sealMutants(trapLength([{ id: 'a' }])), /^Error: DUTIES: mutants must be a non-empty array/);
+  assert.throws(() => freezeBenchmark(trapLength(['a'])), /^Error: DUTIES: benchmark cases must be non-empty/);
+  assert.throws(() => canaryPlan({ n: 5, p: 0.1, seed: 1, pool: trapLength(['a']) }),
+    /^Error: DUTIES: canary pool must be a non-empty array/);
+  // revealMutants is fail-closed: a stateful .length trap at any read must return closed.
+  const arr = [{ id: 'm0', layer: 1, diff: null }];
+  const { sealedHash } = sealMutants(arr);
+  for (let fireAt = 1; fireAt <= 20; fireAt += 1) {
+    let reads = 0;
+    const p = new Proxy(arr, { get(t, k) { if (k === 'length') { reads += 1; if (reads === fireAt) throw new Error(`len-${fireAt}`); } return t[k]; } });
+    const result = revealMutants(p, sealedHash);
+    assert.equal(typeof result.ok, 'boolean', `fireAt=${fireAt}`);
+    if (result.ok === false) assert.equal(result.reason, 'invalid mutant list', `fireAt=${fireAt}`);
+    else assert.equal(result.count, 1, 'untrapped path still succeeds with the right count');
+  }
+});
