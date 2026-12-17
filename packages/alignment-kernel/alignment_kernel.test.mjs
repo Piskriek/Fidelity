@@ -441,3 +441,27 @@ test('R5.4: kernel fail-closed APIs handle hostile getters and Proxy traps', () 
     { get(t, k) { if (k === 'text') throw new Error('trap'); return t[k]; } });
   assert.deepEqual(promoteClaim(proxied, validEvidence), rejectedClaim('non-string or NaN text rejected'));
 });
+
+// R5.5: verifier D findings (revoked proxies, underscore-variant clause bypass).
+test('R5.5: kernel fail-closed APIs survive revoked Proxy inputs; throwing APIs throw KERNEL errors', () => {
+  const rp = (target) => { const { proxy, revoke } = Proxy.revocable(target, {}); revoke(); return proxy; };
+  assert.deepEqual(promoteClaim(rp({ kind: 'measured' }), {}), rejectedClaim('invalid claim record'));
+  assert.deepEqual(consentCapacity(rp([]), []), { gated: true, reason: 'invalid action or review list' });
+  assert.deepEqual(canaryBand(rp({ caught: 1 })), invalidCounts);
+  assert.throws(() => requireOwnerSigned(rp({ owner_signed: true })), /KERNEL: owner_signed required/);
+  // halt() takes a string; a hostile object with a throwing toString must still throw a KERNEL error.
+  const hostileAction = { toString() { throw new Error('trap'); } };
+  assert.throws(() => halt(hostileAction), /KERNEL: halt is for downward-intensity actions only/);
+  assert.throws(() => amendmentLands(rp({ owner_signed: true })), /KERNEL:/);
+});
+
+test('R5.5: protected clause matching collapses repeated and edge underscores', () => {
+  for (const clause of ['owner__signed', 'owner_signed_', '__owner_signed__', 'opt__out', 'halt__bypass',
+    'provenance__typing', '\u200Bowner_signed']) {
+    assert.throws(() => amendmentLands({ ...validAmendment, weakensClauses: [clause] }),
+      /weakening protected clause rejected/, JSON.stringify(clause));
+  }
+  assert.equal(amendmentLands({ ...validAmendment, weakensClauses: ['unprotected__clause'] }), true);
+  // halt() still keeps its P5 contract: repeated underscores NOT collapsed.
+  assert.throws(() => halt('rollback_to__last_sealed_snapshot'), /downward-intensity/);
+});

@@ -74,18 +74,24 @@ R4.3 polish (owner-scoped): `ABSOLUTE` and `normKey` now treat Unicode dash punc
 including ASCII hyphen), minus sign U+2212, and format/zero-width characters (Cf, including soft
 hyphen U+00AD and zero-width space U+200B) as separators; `ABSOLUTE` also treats underscore as a
 separator, while `normKey` does not (repeated underscores remain uncollapsed, per the P5 test).
-R5 duties module SHA-256: `59a4cdf76a78e5333bf995c26cd22bee96eab448e55d12ac97be10a7452aeb71`. Standalone probes: `alignment_probes.mjs` (50 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
+R5 duties module SHA-256: `539b0ee90f21e9012a158e53ecd7016c75568e30a676309a934dc4e0807cf982`. Standalone probes: `alignment_probes.mjs` (56 checks, `node packages/alignment-kernel/alignment_probes.mjs`).
 Boundary note: `\b` is the standard JavaScript word boundary. Verified 2026-12-17 UTC: a
 non-ASCII neighbour does not open a gap (`оzero\u2014harm` and `zero\u2014harmо` are rejected);
 a phrase embedded inside a longer word (`azero\u2014harm`) is not matched, identically to ASCII.
-Kernel SHA-256 is `3e88ef95b0c6e1f59bf2194954d6f81bac2e48183b6be34b54780eca05a19e7a`.
+Kernel SHA-256 is `9294f65bddc6f87fe3db9b09a1ee3a9b663adf2a9c72e775130550d8e3f9b68d`.
 
 ## R5 caller duties (`alignment_duties.mjs`, owner-authorized 2026-12-17)
 These were listed as "not implemented" in R4.2; R5 adds tested mechanics in a separate module.
 What they establish and what they do NOT:
-- Hostile-input hardening (R5.4): every fail-closed API reads own properties through a
-  try/catch read, so a throwing getter or Proxy trap yields the invalid-input result instead
-  of letting the error escape; `readDiff` rejects sparse and non-string line arrays.
+- Hostile-input hardening (R5.4/R5.5): every fail-closed API reads own properties through a
+  try/catch read and wraps its body, so a throwing getter, Proxy trap, revoked Proxy, or
+  hostile array element yields the invalid-input result instead of letting the error escape;
+  throwing APIs (`requireOwnerSigned`, `halt`, `amendmentLands`) still throw `KERNEL:` errors
+  on hostile input. `readDiff` strips inline block comments (code after a comment still
+  counts), rejects sparse/non-string line arrays; `canaryPlan` pool must be dense visible
+  strings; protected-clause matching collapses repeated/edge underscores (`owner__signed`
+  is rejected) while `halt` keys keep the P5 uncollapsed-underscore contract; deep-equal
+  `runPrincipalShift` values with different key order count as a no-op.
 - q_i review scoring: `scoreReview(record, {tMin})` returns q=1 only for duration >= t_min,
   an explicit `canaryPassed === false`, and an attached diff/test artifact (missing/unconfirmed
   canary status fails closed). Records and options are read by own property only, so inherited

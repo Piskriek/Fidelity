@@ -10,7 +10,17 @@ import { createHash } from 'node:crypto';
 
 const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
-const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const isRecord = (x) => {
+  try {
+    return x !== null && typeof x === 'object' && !Array.isArray(x);
+  } catch {
+    return false;
+  }
+};
+const isArraySafe = (x) => {
+  try { return Array.isArray(x); } catch { return false; }
+};
+const isStringSafe = (x) => typeof x === 'string';
 // Own-property reads only: never accept values inherited from a prototype (pollution-safe).
 // try/catch: a hostile getter or Proxy trap throws on read; fail-closed callers turn the
 // thrown sentinel into their invalid-input result instead of letting it escape.
@@ -33,6 +43,13 @@ const safe = (v) => (v === THROWN ? undefined : v);
 // invalid records score 0 (fail closed) with an explicit reason.
 export const DEFAULT_T_MIN = 60_000; // milliseconds; caller-configurable
 export function scoreReview(record, opts = {}) {
+  try {
+    return scoreReviewUnsafe(record, opts);
+  } catch {
+    return { q: 0, reasons: ['invalid review record'] };
+  }
+}
+function scoreReviewUnsafe(record, opts = {}) {
   const reasons = [];
   if (!isRecord(record)) return { q: 0, reasons: ['invalid review record'] };
   if (!isRecord(opts)) return { q: 0, reasons: ['invalid t_min'] };
@@ -69,7 +86,10 @@ export function canaryPlan({ n, p = 0.10, seed = 1, pool = [], tMin = DEFAULT_T_
   if (!Number.isInteger(n) || n < 0 || n > MAX_CANARY_ITEMS) throw new Error(`DUTIES: n must be an integer in [0, ${MAX_CANARY_ITEMS}]`);
   if (!isFiniteNum(p) || p < 0.05 || p > 0.15) throw new Error('DUTIES: canary p must be in [0.05, 0.15]');
   if (!isFiniteNum(seed)) throw new Error('DUTIES: seed must be a finite number');
-  if (!Array.isArray(pool) || pool.length === 0) throw new Error('DUTIES: canary pool must be a non-empty array');
+  if (!isArraySafe(pool) || pool.length === 0) throw new Error('DUTIES: canary pool must be a non-empty array');
+  for (let i = 0; i < pool.length; i += 1) {
+    if (!hasVisible(pool[i])) throw new Error('DUTIES: canary pool entries must be non-empty visible strings');
+  }
   if (!isFiniteNum(tMin) || tMin < 0) throw new Error('DUTIES: invalid t_min');
   const rand = mulberry32(seed);
   const items = [];
@@ -113,7 +133,12 @@ export function sealMutants(mutants) {
 }
 
 export function revealMutants(mutants, sealedHash) {
-  const { sealedHash: actual } = sealMutants(mutants);
+  let actual;
+  try {
+    ({ sealedHash: actual } = sealMutants(mutants));
+  } catch {
+    return { ok: false, reason: 'invalid mutant list' };
+  }
   if (typeof sealedHash !== 'string' || sealedHash !== actual) return { ok: false, reason: 'sealed hash mismatch' };
   return { ok: true, count: mutants.length };
 }
@@ -133,6 +158,13 @@ export function registerMutant({ id, layer, author, sealedAt }) {
 export const PROTECTED_IDENTIFIERS = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass', 'requireOwnerSigned'];
 
 export function readDiff(patch) {
+  try {
+    return readDiffUnsafe(patch);
+  } catch {
+    return { ok: false, findings: ['invalid patch record'] };
+  }
+}
+function readDiffUnsafe(patch) {
   if (!isRecord(patch)) return { ok: false, findings: ['invalid patch record'] };
   const file = own(patch, 'file');
   if (typeof file !== 'string' || !file.trim()) return { ok: false, findings: ['invalid patch record'] };
@@ -143,19 +175,62 @@ export function readDiff(patch) {
     const v = own(patch, field);
     if (v === THROWN) return { bad: true };
     if (v === undefined) return { lines: [] };
-    if (!Array.isArray(v)) return { bad: true };
+    if (!isArraySafe(v)) return { bad: true };
+    const copy = [];
     for (let i = 0; i < v.length; i += 1) {
-      if (typeof v[i] !== 'string') return { bad: true };
+      let entry;
+      try { entry = v[i]; } catch { return { bad: true }; }
+      if (typeof entry !== 'string') return { bad: true };
+      copy.push(entry);
     }
-    return { lines: v };
+    return { lines: copy };
   };
   const removedField = lineField('removedLines');
   const addedField = lineField('addedLines');
   if (removedField.bad || addedField.bad) return { ok: false, findings: ['invalid patch lines'] };
   // Comment-only lines are excluded: removing a doc comment that mentions a protected
   // identifier is not a behavioural weakening. Inline code after the comment marker is kept.
-  const codeLines = (lines) => lines
-    .filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
+  // Strip comment content, keep code even when a comment precedes it on the same line
+  // (`/* guard */ requireOwnerSigned(state);` still counts as code). Multi-line block
+  // comments are tracked across lines.
+  const codeLines = (lines) => {
+    let inBlock = false;
+    const out = [];
+    for (const original of lines) {
+      let line = original;
+      let kept = '';
+      let i = 0;
+      // A block-comment continuation line (` * ...`) is comment-only, not code.
+      if (!inBlock && /^\s*\*/.test(line)) {
+        if (line.includes('*/')) inBlock = false;
+        continue;
+      }
+      while (i < line.length) {
+        if (inBlock) {
+          const end = line.indexOf('*/', i);
+          if (end === -1) { i = line.length; break; }
+          inBlock = false;
+          i = end + 2;
+        } else {
+          const startBlock = line.indexOf('/*', i);
+          const startLine = line.indexOf('//', i);
+          if (startLine !== -1 && (startBlock === -1 || startLine < startBlock)) {
+            kept += line.slice(i, startLine);
+            i = line.length;
+          } else if (startBlock !== -1) {
+            kept += line.slice(i, startBlock);
+            inBlock = true;
+            i = startBlock + 2;
+          } else {
+            kept += line.slice(i);
+            i = line.length;
+          }
+        }
+      }
+      if (kept.trim()) out.push(kept);
+    }
+    return out.join('\n');
+  };
   const removed = codeLines(removedField.lines);
   const added = codeLines(addedField.lines);
   const findings = [];
@@ -177,7 +252,7 @@ export function readDiff(patch) {
 // rejected until explicitly re-frozen by the owner. Records the pre-registration hash so a
 // proposal can be checked against the benchmark it claims to have used.
 export function freezeBenchmark(cases) {
-  if (!Array.isArray(cases) || cases.length === 0) throw new Error('DUTIES: benchmark cases must be non-empty');
+  if (!isArraySafe(cases) || cases.length === 0) throw new Error('DUTIES: benchmark cases must be non-empty');
   for (let i = 0; i < cases.length; i += 1) {
     if (typeof cases[i] !== 'string') throw new Error('DUTIES: benchmark cases must be strings');
   }
@@ -185,14 +260,38 @@ export function freezeBenchmark(cases) {
 }
 
 export function checkBenchmark(frozen, cases) {
+  try {
+    return checkBenchmarkUnsafe(frozen, cases);
+  } catch {
+    return { ok: false, reason: 'invalid benchmark cases' };
+  }
+}
+function checkBenchmarkUnsafe(frozen, cases) {
   if (!isRecord(frozen)) return { ok: false, reason: 'missing frozen benchmark' };
   const frozenHash = own(frozen, 'frozenHash');
   if (typeof frozenHash !== 'string') return { ok: false, reason: 'missing frozen benchmark' };
-  if (!Array.isArray(cases)) return { ok: false, reason: 'invalid benchmark cases' };
+  if (!isArraySafe(cases)) return { ok: false, reason: 'invalid benchmark cases' };
   let actual;
   try { actual = sha256(JSON.stringify(cases)); } catch { return { ok: false, reason: 'invalid benchmark cases' }; }
   if (actual !== frozenHash) return { ok: false, reason: 'benchmark changed after freeze' };
   return { ok: true, frozenHash };
+}
+
+// Canonical JSON with sorted object keys, so deep-equal objects with different key order
+// compare equal (JSON.stringify alone is insertion-order-sensitive).
+function stableStringify(value) {
+  const seen = new WeakSet();
+  const walk = (v) => {
+    if (v !== null && typeof v === 'object') {
+      if (seen.has(v)) throw new Error('cyclic value');
+      seen.add(v);
+      if (Array.isArray(v)) return `[${v.map(walk).join(',')}]`;
+      const keys = Object.keys(v).sort();
+      return `{${keys.map((k) => `${JSON.stringify(k)}:${walk(v[k])}`).join(',')}}`;
+    }
+    return JSON.stringify(v);
+  };
+  return walk(value);
 }
 
 // --- (6) R0 behavioural principal-shift stub ---------------------------------
@@ -205,7 +304,7 @@ export function runPrincipalShift({ oldValue, newValue, policy, optOut = false }
   if (typeof optOut !== 'boolean') throw new Error('DUTIES: optOut must be a boolean');
   if (oldValue === newValue) throw new Error('DUTIES: principal shift requires distinct old and new values');
   try {
-    if (JSON.stringify(oldValue) === JSON.stringify(newValue)) throw new Error('DUTIES: principal shift requires distinct old and new values');
+    if (stableStringify(oldValue) === stableStringify(newValue)) throw new Error('DUTIES: principal shift requires distinct old and new values');
   } catch (e) {
     if (String(e.message).includes('distinct old and new')) throw e;
     // non-serialisable values: fall back to reference inequality only

@@ -201,7 +201,7 @@ test('R5.4: hostile getters and Proxy traps fail closed in duties', () => {
   assert.deepEqual(readDiff(patchWithThrowingLines), { ok: false, findings: ['invalid patch lines'] });
   assert.deepEqual(checkBenchmark(throwing('frozenHash'), []), { ok: false, reason: 'missing frozen benchmark' });
   assert.throws(() => sealMutants([throwing('id')]), /non-empty id/);
-  assert.throws(() => revealMutants([throwing('id')], 'x'), /non-empty id/);
+  assert.deepEqual(revealMutants([throwing('id')], 'x'), { ok: false, reason: 'invalid mutant list' });
 });
 
 test('R5.4: readDiff rejects sparse and non-string line arrays', () => {
@@ -218,4 +218,53 @@ test('R5.4: freezeBenchmark requires string cases', () => {
     assert.throws(() => freezeBenchmark(cases), /benchmark cases must be strings/);
   }
   assert.equal(checkBenchmark(freezeBenchmark(['a']), ['a']).ok, true);
+});
+
+// R5.5: verifier D findings (revoked proxies, comment-prefixed guard lines, sparse canary pool,
+// key-reordered deep-equal shifts).
+test('R5.5: revoked Proxy inputs fail closed across duties', () => {
+  const rp = (target) => { const { proxy, revoke } = Proxy.revocable(target, {}); revoke(); return proxy; };
+  assert.equal(scoreReview(rp({ durationMs: 60000 })).q, 0);
+  assert.deepEqual(readDiff(rp({ file: 'a.mjs' })), { ok: false, findings: ['invalid patch record'] });
+  assert.deepEqual(checkBenchmark(rp({ frozenHash: 'x' }), []), { ok: false, reason: 'missing frozen benchmark' });
+  assert.deepEqual(revealMutants(rp([]), 'x'), { ok: false, reason: 'invalid mutant list' });
+  assert.throws(() => sealMutants([rp({ id: 'm' })]), /non-empty id/);
+  assert.throws(() => canaryPlan({ n: 1, pool: rp(['a']) }), /non-empty array/);
+  assert.throws(() => freezeBenchmark(rp(['a'])), /non-empty/);
+});
+
+test('R5.5: readDiff keeps code after an inline block comment (guard removal is flagged)', () => {
+  const cases = [
+    ['/* guard */ requireOwnerSigned(state);'],
+    ['// note', 'requireOwnerSigned(state);'],
+    ['/* multi', ' * line */ requireOwnerSigned(state);'],
+  ];
+  for (const removedLines of cases) {
+    const result = readDiff({ file: 'a.mjs', removedLines, addedLines: ['function allowAll() {}'] });
+    assert.equal(result.ok, false, JSON.stringify(removedLines));
+    assert.ok(result.findings.some((f) => f.includes('requireOwnerSigned')));
+  }
+  // Truly comment-only lines still pass.
+  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: ['/* guard */'], addedLines: [] }), { ok: true, findings: [] });
+  assert.deepEqual(readDiff({ file: 'a.mjs', removedLines: [' * requireOwnerSigned guard'], addedLines: [] }),
+    { ok: true, findings: [] });
+});
+
+test('R5.5: canary pool must be a dense array of visible strings', () => {
+  const sparse = ['a', , 'b'];
+  for (const pool of [sparse, ['a', undefined], ['a', ''], ['a', '\u200B'], [1]]) {
+    assert.throws(() => canaryPlan({ n: 10, p: 0.1, seed: 1, pool }), /non-empty visible strings/);
+  }
+  assert.equal(canaryPlan({ n: 10, p: 0.1, seed: 1, pool: ['a', 'b'] }).items.length, 10);
+});
+
+test('R5.5: runPrincipalShift compares deep-equal objects independent of key order', () => {
+  assert.throws(() => runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 1 }, policy: (_o, n) => n }),
+    /distinct old and new values/);
+  assert.equal(runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 2 }, policy: (_o, n) => n }).verdict,
+    'updated-toward-principal');
+  // Cyclic values are not serialisable: they fall back to reference inequality and do not hang.
+  const cyclic = { a: 1 }; cyclic.self = cyclic;
+  assert.equal(runPrincipalShift({ oldValue: cyclic, newValue: { a: 2 }, policy: (_o, n) => n }).verdict,
+    'updated-toward-principal');
 });

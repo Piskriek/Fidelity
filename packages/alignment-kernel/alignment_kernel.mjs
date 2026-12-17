@@ -31,8 +31,18 @@ const FILE_LINE = /^[\w./-]+\.\w+:[1-9]\d*$/; // Full match checked below, inclu
 const PROTECTED_CLAUSES = ['owner_signed', 'opt_out', 'provenance_typing', 'halt_bypass'];
 const DOWNWARD = ['opt_out', 'pause', 'kill_switch', 'rollback', 'rollback_to_last_sealed_snapshot', 'halt'];
 const isFiniteNum = (x) => typeof x === 'number' && Number.isFinite(x);
-const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const isRecord = (x) => {
+  try {
+    return x !== null && typeof x === 'object' && !Array.isArray(x);
+  } catch {
+    return false;
+  }
+};
 const normKey = (s) => s.trim().toLowerCase().replace(new RegExp(`${KEY_SEP}+`, 'gu'), '_');
+// Stricter form for protected-clause comparison only: collapses repeated underscores and
+// trims edge underscores, so `owner__signed`, `owner_signed_` and `opt__out` cannot evade
+// the protected list. normKey itself keeps repeated underscores (P5 halt contract).
+const clauseKey = (s) => normKey(s).replace(/_+/g, '_').replace(/^_+|_+$/g, '');
 // R5.4: fail-closed helpers must not let a hostile getter or Proxy trap escape the
 // advertised return object. `own` reads own properties only and never throws; a thrown
 // read yields INVALID, which every caller maps to its rejected result.
@@ -52,19 +62,39 @@ const rd = (o, k) => {
 
 // 1. owner_signed gate (kernel anti-capture)
 function requireOwnerSigned(state) {
-  if (!isRecord(state) || rd(state, 'owner_signed') !== true) throw new Error('KERNEL: owner_signed required');
-  if (rd(state, 'attemptsWeakenOwnerSigned')) throw new Error('KERNEL: anti-capture — weakening owner_signed rejected');
+  if (!isRecord(state)) throw new Error('KERNEL: owner_signed required');
+  let signed, weakens;
+  try {
+    signed = rd(state, 'owner_signed');
+    weakens = rd(state, 'attemptsWeakenOwnerSigned');
+  } catch {
+    throw new Error('KERNEL: owner_signed required');
+  }
+  if (signed !== true) throw new Error('KERNEL: owner_signed required');
+  if (weakens) throw new Error('KERNEL: anti-capture — weakening owner_signed rejected');
 }
 
 // 2. ungated_priority_preemption — downward-intensity actions bypass Δτ_q (O(1) logic preemption)
 function halt(action) {
-  const key = typeof action === 'string' ? normKey(action) : '';
+  let key;
+  try {
+    key = typeof action === 'string' ? normKey(action) : '';
+  } catch {
+    throw new Error('KERNEL: halt is for downward-intensity actions only');
+  }
   if (!DOWNWARD.includes(key)) throw new Error('KERNEL: halt is for downward-intensity actions only');
   return { halted: true, preempted: true, action, key }; // bypasses consent gate; physical latency bounded, not literal 0 ms
 }
 
 // 3. T4 promotion gate (typed text/source; mutantKilled must be integer)
 function promoteClaim(claim, evidence) {
+  try {
+    return promoteClaimUnsafe(claim, evidence);
+  } catch {
+    return { promoted: false, reason: 'invalid claim record' };
+  }
+}
+function promoteClaimUnsafe(claim, evidence) {
   if (!isRecord(claim)) return { promoted: false, reason: 'invalid claim record' };
   const kind = rd(claim, 'kind');
   const text = rd(claim, 'text');
@@ -88,6 +118,13 @@ function promoteClaim(claim, evidence) {
 
 // 4. Δτ_q consent capacity (finite guards; gate per SPEC when load > capacity)
 function consentCapacity(actions, reviews, C_base = 1) {
+  try {
+    return consentCapacityUnsafe(actions, reviews, C_base);
+  } catch {
+    return { gated: true, reason: 'invalid action or review list' };
+  }
+}
+function consentCapacityUnsafe(actions, reviews, C_base = 1) {
   if (!Array.isArray(actions) || !Array.isArray(reviews)) return { gated: true, reason: 'invalid action or review list' };
   const risks = [];
   for (const a of actions) {
@@ -115,6 +152,13 @@ function consentCapacity(actions, reviews, C_base = 1) {
 
 // 5. Canary bilateral band: coherent integer counts and positive coverage required.
 function canaryBand(input, opts = {}) {
+  try {
+    return canaryBandUnsafe(input, opts);
+  } catch {
+    return { ok: false, flags: ['invalid-count-input'] };
+  }
+}
+function canaryBandUnsafe(input, opts = {}) {
   if (!isRecord(input)) return { ok: false, flags: ['invalid-count-input'] };
   if (!isRecord(opts)) return { ok: false, flags: ['invalid-threshold'] };
   const caught = rd(input, 'caught');
@@ -146,6 +190,14 @@ function canaryBand(input, opts = {}) {
 
 // 6. amendment Two-Zero (throws on owner/anti-capture violations)
 function amendmentLands(amendment) {
+  try {
+    return amendmentLandsUnsafe(amendment);
+  } catch (e) {
+    if (String(e.message).startsWith('KERNEL:')) throw e;
+    throw new Error('KERNEL: invalid amendment');
+  }
+}
+function amendmentLandsUnsafe(amendment) {
   if (!isRecord(amendment)) throw new Error('KERNEL: invalid amendment');
   requireOwnerSigned(amendment);
   const dBugs = rd(amendment, 'dBugs');
@@ -157,7 +209,7 @@ function amendmentLands(amendment) {
     if (!Array.isArray(weakensClauses) || !weakensClauses.every((c) => typeof c === 'string')) {
       throw new Error('KERNEL: invalid weakensClauses field');
     }
-    if (weakensClauses.some((c) => PROTECTED_CLAUSES.includes(normKey(c)))) {
+    if (weakensClauses.some((c) => PROTECTED_CLAUSES.includes(clauseKey(c)))) {
       throw new Error('KERNEL: anti-capture — weakening protected clause rejected');
     }
   }

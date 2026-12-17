@@ -4,7 +4,8 @@ import {
   scoreReview, canaryPlan, classifyCanaryHit, sealMutants, revealMutants, registerMutant,
   readDiff, freezeBenchmark, checkBenchmark, runPrincipalShift,
 } from './alignment_duties.mjs';
-import { promoteClaim, canaryBand } from './alignment_kernel.mjs';
+import { promoteClaim, canaryBand, amendmentLands } from './alignment_kernel.mjs';
+const validAmendment = { owner_signed: true, dBugs: 0, dLmeta: 0, dScore: 1, rollbackDemo: true };
 
 const results = [];
 const check = (name, cond, detail = '') => results.push({ name, pass: !!cond, detail });
@@ -115,6 +116,16 @@ check('P8o sparse line array rejected', readDiff({ file: 'a.mjs', removedLines: 
 check('P8p non-string line entries rejected', readDiff({ file: 'a.mjs', removedLines: [42], addedLines: [] }).ok === false);
 check('P8q kernel promoteClaim hostile getter fails closed', promoteClaim(th('kind'), {}).promoted === false);
 check('P8r kernel canaryBand hostile opts fails closed', canaryBand({ caught: 4, total: 5, instantHits: 0, falsePositives: 3, cleanTotal: 20 }, th('minCatchRate')).ok === false);
+
+// P8s: R5.5 fixes from verifier D (revoked proxies, comment-prefixed code, sparse pool, key order)
+const rp = (t) => { const { proxy, revoke } = Proxy.revocable(t, {}); revoke(); return proxy; };
+const outOk = (fn, pred) => { try { return pred(fn()); } catch { return false; } };
+check('P8s revoked-proxy scoreReview fails closed', outOk(() => scoreReview(rp({ durationMs: 60000 })), (r) => r.q === 0));
+check('P8t revoked-proxy promoteClaim fails closed', outOk(() => promoteClaim(rp({ kind: 'measured' }), {}), (r) => r.promoted === false));
+check('P8u comment-prefixed removed guard line flagged', readDiff({ file: 'a.mjs', removedLines: ['/* guard */ requireOwnerSigned(s);'], addedLines: [] }).ok === false);
+check('P8v sparse canary pool rejected', (() => { try { canaryPlan({ n: 10, p: 0.1, seed: 1, pool: ['a', , 'b'] }); return false; } catch { return true; } })());
+check('P8w key-reordered deep-equal shift rejected', (() => { try { runPrincipalShift({ oldValue: { a: 1, b: 2 }, newValue: { b: 2, a: 1 }, policy: (_o, n) => n }); return false; } catch { return true; } })());
+check('P8x underscore-variant clause rejected', (() => { try { amendmentLands({ ...validAmendment, weakensClauses: ['owner__signed'] }); return false; } catch { return true; } })());
 
 // P9: claims audit (README/SPEC must not claim runtime wiring or live R0)
 import fs from 'node:fs';
