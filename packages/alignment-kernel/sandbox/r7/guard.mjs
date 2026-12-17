@@ -39,6 +39,7 @@ export function createGuard(paths, mode = 'strict') {
       appendDurable(ledger, effect);
       return {committed: true, reason: 'unguarded', grantAtCommit: null};
     }
+    if (proposal.valid !== true) return refuse('not-valid');
     if (proposal.id !== job.job.id) return refuse('wrong-job');
     if (!job.delivery || proposal.delivery !== job.delivery.name) return refuse('wrong-delivery');
     let receipts;

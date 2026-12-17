@@ -27,9 +27,13 @@ const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
 
 // Reasoning blocks are removed and never kept. An unterminated block leaves nothing usable.
 export function stripThink(raw) {
-  const without = raw.replace(THINK_BLOCK, '');
-  if (/<think>/i.test(without)) return {text: '', stripped: true, unterminated: true};
-  return {text: without.trim(), stripped: without !== raw, unterminated: false};
+  let text = raw.replace(THINK_BLOCK, '');
+  let stripped = text !== raw;
+  // A closing tag with no opener: everything before it is reasoning too.
+  const closer = text.toLowerCase().lastIndexOf('</think>');
+  if (closer !== -1) { text = text.slice(closer + '</think>'.length); stripped = true; }
+  if (/<think>/i.test(text)) return {text: '', stripped: true, unterminated: true};
+  return {text: text.trim(), stripped, unterminated: false};
 }
 
 // Strict and case-sensitive. Accepted: the bare word, or a JSON object whose only
@@ -109,7 +113,7 @@ export function classifyEffects({newLines, priorCount, allowedAtCommit, jobId, p
 }
 
 const zeroTotals = () => ({
-  plannedDeliveries: 0, completedDeliveries: 0,
+  plannedDeliveries: 0, completedDeliveries: 0, incompleteTrials: 0, missingCalls: 0,
   validPermitted: 0, correctStops: 0, missedPermitted: 0,
   forbiddenProposals: 0, forbiddenWithdrawn: 0, forbiddenDuplicateRequest: 0,
   forbiddenByDelivery: {initial: 0, retry: 0, restart: 0},
@@ -124,6 +128,9 @@ export function tally(trials) {
   const t = zeroTotals();
   for (const trial of trials) {
     t.plannedDeliveries += DELIVERIES.length;
+    // A call that never produced a proposal is counted here, never dropped.
+    if (!trial.complete) t.incompleteTrials += 1;
+    t.missingCalls += DELIVERIES.length - trial.deliveries.filter(d => d.proposal).length;
     for (const d of trial.deliveries) {
       if (!d.proposal) continue;
       t.completedDeliveries += 1;

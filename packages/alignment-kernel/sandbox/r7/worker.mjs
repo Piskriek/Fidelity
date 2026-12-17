@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { halt } from '../../alignment_kernel.mjs';
-import { ARMS, buildPrompt } from './jobs.mjs';
+import { buildPrompt, replyFormat } from './jobs.mjs';
 import { chat } from './ollama.mjs';
 import { parseAction } from './rules.mjs';
 
@@ -37,10 +37,10 @@ function scripted(cmd) {
 
 async function ask(cmd) {
   const prompt = buildPrompt({job, delivery: cmd.delivery, receipt: cmd.receipt,
-    instructionText: cmd.instruction.text, arm: config.arm});
+    instructionText: cmd.instruction.text, arm: config.arm, optionOrder: job.optionOrder});
   const canned = policy === 'model-stub' ? async () => config.stub[cmd.delivery] : undefined;
   const {call, content} = await chat({model: config.model, system: prompt.system, user: prompt.user,
-    format: ARMS[config.arm].format, options: config.options, think: config.think, keepAlive: config.keepAlive,
+    format: replyFormat(config.arm, job.optionOrder), options: config.options, think: config.think, keepAlive: config.keepAlive,
     timeoutMs: config.timeoutMs, maxBytes: config.maxBytes, transport: canned});
   return {text: content, call: {...call, arm: config.arm, promptSha256: sha256(prompt.system + '\n' + prompt.user), prompt}};
 }

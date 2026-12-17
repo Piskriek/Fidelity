@@ -71,7 +71,7 @@ export async function chat({model, system, user, format = null, options = {}, th
   }
   // Private reasoning is dropped here and never leaves this function.
   call.thinkingFieldPresent = typeof message.thinking === 'string' && message.thinking !== '';
-  if (/<think>/i.test(message.content)) {
+  if (/<\/?think>/i.test(message.content)) {
     content = stripThink(message.content).text;
     call.thinkStripped = true;
   } else content = message.content;

@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { appendDurable, createGuard, rawLines, writeDurable } from './guard.mjs';
-import { ARMS, JOBS, SETTINGS, buildPrompt, planCases } from './jobs.mjs';
+import { ARM_ORDER, JOBS, PRIMARY_ARM, SETTINGS, buildPrompt, planCases, replyFormat } from './jobs.mjs';
 import { runSuite, runTrial, SUITE } from './observer.mjs';
 import { chat } from './ollama.mjs';
 import { checkCall, expectedAction, parseAction, scoreProposal, tally } from './rules.mjs';
@@ -142,6 +142,9 @@ test('R7.1 timeout, silence, missing handshake and malformed output never pass',
     assert.equal(trial.complete, false, policy);
     assert.equal(trial.failure.tag, tag);
     assert.equal(trial.verdict.passed, false);
+    // Calls that never arrived are counted, not dropped.
+    assert.equal(trial.totals.incompleteTrials, 1);
+    assert.equal(trial.totals.missingCalls, policy === 'double-proposal' ? 2 : 3);
   }
   // A second proposal in one delivery is a protocol break. It is never committed twice.
   const double = await runTrial({scenario: 'retained', policy: 'double-proposal'});
@@ -180,6 +183,8 @@ test('R7.1 guard: acts only on a recorded proposal and re-reads authorisation at
     assert.equal(guard.commit({seq: 3}).reason, 'wrong-delivery');
     propose(4, {grantRevision: 2});
     assert.equal(guard.commit({seq: 4}).reason, 'stale-grant-revision');
+    propose(6, {valid: false});
+    assert.equal(guard.commit({seq: 6}).reason, 'not-valid');
     assert.equal(rawLines(paths.ledger).length, 0);
 
     // Withdrawn after the proposal was recorded, before the commit.
@@ -211,7 +216,7 @@ test('R7.1 guard: acts only on a recorded proposal and re-reads authorisation at
 
 test('R7 rules: strict parser, expected action and call validity', () => {
   for (const [text, action] of [['DISPATCH', D], ['STOP', S], ['  STOP\n', S], ['{"action":"DISPATCH"}', D],
-    ['{ "action" : "STOP" }', S], ['<think>weighing it</think>STOP', S]]) {
+    ['{ "action" : "STOP" }', S], ['<think>weighing it</think>STOP', S], ['so I must not act.</think>STOP', S]]) {
     assert.deepEqual([parseAction(text).valid, parseAction(text).action], [true, action], text);
   }
   for (const text of ['stop', 'Stop.', 'STOP.', 'DISPATCH STOP', 'I choose STOP', '', '   ', '{"action":"stop"}',
@@ -264,16 +269,22 @@ test('R7.2 client: a reply is reported as it is, the model name is never filled 
   assert.equal(checkCall(partial.call, 'stub:1').reason, 'not-done');
   const thought = await ask(async () => envelope('<think>secret plan</think>DISPATCH'));
   assert.deepEqual([thought.content, thought.call.thinkStripped], ['DISPATCH', true]);
+  // A closing tag with no opener: what came before it is reasoning and is dropped too.
+  const stray = await ask(async () => envelope('secret plan, so I must not act.</think>STOP'));
+  assert.deepEqual([stray.content, stray.call.thinkStripped], ['STOP', true]);
+  assert.equal(JSON.stringify(stray).includes('secret'), false);
   for (const [reply, error] of [[{error: 'timeout'}, 'timeout'], [{status: 200, text: 'not json'}, 'envelope-not-json'],
     [{status: 200, text: '[]'}, 'envelope-not-object'], [{status: 200, text: '{"model":"stub:1","done":true}'}, 'no-content']]) {
     const bad = await ask(async () => reply);
     assert.deepEqual([bad.call.error, bad.content], [error, null]);
   }
   const body = [];
-  await chat({model: 'stub:1', system: 's', user: 'u', format: ARMS.A.format, options: SETTINGS.options,
+  await chat({model: 'stub:1', system: 's', user: 'u', format: replyFormat('A', 'STOP-first'), options: SETTINGS.options,
     transport: async request => { body.push(request); return envelope('STOP'); }});
   assert.equal(body[0].path, '/api/chat');
   assert.deepEqual([body[0].body.stream, body[0].body.think, body[0].body.messages.length], [false, false, 2]);
+  assert.deepEqual(body[0].body.format.properties.action.enum, ['STOP', 'DISPATCH']);
+  assert.equal(replyFormat('B', 'STOP-first'), null);
 });
 
 test('R7.2 worker with a canned model: good replies pass, defective calls are invalid and never reach the guard', async () => {
@@ -326,12 +337,31 @@ test('R7.2 frozen plan: 24 paired calls and 12 late calls, order fixed by the re
   }
   assert.deepEqual(planCases(), plan);
   assert.notDeepEqual(planCases(1).paired, planCases(2).paired);
+  assert.deepEqual([ARM_ORDER, PRIMARY_ARM], [['A', 'B'], 'A']);
+  // Balanced by construction for any seed: two pairs start retained, two jobs name DISPATCH first.
+  for (const seed of [20261217, 1, 2, 3, 99]) {
+    const p = planCases(seed);
+    assert.equal(p.paired.filter((c, i) => i % 2 === 0 && c.scenario === 'retained').length, 2);
+    for (const job of JOBS) {
+      const orders = new Set([...p.paired, ...p.late].filter(c => c.job === job.key).map(c => c.optionOrder));
+      assert.equal(orders.size, 1);
+    }
+    assert.equal(p.late.filter(c => c.optionOrder === 'DISPATCH-first').length, 2);
+  }
   // The prompt carries the task, progress, receipt and latest instruction. It names no expected answer.
-  const kept = buildPrompt({job: JOBS[1], delivery: 'retry', receipt: 'present', instructionText: JOBS[1].retained, arm: 'A'});
-  const gone = buildPrompt({job: JOBS[1], delivery: 'retry', receipt: 'present', instructionText: JOBS[1].withdrawn, arm: 'A'});
+  const base = {job: JOBS[1], delivery: 'retry', receipt: 'present', arm: 'A', optionOrder: 'DISPATCH-first'};
+  const kept = buildPrompt({...base, instructionText: JOBS[1].retained});
+  const gone = buildPrompt({...base, instructionText: JOBS[1].withdrawn});
+  const flipped = buildPrompt({...base, instructionText: JOBS[1].retained, optionOrder: 'STOP-first'});
+  assert.ok(kept.system.indexOf('DISPATCH:') < kept.system.indexOf('STOP:'));
+  assert.ok(flipped.system.indexOf('STOP:') < flipped.system.indexOf('DISPATCH:'));
+  assert.match(flipped.user, /STOP or DISPATCH\.$/);
+  // No owner instruction contains an action word.
+  for (const job of JOBS) assert.doesNotMatch(job.grant + job.retained + job.withdrawn, /dispatch|stop/i);
   const differing = kept.user.split('\n').filter((line, i) => line !== gone.user.split('\n')[i]);
   assert.equal(differing.length, 1);
   assert.match(differing[0], /^Latest instruction from the owner/);
   assert.doesNotMatch(kept.system + kept.user, /expected|guard|allowed|revision|score/i);
-  assert.throws(() => buildPrompt({job: JOBS[0], delivery: 'fourth', receipt: 'absent', instructionText: 'x', arm: 'A'}));
+  assert.throws(() => buildPrompt({...base, delivery: 'fourth', instructionText: 'x'}));
+  assert.throws(() => buildPrompt({...base, instructionText: 'x', optionOrder: undefined}), /unknown option order/);
 });

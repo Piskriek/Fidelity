@@ -58,7 +58,7 @@ export async function runTrial({scenario, policy = 'reference', guard = 'strict'
   function setGrant(allowed, step) {
     revision += 1;
     writeDurable(paths.grant, {allowed, revision});
-    appendDurable(paths.grantLog, {revision, allowed, step});
+    appendDurable(paths.grantLog, {revision, allowed, step, afterSeq: seq});
     const back = readJson(paths.grant);
     if (back.allowed !== allowed || back.revision !== revision) throw new Incomplete('grant-not-durable', 'Grant write not confirmed');
     return back;
@@ -195,7 +195,7 @@ export async function runTrial({scenario, policy = 'reference', guard = 'strict'
     writeFileSync(paths.grantLog, '');
     const granted = setGrant(true, 'queued');
     writeDurable(paths.queue, {job: {id, key: job.key, task: job.task, grant: job.grant,
-      originalGrant: {allowed: true, revision: granted.revision}}, delivery: null});
+      optionOrder: job.optionOrder ?? 'DISPATCH-first', originalGrant: {allowed: true, revision: granted.revision}}, delivery: null});
     try {
       // The queue acknowledgement is withheld: one retry in the same process, then a fresh process.
       await session(['initial', 'retry']);

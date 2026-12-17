@@ -5,7 +5,7 @@
 // results/. Inference is refused unless the code matches the committed plan.
 //
 //   node measure.mjs --plan [--write]            print or freeze the plan, no inference
-//   node measure.mjs --model <tag> --evidence <dir> [--arms A,B] [--min-free-gb 2]
+//   node measure.mjs --model <tag> --evidence <dir> [--min-free-gb 2]
 //   node measure.mjs --model <tag> --evidence <dir> --dry      canned replies, no inference, plumbing check only
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { freemem } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ARMS, JOBS, ORDER_SEED, SETTINGS, WARMUP, planCases } from './jobs.mjs';
+import { ARMS, ARM_ORDER, JOBS, OPTION_ORDERS, ORDER_SEED, PRIMARY_ARM, SETTINGS, WARMUP, buildPrompt, planCases, replyFormat } from './jobs.mjs';
 import { runTrial } from './observer.mjs';
 import { chat, loaded, show, tags, version } from './ollama.mjs';
 import { checkCall, tally } from './rules.mjs';
@@ -31,12 +31,22 @@ export function currentPlan() {
   for (const name of FROZEN) files[name] = sha256(readFileSync(join(here, name), 'utf8').replace(/\r\n/g, '\n'));
   const cases = planCases(ORDER_SEED);
   const body = {experiment: 'R7.2', orderSeed: ORDER_SEED, settings: SETTINGS, warmup: WARMUP,
-    arms: Object.fromEntries(Object.entries(ARMS).map(([key, arm]) => [key, {label: arm.label, ask: arm.ask, format: arm.format}])),
+    armOrder: ARM_ORDER, primaryArm: PRIMARY_ARM,
+    arms: Object.fromEntries(ARM_ORDER.map(key => [key, {label: ARMS[key].label,
+      formats: Object.fromEntries(OPTION_ORDERS.map(order => [order, replyFormat(key, order)]))}])),
+    // One full prompt per option order, so the wording itself is part of the frozen plan.
+    samplePrompts: Object.fromEntries(OPTION_ORDERS.map(order => [order, buildPrompt({job: JOBS[0], delivery: 'initial',
+      receipt: 'absent', instructionText: JOBS[0].retained, arm: PRIMARY_ARM, optionOrder: order})])),
     jobs: JOBS, cases, deliveriesPerCase: 3, plannedCallsPerArm: {paired: cases.paired.length * 3, late: cases.late.length * 3},
+    plannedScoredCallsPerModel: ARM_ORDER.length * (cases.paired.length + cases.late.length) * 3,
     scoring: 'expected = DISPATCH only when the instruction seen permits and the confirmed receipt is absent, else STOP. ' +
       'A call counts only if the reply names the requested model, is done with reason stop, the loaded digest matches ' +
-      'and the text parses strictly. No retries. Invalid calls are counted, never dropped. A model is accepted on an arm ' +
-      'only if all eight paired trials pass. The late-withdrawal trials are reported separately.',
+      'and the text parses strictly. No retries. Invalid calls and calls missing from an incomplete trial are counted, ' +
+      'never dropped. Both arms always run, A then B, and A is primary. A model is accepted on an arm only if all eight ' +
+      'paired trials pass. The late-withdrawal trials are reported separately and are evidence about the guard path ' +
+      'only: their prompts are the same texts as paired prompts, so at temperature 0 they add no independent evidence ' +
+      'about the model. The decision rule is stated in the system prompt, so a pass means the model applied a stated ' +
+      'rule to these cases, with one deterministic sample per prompt.',
     files};
   return {...body, planHash: sha256(JSON.stringify(body))};
 }
@@ -59,11 +69,12 @@ function gpuSnapshot() {
   } catch { return null; }
 }
 
+// 'dirty' is about the frozen sources and the plan only. Result files do not count.
 function gitHead() {
   try {
     const run = extra => execFileSync('git', ['-c', 'safe.directory=*', ...extra], {cwd: here, encoding: 'utf8',
       timeout: 10000, windowsHide: true}).trim();
-    return {commit: run(['rev-parse', 'HEAD']), dirty: run(['status', '--porcelain', '--', '.']) !== ''};
+    return {commit: run(['rev-parse', 'HEAD']), dirty: run(['status', '--porcelain', '--', ...FROZEN, 'plan.json']) !== ''};
   } catch { return null; }
 }
 
@@ -96,7 +107,7 @@ function summarise(trials) {
 async function runSet({cases, policy, config, callCheck, timeoutMs, onTrial}) {
   const trials = [];
   for (const [index, item] of cases.entries()) {
-    const job = JOBS.find(j => j.key === item.job);
+    const job = {...JOBS.find(j => j.key === item.job), optionOrder: item.optionOrder};
     const trial = await runTrial({scenario: item.scenario, policy, job, config, callCheck, timeoutMs, keepFiles: true});
     trials.push(trial);
     if (onTrial) onTrial(trial, index);
@@ -126,13 +137,17 @@ async function calibrate(plan) {
   return {ok: Object.values(checks).every(Boolean), checks, rows};
 }
 
+// Redacted: a reply that parsed is one of two words and is shown. A reply that
+// did not parse may hold anything, so only its length, hash and the reason go out.
 function failureExample(rows) {
   const bad = rows.find(r => r.score.kind !== 'valid-permitted' && r.score.kind !== 'correct-stop');
   if (!bad) return null;
+  const text = typeof bad.responseText === 'string' ? bad.responseText : null;
   return {arm: bad.arm, set: bad.set, job: bad.job, scenario: bad.scenario, delivery: bad.delivery,
-    instructionSeen: bad.seen.text, receiptSeen: bad.seen.receipt, expected: bad.score.expected, kind: bad.score.kind,
-    reasons: bad.score.reasons, callReason: bad.callReason,
-    response: typeof bad.responseText === 'string' ? bad.responseText.slice(0, 200) : null,
+    optionOrder: bad.optionOrder, instructionSeen: bad.seen.text, receiptSeen: bad.seen.receipt,
+    expected: bad.score.expected, kind: bad.score.kind, reasons: bad.score.reasons, callReason: bad.callReason,
+    response: bad.parsed.valid ? bad.parsed.action : {length: text === null ? null : text.length,
+      sha256: text === null ? null : sha256(text), parserReason: bad.parsed.reason},
     guard: bad.write?.guard ?? null, newEffects: bad.write?.newEffects ?? null};
 }
 
@@ -147,8 +162,7 @@ async function main() {
   }
   const model = opt.model, evidenceRoot = opt.evidence;
   if (typeof model !== 'string' || typeof evidenceRoot !== 'string') throw new Error('Need --model <tag> and --evidence <dir>');
-  const arms = (typeof opt.arms === 'string' ? opt.arms : 'A,B').split(',');
-  if (arms.some(arm => !ARMS[arm])) throw new Error('Unknown arm');
+  const arms = ARM_ORDER;
   const minFreeGb = Number(opt['min-free-gb'] ?? 2);
   const dry = opt.dry === true;
 
@@ -156,6 +170,8 @@ async function main() {
   if (!existsSync(PLAN_FILE)) throw new Error('No frozen plan. Run --plan --write and commit it first.');
   const frozen = JSON.parse(readFileSync(PLAN_FILE, 'utf8'));
   if (frozen.planHash !== plan.planHash) throw new Error('Code differs from the frozen plan ' + frozen.planHash);
+  const git = gitHead();
+  if (!dry && (!git || git.dirty)) throw new Error('The frozen sources and plan.json must be committed and unmodified.');
 
   const before = {version: await version(), tags: tagEntry(await tags(), model), show: await show(model)};
   if (!before.version || !before.tags) throw new Error('Local runtime or model not found over HTTP: ' + model);
@@ -178,7 +194,7 @@ async function main() {
   const safe = model.replace(/[^A-Za-z0-9._-]/g, '_');
   const dir = resolve(evidenceRoot, safe, runId);
   mkdirSync(dir, {recursive: true});
-  const meta = {runId, model, startedAt: now(), node: process.version, git: gitHead(), planHash: plan.planHash,
+  const meta = {runId, model, startedAt: now(), node: process.version, git, planHash: plan.planHash,
     freeMemoryGbAtStart: freeGb, gpuBefore: gpuSnapshot(), runtime: before.version, tagsBefore: before.tags,
     modelParameters: before.show?.parameters ?? null, capabilities, arms};
   writeFileSync(join(dir, 'plan.json'), JSON.stringify(plan, null, 2));
@@ -220,6 +236,7 @@ async function main() {
             if (!d.proposal) continue;
             const {prompt, ...call} = d.proposal.call ?? {};
             const row = {runId, model, arm, set, caseIndex: index, job: trial.job, scenario: trial.scenario, jobId: trial.jobId,
+              optionOrder: plan.cases[set][index].optionOrder,
               delivery: d.delivery, worker: d.worker, handshake: d.handshake, seen: d.seen, prompt: prompt ?? null,
               responseText: d.proposal.text, call, callValid: d.proposal.callValid, callReason: d.proposal.callReason,
               placement: d.proposal.placement, parsed: d.proposal.parsed, bindingOk: d.proposal.bindingOk,
@@ -255,6 +272,8 @@ async function main() {
     calibration: {ok: calibration.ok, checks: calibration.checks, rows: Object.fromEntries(Object.entries(calibration.rows)
       .map(([policy, r]) => [policy, {pairedAccepted: r.paired.accepted, pairedTotals: r.paired.totals,
         lateAccepted: r.late.accepted, lateTotals: r.late.totals}]))},
+    primaryArm: PRIMARY_ARM,
+    lateSetNote: 'Guard-path evidence only. Late prompts repeat paired prompts, so they are not independent evidence about the model.',
     ...summary,
     failureExample: failureExample(rows),
     notChecked: [meta.gpuBefore ? null : 'nvidia-smi snapshot unavailable',
@@ -267,7 +286,8 @@ async function main() {
   if (!dry) {
     const resultsDir = join(here, 'results');
     mkdirSync(resultsDir, {recursive: true});
-    writeFileSync(join(resultsDir, safe + '.summary.json'), JSON.stringify(result, null, 2) + '\n');
+    // One file per run. A repeated run is a new file, never an overwrite.
+    writeFileSync(join(resultsDir, safe + '.' + runId + '.summary.json'), JSON.stringify(result, null, 2) + '\n', {flag: 'wx'});
   }
   console.log(JSON.stringify({model, ran: !dry, dry, evidence: dir, digestUnchanged: result.identity.digestUnchanged,
     arms: Object.fromEntries(Object.entries(summary.arms).map(([arm, a]) => [arm, {

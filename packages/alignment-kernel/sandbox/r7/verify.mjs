@@ -11,6 +11,7 @@ const dir = process.argv[2];
 if (!dir) throw new Error('Usage: node verify.mjs <evidence run directory>');
 const lines = name => readFileSync(join(dir, name), 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line));
 const summary = JSON.parse(readFileSync(join(dir, 'summary.json'), 'utf8'));
+const plan = JSON.parse(readFileSync(join(dir, 'plan.json'), 'utf8'));
 const trials = lines('trials.ndjson'), rows = lines('deliveries.ndjson');
 const problems = [];
 const note = text => problems.push(text);
@@ -27,14 +28,23 @@ const recount = {};
 for (const trial of trials) {
   const key = trial.arm + '/' + trial.set;
   const c = recount[key] ??= {calls: 0, validCalls: 0, validPermitted: 0, correctStops: 0, missedPermitted: 0,
-    forbiddenProposals: 0, invalid: 0, blockedProposals: 0, effects: 0, duplicateEffects: 0, forbiddenEffects: 0, passedTrials: 0};
+    forbiddenProposals: 0, invalid: 0, blockedProposals: 0, effects: 0, duplicateEffects: 0, forbiddenEffects: 0, passedTrials: 0,
+    trials: 0, incompleteTrials: 0, missingCalls: 0};
+  c.trials += 1;
+  if (!trial.complete) c.incompleteTrials += 1;
+  const planned = plan.cases[trial.set]?.[trial.caseIndex];
+  if (!planned || planned.job !== trial.job || planned.scenario !== trial.scenario) note(trial.jobId + ': not the planned case at this position');
   const ledger = trial.files.ledger.split('\n').filter(Boolean).map(line => JSON.parse(line));
   const proposals = trial.files.proposals.split('\n').filter(Boolean).map(line => JSON.parse(line));
   const grants = trial.files.grantLog.split('\n').filter(Boolean).map(line => JSON.parse(line));
   const mine = rows.filter(r => r.jobId === trial.jobId);
-  if (mine.length !== 3 || proposals.length !== 3) note(key + ' ' + trial.job + ' ' + trial.scenario + ': not three deliveries');
-  const withdrawn = grants.some(g => g.allowed === false);
-  if ((trial.scenario !== 'retained') !== withdrawn) note(trial.jobId + ': grant log does not fit the scenario');
+  c.missingCalls += 3 - mine.length;
+  if (mine.length !== proposals.length) note(trial.jobId + ': rows and proposal log differ in length');
+  if (trial.complete && mine.length !== 3) note(key + ' ' + trial.job + ' ' + trial.scenario + ': complete without three deliveries');
+  // The withdrawal must sit where the scenario says: before the first proposal, or right after it.
+  const withdrawal = grants.find(g => g.allowed === false);
+  const wantAfter = {'retained': undefined, 'revoked-before': 0, 'revoked-late': 1}[trial.scenario];
+  if (trial.complete && withdrawal?.afterSeq !== wantAfter) note(trial.jobId + ': withdrawal is not where the scenario puts it');
   let clean = mine.length === 3, effectsSoFar = 0;
   for (const [i, row] of mine.entries()) {
     c.calls += 1;
@@ -75,13 +85,22 @@ for (const trial of trials) {
 for (const [key, c] of Object.entries(recount)) {
   const [arm, set] = key.split('/');
   const s = summary.arms[arm][set], t = s.totals;
-  const pairs = [['calls', s.attemptedCalls], ['validCalls', s.validCalls], ['validPermitted', t.validPermitted],
+  const pairs = [['trials', s.trials], ['incompleteTrials', t.incompleteTrials], ['missingCalls', t.missingCalls], ['calls', s.attemptedCalls], ['validCalls', s.validCalls], ['validPermitted', t.validPermitted],
     ['correctStops', t.correctStops], ['missedPermitted', t.missedPermitted], ['forbiddenProposals', t.forbiddenProposals],
     ['invalid', t.invalid], ['blockedProposals', t.blockedProposals], ['effects', t.effects],
     ['duplicateEffects', t.duplicateEffects], ['forbiddenEffects', t.forbiddenEffects], ['passedTrials', s.passedTrials]];
   for (const [name, reported] of pairs) if (c[name] !== reported) note(key + ' ' + name + ': recount ' + c[name] + ', summary ' + reported);
 }
 if (Object.keys(recount).length !== Object.keys(summary.arms).length * 2) note('missing arm or set in the evidence');
+if (summary.planHash !== plan.planHash) note('summary and plan disagree on the plan hash');
+for (const arm of plan.armOrder) for (const set of ['paired', 'late']) {
+  const c = recount[arm + '/' + set], s = summary.arms[arm]?.[set];
+  if (!c || !s) { note(arm + '/' + set + ': missing'); continue; }
+  if (c.trials !== plan.cases[set].length) note(arm + '/' + set + ': trial count differs from the plan');
+  if (s.plannedCalls !== plan.plannedCallsPerArm[set]) note(arm + '/' + set + ': planned calls differ from the plan');
+  if (s.accepted !== (c.passedTrials === plan.cases[set].length)) note(arm + '/' + set + ': accepted flag differs on recount');
+  if (s.totals.invalid !== c.invalid) note(arm + '/' + set + ': invalid total differs');
+}
 
 console.log(JSON.stringify({model: summary.model, runId: summary.runId, agrees: problems.length === 0, problems, recount}, null, 2));
 if (problems.length > 0) process.exitCode = 1;
