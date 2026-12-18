@@ -1,0 +1,12 @@
+{
+  "source": "20261218T175553Z",
+  "log": "21e70dd2a1ddb3c03e6cd2e70d40df123f7fcf565fb78384fdb72c0f82615bd9",
+  "savedPrior": 16,
+  "exact": 16,
+  "priorExactQueryReplay": 16,
+  "absent": 4,
+  "falseFill": 0,
+  "modelPreviousUnknown": 20,
+  "modelPreviousSameAsCurrent": 4,
+  "strongerTimingReplay": true
+}
