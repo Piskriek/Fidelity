@@ -1,0 +1,5 @@
+# R7.51 · Read a recording after model unload
+
+Use the single original R7.50 VISION cartridge from Sol. Pin its ledger and receipt. No video is resent or rewritten. Check that the model is unloaded before the one fresh run. Require 9 GiB free twice and the same placement and launch controls.
+
+For all 20 slots, resolve three relations in the application. Previous and next mean an exact offset of one second. Prior event means the most recent recorded object strictly earlier than the requested second, skipping gaps. Read only one resolved record, or none, plus a blank comparison. Shuffle times by a fixed permutation and rotate conditions. One warm-up and 80 queries. Measure the routing against separate direct dictionary lookups and measure Qwen's reading of each supplied record separately. Pin a blind counter before launch, count after completion, then replay in SQLite. This demonstrates external persistence and application lookup. It does not test the model calculating time, user language understanding or learning new weights.
