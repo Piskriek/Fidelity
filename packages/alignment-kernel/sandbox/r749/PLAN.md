@@ -1,0 +1,9 @@
+# R7.49 · A measured perspective
+
+[reading] Use one local model and two explicit sensors. No images go to Qwen here. The depth task is new. The pose task reuses R7.48 measurements.
+
+* Generate 24 seconds at 24 Hz on Sol. For every frame, locate both markers on a calibrated 800 × 224 synthetic pair. Reproject the horizontal disparity with a 100 mm baseline and 360 px focal length. Check axial depth against the design. A single view, equal depth, vertical mismatch and reversed disparity must not yield a unique nearest colour. This exact raster reader has no natural-video capability.
+* A single background worker consumes the first measurement per second. Rotate the order of a numeric question and an explicit ranked list. The numeric task asks for smaller camera Z. Ranking already gives the answer. Count both, separately for 16 valid and eight unavailable or tied episodes. Timing includes rendering and sensor work through the measured instant. The pair deadline includes queueing and both model calls with logging. Keep late data as historical only. Log elapsed time and deadline misses.
+* Only a measured, unique nearest marker matching at least one answer reaches a private VISION cartridge. After 32 pose calls, read it with the relevant note supplied or an empty record. Separate unavailable keys from correct recalls. No training.
+* Rotate positions relative to the player in code. Test whether Qwen can select left or right from signed X and forward distance. As a control, give it the already computed bearing. The latter tests communication. Count both members of each opposing pair.
+* A clean pinned checkout, free GPU, 9 GiB twice and one exclusive lock are required. 105 calls maximum. Require a completion receipt and independently count before rebuilding the inputs and cartridge through SQLite. Keep private traces on Sol. Test the sensor with python -I -B test_eyes.py.
