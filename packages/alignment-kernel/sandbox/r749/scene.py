@@ -71,10 +71,6 @@ def measure(pace=False,emit=None):
         elapsed.append((end-start)*1000)
         if pace and end>deadline:
             late.append(n)
-        if t==0:
-            samples.append(points)
-            if emit is not None:
-                emit(i,points,origin)
         h.update(bytes.fromhex(sha(picture)))
         h.update(json.dumps(points,sort_keys=True).encode())
         goal={'r':'red','b':'blue','x':UNKNOWN}[DESIGN[i]]
@@ -85,6 +81,11 @@ def measure(pace=False,emit=None):
             for colour in COLORS:
                 expected=36000/(j if colour==goal else k)
                 maximum=max(maximum,abs(points[colour][2]-expected))
+                require(maximum==0,'axial depth')
+        if t==0:
+            samples.append(points)
+            if emit is not None:
+                emit(i,points,origin)
     return samples,dict(stream=h.hexdigest(),frames=576,valid=confirmed,abstain=576-confirmed,maxZerrorMM=maximum),dict(
         elapsedMs=elapsed,late=late,totalSeconds=clock()-origin)
 

@@ -40,6 +40,8 @@ def play(v,transport,pace=False):
                 if goal!=UNKNOWN else 'No unique nearest marker.')
         tasks=[('depth',numeric),('ranked',ranked+' Give the first colour or say unknown if none.')]
         for stage,q in tasks[::-1] if (i & 14).bit_count()%2 else tasks:
+            if stopped.is_set():
+                return
             ask(stage,i,q,goal)
         finish.append((time.perf_counter()-origin)*1000)
     jobs=[]
