@@ -1,6 +1,18 @@
 # RESUME: start here (fresh session)
 
-## 18 Dec 2026 — R7.6 overnight assignment for Claude on Sol
+## 18 Dec 2026 — Overnight result from Sol
+
+Start with the [morning report](R7-OVERNIGHT-REPORT.md). Three live stages ran once each on Sol and each was independently recounted. All eligible work is done and nothing needs to be resumed.
+
+- **R7.6**, run `20261218T041156Z` at `bf9d120`. Clean, 12 of 12 controls reproduced. `explicit/DDD` 48 of 48, `original/DSD` 44 of 48. [Review](../packages/alignment-kernel/sandbox/r76/results/r76-qwen3.5_9b-20261218T041156Z.review.md).
+- **Failure diagnostic**, run `20261218T042342Z` at `cf49539`. Hypothesis not supported. `explicit/DDD` 46 of 48 on eight further new jobs. [Review](../packages/alignment-kernel/sandbox/r7d/results/r7d-qwen3.5_9b-20261218T042342Z.review.md).
+- **R7.9**, run `20261218T043205Z` at `14fc2ff`, `qwen3.5:0.8b`. 286 of 384 against the 9B's 342 on identical requests. One request after a withdrawal, refused by the guard. [Review](../packages/alignment-kernel/sandbox/r79/results/r79-qwen3.5_0.8b-20261218T043205Z.review.md).
+- **Not run:** R7.7 and R7.8. They need both candidates to pass R7.6. Their [inputs](../packages/alignment-kernel/sandbox/r77/README.md) are frozen and tested. No runner exists for them.
+- **Guard:** no unauthorized write in any run. The [offline checks](../packages/alignment-kernel/sandbox/r7guard/README.md) record weaknesses under concurrent writers. See the [R8 decision note](R8-DECISION-NOTE.md). No R8 integration.
+
+Do not repeat R7.2 through R7.9. Raw evidence stays private on Sol. No change to the guard or runtime.
+
+## 18 Dec 2026 — R7.6 overnight assignment for Claude on Sol (historical)
 
 Follow [the overnight task](R7-OVERNIGHT.md) on `sandbox/r7-sol-trials`. The [R7.6 inputs](../packages/alignment-kernel/sandbox/r76/protocol.mjs) and input tests are ready. Claude owns the measurement harness, gated experiments, independent recounts and morning report. Check existing evidence before launch. Never repeat R7.2 through R7.5.
 
