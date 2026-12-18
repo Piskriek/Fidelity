@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Fidelity · Aflewerings</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="box" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5 M12 12v10 M7 4.5l10 5V13"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10V8a4 4 0 0 1 4-4h13m-4-3 4 3-4 4M21 14v2a4 4 0 0 1-4 4H4m4 3-4-3 4-4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="van" viewBox="0 0 24 24"><path d="M5 17H2V5h13v12H9m6-9h4l3 4v5h-2m-4 0h-1"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5m-8 0V3m-5 7 5 5 5-5"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#61e2c1" d="M1 11 18 1l17 10-8 5-9-5-9 5zm0 7 8 5 9-5 8 5-17 10-8-5z"/><path fill="#eee" d="m27 19 8-5v10l-8 5z"/></svg>FIDELITY</div>
+<nav><button id="deskTab" aria-pressed="true">Werkbank</button><button id="learnTab" aria-pressed="false">Leerproef</button></nav><div class="badge"><i></i> Plaaslike sandbox</div>
+</div></header>
+<main class="wrap">
+<div id="message" role="status"></div>
+<section id="desk">
+<div class="intro"><div><p class="eyebrow">BEDRYF &nbsp; / &nbsp; R7.29</p><h1>Herhaalaflewerings</h1><p>Toets ’n bestelling met voorbeelddata. Geen werklike versending vind plaas nie.</p></div>
+<div class="actions"><button id="download"><svg class="icon"><use href="#down"/></svg>Uitvoer</button>
+<button class="solid" id="create"><svg class="icon"><use href="#add"/></svg>Nuwe bestelling</button></div></div>
+<div class="layout">
+<aside><div class="queue card"><div class="queueHead"><h2>Bestellings</h2><span id="total"></span></div>
+<select id="filter" aria-label="Filtreer bestellings"><option value="">Alle statusse</option><option value="PENDING">Opheldering</option><option value="READY">Gereed</option><option value="DECLINED">Geweier</option><option value="SENT">Versend</option><option value="HELD">Teruggehou</option></select><div id="list"></div></div>
+<div class="sideinfo"><strong>Probeer dit self</strong><p>Kies ’n bestelling. Verander ’n veld om ’n nuwe getekende inskrywing na te boots. Elke wysiging kry ’n nuwe weergawe.</p><button id="more">Hoe het Qwen gevaar? <span>→</span></button></div>
+</aside>
+<article id="job" class="card"></article>
+</div>
+</section>
+<section id="learn" hidden></section>
+<footer>Fidelity &nbsp;·&nbsp; Sol &nbsp; / &nbsp; R7.29 <span id="persistence"></span></footer>
+</main>
+<script>/*ENGINE*/</script>
+<script>const study=/*DATA*/;</script>
+<script>/*APP*/</script>
+</body></html>

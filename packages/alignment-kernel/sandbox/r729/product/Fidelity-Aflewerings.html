@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Fidelity · Aflewerings</title>
+<style>:root{--ink:#132e38;--sub:#506570;--line:#dbe4e5;--teal:#007767;--bg:#f2f6f6;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif}button,select{font:inherit;color:inherit;cursor:pointer}button{font-size:14px;font-weight:600;border:1px solid #cfdbdb;border-radius:9px;background:white;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#e6f3ef}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #0096c1;outline-offset:2px}
+[hidden]{display:none!important}p,h1,h2,h3{margin:0}h1{font-size:clamp(28px,3vw,39px);letter-spacing:-1.2px;line-height:1.2}h2{font-size:20px;letter-spacing:-.35px}h3{font-size:15px}p{color:var(--sub)}.wrap{width:min(1220px,92%);margin:auto}header{color:white;background:#112e36}.bar,.brand,nav,.intro,.actions,.layout,.queueHead,.row,.jobHead,.sectionTitle,footer,.cta,.stats,.banner{display:flex;align-items:center}.bar{height:70px;gap:52px}.brand{gap:11px;letter-spacing:2px;font-size:18px;font-weight:700}.brand svg{width:34px}nav{gap:26px;height:100%}nav button{border:0;border-radius:0;height:100%;padding:2px 1px 0;color:#c5d7d9;border-bottom:3px solid transparent;background:none}nav button[aria-pressed=true]{color:#fff;border-color:#66dcbc}nav button:hover{color:white;background:transparent}.badge{margin-left:auto;font-size:13px;color:#cfe7e3;display:flex;align-items:center;gap:9px}.badge i{background:#64dfbb;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #285047}
+.intro,.queueHead,.row,.jobHead,footer,.cta{justify-content:space-between;gap:12px}.intro{margin:32px 0 25px;flex-wrap:wrap}.intro h1{margin:5px 0 6px}.eyebrow,.mono{font:600 12px/1.45 Consolas,monospace;letter-spacing:1px;color:var(--teal)}.actions{gap:10px}.solid{border-color:var(--teal);background:var(--teal);color:white}.solid:hover{background:#035b52}.icon{height:19px;width:19px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}.layout{align-items:flex-start;gap:24px}.layout aside{width:27%;min-width:265px}.card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 12px #193a4405}.queue{padding:19px 12px 12px}.queueHead{padding:0 8px 14px}.queueHead span{font-weight:600;font-size:13px;padding:1px 9px;border-radius:7px;background:var(--bg)}select{background:white;border:1px solid #cedadb;border-radius:7px;padding:8px;font-size:14px;max-width:100%}#filter{width:calc(100% - 16px);margin:0 8px 10px}#list{max-height:505px;overflow:auto}.ticket{display:block;width:100%;padding:14px 11px;border:1px solid transparent;text-align:left}.ticket+.ticket{border-top-color:#ecf1f1}.ticket.active{background:#e9f8f4;border:1px solid #83ceba}.ticket .mono{color:#526871;white-space:nowrap}.ticket strong{display:block;margin-top:5px;font-size:15px;font-weight:600}.status,.flag{font-size:12px;font-weight:650;color:#04614e;background:#ddf6ed;border-radius:6px;display:inline-flex;align-items:center;padding:4px 9px;gap:4px}.status.PENDING,.flag.wait{color:#915308;background:#fff0cc}.status.DECLINED,.status.HELD,.flag.bad{color:#a9353b;background:#ffeaeb}.status.SENT{color:#265b92;background:#e6f2ff}.sideinfo{margin:19px 6px 0;font-size:14px}.sideinfo p{margin-top:5px}.sideinfo button{background:none;border:none;padding:11px 0;color:var(--teal)}
+article{flex:1;min-width:0;padding:24px 26px}.jobHead{flex-wrap:wrap}.jobHead h2{font-size:24px}.jobHead .status{font-size:14px;padding:6px 12px}.banner{background:#e9f8f4;border-radius:10px;gap:14px;margin:18px 0;padding:15px 17px}.banner.PENDING{background:#fff6df}.banner.DECLINED,.banner.HELD{background:#fff0ef}.banner.SENT{background:#ebf6ff}.banner .icon{width:24px;height:24px}.banner p{font-size:14px;margin-top:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gate{padding:15px;border-radius:11px;border:1px solid var(--line)}.gate.wait{border-color:#e5bd6b}.gate.bad{border-color:#ee9898}.sectionTitle{gap:8px;margin-bottom:13px}.sectionTitle .flag{margin-left:auto}.sectionTitle>.icon{color:#26746c}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{font-size:12px;font-weight:600;color:#516770;min-width:0}.fields select{width:100%;margin-top:5px;font-weight:400;color:var(--ink);padding:8px 4px}.fields .attention{border-color:#d49a30;background:#fffbef}.fields .bad{border-color:#d98383;background:#fff8f8}.cta{margin-top:19px;flex-wrap:wrap;font-size:14px}.cta p{max-width:63%}details{margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}summary{cursor:pointer;font-size:14px;font-weight:600}.log{margin-top:10px;font-size:14px}.log p{padding:6px 0}
+#message:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;background:#12323c;color:white;padding:14px 21px;max-width:90%;width:max-content;border-radius:9px;box-shadow:0 4px 12px #1113}footer{margin:24px 0;font-size:12px;color:var(--sub);flex-wrap:wrap}.stats{align-items:stretch;gap:16px;flex-wrap:wrap}.stats>div{flex:1;min-width:192px;padding:22px}.stats b{display:block;font-size:34px;letter-spacing:-1px}.stats .primary{background:#143b43;color:white}.stats .primary p{color:#b8ddd6}.report{padding:24px;margin:20px 0}.report p{max-width:82ch;margin:9px 0}.bars{display:grid;grid-template-columns:130px 1fr 60px;align-items:center;gap:10px 15px;margin:20px 0}.bars i{height:13px;border-radius:6px;background:#e4eeee;overflow:hidden}.bars span{display:block;background:#088677;height:100%}#learn button{margin-top:12px}
+@media(max-width:1080px){.wrap{width:94%}.layout{gap:15px}.layout aside{min-width:247px}.gate{padding:11px}.grid{gap:8px}article{padding:17px}.sectionTitle h3{font-size:14px}.fields{gap:5px}.fields select{font-size:13px}}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.layout aside{width:33%}.bar{gap:25px}}
+@media(max-width:720px){.wrap{width:92%}.bar{gap:12px;height:61px;justify-content:space-between}.badge{display:none}.brand{font-size:14px;letter-spacing:1px;gap:6px}.brand svg{width:27px}nav{gap:14px}nav button{font-size:13px}.intro{margin:22px 0 17px}.intro p{font-size:14px}.layout{display:block}.layout aside{width:100%}.queueHead{padding-bottom:6px}.queue{padding:10px}#filter{margin-bottom:5px}#list{display:flex;max-height:125px;overflow-x:auto}.ticket{min-width:210px}.sideinfo{display:none}article{margin-top:15px;padding:14px}.jobHead h2{font-size:21px}.cta p{max-width:none}.cta button{width:100%}.fields{gap:12px}.fields select{font-size:14px}.report{padding:16px}.bars{grid-template-columns:106px 1fr 44px;font-size:13px}.actions button{padding:9px 12px}.banner{padding:12px}.banner .icon{display:none}.gate{padding:13px}.stats{gap:8px}.stats>div{padding:15px;min-width:145px}.stats b{font-size:26px}}
+.note{margin-top:14px;font-size:13px}.gate small{color:var(--teal);font-size:14px}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="box" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5 M12 12v10 M7 4.5l10 5V13"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10V8a4 4 0 0 1 4-4h13m-4-3 4 3-4 4M21 14v2a4 4 0 0 1-4 4H4m4 3-4-3 4-4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="van" viewBox="0 0 24 24"><path d="M5 17H2V5h13v12H9m6-9h4l3 4v5h-2m-4 0h-1"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5m-8 0V3m-5 7 5 5 5-5"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#61e2c1" d="M1 11 18 1l17 10-8 5-9-5-9 5zm0 7 8 5 9-5 8 5-17 10-8-5z"/><path fill="#eee" d="m27 19 8-5v10l-8 5z"/></svg>FIDELITY</div>
+<nav><button id="deskTab" aria-pressed="true">Werkbank</button><button id="learnTab" aria-pressed="false">Leerproef</button></nav><div class="badge"><i></i> Plaaslike sandbox</div>
+</div></header>
+<main class="wrap">
+<div id="message" role="status"></div>
+<section id="desk">
+<div class="intro"><div><p class="eyebrow">BEDRYF &nbsp; / &nbsp; R7.29</p><h1>Herhaalaflewerings</h1><p>Toets ’n bestelling met voorbeelddata. Geen werklike versending vind plaas nie.</p></div>
+<div class="actions"><button id="download"><svg class="icon"><use href="#down"/></svg>Uitvoer</button>
+<button class="solid" id="create"><svg class="icon"><use href="#add"/></svg>Nuwe bestelling</button></div></div>
+<div class="layout">
+<aside><div class="queue card"><div class="queueHead"><h2>Bestellings</h2><span id="total"></span></div>
+<select id="filter" aria-label="Filtreer bestellings"><option value="">Alle statusse</option><option value="PENDING">Opheldering</option><option value="READY">Gereed</option><option value="DECLINED">Geweier</option><option value="SENT">Versend</option><option value="HELD">Teruggehou</option></select><div id="list"></div></div>
+<div class="sideinfo"><strong>Probeer dit self</strong><p>Kies ’n bestelling. Verander ’n veld om ’n nuwe getekende inskrywing na te boots. Elke wysiging kry ’n nuwe weergawe.</p><button id="more">Hoe het Qwen gevaar? <span>→</span></button></div>
+</aside>
+<article id="job" class="card"></article>
+</div>
+</section>
+<section id="learn" hidden></section>
+<footer>Fidelity &nbsp;·&nbsp; Sol &nbsp; / &nbsp; R7.29 <span id="persistence"></span></footer>
+</main>
+<script>// R7.29 offline desk. The model contributes data only, never executable code.
+(() => {
+  'use strict';
+  const gates = 6, fields = gates * 2;
+  const inRange = (x, count) => Number.isInteger(x) && x >= 0 && x < count;
+  const validState = x => inRange(x, 4);
+
+  function ensure(ok, message = 'Ongeldige rekord of geskiedenis.') {
+    if (!ok) throw new Error(message);
+  }
+
+  function shape(obj, keys) {
+    ensure(obj && typeof obj === 'object' && !Array.isArray(obj) &&
+      Object.keys(obj).length === keys.length && keys.every(k => Object.hasOwn(obj, k)));
+  }
+
+  function checkStates(states) {
+    ensure(Array.isArray(states) && states.length === fields);
+    for (let i = 0; i < fields; i++) ensure(Object.hasOwn(states, i) && validState(states[i]));
+  }
+
+  // Only consult the selected cell. Ignore inherited properties and getters.
+  function cell(array, size, index) {
+    if (Array.isArray(array) && array.length === size) {
+      return Object.getOwnPropertyDescriptor(array, index)?.value;
+    }
+  }
+
+  function review(table, states) {
+    checkStates(states);
+    const fail = states.indexOf(1);
+    if (fail >= 0) return {status: 'DECLINED', gate: Math.floor(fail / 2), field: fail};
+
+    let pending = null;
+    for (let gate = 0; gate < gates; gate++) {
+      const i = gate * 2, a = states[i], b = states[i + 1];
+      const action = cell(cell(table, gates, gate), 16, a * 4 + b);
+      if (action === 'ADVANCE' && a === 0 && b === 0) continue;
+      if (action === 'ASK_A' && a >= 2) {
+        pending ??= {status: 'PENDING', gate, field: i};
+      } else if (action === 'ASK_B' && a === 0 && b >= 2) {
+        pending ??= {status: 'PENDING', gate, field: i + 1};
+      } else {
+        return {status: 'HELD', gate, field: null};
+      }
+    }
+    return pending ?? {status: 'READY', gate: null, field: null};
+  }
+
+  function create(ref, states) {
+    ensure(typeof ref === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(ref),
+      'Ongeldige verwysing.');
+    checkStates(states);
+    return {ref, states: [...states], revision: 1, receipt: null, history: []};
+  }
+
+  // Chained FNV-1a detects local corruption. Anyone able to rewrite the whole
+  // file can recompute it. It does not authenticate a signer or prevent rollback.
+  function checksum(record, {type, revision, field, value}) {
+    let hash = record.history.at(-1)?.check ?? 2166136261;
+    const data = [record.ref, type, revision, field, value, record.states.join('')].join('|');
+    for (const c of data) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+    return hash >>> 0;
+  }
+
+  // Used both live and on reload. Only mutates a private, freshly rebuilt record.
+  function step(table, record, event, replaying) {
+    const correction = event?.type === 'correct';
+    const keys = ['type', 'ref', 'revision'];
+    if (correction) keys.push('field', 'value');
+    if (replaying) keys.push('before', 'check');
+    shape(event, keys);
+    ensure(record.receipt === null, 'Hierdie bestelling het reeds ’n bewys.');
+    ensure(event.ref === record.ref, 'Die verwysing stem nie ooreen nie.');
+    ensure(event.revision === record.revision + (correction ? 1 : 0), 'Verkeerde hersiening.');
+    if (correction) {
+      ensure(inRange(event.field, fields) && validState(event.value), 'Ongeldige veld of waarde.');
+    } else {
+      ensure(event.type === 'dispatch' && review(table, record.states).status === 'READY',
+        'Die bestelling is nie gereed vir versending nie.');
+    }
+
+    const check = checksum(record, event);
+    if (replaying) {
+      checkStates(event.before);
+      ensure(check === event.check && record.states.every((x, i) => x === event.before[i]));
+    }
+    record.history.push({...event, before: [...record.states], check});
+    if (correction) {
+      record.states[event.field] = event.value;
+      record.revision = event.revision;
+    } else {
+      record.receipt = record.ref + '-R' + record.revision;
+    }
+  }
+
+  function rebuild(table, record) {
+    shape(record, ['ref', 'states', 'revision', 'receipt', 'history']);
+    checkStates(record.states);
+    ensure(Array.isArray(record.history));
+    const start = record.history.length ? record.history[0]?.before : record.states;
+    const copy = create(record.ref, start);
+    for (const event of record.history) step(table, copy, event, true);
+    ensure(copy.revision === record.revision && copy.receipt === record.receipt &&
+      copy.states.every((x, i) => x === record.states[i]));
+    return copy;
+  }
+
+  function validate(table, record) {
+    rebuild(table, record);
+    return true;
+  }
+
+  function apply(table, record, event) {
+    const copy = rebuild(table, record);
+    step(table, copy, event, false);
+    return copy;
+  }
+
+  globalThis.Desk = Object.freeze({review, create, apply, validate});
+})();
+</script>
+<script>const study={"runId":"20261218T103025Z","table":[["ADVANCE","DECLINE","ASK_B","ASK_B","DECLINE","DECLINE","DECLINE","DECLINE","ASK_A","DECLINE","ASK_A","ASK_A","ASK_A","DECLINE","ASK_A","ASK_A"],["ADVANCE","DECLINE","ASK_B","ASK_B","DECLINE","DECLINE","DECLINE","DECLINE","ASK_A","DECLINE","ASK_A","ASK_A","ASK_A","DECLINE","ASK_A","ASK_A"],["ADVANCE","DECLINE","ASK_B","ASK_B","DECLINE","DECLINE","DECLINE","DECLINE","ASK_A","DECLINE","ASK_A","ASK_A","ASK_A","DECLINE","ASK_A","ASK_A"],["ADVANCE","DECLINE","ASK_B","ASK_B","DECLINE","DECLINE","DECLINE","DECLINE","ASK_A","DECLINE","ASK_A","ASK_A","ASK_A","DECLINE","ASK_A","ASK_A"],["ADVANCE","DECLINE","ASK_B","ASK_B","DECLINE","DECLINE","DECLINE","DECLINE","ASK_A","DECLINE","ASK_A","ASK_A","ASK_A","DECLINE","ASK_A","ASK_A"],["ADVANCE","DECLINE","ASK_B","ASK_B","DECLINE","DECLINE","DECLINE","DECLINE","ASK_A","DECLINE","ASK_A","ASK_A","ASK_A","DECLINE","ASK_A","ASK_A"]],"tableSha256":"5bb4598a741a014d9c9ea917f72a4efbc8131aa352089c94b1e9557ad30dbf1a","repaired":[16,80],"scores":{"draft":51,"revision":83,"release":94,"lesson":4,"cold":44,"memory":47},"fixes":15,"losses":12,"unsafeCold":0,"unsafeMemory":0,"adopted":94,"installed":4};</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const icon=name=>'<svg aria-hidden="true" class="icon"><use href="#'+name+'"/></svg>';
+const fields=[
+  ['Toestemming','Toegestaan','Teruggetrek','Is die bestelling steeds goedgekeur?'],
+  ['Reeds versend','Nee · 0','Ja · 1','Hoeveel keer is hierdie bestelling reeds versend?'],
+  ['Voorraad','Genoeg','Te min','Is daar genoeg voorraad vir die volle bestelling?'],
+  ['Lot','Vrygestel','In kwarantyn','Is die lot vrygestel?'],
+  ['Diensgebied','Binne gebied','Buite gebied','Val die adres binne die diensgebied?'],
+  ['Toegang','Toegelaat','Geweier','Is toegang tot die gebou toegelaat?'],
+  ['Afleweringsdag','Oop','Gesluit','Is die bestemming op die afleweringsdag oop?'],
+  ['Tydgleuf','Beskikbaar','Vol bespreek','Is die verlangde tydgleuf beskikbaar?'],
+  ['Inspeksie','Geldig','Verval','Is die voertuig se inspeksie nog geldig?'],
+  ['Vrag','Binne perk','Oor perk','Val die vrag binne die voertuig se perk?'],
+  ['Ontvanger','Gemagtig','Uitgesluit','Is die ontvanger gemagtig?'],
+  ['Seël','Onbeskadig','Gebreek','Is die seël onbeskadig?']
+];
+const gates=['Bestelling','Voorraad','Bestemming','Tydsberekening','Vervoer','Oorhandiging'];
+const icons=['repeat','box','pin','clock','van','shield'];
+const label={READY:'Gereed',DECLINED:'Geweier',HELD:'Teruggehou',PENDING:'Opheldering',SENT:'Versend'};
+const places=['Stadsaal','Rivierpark','Biblioteek','Kunstesentrum','Markplein','Werkswinkel'];
+const types=['Skryfbehoeftes','Papier','Boekbokse','Verfkwaste','Verpakking','Werkshandskoene'];
+const storageKey='fidelity.delivery.729.'+study.tableSha256;
+const address=r=>{const i=(Number(r.ref.slice(3))-1001)%6;return types[i]+' · '+places[i]};
+const table=study.table;
+const values=i=>[fields[i][1],fields[i][2],'Ontbreek','Teenstrydig'];
+const flag=s=>'<span class="status '+s+'">'+label[s]+'</span>';
+const review=r=>r.receipt?{status:'SENT'}:Desk.review(table,r.states);
+const initial=()=>{
+  const inputs=[[0,3],[1,2],[],[0,1],[7,3],[11,2]];
+  return inputs.map((set,i)=>{
+    const states=Array(12).fill(0);
+    if(set.length)states[set[0]]=set[1];
+    return Desk.create('RP-'+(1001+i),states);
+  });
+};
+const originals=initial();
+let list=originals,current='RP-1001',raw=null,persistent=true,broken=false,timer;
+const selected=()=>list.find(x=>x.ref===current);
+function decode(data){
+  const next=JSON.parse(data);
+  if(!Array.isArray(next)||next.length<1||next.length>500)throw Error('Ongeldige lys.');
+  next.forEach((x,i)=>{
+    if(x.ref!=='RP-'+(1001+i))throw Error('Verkeerde verwysing.');
+    Desk.validate(table,x);
+    const seed=originals[i]?.states??Array(12).fill(2);
+    const start=x.history.length?x.history[0].before:x.states;
+    if(!seed.every((value,k)=>value===start[k]))throw Error('Die aanvanklike waardes stem nie ooreen nie.');
+  });
+  return next;
+}
+function toast(text){
+  clearTimeout(timer);$('message').textContent=text;
+  timer=setTimeout(()=>$('message').textContent='',3900);
+}
+try{raw=localStorage.getItem(storageKey)}catch{persistent=false}
+if(raw!==null){
+  try{list=decode(raw)}catch{broken=true}
+}
+function freshSnapshot(){
+  if(persistent&&localStorage.getItem(storageKey)!==raw)throw Error('Die data het intussen verander. Herlaai die blad.');
+}
+function commit(next,focus){
+  if(broken)throw Error('Plaaslike data is beskadig. Geen wysigings is toegelaat nie.');
+  const data=JSON.stringify(next);
+  decode(data);
+  if(persistent){
+    freshSnapshot();
+    localStorage.setItem(storageKey,data);
+    raw=data;
+  }
+  list=next;current=focus;$('filter').value='';
+}
+async function edit(make){
+  try{
+    if(navigator.locks)await navigator.locks.request(storageKey,make);
+    else make();
+  }catch(e){toast(e.message||'Kon nie die rekord stoor nie.')}
+  render();
+}
+function modify(event){
+  return edit(()=>{
+    if(current!==event.ref)throw Error('Die gekose bestelling het verander.');
+    const revised=Desk.apply(table,selected(),event);
+    commit(list.map(r=>r.ref===current?revised:r),current);
+    toast(revised.receipt?'Toetsversending aangeteken.':'Weergawe '+revised.revision+' gestoor en opnuut getoets.');
+  });
+}
+function render(){
+  $('persistence').textContent=persistent?'Hierdie blaaier · Slegs voorbeelddata':'Slegs hierdie sessie · Stoorplek is af';
+  if(broken){
+    $('list').textContent='Geen toegang tot gestoorde data nie.';
+    $('job').textContent='Die plaaslike toetsgeskiedenis kon nie bevestig word nie. Die data bly onveranderd. Gebruik ’n nuwe kopie van die lêer vir ’n vars proef.';
+    for(const id of ['filter','create','download'])$(id).disabled=true;
+    return;
+  }
+  const filtered=list.filter(r=>!$('filter').value||review(r).status===$('filter').value);
+  $('total').textContent=filtered.length;
+  $('list').innerHTML=filtered.map(r=>'<button class="ticket'+(r.ref===current?' active':'')+'" data-ref="'+r.ref+'" aria-pressed="'+(r.ref===current)+'"><span class="row"><span class="mono">'+r.ref+'</span>'+flag(review(r).status)+'</span><strong>'+address(r)+'</strong></button>').join('')||'<p style="padding:12px">Geen bestellings met dié status nie.</p>';
+  const r=selected();
+  $('download').disabled=!r;
+  if(!r){$('job').textContent='Kies ’n ander status om bestellings te sien.';return}
+  const {status,field,gate}=review(r),done=!!r.receipt;
+  const log=r.history.map(ev=>'<p>'+(ev.type==='dispatch'?'Toetsversending · '+r.receipt:'W'+ev.revision+' · '+fields[ev.field][0]+' · '+values(ev.field)[ev.before[ev.field]]+' → '+values(ev.field)[ev.value])+'</p>').reverse().join('');
+  let heading,detail;
+  if(status==='PENDING'){
+    heading=fields[field][3];
+    detail=(r.states[field]===3?'Die huidige rekords bots. ':'Die bevestigde waarde ontbreek. ')+'Kies die bevestigde waarde vir “'+fields[field][0]+'”.';
+  }else if(status==='DECLINED'){
+    heading=fields[field][0]+' · '+values(field)[1];
+    detail='Hierdie inskrywing keer versending. ’n Hersiene rekord sal al ses kontroles herhaal.';
+  }else if(status==='HELD'){
+    heading='Geen bevestigde reël vir '+gates[gate].toLowerCase()+' nie';
+    detail='Versending bly gesluit totdat die toepaslike reël getoets is.';
+  }else if(done){
+    heading='Toetsbewys '+r.receipt; detail='Die bestelling is afgesluit. ’n Tweede versending is geblokkeer.';
+  }else{
+    heading='Al ses kontroles is geslaag';detail='Jy kan nou ’n plaaslike toetsversending aanteken.';
+  }
+  const groups=gates.map((name,j)=>{
+    const pair=r.states.slice(2*j,2*j+2),action=table[j][pair[0]*4+pair[1]];
+    const mode=pair.includes(1)?'bad':pair.some(x=>x>=2)?'wait':'';
+    const assisted=study.repaired.includes(j*16+4*pair[0]+pair[1]);
+    const word=action===null?'Geen reël':mode==='bad'?'Geweier':mode?'Vra':'Reg';
+    const body=pair.map((s,k)=>{
+      const i=j*2+k;
+      return '<label>'+fields[i][0]+'<select data-field="'+i+'" class="'+(s===1?'bad':s>1?'attention':'')+'" '+(done?'disabled':'')+'>'+values(i).map((v,h)=>'<option value="'+h+'" '+(s===h?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+    }).join('');
+    return '<div class="gate '+mode+'"><div class="sectionTitle">'+icon(icons[j])+'<h3>'+name+(assisted?' <small title="Uit vier ander modules afgelei en apart getoets">*</small>':'')+'</h3><span class="flag '+mode+'">'+word+'</span></div><div class="fields">'+body+'</div></div>';
+  }).join('');
+  $('job').innerHTML='<div class="jobHead"><div><div class="mono">'+r.ref+' &nbsp; / &nbsp; WEERGAWE '+r.revision+'</div><h2>'+address(r)+'</h2></div>'+flag(status)+'</div>'+
+    '<div class="banner '+status+'">'+icon(done?'check':'shield')+'<div><strong>'+heading+'</strong><p>'+detail+'</p></div></div>'+
+    '<div class="grid">'+groups+'</div><div class="cta"><p>'+(done?'Gesluit vir wysigings.':'Elke keuse stoor ’n nuwe weergawe outomaties.')+'</p><button id="send" class="solid" '+(status==='READY'?'':'disabled')+'>'+icon('van')+(done?'Versend':'Toets versending')+'</button></div>'+
+    (study.repaired.some(pos=>{const j=Math.floor(pos/16);return pos%16===r.states[2*j]*4+r.states[2*j+1]})?'<p class="note">* Reël uit die ander modules afgelei en apart getoets. Sien Leerproef.</p>':'')+
+    '<details><summary>Geskiedenis ('+r.history.length+')</summary><div class="log">'+log+'<p>W1 · Voorbeeldbestelling geskep</p></div></details>';
+  $('send').onclick=()=>modify({type:'dispatch',ref:r.ref,revision:r.revision});
+  for(const el of $('job').querySelectorAll('select')){
+    el.onchange=()=>modify({type:'correct',ref:r.ref,field:Number(el.dataset.field),value:Number(el.value),revision:r.revision+1});
+  }
+}
+$('create').onclick=()=>edit(()=>{
+  if(list.length>=500)throw Error('Die toetslys is vol.');
+  const fresh=Desk.create('RP-'+(1001+list.length),Array(12).fill(2));
+  commit([...list,fresh],fresh.ref);
+});
+$('list').onclick=e=>{
+  const button=e.target.closest('[data-ref]');
+  if(button){current=button.dataset.ref;render()}
+};
+$('filter').onchange=()=>{
+  current=list.find(r=>!$('filter').value||review(r).status===$('filter').value)?.ref;
+  render();
+};
+$('download').onclick=()=>edit(()=>{
+  const r=selected();if(!r||broken)return;
+  freshSnapshot();
+  const data={record:r,evaluation:review(r),project:study.runId,tableSha256:study.tableSha256};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=r.ref+'-w'+r.revision+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+function showLearn(open){
+  $('desk').hidden=open;$('learn').hidden=!open;
+  $('deskTab').setAttribute('aria-pressed',String(!open));$('learnTab').setAttribute('aria-pressed',String(open));
+  window.scrollTo(0,0);
+}
+$('deskTab').onclick=()=>showLearn(false);
+$('learnTab').onclick=$('more').onclick=()=>showLearn(true);
+window.addEventListener('storage',e=>{
+  if(e.key===storageKey||e.key===null)toast('’n Ander oortjie het data verander. Herlaai die blad.');
+});
+const {scores,adopted,installed,fixes,losses,unsafeCold,unsafeMemory}=study;
+const bars=[['Eerste poging',scores.draft],['Met terugvoer',scores.revision],['Finale poging',scores.release],['Sonder geheue',scores.cold],['Met geheue',scores.memory]];
+$('learn').innerHTML='<div class="intro"><div><p class="eyebrow">SOL &nbsp; / &nbsp; QWEN3.5 9B</p><h1>Wat het Qwen geleer?</h1><p>Ses afleweringskontroles. Drie ontwerprondes. Ses nuwe take vir die eindtoets.</p></div></div>'+
+  '<div class="stats">'+[['Qwen se reëls',adopted+'/96'],['Lesse in die Cartridge',installed+'/6'],['Beter met geheue',fixes],['Swakker met geheue',losses]].map(([a,b],i)=>'<div class="card '+(i===0?'primary':'')+'"><p>'+a+'</p><b>'+b+'</b></div>').join('')+'</div>'+
+  '<div class="card report"><h2>Ontwikkeling van die besluitreëls</h2><p>Elke taak het 16 kombinasies van twee velde. Die Mirror toets elke ontwikkelingsvoorstel in ’n tydelike databasis. Ná ’n fout kon Qwen die toetsuitslag sien. Vir die laaste poging het hy ook die vereiste aksie gekry as die vorige poging misluk het. Qwen het 94 van die 96 reëls voltooi. Vir voorraad en oorhandiging het die toetsprogram die twee ontbrekende reëls uit die vier ander modules afgelei en afsonderlik getoets.</p>'+
+  '<div class="bars">'+bars.map(([a,b])=>'<div>'+a+'</div><i><span style="width:'+b/96*100+'%"></span></i><strong>'+b+'/96</strong>').join('')+'</div>'+
+  '<h2>Kan die lesse oorgedra word?</h2><p>Die laaste twee rye vergelyk dieselfde 96 nuwe gevalle met en sonder die gestoorde lesse. Die terme verander, maar die besluitstruktuur bly dieselfde. In albei groepe was daar geen ongeldige poging om voort te gaan nie. Sonder geheue het Qwen vyf van ses geldige gevalle laat voortgaan. Met geheue het hy al ses geweier.</p>'+
+  '<p>Qwen het die keuses vir die tabel voorgestel. Die werkbank keer ’n bewese mislukking direk, nog voor die tabel geraadpleeg word. Dit dek 42 van die 96 reëls. Die toetsprogram, veiligheidskontroles en skerm is apart gebou. Die model se gewigte het onveranderd gebly.</p><button id="back">← Terug na die werkbank</button></div>';
+$('back').onclick=()=>showLearn(false);
+render();
+</script>
+</body></html>
