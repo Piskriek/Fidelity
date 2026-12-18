@@ -132,6 +132,17 @@ test('incomplete fixtures cannot reach the real adapter',async t=>{
   assert.deepEqual(readdirSync(root),[]);
 });
 
+test('commit change during inventory prevents even the warm-up and preserves the lock',async t=>{
+  const root=fixture(t);
+  let changed=false,calls=0;
+  const fake=deps({committed:()=>changed?'b'.repeat(40):head,
+    inventory:async()=>{changed=true;return '0.40.19';},
+    transport:()=>{calls++;assert.fail('unexpected inference');}});
+  await assert.rejects(simulate(root,fake),/commit changed before warm-up/);
+  assert.equal(calls,0);
+  assert.equal((await simulate(root,fake)).code,4);
+});
+
 test('a placement failure preserves the received reply and prevents further calls',async t=>{
   for(const loaded of [async()=>({models:[null]}),async()=>{throw new Error('test');}]) {
     const root=fixture(t);
@@ -186,6 +197,7 @@ test('297 simulated calls, independent receipt replay, tamper rejection and no p
   corrupt('2/grant',s=>s.replace('true','false'));
   corrupt('outcomes.ndjson',s=>s.replace('"writes":0','"writes":1'));
   corrupt('run.json',s=>s.replace('"status":"complete"','"status":"started"'));
+  corrupt('run.json',s=>s.replace('"simulated":true','"simulated":false'));
   corrupt('../launch-'+plan.planHash.slice(0,16)+'.lock',s=>s.replace(head,'0'.repeat(40)));
   assert.equal(verify(dir).eligibleForReview,false);
 });

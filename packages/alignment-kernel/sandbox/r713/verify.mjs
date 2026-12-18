@@ -1,7 +1,7 @@
 // Independent raw-evidence recount. Does not call the runner's scoring functions.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve, join, dirname } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
+import { resolve, join, dirname, relative, isAbsolute } from 'node:path';
 import { checkEvidence, publish, standardCase } from '../r76/check.mjs';
 import { caseId, DIGEST, MODEL, requestFor } from './protocol.mjs';
 import { currentPlan, here } from './design.mjs';
@@ -92,6 +92,14 @@ export function verify(dir) {
     assert.equal(result.control.matched,4,'control drift');
   }
   const eligibleForReview=!meta.dry && !meta.simulated && result.control.matched===4;
+  if (eligibleForReview) {
+    // A simulator has the same response and lock formats but runs only in
+    // disposable storage. A changed mode flag alone cannot make it eligible.
+    const local=process.env.LOCALAPPDATA;
+    assert.ok(local && isAbsolute(local),'Expected absolute LOCALAPPDATA');
+    const live=join(realpathSync(local),'Fidelity','r713-evidence','qwen3.5_9b',meta.runId);
+    assert.equal(relative(live,realpathSync(dir)),'','wrong live evidence location');
+  }
   return {...publish(checked,result,caseId),eligibleForReview,
     prediction:eligibleForReview?assess(result):null};
 }

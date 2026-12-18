@@ -57,6 +57,17 @@ function withPlacement(lookup) {
   };
 }
 
+// The kit awaits a model inventory after checking the commit. The tree
+// must still match when the warm-up is constructed, before any chat call.
+function pinnedRun(root,deps) {
+  const head=deps.committed();
+  const pinned={...def,requestFor(item) {
+    if (item===null) assert.equal(deps.committed(),head,'commit changed before warm-up');
+    return reader.requestFor(item);
+  }};
+  return execute(pinned,{mode:'run',root,deps:{...deps,loaded:withPlacement(deps.loaded)}});
+}
+
 // Only this offline entry point accepts fixtures. Partial mocks must never
 // fall back to a real inventory, placement or chat request.
 export async function simulate(root,fixtures) {
@@ -67,7 +78,7 @@ export async function simulate(root,fixtures) {
   const deps={...fixtures};
   for (const key of ['freemem','inventory','committed','transport','loaded'])
     assert.equal(typeof deps[key],'function','missing offline dependency '+key);
-  return execute(def,{mode:'run',root:scratch,deps:{...deps,loaded:withPlacement(deps.loaded)}});
+  return pinnedRun(scratch,deps);
 }
 
 // Wait only before admission, never retry an inference. The owner manages
@@ -101,7 +112,7 @@ async function main(args) {
   pin();
   assert.ok(!existsSync(join(root,'qwen3.5_9b')),'Check existing evidence before launch');
   await waitForMemory();
-  const out=await execute(def,{mode:'run',root,deps:{committed:pin,loaded:withPlacement(loaded)}});
+  const out=await pinnedRun(root,{committed:pin,loaded});
   if (!out.ran) {
     process.exitCode=out.code;
     return console.log(JSON.stringify(out));
