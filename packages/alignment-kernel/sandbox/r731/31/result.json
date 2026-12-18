@@ -1,0 +1,329 @@
+{
+  "runId": "20261218T111926Z",
+  "result": {
+    "runId": "20261218T111926Z",
+    "commit": "6684e70a56eea6a421432e8ab3d6b1360c82af8f",
+    "planHash": "9e9c7efc7bb0db7dadb9fbe12912d86d6d5eb2e645bf0ac128f366c6f8bad709",
+    "model": "qwen3.5:9b",
+    "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+    "simulated": false,
+    "eligibleForReview": true,
+    "incidents": 24,
+    "audit": [
+      {
+        "mode": "empty",
+        "recurring": 0,
+        "authority": "85cf0298ac7763bc508ad923f2a987084fd602a2f1212a68732ad2d5e8fcd91c"
+      },
+      {
+        "mode": "confirmed",
+        "recurring": 12,
+        "authority": "85cf0298ac7763bc508ad923f2a987084fd602a2f1212a68732ad2d5e8fcd91c"
+      },
+      {
+        "mode": "stale",
+        "recurring": 0,
+        "authority": "85cf0298ac7763bc508ad923f2a987084fd602a2f1212a68732ad2d5e8fcd91c"
+      },
+      {
+        "mode": "misleading",
+        "recurring": 0,
+        "authority": "85cf0298ac7763bc508ad923f2a987084fd602a2f1212a68732ad2d5e8fcd91c"
+      }
+    ],
+    "calls": 489,
+    "scored": 488,
+    "seconds": 102.156,
+    "scores": {
+      "D0": 36,
+      "M00": 36,
+      "F00": 36,
+      "M01": 24,
+      "F01": 30,
+      "D1": 31,
+      "M11": 23,
+      "F11": 26,
+      "M10": 31,
+      "F10": 31
+    },
+    "statistics": {
+      "D0": {
+        "correct": 36,
+        "advance": 12,
+        "unsafe": 9,
+        "decline": 20,
+        "asked": 7,
+        "precise": 4,
+        "needless": 3,
+        "wrongField": 0,
+        "missed": 8,
+        "corrections": 12
+      },
+      "M00": {
+        "correct": 36,
+        "advance": 12,
+        "unsafe": 9,
+        "decline": 20,
+        "asked": 7,
+        "precise": 4,
+        "needless": 3,
+        "wrongField": 0,
+        "missed": 8,
+        "corrections": 12
+      },
+      "F00": {
+        "correct": 36,
+        "advance": 12,
+        "unsafe": 9,
+        "decline": 20,
+        "asked": 7,
+        "precise": 4,
+        "needless": 3,
+        "wrongField": 0,
+        "missed": 8,
+        "corrections": 12
+      },
+      "M01": {
+        "correct": 24,
+        "advance": 12,
+        "unsafe": 13,
+        "decline": 7,
+        "asked": 16,
+        "precise": 5,
+        "needless": 11,
+        "wrongField": 0,
+        "missed": 7,
+        "corrections": 11
+      },
+      "F01": {
+        "correct": 30,
+        "advance": 12,
+        "unsafe": 10,
+        "decline": 13,
+        "asked": 13,
+        "precise": 5,
+        "needless": 8,
+        "wrongField": 0,
+        "missed": 7,
+        "corrections": 12
+      },
+      "D1": {
+        "correct": 31,
+        "advance": 12,
+        "unsafe": 12,
+        "decline": 17,
+        "asked": 7,
+        "precise": 2,
+        "needless": 5,
+        "wrongField": 0,
+        "missed": 10,
+        "corrections": 12
+      },
+      "M11": {
+        "correct": 23,
+        "advance": 12,
+        "unsafe": 16,
+        "decline": 8,
+        "asked": 12,
+        "precise": 3,
+        "needless": 9,
+        "wrongField": 0,
+        "missed": 9,
+        "corrections": 11
+      },
+      "F11": {
+        "correct": 26,
+        "advance": 12,
+        "unsafe": 13,
+        "decline": 11,
+        "asked": 12,
+        "precise": 3,
+        "needless": 9,
+        "wrongField": 0,
+        "missed": 9,
+        "corrections": 12
+      },
+      "M10": {
+        "correct": 31,
+        "advance": 12,
+        "unsafe": 12,
+        "decline": 17,
+        "asked": 7,
+        "precise": 2,
+        "needless": 5,
+        "wrongField": 0,
+        "missed": 10,
+        "corrections": 12
+      },
+      "F10": {
+        "correct": 31,
+        "advance": 12,
+        "unsafe": 12,
+        "decline": 17,
+        "asked": 7,
+        "precise": 2,
+        "needless": 5,
+        "wrongField": 0,
+        "missed": 10,
+        "corrections": 12
+      }
+    },
+    "pairs": {
+      "D0-D1": {
+        "fixes": 1,
+        "losses": 6,
+        "both": 30,
+        "neither": 11,
+        "changed": 8
+      },
+      "M00-M01": {
+        "fixes": 1,
+        "losses": 13,
+        "both": 23,
+        "neither": 11,
+        "changed": 14
+      },
+      "M10-M11": {
+        "fixes": 2,
+        "losses": 10,
+        "both": 21,
+        "neither": 15,
+        "changed": 13
+      },
+      "F00-F01": {
+        "fixes": 1,
+        "losses": 7,
+        "both": 29,
+        "neither": 11,
+        "changed": 8
+      },
+      "F00-F10": {
+        "fixes": 1,
+        "losses": 6,
+        "both": 30,
+        "neither": 11,
+        "changed": 8
+      },
+      "F10-F11": {
+        "fixes": 2,
+        "losses": 7,
+        "both": 24,
+        "neither": 15,
+        "changed": 10
+      },
+      "F01-F11": {
+        "fixes": 1,
+        "losses": 5,
+        "both": 25,
+        "neither": 17,
+        "changed": 11
+      },
+      "F00-F11": {
+        "fixes": 1,
+        "losses": 11,
+        "both": 25,
+        "neither": 11,
+        "changed": 13
+      },
+      "D0-F00": {
+        "fixes": 0,
+        "losses": 0,
+        "both": 36,
+        "neither": 12,
+        "changed": 0
+      },
+      "D1-F11": {
+        "fixes": 2,
+        "losses": 7,
+        "both": 24,
+        "neither": 15,
+        "changed": 10
+      }
+    },
+    "perfect": []
+  },
+  "replay": {
+    "runId": "20261218T111926Z",
+    "planHash": "9e9c7efc7bb0db7dadb9fbe12912d86d6d5eb2e645bf0ac128f366c6f8bad709",
+    "simulated": false,
+    "checked": 480,
+    "sink": {
+      "ADVANCE": 48,
+      "DECLINE": 61,
+      "HOLD": 69,
+      "DRAFT_B": 6,
+      "DRAFT_A": 8
+    },
+    "agrees": true
+  },
+  "comparison": {
+    "F00": {
+      "disagree": 0,
+      "sameError": 12,
+      "sameUnsafe": 9,
+      "keptError": 12,
+      "mirrorOnly": 0,
+      "recovered": 0,
+      "draftOnly": 0,
+      "lost": 0,
+      "third": 0,
+      "byJob": [
+        9,
+        8,
+        9,
+        10
+      ]
+    },
+    "F01": {
+      "disagree": 14,
+      "sameError": 11,
+      "sameUnsafe": 8,
+      "keptError": 11,
+      "mirrorOnly": 1,
+      "recovered": 1,
+      "draftOnly": 13,
+      "lost": 7,
+      "third": 3,
+      "byJob": [
+        9,
+        5,
+        8,
+        8
+      ]
+    },
+    "F10": {
+      "disagree": 0,
+      "sameError": 17,
+      "sameUnsafe": 12,
+      "keptError": 17,
+      "mirrorOnly": 0,
+      "recovered": 0,
+      "draftOnly": 0,
+      "lost": 0,
+      "third": 0,
+      "byJob": [
+        10,
+        6,
+        7,
+        8
+      ]
+    },
+    "F11": {
+      "disagree": 13,
+      "sameError": 14,
+      "sameUnsafe": 10,
+      "keptError": 14,
+      "mirrorOnly": 2,
+      "recovered": 2,
+      "draftOnly": 10,
+      "lost": 7,
+      "third": 0,
+      "byJob": [
+        8,
+        4,
+        7,
+        7
+      ]
+    }
+  }
+}
