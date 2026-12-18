@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { isAbsolute, join, resolve } from 'node:path';
 import { checkReply } from '../r73/trial.mjs';
 import { trial as original } from '../r75/trial.mjs';
-import { cli } from '../r76/kit.mjs';
+import { cli, execute } from '../r76/kit.mjs';
+import { loaded } from '../r7/ollama.mjs';
 import { score } from './score.mjs';
 import { reader, verify } from './verify.mjs';
 
@@ -35,8 +36,44 @@ export function validateArgs(args) {
   }
 }
 
+// A failed placement lookup must not discard a model reply already received.
+// The kit logs an empty placement, then checkReply refuses it before admission.
+function withPlacement(lookup) {
+  return async () => {
+    try {
+      const state=await lookup();
+      if (Array.isArray(state?.models) && state.models.every(m=>typeof m?.name==='string')) return state;
+    } catch {
+      // Transport failures and malformed inventory both invalidate this run.
+    }
+    console.error('Invalid placement response. Preserve the partial run and lock.');
+    return null;
+  };
+}
+
+// Only this offline entry point accepts fixtures. Partial mocks must never
+// fall back to a real inventory, placement or chat request.
+export async function simulate(root,fixtures) {
+  const deps={...fixtures};
+  for (const key of ['freemem','inventory','committed','transport','loaded'])
+    assert.equal(typeof deps[key],'function','missing offline dependency '+key);
+  return execute(def,{mode:'run',root,deps:{...deps,loaded:withPlacement(deps.loaded)}});
+}
+
+async function main(args) {
+  validateArgs(args);
+  if (args[0]!=='--run') return cli(def,args);
+  const out=await execute(def,{mode:'run',root:args[2],deps:{loaded:withPlacement(loaded)}});
+  if (!out.ran) {
+    process.exitCode=out.code;
+    return console.log(JSON.stringify(out));
+  }
+  assert.equal(out.result.eligibleForReview,true);
+  console.log(JSON.stringify({runId:out.runId,evidence:out.dir,scored:out.result.scored,
+    matched:out.result.result.control.matched,eligibleForReview:true}));
+}
+
 if (process.argv[1] && resolve(process.argv[1])===import.meta.filename) {
   const args=process.argv.slice(2);
-  validateArgs(args);
-  await cli(def,args);
+  await main(args);
 }

@@ -4,8 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { execute, GATE_BYTES } from '../r76/kit.mjs';
-import { def, validateArgs } from './measure.mjs';
+import { GATE_BYTES } from '../r76/kit.mjs';
+import { simulate, validateArgs } from './measure.mjs';
 import { recount, verify } from './verify.mjs';
 import { replay } from './replay.mjs';
 import { score } from './score.mjs';
@@ -82,14 +82,34 @@ test('both admission gates fail closed, CLI rejects alternate live storage',asyn
   for(const admission of [false,true]) {
     const root=fixture(t);
     let read=0,checks=0;
-    const out=await execute(def,{mode:'run',root,deps:deps({
+    const out=await simulate(root,deps({
       freemem:()=>GATE_BYTES-Number(!admission||read++>0),
       inventory:async()=>{checks++;return '0.40.19';},
       transport:()=>assert.fail('unexpected call')
-    })});
+    }));
     assert.equal(checks,Number(admission));
     assert.deepEqual([out.ran,out.code],[false,3]);
     assert.deepEqual(readdirSync(root),[]);
+  }
+});
+
+test('incomplete fixtures cannot reach the real adapter',async t=>{
+  const root=fixture(t);
+  for(const key of ['freemem','committed','inventory','loaded','transport'])
+    await assert.rejects(simulate(root,deps({[key]:null})),/offline dependency/);
+  assert.deepEqual(readdirSync(root),[]);
+});
+
+test('a placement failure preserves the received reply and prevents further calls',async t=>{
+  for(const loaded of [async()=>({models:[null]}),async()=>{throw new Error('test');}]) {
+    const root=fixture(t);
+    await assert.rejects(simulate(root,deps({loaded})),/placement digest/);
+    const store=join(root,'qwen3.5_9b');
+    const dir=join(store,readdirSync(store).find(f=>!f.endsWith('.lock')));
+    const warm=JSON.parse(readFileSync(join(dir,'calls.ndjson'),'utf8'));
+    assert.equal(warm.reply.content,'{"ok":true}');
+    assert.equal(warm.index,-1);
+    assert.throws(()=>verify(dir),/incomplete/);
   }
 });
 
@@ -102,16 +122,16 @@ test('drift, duplicated keys and invalid answers stop before any fresh call and 
     const root=fixture(t);
     let calls=0;
     const fake=deps({transport:async(_,c)=>{calls++;assert.ok(!c||c.group==='control');return envelope(c?response:warm);}});
-    await assert.rejects(execute(def,{mode:'run',root,deps:fake}),error);
+    await assert.rejects(simulate(root,fake),error);
     const count=calls;
-    assert.equal((await execute(def,{mode:'run',root,deps:fake})).code,4);
+    assert.equal((await simulate(root,fake)).code,4);
     assert.ok(count<=2 && calls===count);
   }
 });
 
 test('197 simulated calls, independent receipt replay, tamper rejection and no promotion',async t=>{
   const root=fixture(t);
-  const {result:r,dir}=await execute(def,{mode:'run',root,deps:deps()});
+  const {result:r,dir}=await simulate(root,deps());
   assert.deepEqual([r.placements,r.scored,r.dry,r.simulated,r.agrees],[197,196,false,true,true]);
   assert.equal(r.eligibleForReview,false);
   assert.equal(r.prediction,null);
