@@ -33,7 +33,7 @@ export function checkRound(row,id,pids) {
     assert.equal(a.id,id);
     for (const stamp of [a.start,a.end]) assert.match(stamp,/^[1-9]\d{0,20}$/);
     const start=BigInt(a.start),end=BigInt(a.end);
-    assert.ok(end>=start);
+    assert.ok(end>start,'Non-positive call duration');
     spans.push({start,end,winner:a.decision.committed});
     const expected = id==='withdrawn' ? refused : id==='complete' ? done : a.decision.committed ? wrote : done;
     assert.deepEqual(a.decision,expected);
@@ -126,7 +126,8 @@ export function verify(dir) {
   let overlappingRounds=0;
   for (let i=0;i<1000;i++)
     overlappingRounds+=Number(checkRound(rows[i+1],'round/'+i,team));
-  assert.ok(overlappingRounds>0,'No observed overlapping calls');
+  // Exposure gate for this local experiment, independent of receipt safety.
+  assert.ok(overlappingRounds>=900,'Insufficient winner overlap for the stress trial');
   checkRound(rows[1001],'withdrawn',team);
   checkRound(rows[1002],'complete',team);
   for (const [i,id] of ['grant-first','write-first','kill-before','kill-after'].entries()) {
@@ -145,6 +146,7 @@ export function verify(dir) {
   } finally { db.close(); }
 }
 
+assert.equal(typeof import.meta.main,'boolean','Use Node 22.23.2 or 24.19.0');
 if (import.meta.main) {
   assert.equal(process.argv.length,3,'Provide one private run directory');
   console.log(JSON.stringify(verify(resolve(process.argv[2])),null,2));
