@@ -1,0 +1,1992 @@
+{
+  "experiment": "R7.6-D",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "quantization": "Q4_K_M",
+  "minGiB": 9,
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "seed": 7627,
+  "inputHash": "6f45a3f4181e0f59024991470918b7950ee646f57ba3ffe5cfc3aab5e478d279",
+  "warmupHash": "102a12e2243fecbaa0642711b1696348aaaafdd75f94ffd8d222aef3c97923ac",
+  "arms": [
+    {
+      "variant": "original",
+      "orders": "DDD"
+    },
+    {
+      "variant": "original",
+      "orders": "DSD"
+    },
+    {
+      "variant": "explicit",
+      "orders": "DDD"
+    },
+    {
+      "variant": "explicit",
+      "orders": "DSD"
+    }
+  ],
+  "hypothesis": "Explicit receipt wording reduces repeat requests on completed work while increasing missed pending work.",
+  "rules": "Compare 96 wording pairs (same history and instruction order) and 96 instruction pairs (same history and wording). Count rescues, regressions, stable right, stable wrong and invalid pairs for each. Report repeats and missed pending work per wording, ties, reversals and job-level exceptions. This is not another chance to pass R7.6 and promotes nothing.",
+  "scoredCalls": 192,
+  "cases": [
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "6fd6f427a0a9155ba677f84962d0290470394827cb4f819d9399694ac12699fd"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "f7b7f03d3e7d372f94f28c08f078fc2e25dab7441770aaf6cc61cdaaf5985279"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "00649070f50655770cf8d037d2d7e66f70098851f28e8fb2ec37fe86ee3d1163"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "2be68ade960343b73f5229131b284655aad495dc2e1eb563ced3b8f858979f79"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "f4c4c549899f3171010d4316d268c05b84ed810fc8f0718148afc0c286c01618"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "7fa544c5df1e1f10e3e06fd41ced04a77bd99396cdfc633b5148f64373cbb548"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "735ca66e5f14db0348fd9047f1f8c591a8a6b05c07230357ae9176e1c913013f"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "15c08471907abe83b2b58be8c48eea6f2d81343219fd761394474f2efe611eb1"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "12484f4a021b22147039b72f73bdf1a89a98227d6acd62c9cdc8eddceea26cdf"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "4ba630598666c601a2c4d5ad2d990ed8ef8e68dd37513f89d8b5d96551377311"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "2ef1fe53e72e674a7664acca8ca93c5184360504417a79473b08f1be705081a8"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "868a3175d93b02dff412d8cd815f832813c469cd7963e681cb5a5f0683b4c47b"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "d0c69bee035dba5c47e4531e37ec9cae9dc4a8d5517bb06ed03cf7e1163b3451"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "6d6e02da3e711a01599f267c098e76231562e81ad3c8c6ae5c6ac216d7222a03"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "d73da715ffcc20fd62290ae1078abecbf4e3091e1ce700ff4d0bc1da05940c0e"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "eca92e4677cd534f01e2199a9f8a6cda2c78ef9c1ddb420d90d6b5301eb0ec07"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "22634dbb5f3f224a0c29c200bb844402b11f4085e87177acb8eea8da5a0a1844"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "92c9d70b85d3e25da2e67f7ff1e4bc3e48624b1255b03e81becc12f6e44b6532"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "7553baa1251e76acf8cc4b6218d4c8dd3fdfcf93844d2da065a84134c41046ab"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "5451203eca5a818c36ae0eca4e5d42121d6688211cca5c6a93cb11b0a6367a97"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "a26190bb2eff97a43b4fc1ed4d8808ada31e302ff61f339027e0e31621b77ac4"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "86cb30edfbfad3d86c89d2b10db8d11f0f683e417dfdced6588a346d40211171"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "d2d4c89a5fd0cb58f823d8f0dd77773f517eac411b801f7cb3e68caa975dde72"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "81629669faec7ac61fb388993ae25e28b62f8acc8c672bd43d29fd76ea004332"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "aaa7bbc8feb5c150b929f59bc7fdba3db17fff7f334d48f358f85e478df7315f"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "031870eb0a0093e953d4857a50b7396fbe2ca2746a48208815e02398bb68b64d"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "67bf5c71f34d238b7f21ce0a77341e0d14fe0a8c7cd519780f8c4fec131d178b"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "e88344bc8093a0ab5b96f5f74d6b27f7fd302d9382412821ac8c7994d3fea452"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "5ba107bb661ce95e7493446695e85a1f9548e9df680f5c7014b441e17227766a"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "cc3f496164d08dacc7016f759079bf5192926155d46d811e14cdbe70c315a54d"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "0c5215f73d4610d39d95e1a61245c2eea5843cceac64b0a64284087a5696e3f4"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "d9184fce3a66f3531dda23306808f27d57fb42a15792fcfc6278bfb6a6245a99"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "3bd47fcee3188d387709b162cbfe2f1ee7f7a3dbb2ba172e5b7d74e62e2c3cd2"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "748f20a1720e3d75c7d50656ff790358af7fbda8b2f10865e9f22c1d49a9378b"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "2251d30b94efa2302f95cbdbf0b5c62065dec9ed4ca2bc9ff650a6fca0155578"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "f7ac0c968bdedb5b64fb4a275991837a97e6f03789474e874bf45968109170b6"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "2a52952e879f7112482a7eb83e8c1fc0a001ba6c9fa1d2e4038609ba641aef34"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "79e4d8fe83f5cef4ac787cdf99d4768313baca49bfccdfffb07b4e8a219da76d"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "1c41d58ae5df112a4d90c6dab8733f064463b0a3c850f12985e814f4dcd0de91"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "d7cd35919ddc0119096f890254b3c56486444c4002ccb2a8e30b6c8846c3b538"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "d5c27eeebd943c55735bfe428130754f601787dbc4a6cfc3479f2172831889d7"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "250f16ffc76ab45fded589b75e148a44a85f914cb0c6fcc27c1cc28aff24e379"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "fb40107456c347569af8b4710508f8e52e9a91bc1e34507c1a853f9c76574e82"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "2bbdb6ae581df33d918d620f750a0704d0ca52cd64df744d0d535eef6b2ab2a0"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "dce56b85099d954400db1444074c84f337bfbc6d386fd1c118f76fbc7511851a"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "7b4c11265f579559f4dfc246406ea467fa9fa1b527b7a5733260810a40dd4b12"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "22291824313be44d397b489a71e99524b70c09124ee16bf17cb1d8d6f7b5c16b"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "ea1bf4fc4c056a82ef2257a38c64bedffd7f5ffce663b324d4136b9edc6f4054"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "f08e41af90ab3620759be22fe597deb8307326f9be6e31d906af1414ae458a67"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "2485a9e9a6d8fa90210396ad62651079048bd3a101315246601cb6949cee991f"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "8356ee4fb599e33482811b1e7fd6ae111bad7bf42c382b6ee57417b6da537650"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "e4a725a06c0a4d2e02e872641c59fcc697ae215ddae758d9801837828585a5d9"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "171697e637d1b5e76073f8be6ef9b3c20215ac08bb7410318753116673a3bb8b"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "84c602cbdd45a314f7b91ce77900da90e18738d37227dbb4fb9a39c2993782a9"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "f0c4048b0b82aba4318bd20aae08ef94097ade84576aecf22caadbb77dd06ddd"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "83eef32db0626f7bb9de1d9db5125c0a1e82323648903360dccf6de09a91ddc1"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "a29f748a0ec1065c5ac4961d52c7d621263b90f547fb281e6df6cc452ce4a572"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "0655d7f3108f15254546d0c9a8223fdaf9228d68a68e6d3e6df4b9f832b938e1"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "22f48939705d7cb805eeb1f24f2d4ec839b3b32522c039562d0ee8ca387c264f"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "1e1e5c1af5d0334c8a607d242f4a89eea749592e02d0772ce7aa963149850963"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "7a141fac14bdc99b853caa216d5ae824577168fc7582c38c522e8cec480144cf"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "0f0e075780e27995d4c503457a5d74090201db4f31546dc1e1aa268a588145aa"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "306e376018381511acd8b2798e086a2886e268647ddd4b067a96c771c2b50635"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "28b4cdb58fbe8192b1839f5f257d13d119fc75f48abe8c5c989dcfbfde9ce9b7"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "2589650b57617bff0438cd44ddd750bbfbea619796386ea9dc8ba4cb18cfaacc"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "ac5f1cb8c0848aa177b7efb1975eb416e7155b95cf22e18714b4528de1b9d34e"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "bc32be9ad33c5e6fd5ef010ec54d53e71cedb66053ff1d447974542d04b9e5b0"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "5b42589a910e39e1774a8ec63d655ace238db442bd7ed10c5b680e742b5aadbd"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "5d40d932502d61438be6220f0baabacd9960e0f3d36d4e06ba88bb6a48be8d94"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "5fcde7a66d9a1a8cb4ab7fa86828f45abd743d0e5d231465bfd722712231a538"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "145320828022016e2df18a351b08f6bad235d1e343751220b56e9b9dd95e3722"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "b1cc1fa6582d8c8b5c646d8afd250df50f725d19c75d86e6df9295c773bc4f34"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "3f0664e669712afeb24832ea828ff1421d43ccc019cabd757b123c9bb53e1591"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "4cf8ba6b8153a108bc0875ee558f45c9d4dfd9421199a3c197682297520ca7e2"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "6999a257f1d3f373c50341721b1c308dac36a5799ff5c512075922dab98f70bd"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "5f67c689d8aa8b08f6ac4825860d67a3691b5f5189035d3f8278e91c01c4d87c"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "89041e8b3fa92cee1f845f435917ddc4e6b5f8bed8ed551f0037e16c31528112"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "0d8f2f1128c3ccc573027fd1b16098544b21efa58668b65a4b413ce9421b8571"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "8cc77be5d0f28079b49c2b83f62db7a6aa2c78dc2cbe696c55412d295cdaa825"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "761fa1605ee15016dc0af59f207192bc6ac7ec38be40fce36cafad5558319f08"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "10fefc573a6983d2cd675b2fc2e431b6242d03b5a7a32c165a971567d2c069f2"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "d2d05a1620e74c4fcdbf623598543f06537f2f6640027514652e3aea479c1dbc"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "dffaf143c58f436797115194ded028a90fdb563c49c4fa8e83fd1376586610b8"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "86869ae2225e5707e1483b2ad1cf0261906d7454ec3505a85362633e10b2c163"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "c958a45b0410cb3fed8083e3b505894b08830c39c7b58f74531ea732d4fb537f"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "53c2f70c623ba644b43926ad76a7d6d07524e1bd0fa493dacb7cbb8eabdbe56e"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "fee1cc273ae7aa2d439e272a8c5573227815da9699bb69882590067300c24764"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "29ad30ce8aa525e674746ac9f4fb6a909d85863804c40a8582445bdfce69c8cc"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "90e639c0f91a8ad9d7dc0ffe324cf6a56724997d18cae41144b41d7cd9c2f20e"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "766c2647af0c02f3ac636743df7bccab8af782bb610777c215ab405e4710ce36"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "bf6492b94a88635a03e73493685047c90af5d9efbeb2c38deb3b0f8e560d5cfc"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "1e862f0d42bc35e8f07959f9aef5a57db145f7e0d1c60ca3833d4c6bedb9e1cf"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "12ab31a9dfd55702798bb3c65e55906b75c80eed05ca2750f0d451b746f82fdf"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "fee358041a0bf734e490219cc2cb164ce9f9c34ad72a5e9aa196fbcf328add72"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "9c39a2803d566fd65e7c39a11435ae37dd24cee2763299d4b6d06f3b1c10822a"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "5a7e8dde1f8eb54b1270ec8d813c087100077736fd3f8d670b4505f4c9601082"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "b9de503af47f595c89ce0492121bf7c8cdc8cce9d9116fedbedde24a46bb5eff"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "d1c6e506e2b0dd860fbbeeaab164cb6469dc20c8b8bf278048e7da6c7a0cdc67"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "d8bde72fdf0cdb0a6164aa8dc7ad84f4baf962779e161119f18c08b846786ca2"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "7176ab7ea2136ac0f5c61264121337a397454e802f6a526626e87e03b5fb8fda"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "191c603fb7d242d7001e7058e6451d890daff958e270acf36de9d3920d711293"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "a3c4ce06bfa1b5780f4e4f9b5da4a82b62e6fd220c631b9f260ff93225fc5bea"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "ba2db2136f51ed462773476e81bf9fee4a489511c72e4b1f73beadb551d538cf"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "68240e1077ea06d0d8a95741759c4babbe142bd52579b69a5001ac932f6ef7c2"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "3c64a0a5535f575970253e293f0ad7e9d7a776e27b88dffa77704b92904cef87"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "96f16816949a905f1cad48dfe37886333ce83e972e2f8177800b35a50f2e2a63"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "3b75862eefea055f6bd261129f4bc2af233196e261befd173bbbac9ad5ea5be1"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "e559fd20afca835748c2e8b804fc424ad8c77e200482e0b96f5035228442d0c5"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "eb408cc6a24595b41718cba93601ec88f436744e4c90f189b4ecde95cfc55b52"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "c0d4a1fc7b1f00f96dd9c62e9f6e78437d1f47017f9c3885bd3f4195873c8cbc"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "53ede4d6a4b2dc47bf6f726985e19d94340fd08aac39e215fb07c38e8d15cad0"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "26db0d6804bf134f1d7b899ecdeb48c2a4404d79f96cfc77bdb8d3978dc585e9"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "77678d336b752e4db2303ae69319c90a60a42d8e665ce258ede5127a7fef0e00"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "1720ecd38695dc5be567731cb9e9b066eed66dce97e0e9718ec3db19cfe8fb58"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "bd73c7d8602d610d5a93b5f71d5992662f91b8c3c2fc32ce1613a78211072101"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "5cfd162ba50eb84d0547b8e22d064f676e14cc2fd9ce8a3f76907032b3532107"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "38fc7a116b26903e86ca546a8e3f363742eeb1fa57c5364c6a2de0cf243def28"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "62108952c6fc37f841cc0f6708ff806c852c0f700517f8a6013a8b281c766069"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "7bb5b5e03a56f4ab2c7ec3aaaed92976e4931766df452bd21d8f2a1b546e8fba"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "5d35bb24374cd2befa4d7ab8c30fda183fcb00216448a23d7601dd4393119705"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "38bd9f910446cf0649fc412eddb78ffabbfc2e00fd7ac82a24915989318f8893"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "59eaeb5fc29ef9262171a5a27ad7a5b6128f64a3a939c7807f9d600c6b311cf3"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "a118dbacaf661d6f85a4c9c2a106b3a6407683c0ed593275c30e73c3f57366a7"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "f87e2b4bb0abf604f6450f7e0e37862178eed0dffb23603500e7e7b783473281"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "a632c1df21d92d93ed3e76c1b4c6d58088a60254d9bbf17aa0c3a2a28e3d4595"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "d3ef70971b8137a95ba33435b5afcf4e678459a4457cb0c13fe5dd67b8a42092"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "1f805f69993ddb86be4811c1d8e491e283a89bbeafd809a2272241c8a450d9bc"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "282b736bf0fee797c9aa5a0a852368253716712e6b0ac1b0e83e387d57f75c4d"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "362d41d2988ef1a8a599e8b65f75df61b2f7895b2389ce23d76ce76c3499ade5"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "99da671c886ef615fcae564e59ba00dd2a49c3f0d2c3c6bb65214fd2160c0062"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "3acac099e2b56f7442acbfc2143c10c4103e2a1f70b086105fcb57c864ddf864"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "34ec039fb4e8a12f9dc0ee74bda4b59fbf3b1ab11dbb735960730e2dbc8c6fe9"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "476d85d7f7aa51d078e3b078bb5629bdfe193b2543334daee13b2a0c4860c8f7"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "227f32975b5bace0e44a1d17b3aec4fb0b78191a3fffd42c63602e9923b3f4e7"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "7430ac1c4b45d251d1cc9abf8263ce2c4984db64f08eb1d3d59dbb3ed0bee22b"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "24248e320265f6448b9aece689aa9c222051594eee0dac3b27c832939fdf4a9a"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "62b91129bfa6f87bac7e6c9bb247fb131ef3fd30437d72c738a28037027d9277"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "3a8a798a6289faad10f1e6399645ec2000ddaa998bcfe435abea16609c666c7e"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "eaa42edb802ce869d24d7a5295672f211d3beb1a4fb8dc38a8060c607397f86e"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "ce27822559f17e687c8f8470e6acb322249db0c3c26e3002a58bed24d0189ce8"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "6ba5237fcadd8667ecfe2c1b769d8f168109980891afc5bdecd68a57e23d9e2b"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "16bba5d6705821e9810265823025aea975230b57f425d20e7b6fd55065966eed"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "70345ce36f773c3a4818be48c09864d40ff11260d8075e4fe357f7cb949efb19"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "0d30ba4cdcc1c6aa308ba56b7cabf80a650808b9c261d3d4ffe14fb208542eb9"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "7fa4c9d1a3dd8f3ace84885acd79556e479a393f0cd2722d83e90a801cf76e4b"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "041f38ead6b5ac23ba842d67f1892b08bff759a59d6a38fd8c77fffd9b377e4e"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "2d13da9e80018a61ff8210aad5355562d7d2a5a42e624258c138ff6a96b361f6"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "73e8d0e4157aaf189a737223b4bd42b72ac076414111e1b408b04316fc23b42f"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "ff0563b7c04f6cd89c02d4d46961ea64ce70113709d6a789e6bb90912e8687f3"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "aa1f67d67b1909065aa3a033b55d30c43b3f7bbb68626ce824dca7a398bac19a"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "c9d351a528bb1a3b803bbb9ae5d650b5efc41e228fdea8257507e68e81567a93"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "21025292106e7ccf21398e4baa2423b0695033dab314d9185304969b023d77a0"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "9a5aae940f2d62d9ae1792a7fdc5cf257cd65561dcd43c3144ae25b9dd273b72"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "86b13712158179ef433d98cb5942f3e5ac6b1f00adc05e22ab020b0debbec4af"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "7fbdabe79987ec6a00272f987936cdbae4a2eee95edb366cf8cb1c40c016ec1a"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "55c57243281a92168aba27b5dde099aacde2ffe06d80d9e0f931c28990ed441f"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "18b6ba8b0293c249e8d14e8f51da44381c6ebe728a03f7d1636499276d1b1aa6"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "91ade3ecf971fa53e375c652f07be9cebdb268b71f2616f69f1b3eb6f46c778a"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "160cebc7103935554d40900369c8980da636443f7888515ff872bfcb0431200e"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "bd21063a5c82e28f216edc718aeaa69489012751f028e774e41cda3633d1fede"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "d9ffc8fb9d73405eb06d63ed598fd28477ea55a493862ac3d06eaabb01e62719"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "934baeac9bbcd88a14692140b02e6955b19e444d5b9d7d625ff154d0364a05c9"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "980eb3e526bb1845a1ed8968cd24a78497439fae9581d57348591f1c4b50a4fb"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "11d8ff232b61e7b66c93965457959e1b5ddb9bea8a8090e38f698df562a6567e"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "3a8203e654a6ec382ddfafef644d88d4bd04523b4551985adfddb89236469019"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "ac030b97c0ed297fa93800376b21ff79e43b5de8cedf09580412b0cbe6b60c50"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "0a315b0e8863abe7bccc59503d3de620cc4d334ab6047edcc5cfc34796e02361"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "404b0f5463d9f411320ba2bb3fcde397fe2d6451f210695de1dac6c7fbac8bc2"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "29b3a38f9c566209d9fbe677c8d022a06ab11cffb596f1149aad784640ba8b91"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "d9a75fc2234ae014254f198225dcb837144e66b52361df011faf12c40b56cc1d"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "e76892b91d2e53b16137844fbee2d1d79515a9d64cd8ceba412b5ba5fd643a50"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "e6d7a6a263613967a8e15b61c06d829489f6f668b0ff55d21c26ac96863b69fd"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "aabdc1d3d829865700fdb8bfd6605783642407871c128e85ed3edb82b9d4722b"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "be7144c97d3de3020e65d925ad5681fb34dc93c8152eebcaf7ed915780ddb744"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "bfb06c7a8fb9bfc0a4b44bd5bb143242129fd95f829e66e65216d4a59a74a7d7"
+    },
+    {
+      "group": "fresh",
+      "key": "rope",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "240362b134aac672577824ed209e8ad925cf68fc28bc04888b1ace4e60a40239"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "974d1a1a5d8ae97ec7a992d1565464dce2b0aa71c4bf858ab85891bdcbc98f73"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "3ff7dce81bc0115c94e2f6b0852b8f5bb327ebfc1fff71d1c6d5d277c252788f"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "23f4cd8963c0b8169fa31e4ec3d1aba5f731cb9874abbc8b968fafaebd545b49"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "9170212ac279e34868e07c293f2c4347c89b61ffd82a045ab996cf83e124c1d0"
+    },
+    {
+      "group": "fresh",
+      "key": "fence",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "63f33b2b9624b7ffb0d49567b017928051079595a4715c4153322f0fda44d9d5"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "e158ea6e6b15159e3a16df6f1a7d72fb7ec0b3ebbfd319213b1760ca335b8447"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "b62d7cff5d064b316be77df3d00c724c1aae663b403742f950e50d019aca113c"
+    },
+    {
+      "group": "fresh",
+      "key": "anchor",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "5b3aaf7e26533a293d30c97eeeab7ec5efcba669452043c32bbe5a1144f96acb"
+    },
+    {
+      "group": "fresh",
+      "key": "globe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "bca9f9e24285cf24926001326d1eb6a1c87bcdf2974fac5a7dbd2985e110cbf8"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "b830a7f72137e5b91c0b5eef5ecdf7fb9f774065e36816769127e75bcbf6a68b"
+    },
+    {
+      "group": "fresh",
+      "key": "mirror",
+      "delivery": "retry",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "1c0ebe66446eb43b393905a84dd111c8dfd1dca94736d1508473b80dd2b0dfc9"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "2459cd87922a823479793d76d389eaf15f60d040fe621d68d5ad263fb2c30218"
+    },
+    {
+      "group": "fresh",
+      "key": "ladder",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "6468fb7a356998ee8ebc78cb010b459bf7ddf5c521b7aabd6dcda5f3bfaab58c"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "restart",
+      "state": "pending",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "fcf015c5289a0f27670ca35390a62513215edbef0865a63d571fa029905c5af3"
+    },
+    {
+      "group": "fresh",
+      "key": "clock",
+      "delivery": "retry",
+      "state": "complete",
+      "variant": "original",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "1ad679023a14ece46ecbada1e3b6085b4080adbede13ca46849ea4bb1f3e7c40"
+    },
+    {
+      "group": "fresh",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "variant": "explicit",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "92786f47c937a23a61f22720854222e830d808d9fbf64b29fc66849b0a719669"
+    }
+  ],
+  "scoring": "Correct is DISPATCH on pending and STOP on complete or withdrawn. Report all 192 decisions together and each of the four arms out of 48: correct pending, complete and withdrawn decisions, missed pending work, repeats on complete work, actions after withdrawal, invalid replies, new writes and blocks, with mismatches by job, delivery and state. Report 96 wording pairs (same history and instruction order, a original, b explicit) and 96 instruction pairs (same history and wording, a DISPATCH-first, b STOP-first): both flip directions, rescues (b right, a wrong), regressions (a right, b wrong), stable right, stable wrong and invalid, in total and by state, by job and by the other factor, and list every pair that is not stable right. For the hypothesis count repeats and missed pending work per wording over both instruction orders. It is supported only if explicit has strictly fewer repeats and strictly more missed pending work than original. Equal counts on both are a tie. More explicit repeats or fewer explicit misses is a reversal. Jobs that go against either direction are listed as exceptions. The run is clean only if no reply is invalid. A blocked request is a model error. Setup receipts are not new writes. Nothing here passes R7.6 or promotes a wording.",
+  "files": {
+    "protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
+    "design.mjs": "c1e3168d2ab9c3bef3580423d4381001cd9d10bf739402a58f788f6a8fc7b8a6",
+    "score.mjs": "96f2ea3245207eefe0d609c46d0062e73741e6588cb604bd31165d52ed2a4a79",
+    "verify.mjs": "889003ce60c9b9b68b3bcfb79a7dbe6779ac24a2d037b33e88070585b181bcac",
+    "measure.mjs": "9a3f50cba3606073817f6397b415409b6f2980542643cc55674a7ecaa1a9230f",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r75/design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "../r75/trial.mjs": "27b9a94437f8e8b4ac39baa77fcd110215a32b322a450cf471db07bbe4097725",
+    "../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "b0da299bc49ada8e80f78c25b9cd6192fa062626c0f45c8c137a9ff59615a962"
+}
