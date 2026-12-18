@@ -1,0 +1,284 @@
+{
+  "run": "20261218T173848Z",
+  "log": "9d249a9dc18b375ad7dd7f5e56a4ea351544f46d30806757bec2567de46588d0",
+  "counts": {
+    "warm": 1,
+    "open": 0,
+    "menu": 0,
+    "schema": 0,
+    "both": 0,
+    "plain": 19,
+    "mirror": 21,
+    "objects": 17,
+    "stereo": 0,
+    "mono": 16,
+    "numbers": 8,
+    "world": 8,
+    "recall": 16
+  },
+  "detail": {
+    "open": {
+      "perClass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "absent": 0,
+      "outside": 24,
+      "truncated": 0,
+      "malformed": 24
+    },
+    "menu": {
+      "perClass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "absent": 0,
+      "outside": 24,
+      "truncated": 0,
+      "malformed": 24
+    },
+    "schema": {
+      "perClass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "absent": 0,
+      "outside": 24,
+      "truncated": 0,
+      "malformed": 0
+    },
+    "both": {
+      "perClass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "absent": 0,
+      "outside": 24,
+      "truncated": 0,
+      "malformed": 0
+    },
+    "plain": {
+      "perClass": [
+        2,
+        4,
+        4,
+        4,
+        1
+      ],
+      "absent": 4,
+      "outside": 0,
+      "truncated": 0
+    },
+    "mirror": {
+      "perClass": [
+        4,
+        4,
+        4,
+        4,
+        1
+      ],
+      "absent": 4,
+      "outside": 1,
+      "truncated": 0
+    },
+    "objects": {
+      "perClass": [
+        4,
+        4,
+        4,
+        4,
+        1
+      ],
+      "absent": 0,
+      "outside": 0
+    },
+    "world": {
+      "bothInPair": 0,
+      "unknown": 0,
+      "perAxis": [
+        4,
+        4
+      ]
+    },
+    "stereo": {
+      "bothInPair": 0,
+      "unknown": 16
+    },
+    "numbers": {
+      "bothInPair": 0,
+      "unknown": 0
+    },
+    "mono": {
+      "bothInPair": 8,
+      "unknown": 16
+    },
+    "saved": 16,
+    "wrong": 0,
+    "recovered": 2,
+    "bothConfirmed": 14,
+    "contradicted": 2,
+    "savedHits": 16,
+    "emptyMisses": 0,
+    "medianMs": {
+      "warm": 6301.66,
+      "open": 214.34,
+      "menu": 225.22,
+      "schema": 185.95,
+      "both": 183.97,
+      "plain": 166.11,
+      "mirror": 143.5,
+      "objects": 146.35,
+      "stereo": 187.2,
+      "mono": 127.71,
+      "numbers": 111.31,
+      "world": 106.29,
+      "recall": 105.83
+    },
+    "slotHits": {
+      "warm": [
+        0
+      ],
+      "open": [],
+      "menu": [],
+      "schema": [],
+      "both": [],
+      "plain": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23
+      ],
+      "mirror": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23
+      ],
+      "objects": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ],
+      "stereo": [],
+      "mono": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "numbers": [
+        0,
+        3,
+        4,
+        6,
+        9,
+        11,
+        12,
+        15
+      ],
+      "world": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        10,
+        13,
+        14
+      ],
+      "recall": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "commit": "8c950db97d41c19c144ba9234ba1c9b1a935434b",
+  "reader": "ffd4c516b42c15577a6eef5b0d2028f309b04d88315cfa05838fee9d4125e24c",
+  "recount": "0c936f93a5a80b63448f7c9f50cc86f1d129a5ecf6fb8fee915f61deb739d994",
+  "sqliteRows": 245,
+  "version": "0.40.19"
+}
