@@ -118,7 +118,7 @@ def main(mode,pin,reader):
     require(home.is_absolute() and home.resolve()==home and home.is_dir(),'private store')
     folder=home/'r750-evidence'
     lock=home/'r750-launch.lock'
-    pre=home/'r750-preflight'
+    pre=home/('r750-preflight-'+pin[:10])
     require(not lock.exists() and not folder.exists() and not (home/'r750-read.json').exists(),'reserved')
     version=inventory()
     if mode=='check':

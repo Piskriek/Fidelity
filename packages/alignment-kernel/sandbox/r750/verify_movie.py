@@ -5,6 +5,16 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from trial import ROOT,sha,clean,MODEL,DIGEST,Vault,play,require,lookup
 from sol.planet import mount_verified
 
+def clock_bounds(durations,deadlines,ends,pairs):
+    last=0
+    for n,(ms,end) in enumerate(zip(durations,deadlines,strict=True)):
+        require(end+.001>=max(last,n*1000/24)+ms,'frame interval')
+        last=end
+    last=0
+    for i,(end,busy) in enumerate(zip(ends,pairs,strict=True)):
+        require(end+.001>=max(last,i*1000)+busy,'pair interval')
+        last=end
+
 def rebuild(base,receipt,raw):
     info=receipt['info']
     require(sha(raw)==receipt['log'],'log')
@@ -20,12 +30,16 @@ def rebuild(base,receipt,raw):
             and all(math.isfinite(v) and v>=n*1000/24 for n,v in enumerate(deadlines)),'clock')
     with sqlite3.connect(':memory:') as db:
         db.execute('CREATE TABLE trace(n INTEGER PRIMARY KEY,stage TEXT,i INT,record TEXT,UNIQUE(stage,i))')
+        pairs=[0.0]*20
         for n,line in enumerate(raw.splitlines()):
             row=json.loads(line)
             require(row['run']==info['run'],'run')
+            if row['stage'] in ('see','depth'):
+                pairs[row['i']]+=row['ms']
             db.execute('INSERT INTO trace VALUES(?,?,?,?)',(n,row['stage'],row['i'],line.decode()))
         require(db.execute('PRAGMA integrity_check').fetchone()==('ok',) and
                 db.execute('SELECT COUNT(*) FROM trace').fetchone()==(101,),'rows')
+        clock_bounds(durations,deadlines,ends,pairs)
         stream=iter(db.execute('SELECT record FROM trace ORDER BY n').fetchall())
         def replay(stage,i,req,image):
             row=json.loads(next(stream)[0])

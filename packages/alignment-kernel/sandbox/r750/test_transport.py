@@ -2,7 +2,7 @@
 from pathlib import Path
 import tempfile,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from verify_movie import rebuild
+from verify_movie import rebuild,clock_bounds
 from trial import execute
 from media import encode,depth,require
 
@@ -13,6 +13,13 @@ def mock(req,stage,i):
     return dict(content=text,stop='stop',inp=51,out=2)
 
 def check():
+    clock_bounds([5,4],[5,46],[85],[75])
+    for args in [([5000],[1000],[0],[1]),([1],[1],[0],[5]),([1],[1],[1100,1200],[900,300])]:
+        try:
+            clock_bounds(*args)
+        except ValueError:
+            continue
+        raise AssertionError('invalid clock accepted')
     for sample,want in [(None,'unknown'),((18,18),'unknown'),((18,19),'unknown'),
                         ((20,18),'red'),((12,36),'blue')]:
         require(depth(sample)==want,'tie')
