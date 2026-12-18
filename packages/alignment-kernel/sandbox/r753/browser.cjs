@@ -14,7 +14,7 @@ const url=pathToFileURL(process.argv[3]).href;
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(!r.url().startsWith('file:'))outbound.push(r.url().slice(0,25));});
    await page.addInitScript(()=>{
-     const m=window.audit={draws:[],contexts:0,twice:false,ticks:[]};
+     const m=window.audit={draws:[],contexts:0,twice:false,ticks:[],frames:[]};
      const orig=HTMLCanvasElement.prototype.getContext;
      HTMLCanvasElement.prototype.getContext=function(kind,...args){
        if(kind.startsWith('webgl')) m.contexts++;
@@ -24,8 +24,14 @@ const url=pathToFileURL(process.argv[3]).href;
        const original=WebGL2RenderingContext.prototype[key];
        WebGL2RenderingContext.prototype[key]=function(...args){
          const send=()=>{
+           // The instanced mesh has identity transform. Invert the actual rigid view.
+           const program=this.getParameter(this.CURRENT_PROGRAM);
+           const v=this.getUniform(program,this.getUniformLocation(program,'modelViewMatrix'));
+           const origin=[0,4,8].map(k=>-(v[k]*v[12]+v[k+1]*v[13]+v[k+2]*v[14]));
            m.draws.push([key,document.querySelector('[aria-pressed=true]')?.dataset.view,
-             !!this.getParameter(this.FRAMEBUFFER_BINDING),args.at(-1)]);
+             !!this.getParameter(this.FRAMEBUFFER_BINDING),args.at(-1),origin]);
+           queueMicrotask(()=>{if(args.at(-1)!==Number(document.getElementById('blocks').textContent))
+             throw Error('Stale instances');});
            original.apply(this,args);
          };
          send();
@@ -33,7 +39,10 @@ const url=pathToFileURL(process.argv[3]).href;
        };
      }
      addEventListener('DOMContentLoaded',()=>{
-       new MutationObserver(()=>m.ticks.push(document.getElementById('clock').textContent))
+       new MutationObserver(()=>{
+         m.ticks.push(document.getElementById('clock').textContent);
+         m.frames.push(['clock','gert','lerato','news'].map(id=>document.getElementById(id).textContent));
+       })
          .observe(document.getElementById('clock'),{childList:true});
      });
    });
@@ -53,7 +62,7 @@ const url=pathToFileURL(process.argv[3]).href;
      return n;
    });
    async function play(variant) {
-     const states=[], host=green(), expected=[];
+     const states=[], host=green(), expected=[], frames=[];
      for(const action of ['wave','screen','day','wave','turn','day']){
        if(variant){
          await view(variant[states.length]);
@@ -65,6 +74,7 @@ const url=pathToFileURL(process.argv[3]).href;
        expected.push(...steps.map(s=>'Dag '+s.day+' · '+s.tick));
        await go(action);
        assert.deepEqual((await audit()).ticks.slice(before),expected.slice(-steps.length));
+       frames.push(...(await audit()).frames.slice(before));
        states.push(await inspect());
      }
      assert.match(states[0][2],/Knik vir Gert/);
@@ -72,7 +82,7 @@ const url=pathToFileURL(process.argv[3]).href;
      assert.doesNotMatch(states[2][2],/Groet jou weer/);
      assert.match(states[3][2],/Waai terug/);
      assert.match(states[5][2],/Sien niemand/);
-     return states;
+     return {states,frames};
    }
    await page.goto(url+'?data');
    const baseline=await play();
@@ -105,6 +115,10 @@ const url=pathToFileURL(process.argv[3]).href;
    assert.notEqual(hashes[0],hashes[1]);
    const m=await audit();
    assert.ok(m.draws.every(d=>!d[2] && d[0]==='drawElementsInstanced' && d[3]>0));
+   for(const [,seat,,,origin] of m.draws) {
+     const xyz={all:[0,5.8,10.3],gert:[-3,1.55,-1],lerato:[3,1.55,-1]}[seat];
+     assert.ok(origin.every((value,k)=>Math.abs(value-xyz[k])<0.0001),JSON.stringify({seat,origin}));
+   }
    const eyes=m.draws.filter(d=>d[1]!=='all').length;
    assert.equal(eyes,Number(await get('#resident')));
    assert.equal(m.draws.length-eyes,Number(await get('#overview')));
