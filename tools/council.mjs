@@ -79,7 +79,7 @@ each with its evidence (file:line) and the check that would settle it. Then conc
 what is salvageable, and the minimal honest version.`}
 
 Read first: RESUME.md (the top sections), the files the target names, and the skill at
-.agents/skills/sq-distortion-check/SKILL.md.
+.agents/skills/sq-distortion-check/SKILL.md together with .agents/skills/sq-distortion-check/ASK-FOR-HELP.md.
 
 ${RULES}
 

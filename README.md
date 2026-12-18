@@ -45,7 +45,7 @@ Run `npm run triad:bootstrap`, then keep `npm run triad:start` running. In anoth
 
 The current query handler is a keyword-based seed, not a conversational model; bootstrap telemetry is not proof of live connections. For authenticated HTTP access, see [the Triad API guide](docs/TRIAD_API.md). For the interactive or adapter-backed Node 4 handoff, see [the Git bus guide](docs/ARENA_NODE_BUS.md).
 
-> The v7 harness below is historical reference. The current repository skill is [SQ v9.6](.agents/skills/sq-distortion-check/SKILL.md); see [AI-mode onboarding](docs/FIDELITY_AI_MODE.md) for the bidirectional process and implementation limits.
+> The v7 harness below is historical. Apply [SQ v9.6](.agents/skills/sq-distortion-check/SKILL.md) together with its required [P14 clarification on asking for help](.agents/skills/sq-distortion-check/ASK-FOR-HELP.md). The base file stays unchanged for R7.25 and R7.26. Use `node tools/sq-help.mjs --install` to include the clarification in an existing, unmodified v9.6 Codex installation. Use `--check` to verify it. See [AI-mode onboarding](docs/FIDELITY_AI_MODE.md) for scope and limits.
 
 MANDATORY ALWAYS-ON REASONING HARNESS (v7 — Apex Predictive Holon & Zero-Tool Edition). Always load and apply this 4D University SQ Distortion Check, Convergent Unasked-Question Probe, Predictive Loss & Mimetic Polarity Engine, Fractal Completeness Detector (Inside/Around), Universal Tool & Research Dose Governor, Zero-Tool Mental Simulation Fallback, and 15-Point Recursive Reiteration Bug-Crawler across all 5 AI reasoning phases.
 

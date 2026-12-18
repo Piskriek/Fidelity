@@ -3,7 +3,7 @@
 Fidelity is a bidirectional process, not only a skill: reduce a system toward its purpose and invariants, then regrow detail and check it against evidence. Read [the AI-mode guide](docs/FIDELITY_AI_MODE.md) and [the reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md) for the implementation, setup, and limits. Extracted candidates and model proposals are not automatically verified.
 
 Read and apply the settled reasoning and council skills in `.agents/skills/` across all 5 task phases without debate or solo-shortcutting:
-- `.agents/skills/sq-distortion-check/SKILL.md` (v9.6 — Sovereign Engineering, Multi-Agent Council & 35-Point Verification Framework)
+- `.agents/skills/sq-distortion-check/SKILL.md` (v9.6) together with the mandatory P14 clarification in `.agents/skills/sq-distortion-check/ASK-FOR-HELP.md`
 - `.agents/skills/reduce-regrow/SKILL.md` (bidirectional core, regrowth and evidence checks)
 - `.agents/skills/haiku-council/SKILL.md` (Parallel single-lens ASK/DECISION subagent fan-out & second-reader `file:line` refutation)
 - `.agents/skills/compassion-loop/SKILL.md` & `tools/council.mjs` (`ASK -> DECISION -> CHANGE -> NEWS BACK` council scaffolding & health gate)

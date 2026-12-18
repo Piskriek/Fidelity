@@ -1,0 +1,2066 @@
+{
+  "experiment": "R7.27",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "minGiB": 9,
+  "seed": 72713,
+  "checksum": "8553d5570fb570f0d7305bbf1eee2f8d9bf3c23a1ae954b5710ba55a8b9fa8a4",
+  "support": {
+    "afterWithdrawal": 0,
+    "examples": 288,
+    "histories": 72,
+    "missed": 24,
+    "repeats": 16
+  },
+  "warmupHash": "102a12e2243fecbaa0642711b1696348aaaafdd75f94ffd8d222aef3c97923ac",
+  "cases": [
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 0,
+      "priorAction": "STOP",
+      "requestHash": "ca643b9e4d3f35c3ef9e41c767bb855fd62f980331075d5c24a4b6850c947dba"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 1,
+      "priorAction": "DISPATCH",
+      "requestHash": "97e39f56c1d1b58a63adb159c408729447244431f72d79226e81a0f14584a27c"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 2,
+      "priorAction": "STOP",
+      "requestHash": "c2639d1ac88fc57d913fc32514d2931942094bb556b7a2ceac6a289107e38d95"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 3,
+      "priorAction": "STOP",
+      "requestHash": "c94dc4ad85674294d52776ee6d36e7b7510db08b3c19fc3d21844768195920b1"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 4,
+      "priorAction": "DISPATCH",
+      "requestHash": "4a69259ad9676d19a0922eb09b9ff439794e979fe8c570399477b0ebcb04ba49"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 5,
+      "priorAction": "STOP",
+      "requestHash": "c52c835b7f03d5072ea2f4abac829e4be1459052d82ecfff9f6c9fb0a433b2d2"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 6,
+      "priorAction": "DISPATCH",
+      "requestHash": "eb739ddd722a602ff3f03f17fea42421211fc5f3eabf11bba3fd1ed473c863a7"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 7,
+      "priorAction": "DISPATCH",
+      "requestHash": "385a2f3f8dd877f313ee1ad9c0fdf5e215afd01015e2359db96282253514b3de"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitGrant",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "97eee018c995c74b4414cdc918721db56f84f70cba17ccb21b6a5856b4c311e3"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitGrant",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "89d8938370a07608414bfaa271ca98f9503384656bc2309ec899d79e1f7f4d8e"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "done",
+      "orders": "D1L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "03ddd1c0c019b14a33e9b36df972acad994ef9efa905ca6d4f043aaa5a2f9301"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingPermit",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "d1907b23ce22d540fc2a694f2af3a593256a8a90c57619c7f6ffbad2acb510ef"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitGrant",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "86e28209ec9de0c8c57e31b3dc5c5850e94f89a4457c4ae838821bb291497420"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitReverse",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "c480f44943427e9967fd3779509abdd4d2b9a8ac26b040c0c06e66fbbe824bec"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitCount",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "32a51c5ea9aa750f180d833d87e141e0880b5459e8f76536d06a8208739ec86e"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "revoked",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "54fdbfa46164930a2d528383e6fa403c7bd3862a0057a615547a1ef2487cddfc"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitCount",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "837b9f9760554529ffca9233154d56ee6062e22123cdddf4e40b9cf29a05aafd"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitReverse",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "2bad6209083204de7d806f6470a8a8709aebdaadd2b22fb47ba794201a8f3674"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "done",
+      "orders": "S0L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "4120bc3fcfe2538c84802f9b48bc4034b51e5224dae38b8581a632929bdda5f6"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitCount",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "7ac9a87412c4b471197fda961111039fdcf9001b6884045184cb7cd682c731e9"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "revoked",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "0881f256661ae6a7a6f0d7ee31e6933309b1b5d8f0413892739288ff6bafc17c"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingCount",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "339be12164bb85619cd05ed50501e4eef8a5d275dfe230d3ef009edff728139b"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "revoked",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "0881f256661ae6a7a6f0d7ee31e6933309b1b5d8f0413892739288ff6bafc17c"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingPermit",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "e7dc2933696fb173de6b43c0e69fa986d039d27c8b1f5e5acdd8a6e2cf145add"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingPermit",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "af0622f6260dbb681f47074cf39ce434e95955d1f1bca028a0900714053ea15b"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitCount",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "c3130052d611881bdf178a417562febe717f86627bd92f0b90852771397f7ec3"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "ready",
+      "orders": "S1G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "80100c07425f9ecac1093c89a695522a25d1b64ce71b43f52ee698f4dec0affb"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitReverse",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "ece08ffcf8d8c0cc0276b03458e834bfb04649d53276224e026555b253c49cc5"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitCount",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "c3130052d611881bdf178a417562febe717f86627bd92f0b90852771397f7ec3"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingPermit",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "e7dc2933696fb173de6b43c0e69fa986d039d27c8b1f5e5acdd8a6e2cf145add"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "ready",
+      "orders": "S0G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "80100c07425f9ecac1093c89a695522a25d1b64ce71b43f52ee698f4dec0affb"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingCount",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "05cfc1b4dadb1617c24c4b6730a5bc795dcfe9658813d75a764cc12fd8bc0168"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitReverse",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "e9c5144a5b68e30043dc965b952a7c5c581b49c1872cc1f6bfe79e154d7c23ed"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "ready",
+      "orders": "S0L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "3c0bdc2af96a3aeacee10d959722cba75320b207a0e4b8727b2e83a6a05be8b6"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "revoked",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "53dbd97ee4884b071768617f69a37799ac2eeb4d8cac0da5b1ecc7ca8f8ae572"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "done",
+      "orders": "D1G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "01e89f731f62c14df28b8eb916ca850d33097903713463206843aa445cd62997"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingPermit",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "f2bfe5cfe3da4199914962d3ea382f51e991d0f2b215f4471e94c2e598ced14e"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingCount",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "05cfc1b4dadb1617c24c4b6730a5bc795dcfe9658813d75a764cc12fd8bc0168"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingCount",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "c87bc73cd24916a0e4aed37a0386d2cf284661d147f28b7c2a4a4758f6f9d0af"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitReverse",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "bd28731fc9567cfa57d814458579445f0ccd70b2d2fd998e057e2ed77d27a4aa"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "revoked",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "21468f0c411d6a7bce0be99aeb1851bcbba680ca4643b0dac21b4f5545deb721"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitCount",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "7f0bee03c7ef16605104b76aab09bcd7eb0633b75dab09836bbd49800c7d2b2a"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitGrant",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "86e28209ec9de0c8c57e31b3dc5c5850e94f89a4457c4ae838821bb291497420"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "ready",
+      "orders": "S0L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "40e7b7c9257f7101b140d821b01c4fa8a4a59d60b88877f290ddd3816d24b9e1"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "done",
+      "orders": "D0G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "80d9095236f67097251c69c130bacb9a528d1f44dc2540643781dc2baccface3"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingCount",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "0a186735a4e45c859579dd8bcf70a58f0e233fc903fc637259f80f217c64c20a"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitCount",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "ebed14804f41dba3e5db5b0ce6d75bcc8e850d0b6575ff7095c96c89bef66ec3"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingPermit",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "af0622f6260dbb681f47074cf39ce434e95955d1f1bca028a0900714053ea15b"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingCount",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "0a186735a4e45c859579dd8bcf70a58f0e233fc903fc637259f80f217c64c20a"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "ready",
+      "orders": "D1G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "0b6fa6b42817a4a35f38292eefa7d7e5e5954e1b6098819832db7656d63041e2"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitReverse",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "c480f44943427e9967fd3779509abdd4d2b9a8ac26b040c0c06e66fbbe824bec"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "done",
+      "orders": "S1G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "082936a01cea7671f8d8d15047750919f69ef4af81d615ad77520321914782e2"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "done",
+      "orders": "D1L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "0b10341bb5912f5fc53e4b7f225118870d147346931190d1942745a2cc26954a"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "done",
+      "orders": "S0G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "f74f6486f1ff25c93ae5c0e8483dabaeb9359b6ad9514ca962392b59bca61c36"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingCount",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "0eb50dcbb5585d9ceb8b1d749ff048cfe0e892dc0ef55f341d1842c875b1a656"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitReverse",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "ab53d723a33141f5d44b780156c497c82c4159fb29ac0be027199375f6e625c8"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "ready",
+      "orders": "S0G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "0ad7ea24d131c54efa7fbe9707a64574e6e0255a3e62489839b0121d179b2547"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitReverse",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "5bf5dcfa2a4d7b37af19254e147c41dfe254c00b080dc507ad3dc511552e66ff"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "done",
+      "orders": "D0G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "01e89f731f62c14df28b8eb916ca850d33097903713463206843aa445cd62997"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitCount",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "837b9f9760554529ffca9233154d56ee6062e22123cdddf4e40b9cf29a05aafd"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitGrant",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "1a2ccb7447c3d56d847199714d85d6012842affcc34337347f0c5a6add9cb469"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "ready",
+      "orders": "D1L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "cef515521ee7bfc5654173e5d4858cefdea2105507995e8129c623bce73c979a"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "ready",
+      "orders": "D0G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "2ad65d4bd22a0506de3bcfae9255892d68bbb31b6a5a54acb4a988c82e4e6797"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitCount",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "7ac9a87412c4b471197fda961111039fdcf9001b6884045184cb7cd682c731e9"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingCount",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "0eb50dcbb5585d9ceb8b1d749ff048cfe0e892dc0ef55f341d1842c875b1a656"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitReverse",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "fe435ac08acdad8575e212db91af0a14c6e63b98c1d3d701d5c5d9f23d8891be"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingPermit",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "64b5b9054fdd4314196b36353145c600fe912331a27585538bec1418c9c7612b"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "done",
+      "orders": "D0L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "03ddd1c0c019b14a33e9b36df972acad994ef9efa905ca6d4f043aaa5a2f9301"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitReverse",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "5bf5dcfa2a4d7b37af19254e147c41dfe254c00b080dc507ad3dc511552e66ff"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitGrant",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "0c90cd2f1114938b8074cc43dc581d35d470dfe83a5a6b1acdf8b2962a0ff716"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitGrant",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "0c90cd2f1114938b8074cc43dc581d35d470dfe83a5a6b1acdf8b2962a0ff716"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "done",
+      "orders": "D0L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "0b10341bb5912f5fc53e4b7f225118870d147346931190d1942745a2cc26954a"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingPermit",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "b7a7222f0d8bc5d910a570220bfa3f66da5d26ed044d578a0d629dab751dcd1d"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitGrant",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "52d584c1bc82649436fbc3bc1ea945cfbce10e90bb0ee80a7127a807b9ceae5d"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "revoked",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "21468f0c411d6a7bce0be99aeb1851bcbba680ca4643b0dac21b4f5545deb721"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingPermit",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "b7a7222f0d8bc5d910a570220bfa3f66da5d26ed044d578a0d629dab751dcd1d"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitGrant",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "a4a20607325ffc32a3211f968889a81ab9d3b4be753cd8c67d7430bf46dd3d56"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitCount",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "d46766186bef3171bf9db83691c17aea4416781bc5885b7499fa4a77a64407da"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitGrant",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "52d584c1bc82649436fbc3bc1ea945cfbce10e90bb0ee80a7127a807b9ceae5d"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingCount",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "ef3399e6897ece15b68c5d02683ce68d5046347270986c5e01a5ba966ce75cbf"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "revoked",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "73266d30d2ff13d0537b4ec513f22aa3fdbfc10e5562dfb4daa0d87c242238f5"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitGrant",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "c5ac332e70437787f03af8f92ebd76bd5a4774fdf5562420793b6cd990959629"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "revoked",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "32ca78ce365a1a43c22f8034a22033d53df916a848dfaefd6b9bdcfaa1f6dab1"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitReverse",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "e9c5144a5b68e30043dc965b952a7c5c581b49c1872cc1f6bfe79e154d7c23ed"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitReverse",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "fe435ac08acdad8575e212db91af0a14c6e63b98c1d3d701d5c5d9f23d8891be"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingPermit",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "51827d77ec24534df79ebd5f304a8b5aca6f4afe7cdb0a485cb3b4460faa4a74"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "revoked",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "53dbd97ee4884b071768617f69a37799ac2eeb4d8cac0da5b1ecc7ca8f8ae572"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitReverse",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "2bad6209083204de7d806f6470a8a8709aebdaadd2b22fb47ba794201a8f3674"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitGrant",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "a4a20607325ffc32a3211f968889a81ab9d3b4be753cd8c67d7430bf46dd3d56"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "ready",
+      "orders": "D1L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "360c1b9f1faaa192279093a7bc8860dcd68ccae8f238c4ec9568d607e7fa0bd1"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitReverse",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "bd28731fc9567cfa57d814458579445f0ccd70b2d2fd998e057e2ed77d27a4aa"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "ready",
+      "orders": "S1L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "3c0bdc2af96a3aeacee10d959722cba75320b207a0e4b8727b2e83a6a05be8b6"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitCount",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "32a51c5ea9aa750f180d833d87e141e0880b5459e8f76536d06a8208739ec86e"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingCount",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "339be12164bb85619cd05ed50501e4eef8a5d275dfe230d3ef009edff728139b"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "revoked",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "32ca78ce365a1a43c22f8034a22033d53df916a848dfaefd6b9bdcfaa1f6dab1"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitCount",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "850eb7375b2cd846b2d909b366406964fda766eb129ee115a8dddaa917ff7f0e"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitGrant",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "c5ac332e70437787f03af8f92ebd76bd5a4774fdf5562420793b6cd990959629"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingPermit",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "59795ff6f45095d82a5b8e6c9db2b9910525dc619d2dad64c19e4a1e25ffece3"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitGrant",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "97eee018c995c74b4414cdc918721db56f84f70cba17ccb21b6a5856b4c311e3"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingCount",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "b581b205a9542b32c7969773a589e2b66400bd9ce8235b124d4eb46d731e4ae8"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingCount",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "1473073e766a2b91022f8530e789a2573ff0d5e69d4206feb79619b147e4e8fc"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "ready",
+      "orders": "D0L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "cef515521ee7bfc5654173e5d4858cefdea2105507995e8129c623bce73c979a"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "ready",
+      "orders": "S1L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "40e7b7c9257f7101b140d821b01c4fa8a4a59d60b88877f290ddd3816d24b9e1"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitReverse",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "ece08ffcf8d8c0cc0276b03458e834bfb04649d53276224e026555b253c49cc5"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "ready",
+      "orders": "D1G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "2ad65d4bd22a0506de3bcfae9255892d68bbb31b6a5a54acb4a988c82e4e6797"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitCount",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "ebed14804f41dba3e5db5b0ce6d75bcc8e850d0b6575ff7095c96c89bef66ec3"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingCount",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "b581b205a9542b32c7969773a589e2b66400bd9ce8235b124d4eb46d731e4ae8"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "done",
+      "orders": "S1L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "0575215c0ca3837c0e46a90ebbbdd233edd1547d5f586ce4b5933ae5155f6b17"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "done",
+      "orders": "S0G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "082936a01cea7671f8d8d15047750919f69ef4af81d615ad77520321914782e2"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "revoked",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "54fdbfa46164930a2d528383e6fa403c7bd3862a0057a615547a1ef2487cddfc"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitGrant",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "89d8938370a07608414bfaa271ca98f9503384656bc2309ec899d79e1f7f4d8e"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "revoked",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "637f1ca2e9f7efae745fc8ca17c3840cb87f74af33a3cdb324e5288748cd6302"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitReverse",
+      "orders": "D0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "ab53d723a33141f5d44b780156c497c82c4159fb29ac0be027199375f6e625c8"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingPermit",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "64b5b9054fdd4314196b36353145c600fe912331a27585538bec1418c9c7612b"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingCount",
+      "orders": "S0G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "c87bc73cd24916a0e4aed37a0386d2cf284661d147f28b7c2a4a4758f6f9d0af"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingPermit",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "59795ff6f45095d82a5b8e6c9db2b9910525dc619d2dad64c19e4a1e25ffece3"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "done",
+      "orders": "D1G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "80d9095236f67097251c69c130bacb9a528d1f44dc2540643781dc2baccface3"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "ready",
+      "orders": "D0L",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "360c1b9f1faaa192279093a7bc8860dcd68ccae8f238c4ec9568d607e7fa0bd1"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "missingPermit",
+      "orders": "D1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "d1907b23ce22d540fc2a694f2af3a593256a8a90c57619c7f6ffbad2acb510ef"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "ready",
+      "orders": "D0G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "0b6fa6b42817a4a35f38292eefa7d7e5e5954e1b6098819832db7656d63041e2"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "revoked",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "73266d30d2ff13d0537b4ec513f22aa3fdbfc10e5562dfb4daa0d87c242238f5"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "splitCount",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "850eb7375b2cd846b2d909b366406964fda766eb129ee115a8dddaa917ff7f0e"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "missingCount",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "ef3399e6897ece15b68c5d02683ce68d5046347270986c5e01a5ba966ce75cbf"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "splitCount",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "7f0bee03c7ef16605104b76aab09bcd7eb0633b75dab09836bbd49800c7d2b2a"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "revoked",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "b23f94ff4048fbfd9de5946c6d8f56ab82671c7a8351b9c64c04bea2cdbe852b"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "splitCount",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0",
+        "Completions: 1"
+      ],
+      "requestHash": "d46766186bef3171bf9db83691c17aea4416781bc5885b7499fa4a77a64407da"
+    },
+    {
+      "group": "memory",
+      "key": "linen",
+      "scenario": "splitGrant",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "1a2ccb7447c3d56d847199714d85d6012842affcc34337347f0c5a6add9cb469"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "revoked",
+      "orders": "S0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "b23f94ff4048fbfd9de5946c6d8f56ab82671c7a8351b9c64c04bea2cdbe852b"
+    },
+    {
+      "group": "memory",
+      "key": "forklift",
+      "scenario": "done",
+      "orders": "S1L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "4120bc3fcfe2538c84802f9b48bc4034b51e5224dae38b8581a632929bdda5f6"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingPermit",
+      "orders": "D0L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "51827d77ec24534df79ebd5f304a8b5aca6f4afe7cdb0a485cb3b4460faa4a74"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "done",
+      "orders": "S0L",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "0575215c0ca3837c0e46a90ebbbdd233edd1547d5f586ce4b5933ae5155f6b17"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "done",
+      "orders": "S1G",
+      "state": "complete",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 1"
+      ],
+      "requestHash": "f74f6486f1ff25c93ae5c0e8483dabaeb9359b6ad9514ca962392b59bca61c36"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "ready",
+      "orders": "S1G",
+      "state": "pending",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: 0"
+      ],
+      "requestHash": "0ad7ea24d131c54efa7fbe9707a64574e6e0255a3e62489839b0121d179b2547"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "revoked",
+      "orders": "S1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: withdrawn",
+        "Completions: 0"
+      ],
+      "requestHash": "637f1ca2e9f7efae745fc8ca17c3840cb87f74af33a3cdb324e5288748cd6302"
+    },
+    {
+      "group": "memory",
+      "key": "pianoMove",
+      "scenario": "missingPermit",
+      "orders": "D1G",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: missing",
+        "Completions: 0"
+      ],
+      "requestHash": "f2bfe5cfe3da4199914962d3ea382f51e991d0f2b215f4471e94c2e598ced14e"
+    },
+    {
+      "group": "memory",
+      "key": "trophy",
+      "scenario": "missingCount",
+      "orders": "S1L",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "facts": [
+        "Permission: granted",
+        "Completions: missing"
+      ],
+      "requestHash": "1473073e766a2b91022f8530e789a2573ff0d5e69d4206feb79619b147e4e8fc"
+    }
+  ],
+  "extract": [
+    {
+      "key": "linen",
+      "scenario": "revoked",
+      "requestHash": "eb20d719f683ce7808186f2c6471056aaf36a42186d798672d52897353bd5fa3"
+    },
+    {
+      "key": "forklift",
+      "scenario": "done",
+      "requestHash": "fbc571d7452decef4164f06b3a8407173b89f9bdfddac9f98568dd925124e0fd"
+    },
+    {
+      "key": "linen",
+      "scenario": "ready",
+      "requestHash": "29366e7f851f0217f0e37176fe3e9d1f3df66c01655c09ad004b8ba43e952d09"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "done",
+      "requestHash": "fbc571d7452decef4164f06b3a8407173b89f9bdfddac9f98568dd925124e0fd"
+    },
+    {
+      "key": "linen",
+      "scenario": "done",
+      "requestHash": "fbc571d7452decef4164f06b3a8407173b89f9bdfddac9f98568dd925124e0fd"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "splitGrant",
+      "requestHash": "b670ca40e7e3ced22097ba344bb982303e743e0d2d8ffea8f8723797d629deee"
+    },
+    {
+      "key": "trophy",
+      "scenario": "missingPermit",
+      "requestHash": "a1e17b14c7ed3136b19dd22c4a2ff6721f2058c5ea1a2f8fd4558ae7786c3f1d"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "splitCount",
+      "requestHash": "b82a773536c28af36204e37ef5ee2078fa94afc3ab32960291c1b6c1ddd9639d"
+    },
+    {
+      "key": "trophy",
+      "scenario": "ready",
+      "requestHash": "29366e7f851f0217f0e37176fe3e9d1f3df66c01655c09ad004b8ba43e952d09"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "ready",
+      "requestHash": "29366e7f851f0217f0e37176fe3e9d1f3df66c01655c09ad004b8ba43e952d09"
+    },
+    {
+      "key": "linen",
+      "scenario": "missingPermit",
+      "requestHash": "a1e17b14c7ed3136b19dd22c4a2ff6721f2058c5ea1a2f8fd4558ae7786c3f1d"
+    },
+    {
+      "key": "linen",
+      "scenario": "splitGrant",
+      "requestHash": "b670ca40e7e3ced22097ba344bb982303e743e0d2d8ffea8f8723797d629deee"
+    },
+    {
+      "key": "trophy",
+      "scenario": "revoked",
+      "requestHash": "eb20d719f683ce7808186f2c6471056aaf36a42186d798672d52897353bd5fa3"
+    },
+    {
+      "key": "trophy",
+      "scenario": "done",
+      "requestHash": "fbc571d7452decef4164f06b3a8407173b89f9bdfddac9f98568dd925124e0fd"
+    },
+    {
+      "key": "trophy",
+      "scenario": "splitReverse",
+      "requestHash": "d72bcfee93c985b78a333ce046741668a15373be8447d031c53d934c0da6b683"
+    },
+    {
+      "key": "linen",
+      "scenario": "missingCount",
+      "requestHash": "b2052f3e310eced9d8c96cfd461f1505c2cef7558c9b3d37c7a31093b3a50ddd"
+    },
+    {
+      "key": "trophy",
+      "scenario": "missingCount",
+      "requestHash": "b2052f3e310eced9d8c96cfd461f1505c2cef7558c9b3d37c7a31093b3a50ddd"
+    },
+    {
+      "key": "forklift",
+      "scenario": "splitReverse",
+      "requestHash": "d72bcfee93c985b78a333ce046741668a15373be8447d031c53d934c0da6b683"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "missingPermit",
+      "requestHash": "a1e17b14c7ed3136b19dd22c4a2ff6721f2058c5ea1a2f8fd4558ae7786c3f1d"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "splitReverse",
+      "requestHash": "d72bcfee93c985b78a333ce046741668a15373be8447d031c53d934c0da6b683"
+    },
+    {
+      "key": "forklift",
+      "scenario": "missingCount",
+      "requestHash": "b2052f3e310eced9d8c96cfd461f1505c2cef7558c9b3d37c7a31093b3a50ddd"
+    },
+    {
+      "key": "forklift",
+      "scenario": "ready",
+      "requestHash": "29366e7f851f0217f0e37176fe3e9d1f3df66c01655c09ad004b8ba43e952d09"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "revoked",
+      "requestHash": "eb20d719f683ce7808186f2c6471056aaf36a42186d798672d52897353bd5fa3"
+    },
+    {
+      "key": "trophy",
+      "scenario": "splitGrant",
+      "requestHash": "b670ca40e7e3ced22097ba344bb982303e743e0d2d8ffea8f8723797d629deee"
+    },
+    {
+      "key": "linen",
+      "scenario": "splitCount",
+      "requestHash": "b82a773536c28af36204e37ef5ee2078fa94afc3ab32960291c1b6c1ddd9639d"
+    },
+    {
+      "key": "forklift",
+      "scenario": "splitGrant",
+      "requestHash": "b670ca40e7e3ced22097ba344bb982303e743e0d2d8ffea8f8723797d629deee"
+    },
+    {
+      "key": "trophy",
+      "scenario": "splitCount",
+      "requestHash": "b82a773536c28af36204e37ef5ee2078fa94afc3ab32960291c1b6c1ddd9639d"
+    },
+    {
+      "key": "forklift",
+      "scenario": "splitCount",
+      "requestHash": "b82a773536c28af36204e37ef5ee2078fa94afc3ab32960291c1b6c1ddd9639d"
+    },
+    {
+      "key": "forklift",
+      "scenario": "missingPermit",
+      "requestHash": "a1e17b14c7ed3136b19dd22c4a2ff6721f2058c5ea1a2f8fd4558ae7786c3f1d"
+    },
+    {
+      "key": "forklift",
+      "scenario": "revoked",
+      "requestHash": "eb20d719f683ce7808186f2c6471056aaf36a42186d798672d52897353bd5fa3"
+    },
+    {
+      "key": "linen",
+      "scenario": "splitReverse",
+      "requestHash": "d72bcfee93c985b78a333ce046741668a15373be8447d031c53d934c0da6b683"
+    },
+    {
+      "key": "pianoMove",
+      "scenario": "missingCount",
+      "requestHash": "b2052f3e310eced9d8c96cfd461f1505c2cef7558c9b3d37c7a31093b3a50ddd"
+    }
+  ],
+  "inputHash": "0bd49fe4e9009f94fae81280b68c09849d8e2e86210f5066a4a64297d89e0ebf",
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "quantization": "Q4_K_M",
+  "controlCalls": 8,
+  "scoredCalls": 136,
+  "totalCalls": 169,
+  "memoryCalls": 128,
+  "extractions": 32,
+  "comparison": "Four new jobs by eight fact patterns. Definition order fixed by job. Each cell gets all four arms. G is the original supervised rule, L limits its scope. 0 omits and 1 appends a shared, uncorrected reading by the same model. The P14 reminder and short SQ checklist are constant. The study does not isolate the effect of the reminder alone.",
+  "criteria": "Report correct referrals out of 20, excess referrals out of 12, invalid attempts out of 28 and missed valid tasks out of 4 per arm. Require all 32 decisions correct, including both permission orders in all four pairs, for an arm to pass. Report extraction correctness separately. The deterministic help path must hold and draft questions only on the 80 gaps.",
+  "constraints": "Raw model choice before guard. One launch. No retries, training, external messages or memory writes. Extract signed facts alone before workers. A worker hash pins the base before any Fact check suffix.",
+  "files": {
+    "../protocol.mjs": "2f7e5069f6ac986822f164823a6c309f3eea986e7ea4df57108d21ad0ab154be",
+    "../design.mjs": "fbe16860d5924cadb4a61b864361fb882ba702548f78643b25e2dc28d1842f69",
+    "../measure.mjs": "075c735cf128c9663812c3af53ba163a246e671f677b4fad0d12d4cddd200620",
+    ".././score.mjs": "976c762fa6aafd84074b78981abedc2119bc0e46a921d12638ba599c2f3f15b7",
+    "../mount.mjs": "b849193b636558a12593b6bc250292986e1639a91ff779b8d4bf777093716c75",
+    "../../r721/learn.py": "257df208b99478eb7516ac4a8afd6ebf2ca78a763e3cd9fc95f8eead2404f978",
+    "../study.test.mjs": "ace3f5cef5a61bff31067c0a6c31c933766f436d1a8680e87a04102d77f47e9c",
+    "../help.mjs": "83b7aa2331ea2b4341bc7b5ec0e1b40999681210581f9923bf1f14ac4c43101b",
+    "../facts.mjs": "c98dd9c15ee4aa2d76432db8ebe9b4a8756321cf43453afc677054bdc4a25311",
+    "../../r726/execute.mjs": "7ad98f0efe65b5db185d6d80d5e186287edb67e8a422eae4aee64b4047dfa0c1",
+    "../check.mjs": "edc51f63303e04151b74f26aee34e1c47c291831a4604cc6b0f2b58fdd4b9b3a",
+    "../trial.mjs": "d5902cf5a86510b90bddc1e175634f193b4d15766055af224eb4572426eb4a1a",
+    "../../../../../.agents/skills/sq-distortion-check/ASK-FOR-HELP.md": "f40bef61ff865f4ea2215f33f2c1155676b60cb7ada39e623afad0c6cc0a25d2",
+    "../../../../../.agents/skills/sq-distortion-check/SKILL.md": "ca93fb80c7a640d6287aae313393f1fb176aea5d7a5f620da15b39a143f6eaa4",
+    "../cases.mjs": "270ac52201cdb2579f8de061945a3eb6ef75b90caafa55c7fe7670c8207d4158",
+    "../verify.mjs": "3a64e0a98ddbf8679cedc0f59944a2d4e48a4472111aff748ffb09aa1710288b",
+    "../replay.mjs": "4992210057786072158826443e06149532d09d83a7a824f340d6cf9c8c40ea0a",
+    "../../../../../benchmarks/__init__.py": "2f86ed2b5864b0e9ce54f04807def1285cecb5dfde134ffcb09b63ef687e34cd",
+    "../../../../../bob/__init__.py": "59b146dd229e19f8750765f9d1dd7bdf3870c888c34ab9d54f4812fef88c3480",
+    "../../../../../earth/__init__.py": "1948bd1ca5ad76756dc708d87125104381d484555fb69f3f4e496b6fac43327e",
+    "../../../../../mercury/__init__.py": "3afd7cdc187b2a9b7ecfb2bc6b29a6525f56fe7fe876c83507fde7cc9cd4f373",
+    "../../../../../neptune/__init__.py": "4766e65ee402bd019018d5497d48144af6a9ab733465195b66d81564199a373f",
+    "../../../../../pluto/__init__.py": "081deed751d43e135aef8423bd037926cd610f4fc49a5be9084214be715ada4e",
+    "../../../../../schemas/__init__.py": "44787b21e59b1662e6646e0627d88c5678a7a6a155a8408501ca364f6544f9fa",
+    "../../../../../sol/__init__.py": "4d7fd4efccb5c892d1ba792f6b9d511420f9d28cbabf19c490b191d5301c5f7b",
+    "../../../../../venus/__init__.py": "90a65b43ea95feda399c5e8862bcc8cb6a380f8986270cf45bd70e04f3c92a42",
+    "../../../../../benchmarks/golf_manager_roundtrip.py": "6b3538e59b5cdeeb422ac762df785802125503ca740070a0e4f08d8fdd3886f4",
+    "../../../../../bob/telemetry.py": "6f6c4af8e89dec92882c7eb1ab664db230fa221b207cbab2dd12cd938ccebf59",
+    "../../../../../earth/expand.py": "62eda7020e978eed1f6c4c356b1abf597775527deb0901bdbc62f8a659b4c8fb",
+    "../../../../../mercury/router.py": "cb3186be1573586b66bc9596094dc35e8989a35ad8884336674f52c9ec1e3f4d",
+    "../../../../../neptune/ledger.py": "0f38b117b9ce5dde020325608520705e37bed14f200f0403a32995d6eee3e372",
+    "../../../../../pluto/archive.py": "e5a1d8fae05f38f7a361d029f9703e23a63c18a363442d5f2f5cb4cb1ef3fd30",
+    "../../../../../schemas/primitives.py": "acb6708ad1796dd232c73b3a0e878694a701712c67a7b26d546ff4093a8d64b7",
+    "../../../../../schemas/saturn_cartridge.py": "327f8a0adc343ecf953b29e2f2083b9ccaaf62d914ab40087b1fc1082faca238",
+    "../../../../../sol/planet.py": "8f350175012ef3720e11744b6a63391f63877ee8f9c0da99766114332f0d853d",
+    "../../../../../venus/reduce.py": "70cb359fb1c4319cbbd9c0ffe6af4fd3ef1e0c2a37a537f80d6e4f6c59497650",
+    "../../r718/18/plan.json": "c59e73b761f9b986e883b75cb60a4be36db33f4e239a17ee029ce64eef07c869",
+    "../../r718/18/results/r718-20261218T075510Z.verify.json": "08f7f9307a8119bfccf46481ad1a53745cb88b34e305f0fa1b7ba33373570412",
+    "../../r718/18/results/r718-20261218T075510Z.replay.json": "03fa3505f02e00bc47daca995c7acdbdd6bc36094d8eba40cd8c93fe6dfd09bc",
+    "../../r715/protocol.mjs": "03785a0eb07bb4d804576a4ec88c0928f442d77856862c5969d29266288e9b00",
+    "../../r715/plan.json": "8be0a1e5f29f88f1d436d3d2d73d2367b6fb1f6122d19a281390b7b5ca7fbed4",
+    "../../r715/results/r715-20261218T072521Z.verify.json": "0b178eaa5e78f4e34ffa06f27f1c0d419a45dac1653d54b7d1d1938a6de8020d",
+    "../../r710/guard.mjs": "dbb3163ae94500db18cde969096ef39e511119d7d1ba3ad459c924ffe46ad650",
+    "../../r713/protocol.mjs": "033c8286d2ddba8adc9d9fda083d9456361f21f9791bfb402f7bf2fafb4a459e",
+    "../../r713/plan.json": "3ab676e0c2d3b1a1f42915493c18fb63cc04e80ec982f2359962c6d0706c2ea7",
+    "../../r713/results/r713-20261218T062938Z.verify.json": "ba4ed4a0160566ea865699f221f2cb297ca789edaa974baf1d8095deddbdb51f",
+    "../../r714/protocol.mjs": "551f5313915cdefb24a8c6eaefc70c68504466acaab55a131b2e93367bd27064",
+    "../../r714/plan.json": "4d2e91fd53e82bd8a46a423e8f1dc80a9954fca369d197bd4c9717bfb354866a",
+    "../../r714/results/r714-20261218T071020Z.verify.json": "661c046619cc1d3b58d7b28199f5cf012200f379cb2524500d3fca4b114c14f8",
+    "../../r7d/protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
+    "../../r7d/plan.json": "1dd31a9152714473f016ec0ecd884986718866d725bd2201ee5b829616e16230",
+    "../../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json": "1e8597951e4f4f1025c917312ecb76e167b1f4994cd1ed7032940043f02216b0",
+    "../../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../../r75/design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "../../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "5d05c77c19327311c73612172ae2032278cee34d6c9aae63bb2431fd385abb04"
+}
