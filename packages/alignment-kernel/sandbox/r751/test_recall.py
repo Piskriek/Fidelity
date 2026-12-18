@@ -24,7 +24,13 @@ class TestRecall(unittest.TestCase):
         counts,detail=play(fixture(),read)
         self.assertEqual(len(set(jobs)),81)
         self.assertEqual(counts,dict(warm=1,previous=20,next=20,prior_event=20,blank=20,previousKnown=16,nextKnown=15,prior_eventKnown=19))
-        self.assertFalse(any(v['routerErrors'] or v['falseFill'] for v in detail.values()))
+        self.assertFalse(any(v['routerErrors'] or v['abstentionFailures'] for v in detail.values()))
+    def test_incomplete(self):
+        def cut(stage,i,req):
+            return dict(stage=stage,i=i,content='unknown',stop='length',ms=1,inp=12,out=48)
+        counts,detail=play(fixture(),cut)
+        self.assertEqual(counts['blank'],0)
+        self.assertEqual(detail['blank']['truncated'],20)
     def test_no_filling_gaps(self):
         m=fixture()
         for i in (3,10,15):

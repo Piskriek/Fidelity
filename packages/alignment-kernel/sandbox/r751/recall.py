@@ -25,7 +25,7 @@ def mount(home):
 
 def play(memory,send):
     totals={'warm':0,**{s:0 for s in MODES},**{s+'Known':0 for s in MODES[:-1]}}
-    extra={s:dict(known=0,missing=0,falseFill=0,routerErrors=0,success=[]) for s in MODES}
+    extra={s:dict(known=0,missing=0,abstentionFailures=0,truncated=0,routerErrors=0,success=[]) for s in MODES}
     def ask(stage,i,prompt):
         req=message(prompt,['OK'])
         del req['format']
@@ -49,7 +49,8 @@ def play(memory,send):
             d=extra[s]
             d['routerErrors']+=record!=({} if label=='unknown' else {'second':expected,'object':label})
             d['known' if label!='unknown' else 'missing']+=1
-            d['falseFill']+=label=='unknown' and answer!='unknown'
+            d['truncated']+=answer is None
+            d['abstentionFailures']+=label=='unknown' and answer!='unknown'
             if answer==label:
                 totals[s]+=1
                 d['success'].append(i)
