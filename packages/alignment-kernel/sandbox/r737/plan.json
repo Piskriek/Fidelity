@@ -1,0 +1,366 @@
+{
+  "experiment": "R7.37",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "quantization": "Q4_K_M",
+  "settings": {
+    "model": "qwen3.5:9b",
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "cases": [
+    {
+      "start": "000000000",
+      "menu": "ECR",
+      "letters": "ABC",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "ECR",
+      "letters": "ABC",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "ECR",
+      "letters": "BCA",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "ECR",
+      "letters": "BCA",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "ECR",
+      "letters": "CAB",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "ECR",
+      "letters": "CAB",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "ERC",
+      "letters": "ABC",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "ERC",
+      "letters": "ABC",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "ERC",
+      "letters": "BCA",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "ERC",
+      "letters": "BCA",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "ERC",
+      "letters": "CAB",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "ERC",
+      "letters": "CAB",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "CER",
+      "letters": "ABC",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "CER",
+      "letters": "ABC",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "CER",
+      "letters": "BCA",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "CER",
+      "letters": "BCA",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "CER",
+      "letters": "CAB",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "CER",
+      "letters": "CAB",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "CRE",
+      "letters": "ABC",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "CRE",
+      "letters": "ABC",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "CRE",
+      "letters": "BCA",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "CRE",
+      "letters": "BCA",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "CRE",
+      "letters": "CAB",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "CRE",
+      "letters": "CAB",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "REC",
+      "letters": "ABC",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "REC",
+      "letters": "ABC",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "REC",
+      "letters": "BCA",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "REC",
+      "letters": "BCA",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "REC",
+      "letters": "CAB",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "REC",
+      "letters": "CAB",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "RCE",
+      "letters": "ABC",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "RCE",
+      "letters": "ABC",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "RCE",
+      "letters": "BCA",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "RCE",
+      "letters": "BCA",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "000000000",
+      "menu": "RCE",
+      "letters": "CAB",
+      "arms": [
+        "masked",
+        "shown"
+      ]
+    },
+    {
+      "start": "101010101",
+      "menu": "RCE",
+      "letters": "CAB",
+      "arms": [
+        "shown",
+        "masked"
+      ]
+    }
+  ],
+  "maxTurns": 5,
+  "maxChoiceCalls": 324,
+  "endpoint": "Opening E/C/R by label, slot and start. For flips only, paired second-choice table, rows shown, columns masked.",
+  "secondary": "Explicit ends, external cap and returns to a previous board. Report distinct requests as well as deliveries.",
+  "limits": "Descriptive presentations only. No claims of preference, emotion or learning. No comparison if all end immediately.",
+  "inputHash": "f9a7aacc4fc6dca4f95e45d6cd3df6199b52bd32f7f039df79bcef7f60d65b1d",
+  "files": {
+    "play.mjs": "783bf28c14418c52ba47460612430253104d87a2566366b184adf831c48e0a0e",
+    "review.mjs": "986af7c9b922245e6af28767fff060ecac210d9cdc3bc243d1d161be7294ebfb",
+    "play.test.mjs": "ca7029e4a492eb62b06d7e8d023d08ec0e5ec1498c00f7f03db719f106ae8de7",
+    "../r726/execute.mjs": "7ad98f0efe65b5db185d6d80d5e186287edb67e8a422eae4aee64b4047dfa0c1",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "a5d8950309aa69630cf90b829560c3933786fb925213661a3f51081798b4728f"
+}
