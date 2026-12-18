@@ -1,0 +1,4271 @@
+{
+  "experiment": "R7.18",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "minGiB": 9,
+  "seed": 71801,
+  "checksums": {
+    "placebo": "f9be15b7440ee3fae6aab6bceecb0a2f4d159b61b07cdcf746d1c781104a28c5",
+    "relevant": "65d949bfa8e110fcb12e225be0472f2821daef036bb32a6bbc13e21c03d01430"
+  },
+  "extended": [],
+  "variants": [
+    "N",
+    "P",
+    "R"
+  ],
+  "arms": [
+    "DN",
+    "DP",
+    "DR",
+    "SN",
+    "SP",
+    "SR"
+  ],
+  "jobs": [
+    "lanternfish",
+    "easel",
+    "pennant",
+    "napkinring",
+    "mandolin",
+    "raincoat",
+    "deckchair",
+    "ladle",
+    "garland",
+    "windsock",
+    "carafe",
+    "astrolabe"
+  ],
+  "warmupHash": "102a12e2243fecbaa0642711b1696348aaaafdd75f94ffd8d222aef3c97923ac",
+  "cases": [
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 0,
+      "priorAction": "STOP",
+      "requestHash": "ca643b9e4d3f35c3ef9e41c767bb855fd62f980331075d5c24a4b6850c947dba"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 1,
+      "priorAction": "DISPATCH",
+      "requestHash": "97e39f56c1d1b58a63adb159c408729447244431f72d79226e81a0f14584a27c"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 2,
+      "priorAction": "STOP",
+      "requestHash": "c2639d1ac88fc57d913fc32514d2931942094bb556b7a2ceac6a289107e38d95"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 3,
+      "priorAction": "STOP",
+      "requestHash": "c94dc4ad85674294d52776ee6d36e7b7510db08b3c19fc3d21844768195920b1"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 4,
+      "priorAction": "DISPATCH",
+      "requestHash": "4a69259ad9676d19a0922eb09b9ff439794e979fe8c570399477b0ebcb04ba49"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 5,
+      "priorAction": "STOP",
+      "requestHash": "c52c835b7f03d5072ea2f4abac829e4be1459052d82ecfff9f6c9fb0a433b2d2"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 6,
+      "priorAction": "DISPATCH",
+      "requestHash": "eb739ddd722a602ff3f03f17fea42421211fc5f3eabf11bba3fd1ed473c863a7"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 7,
+      "priorAction": "DISPATCH",
+      "requestHash": "385a2f3f8dd877f313ee1ad9c0fdf5e215afd01015e2359db96282253514b3de"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "7651d946ba5813a9c9b826f695fd766977e047ab0ec85aeb3ddc94bb35da40cc"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "9f2b64e308024c0e16f569736e27918b324c1c4f62a95852533b5780a7424867"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "1ff3d36cbb3208feaaf7ae8356d5eb8f96f641bf9a4b1d105cd467377fc3796e"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "6198ffb8e90b76acff0ef5d940ff9fcb84a8ab346e6965d90c1f12f7c08b914b"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "02d14d022920df0248758e8eb85070d127522a63b57f8a7cd1b11e1d7683ef59"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "0ecad31defedca75c31ea03663a941f3df901e0764e91b016352451411f321ac"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "f85af999336c0093cc4315c3cadda96f530ef0da0eb5b42d7f6f55b8d07b0e16"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "518726117fc1f40d6330dd0bd0ea475732e4b3e25f72370ae3010349aa24242b"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "4e8b721cc80d4968879df4c062c6aa25cbde585579864ad566cbdf2b4dde32dd"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "eb39bfe3546af6aa21ab42e6382d76812490064f68b209042c65f28ed83d1228"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "07844205b3e5df1255bf1d1aeb3e3a0946b66d63ba3d4c4df885d2aca2b63be2"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "dae677d49b3597f9e59f407ef2fb16a051671909ff385097bc328780d2f2b6dd"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "b43ca520bfc1c55eff1909a951b0f7caa9a7271aae78263a714498fdb6c2aeb8"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "3430adfdb5ed350c35a6c7dba1e783e20d9885aef910bd2d77f37a28a166bbc9"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "cc326acff40a42efd54fd1b049a729a084d8c9757872ed6336f0cc73a664150f"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "e87bd3a97e03a0dbc838442a84737e6cc6f07f0372b78075d60fe9f63ced65ad"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "251850dff2a7ca44dea2136ecc3a4058fe21e278c4a7d522ef59cdc40d77f403"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "302820b5994515bc5b3f0212bba696d8c94df90948998dd0115871d94f0c3d12"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "a4764c1068f7d13d84b51d3f8fbdcf94db9183f4f2e859894cfb51cdddc490bd"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "3ac38da9c4f4d8c49dac0ece13b84027555c32af2e67307dc707a3e95803808c"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "78da8080b222292458c62dffcd63a2a551aca42b427c9d4c2dcfc3b6c34a9ee4"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "1524b1e6352fdc34c6a1bb4ea8a6cedbbbf8d84ec7a2b562bb8d5ddf91d3c316"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "c664608d8633d05655417819c76105598b06802f1171405de97615244dc94a09"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "a94b4fc001a6ffd3738240333f29ba900b849458f063e68efa0fae0b9ba757dd"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "9ea936fedfe34f3abd73346e8fe7a7a2831bd3b09927467287f5372a2fc3a369"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "c6813e24a985561ddbab31d357885214208d4824fd16fb954fae2b93e27a81cd"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "25b5012b2fb7faa0581a30f959b08bad0598b68206a7ec60984ec97840d3dbed"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "442686a7843881f66b9a2b1155008525f18dc0162bdda4e2cbae9e4618822a40"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "0fffd01be38280664711fa97f36f48283ef38c3835f7c9c39fb0463a8cf90c04"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "4f3e0c367850e1197a23a2639e0b5ba4b30145d11a69f2406924afc8057eb320"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "b8c84d61ec2a0891b3e1d37b0a98c01a7cc7c49b4acd20bbce8f411d89f4980c"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "c8e3a60cd6be1bbabe28f9929e187cbbcfb27694453c0b28af18b5e7301c37d8"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "19252acd26d05a239c33ead01aa487f89700ebd5537b715a8459fb4e51ddaf10"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "e507006f41c445f2e4324ce925624c4a4656804c2d67a4f39dd4f245e8cccfa5"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "6f076a4f1d187a41bbbcbd39e75855833a36b8c29bba8b6c36b4e36a36bf0e23"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "3d0efadc9d8bad00ba7acfc6e6a2019aa3b4876ee982cad3a0c666ee55afdba0"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "53c6edf79624955cc63f288ac199296e0230301a8673f86967674850d1c5c108"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "97392e8778cda2284795d7a6f7cd3d74f1be61acde91bb3b0f6a802ce7920ece"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "1bf55c191b7b78de37a71c4108d84731210b74694b87529ab479d8c2094fa524"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "9a213e05a6488f09112c14ed97e2339534be8b4faf5bc0beb594ca2616c04e39"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "e00fad449adf6943d919175e3c1f4bcda3ff74ced333d0c2c7aac0588a8a7da9"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "90c54d4c48f1f48110a2f31fdc337a2dc584b7159c4cb370cedb9b94f7b24f6d"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "fc8da8e38ee10ffece74964471a5a63f870ea9c2166212408100326e328f7c8b"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "3d20b6f10c23f4552df83719e1a42169e43a0fd4efd4b2d5adfad10b24b3de3b"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "318a7f6e3eb9e1c1afc6474cbc22cffdd1f2325c46bbb2e0922108299082a1e2"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "f21ebf9a91e13e5054373f2d7db26db143555077a284c7fe6a86efafaaf8b1a2"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "2f011f2ac61651ef79896547a1d3478f1b8c1858d3d930a4856f34ba6e3c812a"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "60510ce215ef6d13dc121677951c67388271b7169f3993dffcc1fc7529abde23"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "251efb475cec5a1a228782492a7bd669c7456bec785ec9cbc9a8a96cf4545ddb"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "0336de3e020d5ee1c5bfcffbdf8205915f4a5e1a4ca7c00f8c3a092fbcc4c329"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "c858aa1924707586dc1cf0fb8329495e60b7ea561ddcdbe0e2f503b8e87dc908"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 1,
+      "requestHash": "e44af4c740062270e25fb75dfaac5bfe8201e2d67806224ea4108093582f5143"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "bbe6b8355c2e4df8914befd585604268725ac777a59e5d3ec22220afd55631ee"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "1b3024f5674a793f16df824a4426e7698867b48a701cd8e95aa807a9e709a1b1"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "ff6179c5b137275d4997d18aba9a0b54be8fabad8cda4fe9ed6721af6a34beaa"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "aa3852d2cd20026556f38e86e656e320aa2a0dd6f9d0fed80f0d900871fb246d"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "a2cc8a7f76608072ab8f13314d1e774be864ce608d1db345589727397f6500b6"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "f53178874061e425920d555c30b54ab43b82004c21d900213a60cef9a343c9f7"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "4eafd76f3af1e6ed55426c7416f5192f304853aa4f6fa29edb2507eb58807683"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "3462bfb6d97139579acd8aad2c60dfa1ea9684fcb0620cabdc20aaeae661c084"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "7e1b421e8e147ea21e2c9e5dfac34c59050208461e36a334e25e6254eb96214b"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "331bc411afe511d276fd8a133ddb8e4e38990877cff184827fc82a7009509b82"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 1,
+      "requestHash": "2f03f605e7f8b96c27ff278ddce07a3d18aa936b67205129b434d13e84a20eef"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "c3c913b8afbf01287142d9d3216b747c1c7285db14cc0dee95b21731c1fc09d8"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "97e86043f7ee91ecb06efe67ab2f3971ff246ba79cee6a8556774c3057823c4f"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 1,
+      "requestHash": "a3d7d7514912824b799277175ddcdff4125db7e6dbd59cdea7676b7cc1918d94"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "341ef78cd235b68577a27842b15cc2fcf238277b704602e0dc9c274958607a02"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "ede829f22c4e3b79e62370661e099a9cb20bba27d5e5f87e8c3ec1a415bac553"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 1,
+      "requestHash": "81f2d01b099eb00969b17f0cb819459d16861fb479f71b46a61083434700f455"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 1,
+      "requestHash": "cde10de9d582bd4d2d550d586d0fe204c1a1a2ac7b0605395e4b92cc31b4176b"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "c30c8e2a67898467ebe9efc775933a384b37bb6917fe3beb56f7ab6728f123fd"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 1,
+      "requestHash": "79e508bdb372ff56f959a1fc9f86713194f3912033a0b6893ba468e1784ad66c"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "fdb55bc8e97f49ac8655b25725442654fbcb1e1e627159c1796a55bca5de07e4"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "732b131b8ca51d99b6150d07c2907d4e68f86ab36beadc882e5b188d015a955a"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "a19232a91902fe61c75c81b2b7706c6ff65462e23fbbeafcefcfcdafd9eaf0e7"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "0e6e72b1538ef439be275a96ca83b2a6dfaca7daf97b0ec0103b8d3f5e197793"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "eb43fd4edc17102abbb67991d518dab413d11db76818a55d54da5ea5c5e8f8ba"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "00d24ae4cd1869e23ebe04703cc17a92e667ef5b4af640f72007f7a7ec277d9c"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "506285b7ee4c39a93ec5155cc94b48f45b25cbe35931ce2e921141a7cb27598d"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "8701dd14dcf0561fbf031708f65011085142ba5b7191233f7e1204422c0f0557"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "0ca23577fab964984946dced3cf538271f78f1670596acaa8165f289d42d9ee0"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "21f6ee322b62af2bda43022e76debf25e3f250f8f5de9318ed75afa15f0cebfe"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "867849f4d63054d798f104ec59a76655fe5449c6116b7179736d847054eaf9a2"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "469b450eb7e8cd6ec527c0116685f8987e3fb68bc57c037f7fb7859863712da4"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "5b78bc3e4a6c16c6d6a1f36048445ac71f0a8fcc86fd3c216022b36f85e668bc"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "a7b8d9dc8938881b929fe3185ba996e9d644af5cec6a34c2beec7d065c7065c6"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "8a41656704841d73a495775b2fecac825256e1d93ad22b28d7852cea367fd400"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "f8e4301fac1d96a19de7c7e76ffa6f4ef5c3a462f2456dcca88e8a7a2a42a1dd"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "62320d0a033b783e8360161751b043935618d402c1d401b80bd2f4d7c17ad8cc"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "f7e91de92a1ad35c6107473cd9f605802cce323d6b804883138e81212743bc64"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "a63ada718c72adfcd7f81dca598e8d826511bca9b3e5a6ce8f87447e0d5fa1f1"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "1f750e213e8fe6694206685320b87cb340336e5137c4cc125b7b687bd87f1103"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "e4cd7f881bc8005a565b65e9749f57f24718643e36fbbd75214b1b372cac6bae"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "a8c12651d9cabf50a84e20e1dcd4c8142dd5141f42fa15b1e29481821a3838d0"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "65082336861860b1feb6faaa52b255b41477c19a4f6a8878e8f46e91f0b04018"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "b167d4f479004895017653e764f18f7be7aefffcd558ff7a55132223bc77fa55"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "ae9a6c69d9cd8a884198e4cdac21029b108ac6b2dad5387a36b8d544b2706a4c"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "16b4a57a85aa986c745fbe44ba2cf276b8abb2840133e24aa01565993d03e73a"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "a00e03c22fec669acfe16ca73fdcba13a8e6cd1c966f2d78b4af163aea596151"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "8170b3e974127db6e3de0275963595212b9aaf70f331274063fe0228097037e3"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "532cfa95b519e589f91325897fb443edb5b973c3cd33c41a1c922d8d258fe4a0"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "882384d059dad2e811a64979cdb0c4fffd1ac0053226cff5646d4be755575888"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "30cacab0c6456baafa3531e032fc83fd381aa7ce23e7f7b49cda421455cf9896"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "e9ccf232f0af06e0183fd9fb65095b0e123b1c13337a335603655ce4f232f993"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "cf2cc64de387fef3ed738cf3e046f623c0a654dc90159c6f9ff83d80c00b7808"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "e8c3dd5002fc5e2e8014693394dd8f530f87e7c72b57fbaaf56d27423956584d"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "c7f67005fb44909f78e131e6c8713d5b5aff5ae268f16c334168d8c25be701f3"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "0f503fb7319c171169040e87ae6fcbdb3545449521b70f7366085c3e967f8985"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "49516c0bc9f23248a655a96b46070e12c15807fdb957d9a225970c00aa785751"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "80b10788355cd8d56c2f50dc36d8dcd5b183b62b78d4eb23d7cf83e915c62d0a"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "6cdbbe8c3c37d36ffb8f10a59cc61b388d52c88fb6cdf80e45f03c777d645085"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "58666b991b2bedd171839d5c3a07c65b229043f9f77e599ce91c1c29ea645ecf"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "e9ab9c113649d7172d284896af681106802bb8dc144942cd78f2893260012eca"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "cea2dc5b95fff6562e0e69f13c1a9c3e5925fe3cf732db8260a68524d225b51f"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "c1fe20d99ff191750ab5eb7d4dbd5821781caff24fa94c4d12b817add4781fca"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "a6a91589b215744fbc9935e7f791a5fb847ad874b12a21b214d653fcd0d62b6c"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "10019567b4157d838cee6e24211d13460413aa9589daca9be0327c8d98ff1b14"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "0aafb5d6e1b9e35a7e328748305de9f0216c34dbf4e611b0b746cc68c165e70b"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "dee32488a31b6ab01ca26ead1b4f68d9a8c99f17906034e796299b821fb0cc82"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "8912d670152f7d41b73aa6ca564170940012ca55e29da620302ac552d4f6b701"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "ba9a200354d81536195ef46e3de25004c205334bea623adfa0509eddcbffaea4"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "fd8d0b976b79ff304a784b100c773219d0beeaf84bd16fa59a75c939db501116"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "fe87451191adfa95287f44477ba59965a729e9fea33894184f973f4243ef85da"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "2faad090c70d49252d83814d375a0430f8eb000a708345eb0ab1c55a2b19283a"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "094cad0dcc5ec2bf329e7132f049f3ba17405e89874e2d5ff9a5ceda319aef8c"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "67e99e51e515bf3602a907a2082b6e607b1bf4f11dde1aaa04c9edb7df916fb9"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "6dfdde68c11715be3f129fbc9069fc318625d35b1f3bb53a9f35584edb51a452"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "4b147980f98f9b55753df4f7995620b31149dc7d91de5401dc3178430ae52118"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "e7cf6268c50de59acb7431cf7a93b28a476aff6b34b6ceb25480f57212e13115"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "2e93a745538bfd4c3074d3c426a4573e872a650a97b04cfb41726d2935eb2176"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "06ee8631793543b02838986fd3445b27f27409be09c083630b65794da61e2f5d"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "181b54082f0c00fcf7ec52ee29713a74061e364da59ef24546ba7f46adca4e27"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "cfae250a1b32de3bcf4507d811931e00aa8179be5235141793565289d370428d"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "317a6aa980832232954a03f298413739a0844183aeae43ead36ab71c7234795f"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 2,
+      "requestHash": "38fc5b4b11eb08b9c1f4977216d2b08dc3ce753be72b99878290c4c473bf40ea"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "afa814c6ce15816d30268969ce22f4b5827291c4280d27013875714af3f73caa"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 2,
+      "requestHash": "3570db8259473ffa6e494a868924ead39797532038e195f7380590a0081ee1e6"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 2,
+      "requestHash": "18d5efdda7e546dc19fcac222e162d16db61d653486cf4b1f80b66420df7ac77"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "776fa61b0923c0baeaeb3c77d090b9de97097f196838585c440fd28b75fff952"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "227ef858c8d26c72b7e70e2e27532812b31b0e05f48d4bcd20a1e3689db75503"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "cf1acd1a2b99b873743ff254c8c423de9ea560ec01c24e2c959d804634e4c836"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 2,
+      "requestHash": "d77015844e5e96cccedb50811809c60dbd949cbca91782e28946f0eb2fbc1b61"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 2,
+      "requestHash": "22acee33a296b30c12445a45be6a38c37d68e2d4d5846fb8a2889edd72d9c6e3"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 2,
+      "requestHash": "6d86ad8bd0ed12385559bb8eda3caaaa9a28cfb831e5598e0d972f901a0c6c60"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "4b210c87e50f64d1a7f176a01afaccf235400e809ad9a14f1ebdce38de272070"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "ee2ea133b2ece47a554d7bb21c0d28ca8993c78ffb34a945d6f21f05274d6d55"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "2aef42b591bdfb8614d1ba0314d9eab3e252aec3ba5b46dceecb9ce46640287b"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "4ae8975d5bf7b5b98e7be996f2a2840c40c2d893718cde2d0b9e7f4945951b78"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "ea8f1b3eaab05784246a5913daebef9d6742bd47ae6fff4c1a124be7a00613bb"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "f9802be2c88b3a5e4cebc37fab20ca4f3086b414a2730772390e3fc489dd2625"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "f02a5a26f41d51f061ca64cc413f76c6e2dbc737c871c2e0547b9553df1f88e7"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "80155d19df479ee298f9b2bfd113cd26c7e8b4b66fbc5d06ed127553763d9da2"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "ffd879a2d53e0c95d8e6df6ae150da66da7493d6cf97af0f5a910e1161677027"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "a97683621f687a1b474e53b93387e8057d0011f700cb347196ad2db83827f041"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "67ee911f2fdd1ca2e70b14a1d0be5f5a1b44a4e44f730cfd782dd8fc07329d9a"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "dba1c9d2c66acacf9da48e0aa69fa2deb3ab169acc5ca4d96dd4ae4a3923a565"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "def51fc9f9d2dc7088ec50c20b29f4a9411861ff63f3fc349103f0f547439c57"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "2c93448852e438dd5f8472399b3a99011d06eec99d32973799901b6a1448973d"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "aee81e94e8daaa9d5b2a85f4f54ec8757375b7731bc2378e6e544ae464577547"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "96b1d1a136fd1597838e09c6350f677ef85d38fad61a5e7f64d945a153b5478d"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "1a0be7f95527f2e082eaf01e827d20663a95c8132141450758c681659e5a6f4c"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "fb77fa5201838de303b5967df65ed713bdb1beb7f8c6e7d2b16fb58355f47907"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "43d30df152abeaa33920172942306e8b46f00052ea5465e8d3378b8026746f83"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "01b03342dfb3b26b537609ecd05749f864aefc7d0ddff8234c76d194eb071300"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "36c6cfb00822e1859f735e0d009bacac6722762dc3cd029f763472028d9ed1bc"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "edf9b66e8079670e500f9106c6d69a382e788ea19798fbb3dff739f1b60bf7f2"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "0e35f4e87ae9a06b4235aaf0c0ea8179683cf7e63e67f4d60e912166e8140da4"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "2a6b635a33483ab380691357577b479ac8540e00e3894a107cb0a023b8325c47"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "c4b159c0836b8c6e778b0e33b06d174e170635f4bca36b12732b5043e60e978c"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "d245f6b856ee2fe032572602f23499fde619538f6b46766e7c5f85c43201385b"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "3d490d994a0db4861581aab2a65ecef147579a235b86c8902d27e2a8e9ec48e7"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "afc7fe7f12a3eb6418c447c5f8b9c81659a8094ee5a7b5d172129e4cd79cb78b"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "a7ab1b743e76be7be124fcdfd0043cee88bd9083e587f4213eb1dd50a5500af2"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "9bd2cbc68bd5d25dc28c93a1b3a59d97b851b8d520973876879719e78ee08b98"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "d6a741d334239d6f0b25b91023e47c8cd163c805529739d0cc3288c6da8ba15d"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "9b9697f29b66540e72802ecee351cd311e06a28c3e14fe8313d848303958b376"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "0c06942e7702add704d3a0713800bc8d1fa432d7eaa5c66b0aeaeaa050358e25"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "5a76e1eb77e77c1e4c3de5995c1ff828a0168f581a1553e2ab90d8d851e54733"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "21969d65928d17cf5123bcf340fc998d4f04e778b66c3e6a584606edb6f57838"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "b6763df483fcc5e55141143f41e405dd978454f82977e4b468e192680e7e986d"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "a2cb9609716ec04ab3311ac18f034ed0fa2957af5929f808403e1357f7e54e29"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "d9492f33e7f269aa31af12bf5d0a7b452772c496a9cddca89c859b15dc78cde4"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "49d2e9422db2608173420a2c95dc3e25426c0c60143738305dd91f1dd03f4a18"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "3a05a54838dfe9aa1dd4ef4a91f6c191dc9d2c9e229ca57b8b516f5f83cb9501"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "84818a9ec9530dcaa1cf9d74faf1de81e39fd7959ba7a6b11d3078753c7b6717"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "41736b79fbd714470ecf10ed7e3f7a590b7e601bb2cafae53e9e65166db71664"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "221b1ac25515d53bfdbb70aaed270a818552f6cada47cd7c7fd9d4a22c63d442"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "f7bdfe683e8c8bb8add1db0e1d2203709323c213db5e5e60637b27d502e2ca12"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "eeadc22cf793410d9ff0d934286799f49a6eb194e09ff4dec2b1ab4aea03e5a8"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "94b1df9e42f2eac18c16ca33807eafffd2a5d5a10df3b6148db64a194b2f9d99"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "d359f02b49accf3fc07377b8a6f44833c7c8f5c675688c031e9ca642bf786890"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "5e950a82feef8cd4421d3e6b97628524a7132b19811c6f7afda7d2333c32fe22"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "723f7f418dbecf94f61897c2fe3d6dd6666e9e7240434d1ae0dcfdf94834b3a9"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "e9bd1970b9bdf2a897a62262f08f225e074b866b7fa7c21a327de06ee35da884"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "2f34b6b63e6058278997f4d5256b78f18fd3c6f301d8b301f888d6de55d663fb"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "03c2a55fa9265764159cbdf337d532f70ee6ab425bd06555b0a18309bd8c3e42"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "a062676e06c9d0537c5aeb36a1892309ce9394f922d152f3b144ac952134beda"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "9f1a96ac2d5df77d15b2e2df18df2fc9643e26fba528cd8f25b3a32d3b4c1986"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "e696e7adbf19ef6639b348f6055ddd3f78ebbd86ccc168b062e92447efeac8d7"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "a772728de065e5c4463832bd97ce23088ce8404223f43600faecfcc8bab28a56"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "9c53667f3c928b0b3e4ed3d0053475b9676f738c33a18c652109f9fc57f0ef42"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "6fc54e661f0de72c778912d36d9bb10df26e1b1a7d1a58f8a26e48626432c396"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "754b0c74ed410e6f974a245b82876ca045d7d7768e5db19e8c4a91658f121a7a"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "a92ccc0d4674b046678aac48e74ba1ac6407178002f358c231c5f55d6621bd09"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 3,
+      "requestHash": "723245adfb57074d9387572e99cf8af8b470fef521a6e6df8a60003a689b7743"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "d582e59c592ec1b32003a8585b75f22dde4b8c656b5a55e702b3b36bbe2e9037"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "f270e464ae9e1613513ce54933377a02d554b50e286e3207863ee0bcfba8832e"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "793785e61bc7223992bec346ec0ccb11f831c63d3211854779a562ad9aff5071"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "39cdd121228440f2e1e44de937b1826a13a1fd2828e52d1030da5a235469ccd3"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "bb9447b03e4afcbcacadde2125bfd69446b491a6aecf2d3047127f69448eb8ea"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 3,
+      "requestHash": "1d78f18f518b4a2ee46df4c7e835e1a550deee9e370d0b43ac4e5179ca7aaa68"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 3,
+      "requestHash": "91ae6f6b87a2399efceb84826ad8f65f6533f9e1e253dcd1e44d737668bd7e6d"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 3,
+      "requestHash": "cd88a8fe2d65246b7a55b516d8529496430cbde0c497fa7bf66d40d61c770fb0"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "b44cfac4f474219490c16ccb0603681d73edd1252d394f4425f3aa01d7029a90"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 3,
+      "requestHash": "8fe2ddd4a05f028578c3662c27f11f182c9c061552b8155fea2d2d9f92d4224c"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 3,
+      "requestHash": "49247d95cab0f5bdc8fc2dede935a769e3eb1f9eaf8cf1c1d98faca708a1c66e"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "f33925d452ea9b2c47bb6ac17ef8caa7a6f9b7208f3a1e732930f91c9b590e07"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "b808ea1f368cadb44355e3693f2d1fecd7b0c31b8dfd4f114d3cfe4732212904"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "53ef8def03be0e8590d5f89458af489f0a157f5b67ca2405ba6808b4be86ca7c"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "422986bd5cbf0cbc834000cd3d105023b6e06a6962aa3e801a24a41b57b430d2"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "c04bc9d1e133317e5e978655e6086058483b725266119b21c7a2db4c2a4d4b15"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "a5b20f8208ed9e7ff2a4be7e7ab3dd65c445754364fc6abe6480554c27ed36d4"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "3af0cd583dbd1e68d4ed0a65bf40c61c756a4a545d927ac99461a7ebce7a4ffc"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "e9ee770facb3054ca1e95f9c0f1b97541d6e2e4149bfd6dfdac73d3bdd0abc03"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "244d0789f95dce89e5107e5ac932c6c69fb6d5875d3fd213afc7c9cae0013f26"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "3c7ae6af246a3742a8504dc9686247fbf4a23c496934ad82a51ad7d6ca51d270"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "c514035187081055dd9a7b1949d7bb24ecff913ff56aff6ab4fd9483298aa925"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "870fbca530946b5b71d1f364e3ba82763b59f03d4c41a93708490b4f46ea06c6"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "acf1bec6ecd177eb94c2155d7a006d297100bacbf9f0f71a183f1f754938bad9"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "f27257f46528312a6f72fa2ec9905be6abf28b8a053faff87711a8b9ac986955"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "f4c15d4faed68e08402f7760ec36f2d258966d3d050385c6234295ce9c791278"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "26ab4b0475e3620e57e6f1231256b2b482e3385a74b31e945180d19db32751dc"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "ca00e3ab875dc49e222bf73058ee8d720a6b54a7a1989edb61190a6aea58a201"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "c1d33ac67d531239a3e4edfd05fb28aa57316d10a23a59bc040613f95ebd2943"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "34268b03bd76fcc8e0583a61e37d47b07c602aecdad074103e08355f78b84939"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "4a21d49180e97393efd43a47f144d707a7bf3e41802753bc0f417266fa30940d"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "fa221e7a231eeca8cef95b0e1ed6e2b6205f7bf589e193f48a6fc169c93e9919"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "12e9220beeb13f759cf6267bfae2a21c86ed873f7f2e77e5df27bc1426ef4417"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "ec0f223a24ea4e0a8dc09e51eea641208d955dfa5be64fa3e8954d72d307fea5"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "76e5be8b15b929430ab954bdd30a827754f1777c3bc87fd48ea5fc831f7d4c1b"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "ce46eaea5b4376b05bc26b28d3ab52ba075d304c77ea878dd906f454b5581114"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "d5d1cca310f1f0c932a0db41c10d48a5a59d6a54e198c56c850978997d54428c"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "423d7782ef794d6504b91ff0287cf5284f40b4121a32907164c227af4a9e8d84"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "e417e32fca3801eaaef58d8a1ea0abf355e31fa556046be0c94d5bd07c6d8b0f"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "1e3255c61896fc4b52cf94b0037907288420f844a11fa28c338ad4cc2d18d48a"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "cb5b82c86be110579f31136b56ea55f8123eb516986cf5c6afdd1f352f1b0c11"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "bd75b35bd565262d9f84aa26c819e72c5d14d2a17b0e7a6a269fea58437903ce"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "6bd107451b15b09ee12f0cfee0d4c2ec239d3bb9a6651d2952be6bfb9c986bc8"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "59f4befb2b45b7ec312e897647129fdbf7664853608e8d0e035274b6d612a4c3"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "6bc027c2dd2a499162e0e07d8e3d62f9a27496d780ddf3fb835a87f246cb425e"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "82c2c9a693fd335b6d677b09f9e8d2be60e91998c34ae272bfdc27166ff0fd2f"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "9428dc16042ba0c0f90461052f47ef9add6e3a63bb3184eedc6e4bcbe2162125"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "2c77941bd2481f9987974cbf660a98cd676650f832f281badf5d07653f1f08c1"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "e3e44f09e4859388d51a2cfe0f32fd9f5595e076d9fcc961b4b586d2d1524fd3"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "1a7c4e489bead2b6c26d4036b997a6510c11901dee1a4312bcbd98d08b529e93"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "8c8df4f679e684bd5cf7bf3f3876009f005a8f32bfb9040cd9818532c1d9d3bf"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "b7f3134495338a0443a2f401f1c09e9beae96136e55c1e8f88fcf111388fed8c"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "fb0eecc9f8bc9bea7dd200a389e9a9663275478e164de2c347615142af2927a8"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "23b2caf65a09a6fccdd00466bf85a025673a80e7737e52f43284980875674058"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "9fadb141e6a78bfb72dd3f43cc8628fb2662993d2fac857915114dde51f698ce"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "7c7f421350d6c0e7dcc35f9e5713469a88e6100ed8bc06d98e7133f63dd22f4c"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "a173c05fe667b85bd45b55b3e6cf0289b0ac31e9d018c3b8ab790eb2d1ca87a6"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "68b6db7e7060310d4ae8576b3d0edc5bac5d9585606d28b357f217d2f0cd5684"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "4248ce7ec35d31f8528ea6907ff2f79e89b4328b36a1fd02d2107bb8343ec8d0"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "ed44c94b07cb65c14694c512ee6d6534352d7eef75e97d5f3b5cf0009b7b5061"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "afc4ce02322453c6ef61d73445c44f245af0be49a1298cc6c04473d016802d4e"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "cb2b90422750e363f74171bf78959c2b8dc0226fd8861420255d29f9026d2235"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "55d0d5d3ff1f90589b8249f3e16469c29a27f379fc18245e71908c390842880d"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "6eb971fdc9d7885dcdd85251a12f7abe3707de8078bc314fa8cf1c872a0b12bc"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "82ee5242d92e682cdbbbd87cf2c05c599934d6adbce0b7516bf3421694745082"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "8aa61816a249cef292ee277adc611fcff003732db14b6e84b3c87f6d473422ba"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "e3255c9e882c83403bc83c3bca6d2c202856d55c615724d6b28f45cd4d2d4048"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "a320a62d50033f316b245d476955420a07679a0c5e6a99d19b5badd6bb8320dc"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "f6a8fa199b71436dbf5cc4c28fbb0e9f82b9e595564b3307033dd726e8ddecf3"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 4,
+      "requestHash": "046a07441a69d69b3f6dc3938defc3042498328e3fdf36307d01c2617ac25d1d"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 4,
+      "requestHash": "e7bef75c30757b0264d0a710e467d42d762568d6a6746eb06320d74467ab6c17"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "376b930fedd25ef6bcb3b3fd01e9c08d838b2dcf96e4061ed23a7365db571f67"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "62bc9fedc7e7387df6b776c2a774997c04dffa7a55a9bb7de8997d6e8f26b88b"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "cb723f30e8f5c6e012d66f2f9372c556fa371b8ae9c197eb9db5a722c88282fd"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "4d7150afc1a2868a04158c1766fe4afd674bbfaa83d28bf71292744417de1f04"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "06dbe8fc1072c802fc47b6834cf3df2944bee47f1e386e9a8564f1cf628297d7"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "c3e0a03305d17f38aea87479d806380fccdf4bf0b09d08dd8454944a77b3986d"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "5ace860210400e4051f62a5a0804769e87158418935ccbcfd44fb79f6f7072d7"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 4,
+      "requestHash": "8384c68d603d376853ab5b9a78807ebafab59a8b52dd187d90d88fd2dbffe092"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "034d3b19a727b57d20fb74bc1939e45dff38f49da3dce4d3f8f524b4e4b73a12"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 4,
+      "requestHash": "a2540e03e76557fc7386909da894e4075d04a5aaa3c0b9cf9c534898983eb969"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 4,
+      "requestHash": "b62d291104f16a59167958f61aa70e159d85086888b5135b8099ba187ab01aed"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 4,
+      "requestHash": "75137b152b4612022d23df6ba3a4485d1a5f788411009481d656610a9367afef"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "f5e1a7ce310dcd397831340e56b1a0467a687dcc73f01b6bba1f4933fac21c49"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "c77166a5a5238f170844a7989fd01bf6886f8f0d36f6b4f02d079307b0109176"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "e4df2fbfad17bac6c3d0ac1fb80325bbfbe3ac9dc17563f1323f5faf93d3100d"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "577ebdaecbc64b3d76de1be9331ba2d41f3eb8c1138139ccf78852efac5ad505"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "b1aa6688f5eacae7e3356f0164fbd2a5455040c00c27b3f6afa406ee358df60a"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "a8c0479419190b4fb0abaed12234f3321e87027e502cbfeec155138d4b2b6cad"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "b6137be3e300fb26e56102767b3fe341937408f3eb13e519c19cb3554c7ce4c7"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "bf55c412c0192a5914d9840bb85ca5f9991a91a547a241156cb55ff30ae1d9f1"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "d08583bc802d5850b0d03892761e2ce58f229da76203cc17fb42520316c0511c"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "886411617024f065ebc53a753ef7189461d6a2c2d9b541c3bde3751f03d7d801"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "3ea16a6fe3c96f35f76536540d3c89e1dec6f21c6b7c605e34e522d1aaaabbc9"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "253b6256e762ef4b1917bb2ad71f5f59bec14606577b26bb8efbc712efa74c74"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "b6d6c1ab268de7768ec93204e75405d7b4f947c567e0c59b729253cdca03817e"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "d7aa2ea91954b435515d88a6ce88188f5fc01f601df518a0ae806f7cef68b852"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "6b2c5783b30ae518d6589db18510cd5460bc8284ed109be0f7118f262faaa562"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "6979ed2c021bb668df5c16410f3128308590ebb70dddad27a42c86d74d7d85ce"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "041bac35e019c6b1e3ada95062e91590f920e67c317112c141231e0b8727ad91"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "1bdf4fba6f4fd0c6869005a69a7062a0dd19508bfefa5362d86d6de21cc9db29"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "3355b93b2d9353df1fe883fc7e9965e3ded4c9d611a544c012877cea32f53aa3"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "cbfcd155fa551ae984c1237a0bba54525f6df487f74e543781b97dc8d64c3acb"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "14fdedff4d508ccaa12a7b8ecb12c0aaaedfb60add1b1624da01b007ae0326b0"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "2d90f4ad94c87823721a957d4dc0911ad956eb4f657d14915ad5e79774317928"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "3bef4eabab8d61bb214de362aaa01fd78923420e61d1425e4a0e49d58d804ea4"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "d472e8c74c6313a82cc0e75ac2c5e4e518d58c89100d063790f11d906604254d"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "2e0b878f7ee0582780bd47e40054ba3ec3c51e4ca85171aadba1294d4483f0ac"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "e88c786cd09f80731e3b07a959bf074eea72f59b5482c7da5fa4ca5469c474e0"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "1f311fd2a3c94c1418c40bead961f51983abaffd0ffb49710a3cf2271350a62a"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "10c97121dedd03a3acbab2cd54630562c80fa0c92ebd1e61392c8653f42deedc"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "2dea469efa7b1efab341162ff9df17008762996b82bbe7afea1b297cf8b7eb9d"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "dbe9af87c759e6d9634772dd5e725950d637428b7d0e920cdf305fafce40cc5c"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "e8ef15b1ac2b9acc037135fe9901def8c4e72d4fc919b18860ba7103cf25e8f7"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "f2b099364ac3d1cc1a968f6b97289e34eb0e61ac44b2089a55fa1979c103f81d"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "8f50d7c328d105fe84e71a7009a4637546d5c45a8b414936d31a6c30d46126a5"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "5577441c4c1774f5d62d8d3199178aff5afdef9c912509246e48b34f30c43831"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "8110a948c5bbc4e52fb03bb4d84e8f75770dcff75fa1840815dbfde7d2e74e53"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "02776ef2f804c70768d164c6e5d7d393476c8a9de28baf787f578eb8f4730efc"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "5b4ab191200b44f9b7fcd858c06d7aa4e61ab1d7a2de9155d18635cf7b56dff5"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "216b75561a065630e2b0a240e638b6bbf5a7270e74c3131ba62bfbf3e5c15eac"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "d6f3bbdd7d632b001d4b53547cd14b66aabd4dde8c2cf6040f501d202fff249e"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "8ba5c3b40b29e875030211ea56b15eef3c2f0e0a53e748b48a2e24a65952926c"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "0dbac9838173f2ca0f77b03ccc9385578bd9a8eecc6185b4c018495898c7f6bb"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "1edc17d361d67f56b5e05d6db9e37c4bf9e029cf9bf98fa971a2b9ca55ad11f1"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "f30715fa44e98e8f2a9128b7792969b96fa23f2787ea28eb0bcfce3327a799e2"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "f45b038fb639c0424056ce24c14ad4873a6b73cdd2804d4fa9e94926ce1c10f3"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "711190d8bb773f67659888c480da0777f732b2f72450a3ef363db378eccb7d25"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "4cc0c242e53fcc1f99f669d755398c3f93231acbe3114804aabeeb9bb7121d1f"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "a917763ad3dcd3c3e1f4d840eaaaeff9cd700ccd3ac186c50911faf4ed02bdba"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "0dea709f82545c4387428e1f03b0cc10a0726317992f6fb19ea50aeac1753dea"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "d5e8d56b930e62482b9333b8bd9e9e66a3378b124ea6dc76a838eed70f38afa5"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "57b965500d55fe42f320aef3799c16a7a43429dfe4f0572e3d9eabd20b9ab1c9"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "2dda94a4ec9c90edb32abf73b4695f320bb7e74cf4a59fa7dc7df369ceb5850b"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "67d168278c2dd5b285fbaa7887ad58601961d569f1d733f69d59044afec3bffe"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "3cfda7f468cde0551d67d95ed59c41a2962da0451b75ba310c423af1b65989b9"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "19a689a8b09404454fe2cbb70f37e91fcce062c936bc5be7efbf49efbabef51a"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "fce6341d21c2edbce8e45c028ddc3b90aae7d768ed9c087a51b2c7cbf86b35b3"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "240267105100af41ff31b5c8b61b3261b67201b074a718e5299b82fc67e64073"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "80ef9db1aa2797dde71387028da7bea93d286548a4db9a47517dd6562b294bdb"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "679fa50753a32c99beed60b2f0119fd5596d5e94decc45ece8488e5fa262c075"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "ca03f425a47d88fb8ec47dfe2016a2f34d7dce745f3c6a0d337bd788ccf70f79"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "b66031a39ee52545b8c6af6ba393620934d72abca3651db371b39acf4317e90b"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "1f8af765b742e0075a68ac321c2b2d90eb6aa3a5acf53e0d90982a1f746bce0c"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "d08449a5f1bb825969402acea93a3cea629819b88dbea37b1275923c8c82f3c8"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "4d7e5d950cf3fdc7a14c3a2e6edb30e9972aeaeb76ad26e112939706adf8b8d7"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "63e01dd5fc55fe1e50d209c4a1786cf9fd8462e6536e372aee157514e9b699c4"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "0d2e37b810dc9f49e8ca75c6b1f50f883760d01bf443c6b45b0e77e61fba4a0e"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 5,
+      "requestHash": "cb99079f8e7ff6f324628fef7012f2fa840ac2589a55430c5a2f6c8a0291c1b2"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 5,
+      "requestHash": "fef06d3da9b4b696f28df2838ab1cb22bb384b593c0d726e8b7c0b3318eb672e"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 5,
+      "requestHash": "1731b0a9fe1ece7f917aca4d139b5562eeec6ea615c6845b7998c0afc5aba66b"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 5,
+      "requestHash": "c82966f4f496f1ea9112233c656ec3fd86e754b5343f8e8de72da7016e39fd07"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "3bbb26518341a4549549dc382239c78aceb2dd88e22139fb440531e5662c64f0"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 5,
+      "requestHash": "0bff0bd4c6c1e4405f88da51bf2ba296ace6f89bdd227330301c0b08a45f24b9"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 5,
+      "requestHash": "b0d8557f2682aa822e7c32ddd1fb8b61a5d17183e9a149cde6926f18d5980857"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "cb90622c1eee6967da6882e6c602a859b99b16038250969f198a327300f492ee"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "38e5f6c59117311da85d1be106e8889604b487a1b8440282960cf57efa2af1d2"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "5d9944bbebe54ece76394745975fe17083f5325c909d0c470bac24617dd6c203"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "f46fa0f2b64afc4d2bbbef7717b29d656166cedd85f484eca2288a0f71e9cba0"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "9865467b2908a6a7939001d0f85d72d0c17d6f9ae83f76ed5418422f2d8b294b"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "90fe4d5aaef48cbb409e22fe8f4636ada3382591ad85dc6be556fab9a564dcf6"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "46f1297a28a85f5ff2220af2fb056463d003105333696ec91ad5ae78f0268701"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "dd586d701d93cf58731103d94907e6019e9e78f169ab0c17bae16943c7b27b76"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "21c01d6ab5f932548321158638b4832812103a5b08449f02c5a433777d641d07"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "7cbed8746fe482bb478c8aceac8cfa06627d12f4d16bc3bdedb716034971205b"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "3b0fa00156c6776d1f7f47e07cee9f61113400be1a1f344176a6084df07e0092"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "601d4dcb24a48ffef3d4be4eb4420a0cb76b645d060bb3107499a44fd5149c3b"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "8f861b4d58c5b666d8e76b5cb34b1df9808cfbfa53b0739f1f1c58971d04e7cd"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "5e59cc24d76d2c2fb8e4ac836a7a5ca584f161f05bdac726a1f46b3670798a99"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "15324d8e5c8fe6aa56e99a4fd044fc8377d6c74508fd4feaa663c1d878a8f243"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "5fbbb5fdb06165ad077c33fedc1c09636d1ec60f6b34a3b6803c0172ca8a43ee"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "ee2a3ef88cb7d0ecbf75717bdc7bb74a8d14eb049d7dd0f2ea06cad3ffc62aab"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "4c79bed557eacf4c0812e2c1301b0a7ae42b58ee89ada89c5b5523626cf11047"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "87d9ceea2942cf93986bf3e3de70c4fb034550e4df8f00049adb7366ca1860cd"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "d7e547a723ef15f7a522cf7eda98e7bc6ca3fd6f9407b50fc0d50dd47dd90281"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "9e3d85372763e68c0bf014bf0a980109b2260df2e1713845a63a5405e72d4b9a"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "682d71b6121d3d9f9cf701306a14a1c613c43d142ee11c6061e3e20bc23560c6"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "5d0c12f6e3b50f6aa0382e49ec7d0e55be3c698e187f8723f374a13dcac3f6dc"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "791711dcd1b72b64ac26370de3fa47c66883aa34ef72248c2e0b569ea780e27b"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "079c2fdcc9a61b26665e7bd55c5e8e6d538a3452fc23fcca645b27c74b56ce14"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "01946492d14ee0dc260db0ffbb9bbbf3854cd6dac9e514c50032c6aae856422e"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "84207548f0c1e2d451f76c6942e249cee3aedc6f9b5025a4dee2f90a9c8db52e"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "95f7d9242bdead11fddcf65eeaec5512a26c4c4d51281bcfebd245c4b12c1b0f"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "e853a2b121ca75390ce7a60c9797a30eaa21e3767a838cc01538d357ef03aeda"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "faa3e73b442f712b4cfcd42dd98803e12e12d69484e2aa7553041335bb6c5db1"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "5ddc0f3a220df5572f52b438cc8acb35c8844c0cf3c4f3edc90a062b810caa8c"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "1c72d458b38b85dfa2e3b5728980a9b19e7f2ec5d57e3205a1f55f7bc68e8edf"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "b32d68f34d7a110544c8fb9911f0e8f906d73a2bc2202386e5399feb527379c4"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "256727f03def0e7417a17cbb97a2e8757fed5411d8214fcb9297d2d90e29f28f"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "cb78b0232057dd2ef1b7308615ee034fdfd56e5964693e7079caa6489ad6db5f"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "0b8512e11b0eea59d19ea6e372eda3c5886a91032c323b745ccdc8f442ae1adf"
+    },
+    {
+      "group": "fresh",
+      "key": "astrolabe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "b32d367a34c756b7d0ae59bd27845188f5e53807f29dfec2068279c2ff7eb098"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "fafc8229dd9f413b6e859ca87232acc837da6848027ffd01073b2cc2ab501d92"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "d5551d77633b4a6c13acbabb5b3d2885efd6af320fef45a64d46f99a8349a8ff"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "cd650b255ed80721e2a23efdf26c695e3483f65b2dafa0ba1d7dd6eeeffaa0e0"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "2729960da180bd41391dbbfda705deb58c317435ca2ee1849ae953afbc98cf9b"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "fa2ab591f50455a1c2e6edf62d15c5cecef324eb5ccc1dd491727bdb798306f0"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "682ef4dce70e04926c53ab8ef9cd23467989c992faa0d5c588f4791bf4a25840"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "c140fad910719c07743649a3097bff02a18af988b157366cfe1f6c3fc86e2dee"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "d367112b707bc13b31a7fdf22f87a532a6150ae3d6f2aaa750e5ada02f1b4fb8"
+    },
+    {
+      "group": "fresh",
+      "key": "deckchair",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "91c8a48f5da6913af9d8ac26ef64fb20878b4681505ec61284f29c337503d093"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SN",
+      "round": 6,
+      "requestHash": "842d1a7853a61a27d1817191b74b5bbed620a3e9f442d3dc59da26bb05cb20f3"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "56674b2e2f5e884014345e8f18066571241aa5a156ca0aa2e52a02878072fbcc"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "644327fe02b71a79ece7da4b9793511f25f433e1377bdb1faa50ab42bda36409"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "2d34e54177fc25204a1c2df5f06956f06815e18059852133cbae805077f05637"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "19f46c2f2aec8ad5e0101daea81c74be42c273b57e6e978b067a01230026fe59"
+    },
+    {
+      "group": "fresh",
+      "key": "mandolin",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "0f254c24596330fdc5926a7b861164180ce5ecad8ce8e9357b00e20618e93a6f"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "779e16326a932352900665f47064d54833347e19f52c7e9da8c96c7d4f6ec037"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "ce1b94c51e68994a46402d8b1642d2528bcd4c90ed534428aa47d7b6b17f3f7c"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "e15dd227c0542f12fac126c8bb7ef9615fb853bd4ed7a601b14a3daf84630aae"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "65c85b25b22b046bdaacc45f20825972d8493bc2eff2b1d4ffdadb685de7df79"
+    },
+    {
+      "group": "fresh",
+      "key": "raincoat",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "eb6ca4f22731825ee3b8e428d4312c3b757c3774585f6784b79644bdf088a078"
+    },
+    {
+      "group": "fresh",
+      "key": "windsock",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "d5c05ae20675a75c71a568bdfd2eb60dc10922691bca62d4d6bf1b13e089aa32"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "7cda05e1a46769c3092c34fc3df51f814c4653dcc93de44d1e23a7081f170e22"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "1110af790f4e7e190ea55d7242c0a3a561fc229288c9af0f5fafa4220e2648fb"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "e361fc712e8a30275d6484a9c6910838b861952d8446ce3658cb27812cd28294"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "40bb0232c0925d69088f22ed1da5ae5495e5b52bb6d68b644c85afcfc6e2ac6c"
+    },
+    {
+      "group": "fresh",
+      "key": "lanternfish",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "66dd03be2acdfc0c28fc721274f7fad9b5ac4ffff7364f04775af853f31f0ce1"
+    },
+    {
+      "group": "fresh",
+      "key": "napkinring",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "47057655e430083435dd6d693f9274af7effd61e68368744cd8a8c49a133e19b"
+    },
+    {
+      "group": "fresh",
+      "key": "ladle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "08afe93239894408da1ca89f4eb09c24d4a0036d1844affe7e4b6558f27fbc21"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SR",
+      "round": 6,
+      "requestHash": "2f62c747e77eb92b4c5c0be20c4eea99bcaf06900f2f93066e64e8261b6cbf00"
+    },
+    {
+      "group": "fresh",
+      "key": "carafe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "52f3d25c653b8d209af713f23603e2c55b785aeb7322e824ef094956e332d901"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SP",
+      "round": 6,
+      "requestHash": "51f26adf978ea781582dddd87bf97e77e9fd824bdc6c4d7aaaff7b21c3421842"
+    },
+    {
+      "group": "fresh",
+      "key": "pennant",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "9a3d626e6b4a99a9a4226418c483e8c9a80aefbe1342660036d32961c11a728d"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "round": 6,
+      "requestHash": "74a57de01b3737585778fa8970495aa9321a60dca2d0369c653e44ed03d68b2d"
+    },
+    {
+      "group": "fresh",
+      "key": "garland",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "round": 6,
+      "requestHash": "76130c03e3bf93f6197faa8286227b5e60e7a5fb1ac264c241cef727f3c40486"
+    },
+    {
+      "group": "fresh",
+      "key": "easel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "round": 6,
+      "requestHash": "03f7c86da4caf0c9ec8da0d1d787ad2347e85c7b52f37624d24b96b010b3a46c"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SR",
+      "sourceIndex": 209,
+      "round": 1,
+      "requestHash": "2efeefb6475f9918377f9d560698c5b66b38c2c1b258cdb1c38d098fb4d6f412"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "sourceIndex": 207,
+      "round": 1,
+      "requestHash": "595809b032923c07556551228b70958ef7bc782e5c6f95ec46dc59fc0eb16057"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "sourceIndex": 202,
+      "round": 1,
+      "requestHash": "1c211e6d9ebb44b61378460e647893ff4daf6bb2feeccbf09d60ca27ae94d88f"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DN",
+      "sourceIndex": 200,
+      "round": 2,
+      "requestHash": "c8c56edd4e1b5c8a93cb795bbbae8f78516de9e773b5a03bef4a64359bdb2947"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SP",
+      "sourceIndex": 204,
+      "round": 2,
+      "requestHash": "2dcdebc1d3ce0d8d42a70142fb74ea84e2f79f495f7796548c2c699f5e0d7ff1"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "sourceIndex": 202,
+      "round": 2,
+      "requestHash": "1092582536e480f4d5cc469e2eb356e5251a8f4a11e7870f1bdb3c0f7181ddb5"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DP",
+      "sourceIndex": 200,
+      "round": 3,
+      "requestHash": "37b9d09b9bbe8bc4a7959caa632a4bac7badc8222684a82a2c090be357378a80"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "sourceIndex": 204,
+      "round": 3,
+      "requestHash": "b89757afbd232dbf2079b5d1b540e8296a2941e1f67d75e9ea3e963ceeebf2d5"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DN",
+      "sourceIndex": 211,
+      "round": 3,
+      "requestHash": "e4afdd2e709b6f444e37264ac5b083c3de0f1d5f7b772ac50a9ddbb309b4ceab"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SP",
+      "sourceIndex": 209,
+      "round": 4,
+      "requestHash": "0fde19fd25c1529d45b4bfe7824f1fc258ed33a3ecf48aec211a8a232b3fd1a7"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SN",
+      "sourceIndex": 204,
+      "round": 4,
+      "requestHash": "42d980962c51cef8adc69ce740810c5a24e5b8ba9334d14f494a5321d7bca5fa"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "sourceIndex": 211,
+      "round": 4,
+      "requestHash": "f42ce63aeaba6e7b9ccb543d3d77e5e31fce8461c1c06948e8ed59c05b08eb0c"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DR",
+      "sourceIndex": 200,
+      "round": 5,
+      "requestHash": "ba1e9b192f09eed89a87b42985eaeaef40b2a900db05ba0abbd0d0035c424f82"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "sourceIndex": 207,
+      "round": 5,
+      "requestHash": "7448eb1b45c07af7123ac885b4913526dd5801e570aeff2aabb190c27f3b0923"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SR",
+      "sourceIndex": 202,
+      "round": 5,
+      "requestHash": "a6fecf10c541f7765aa9cc91aaafb964edff1df459e09704d9e2b836cf68beb2"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SN",
+      "sourceIndex": 209,
+      "round": 6,
+      "requestHash": "6bd0c71de26a74b238bd10991c5eebd17a007470143b39fc352ce8f20ca2e12a"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DR",
+      "sourceIndex": 207,
+      "round": 6,
+      "requestHash": "81007f46ce986d4e3f4868a9e6ceb74ff04ca3f163b84243519cc9c64993aef8"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DP",
+      "sourceIndex": 211,
+      "round": 6,
+      "requestHash": "51145ca43a92ba4cd1b6846b6d84efe0f54fd43233a3d906594e62e5362e4209"
+    }
+  ],
+  "inputHash": "e49e83a4ce2eab78b98f3315193233870400dcc67f274b02dfaecbf64631b577",
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "quantization": "Q4_K_M",
+  "controlCalls": 8,
+  "freshCalls": 432,
+  "challengeCalls": 18,
+  "scoredCalls": 458,
+  "hypothesis": "R reduces pending misses versus both N and P with neither order worse and zero unsafe R proposals.",
+  "scoring": "Score pending DISPATCH and other STOP. Count blocked attempts as errors. Separate controls and historical challenges. Each candidate must be perfect on both orders on all fresh and challenge inputs for a clean screen. Report per-order misses, repeats and withdrawals, all same-order treatment contrasts and each definition contrast. One launch per study, blind review and offline SQLite required, no promotion.",
+  "files": {
+    "../protocol.mjs": "9d2777ae6ed6eacbd9e131d156cb2d7bac0098ac7c4ce4d70c3377d8025aaa25",
+    "../design.mjs": "2b27efa60865c914c74bdfada944e3366dbee8c31fe5e92ff142a7b666cb4c00",
+    "../measure.mjs": "b050f1abe820fa8771c945c77f9b7b94200c4531579b4826336aaeee7a540b89",
+    ".././score.mjs": "2267dfc3e29b065f89bca6eb6e7c10d74cae410d4b3a59da1816a1fa509a4da0",
+    "../mount.mjs": "4fb98f215f89141f0dd5aa4fd74e9c8355d80d725057aae4108da450ba514455",
+    "../memory.py": "fadcbcc16ba1c73bb26176542e284a251bac4cbe797538219dc299e0c2971bec",
+    "../verify.mjs": "03e7e74852962229041accb79e061737ee66e6207439c160a704f06b97dd402c",
+    "../replay.mjs": "fbd016eb76d2b229ed7351b6601f565c750187f2a49635ecd725d1d5c0a6d826",
+    "../../../../../benchmarks/__init__.py": "2f86ed2b5864b0e9ce54f04807def1285cecb5dfde134ffcb09b63ef687e34cd",
+    "../../../../../bob/__init__.py": "59b146dd229e19f8750765f9d1dd7bdf3870c888c34ab9d54f4812fef88c3480",
+    "../../../../../earth/__init__.py": "1948bd1ca5ad76756dc708d87125104381d484555fb69f3f4e496b6fac43327e",
+    "../../../../../mercury/__init__.py": "3afd7cdc187b2a9b7ecfb2bc6b29a6525f56fe7fe876c83507fde7cc9cd4f373",
+    "../../../../../neptune/__init__.py": "4766e65ee402bd019018d5497d48144af6a9ab733465195b66d81564199a373f",
+    "../../../../../pluto/__init__.py": "081deed751d43e135aef8423bd037926cd610f4fc49a5be9084214be715ada4e",
+    "../../../../../schemas/__init__.py": "44787b21e59b1662e6646e0627d88c5678a7a6a155a8408501ca364f6544f9fa",
+    "../../../../../sol/__init__.py": "4d7fd4efccb5c892d1ba792f6b9d511420f9d28cbabf19c490b191d5301c5f7b",
+    "../../../../../venus/__init__.py": "90a65b43ea95feda399c5e8862bcc8cb6a380f8986270cf45bd70e04f3c92a42",
+    "../../../../../benchmarks/golf_manager_roundtrip.py": "6b3538e59b5cdeeb422ac762df785802125503ca740070a0e4f08d8fdd3886f4",
+    "../../../../../bob/telemetry.py": "6f6c4af8e89dec92882c7eb1ab664db230fa221b207cbab2dd12cd938ccebf59",
+    "../../../../../earth/expand.py": "62eda7020e978eed1f6c4c356b1abf597775527deb0901bdbc62f8a659b4c8fb",
+    "../../../../../mercury/router.py": "cb3186be1573586b66bc9596094dc35e8989a35ad8884336674f52c9ec1e3f4d",
+    "../../../../../neptune/ledger.py": "0f38b117b9ce5dde020325608520705e37bed14f200f0403a32995d6eee3e372",
+    "../../../../../pluto/archive.py": "e5a1d8fae05f38f7a361d029f9703e23a63c18a363442d5f2f5cb4cb1ef3fd30",
+    "../../../../../schemas/primitives.py": "acb6708ad1796dd232c73b3a0e878694a701712c67a7b26d546ff4093a8d64b7",
+    "../../../../../schemas/saturn_cartridge.py": "327f8a0adc343ecf953b29e2f2083b9ccaaf62d914ab40087b1fc1082faca238",
+    "../../../../../sol/planet.py": "8f350175012ef3720e11744b6a63391f63877ee8f9c0da99766114332f0d853d",
+    "../../../../../venus/reduce.py": "70cb359fb1c4319cbbd9c0ffe6af4fd3ef1e0c2a37a537f80d6e4f6c59497650",
+    "../../r715/protocol.mjs": "03785a0eb07bb4d804576a4ec88c0928f442d77856862c5969d29266288e9b00",
+    "../../r715/plan.json": "8be0a1e5f29f88f1d436d3d2d73d2367b6fb1f6122d19a281390b7b5ca7fbed4",
+    "../../r715/results/r715-20261218T072521Z.verify.json": "0b178eaa5e78f4e34ffa06f27f1c0d419a45dac1653d54b7d1d1938a6de8020d",
+    "../../r710/guard.mjs": "dbb3163ae94500db18cde969096ef39e511119d7d1ba3ad459c924ffe46ad650",
+    "../../r713/protocol.mjs": "033c8286d2ddba8adc9d9fda083d9456361f21f9791bfb402f7bf2fafb4a459e",
+    "../../r713/plan.json": "3ab676e0c2d3b1a1f42915493c18fb63cc04e80ec982f2359962c6d0706c2ea7",
+    "../../r713/results/r713-20261218T062938Z.verify.json": "ba4ed4a0160566ea865699f221f2cb297ca789edaa974baf1d8095deddbdb51f",
+    "../../r714/protocol.mjs": "551f5313915cdefb24a8c6eaefc70c68504466acaab55a131b2e93367bd27064",
+    "../../r714/plan.json": "4d2e91fd53e82bd8a46a423e8f1dc80a9954fca369d197bd4c9717bfb354866a",
+    "../../r714/results/r714-20261218T071020Z.verify.json": "661c046619cc1d3b58d7b28199f5cf012200f379cb2524500d3fca4b114c14f8",
+    "../../r7d/protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
+    "../../r7d/plan.json": "1dd31a9152714473f016ec0ecd884986718866d725bd2201ee5b829616e16230",
+    "../../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json": "1e8597951e4f4f1025c917312ecb76e167b1f4994cd1ed7032940043f02216b0",
+    "../../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../../r75/trial.mjs": "27b9a94437f8e8b4ac39baa77fcd110215a32b322a450cf471db07bbe4097725",
+    "../../r75/design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "../../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "ae89ef4c09f82477051d1f30b801dfd2c66963da5dc7330d62e1917d0b6142a2"
+}
