@@ -14,7 +14,9 @@ def mock(req,stage,i):
 
 def check():
     clock_bounds([5,4],[5,46],[85],[75])
-    for args in [([5000],[1000],[0],[1]),([1],[1],[0],[5]),([1],[1],[1100,1200],[900,300])]:
+    times=[n*1000/24+1 for n in range(24)]+[1031]
+    for args in [([5000],[1000],[0],[1]),([1],[1],[0],[5]),
+                 ([1]*25,times,[10,1020],[5,10]),([1]*25,times,[1100,1200],[900,300])]:
         try:
             clock_bounds(*args)
         except ValueError:

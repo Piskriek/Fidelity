@@ -12,7 +12,10 @@ def clock_bounds(durations,deadlines,ends,pairs):
         last=end
     last=0
     for i,(end,busy) in enumerate(zip(ends,pairs,strict=True)):
-        require(end+.001>=max(last,i*1000)+busy,'pair interval')
+        n=i*24
+        require(n<len(deadlines),'missing sample')
+        start=deadlines[n]-durations[n]
+        require(end+.001>=max(last,i*1000,start)+busy,'pair interval')
         last=end
 
 def rebuild(base,receipt,raw):
