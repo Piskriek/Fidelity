@@ -2,6 +2,7 @@
 import sys,time,json,datetime,os,re
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from scene import measure,interpret,pose,UNKNOWN,COLORS,world
@@ -30,7 +31,7 @@ def play(v,transport,pace=False):
     def compare(i,points,origin):
         goal=interpret(points)
         if points:
-            raw='Camera depth in mm. '+' '.join(c+' '+str(round(points[c][2]))+'.' for c in COLORS[::(-1 if (i//2)%2 else 1)])
+            raw='Camera depth in mm. '+' '.join(c+' '+str(round(points[c][2]))+'.' for c in COLORS[::(-1 if i%2 else 1)])
         else:
             raw='Camera depth unavailable.'
         numeric=raw+' Which colour has smaller depth? Say red, blue or unknown if missing or tied.'
@@ -38,16 +39,32 @@ def play(v,transport,pace=False):
         ranked=('Sensor nearest first: '+', '.join(sorted(COLORS,key=lambda c:points[c][2]))+'.'
                 if goal!=UNKNOWN else 'No unique nearest marker.')
         tasks=[('depth',numeric),('ranked',ranked+' Give the first colour or say unknown if none.')]
-        for stage,q in tasks[::-1] if i%2 else tasks:
+        for stage,q in tasks[::-1] if (i & 14).bit_count()%2 else tasks:
             ask(stage,i,q,goal)
         finish.append((time.perf_counter()-origin)*1000)
     jobs=[]
+    stopped=Event()
+    def guarded(*args):
+        if stopped.is_set():
+            return
+        try:
+            compare(*args)
+        except BaseException:
+            stopped.set()
+            raise
     with ThreadPoolExecutor(max_workers=1) as pool:
         def submit(*args):
-            jobs.append(pool.submit(compare,*args))
-        frames,summary,timing=measure(pace,submit)
-        for job in jobs:
-            job.result()
+            if stopped.is_set():
+                raise RuntimeError('measurement stopped')
+            jobs.append(pool.submit(guarded,*args))
+        try:
+            frames,summary,timing=measure(pace,submit)
+            for job in jobs:
+                job.result()
+        finally:
+            stopped.set()
+            for job in jobs:
+                job.cancel()
     timing['finishedMs']=finish
     # Historical archive. A delayed result can be recorded but never counted as live.
     notes={str(i):interpret(p) for i,p in enumerate(frames)
