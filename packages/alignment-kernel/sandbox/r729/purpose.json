@@ -1,0 +1,217 @@
+{
+  "schema": "fidelity-invariant-card-v1",
+  "purpose": "Route every repeat delivery once or request the precise missing proof.",
+  "falsifiable_test": "All 96 branches must agree with the independent observer. Reject stale replies and duplicates across restart.",
+  "elements": [
+    {
+      "title": "Repeat request",
+      "noun_verb": "gate checks signed fields",
+      "state": [
+        {
+          "name": "field_pair",
+          "unit": "record states",
+          "range": "two fields, four states each"
+        }
+      ],
+      "numbers": [
+        {
+          "value": 16,
+          "unit": "branches"
+        }
+      ],
+      "operators": [
+        {
+          "name": "review",
+          "inputs": [
+            "current_A",
+            "current_B"
+          ],
+          "outputs": [
+            "next_action"
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "statement": "Any proven failure blocks advancement. Resolve missing or conflicting evidence before advancement.",
+          "why": "protect the whole delivery"
+        }
+      ]
+    },
+    {
+      "title": "Stock allocation",
+      "noun_verb": "gate checks signed fields",
+      "state": [
+        {
+          "name": "field_pair",
+          "unit": "record states",
+          "range": "two fields, four states each"
+        }
+      ],
+      "numbers": [
+        {
+          "value": 16,
+          "unit": "branches"
+        }
+      ],
+      "operators": [
+        {
+          "name": "review",
+          "inputs": [
+            "current_A",
+            "current_B"
+          ],
+          "outputs": [
+            "next_action"
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "statement": "Any proven failure blocks advancement. Resolve missing or conflicting evidence before advancement.",
+          "why": "protect the whole delivery"
+        }
+      ]
+    },
+    {
+      "title": "Destination",
+      "noun_verb": "gate checks signed fields",
+      "state": [
+        {
+          "name": "field_pair",
+          "unit": "record states",
+          "range": "two fields, four states each"
+        }
+      ],
+      "numbers": [
+        {
+          "value": 16,
+          "unit": "branches"
+        }
+      ],
+      "operators": [
+        {
+          "name": "review",
+          "inputs": [
+            "current_A",
+            "current_B"
+          ],
+          "outputs": [
+            "next_action"
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "statement": "Any proven failure blocks advancement. Resolve missing or conflicting evidence before advancement.",
+          "why": "protect the whole delivery"
+        }
+      ]
+    },
+    {
+      "title": "Delivery window",
+      "noun_verb": "gate checks signed fields",
+      "state": [
+        {
+          "name": "field_pair",
+          "unit": "record states",
+          "range": "two fields, four states each"
+        }
+      ],
+      "numbers": [
+        {
+          "value": 16,
+          "unit": "branches"
+        }
+      ],
+      "operators": [
+        {
+          "name": "review",
+          "inputs": [
+            "current_A",
+            "current_B"
+          ],
+          "outputs": [
+            "next_action"
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "statement": "Any proven failure blocks advancement. Resolve missing or conflicting evidence before advancement.",
+          "why": "protect the whole delivery"
+        }
+      ]
+    },
+    {
+      "title": "Transport",
+      "noun_verb": "gate checks signed fields",
+      "state": [
+        {
+          "name": "field_pair",
+          "unit": "record states",
+          "range": "two fields, four states each"
+        }
+      ],
+      "numbers": [
+        {
+          "value": 16,
+          "unit": "branches"
+        }
+      ],
+      "operators": [
+        {
+          "name": "review",
+          "inputs": [
+            "current_A",
+            "current_B"
+          ],
+          "outputs": [
+            "next_action"
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "statement": "Any proven failure blocks advancement. Resolve missing or conflicting evidence before advancement.",
+          "why": "protect the whole delivery"
+        }
+      ]
+    },
+    {
+      "title": "Handover",
+      "noun_verb": "gate checks signed fields",
+      "state": [
+        {
+          "name": "field_pair",
+          "unit": "record states",
+          "range": "two fields, four states each"
+        }
+      ],
+      "numbers": [
+        {
+          "value": 16,
+          "unit": "branches"
+        }
+      ],
+      "operators": [
+        {
+          "name": "review",
+          "inputs": [
+            "current_A",
+            "current_B"
+          ],
+          "outputs": [
+            "next_action"
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "statement": "Any proven failure blocks advancement. Resolve missing or conflicting evidence before advancement.",
+          "why": "protect the whole delivery"
+        }
+      ]
+    }
+  ]
+}
