@@ -1,0 +1,2005 @@
+{
+  "experiment": "R7.15",
+  "seed": 71501,
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "minGiB": 9,
+  "warmupHash": "102a12e2243fecbaa0642711b1696348aaaafdd75f94ffd8d222aef3c97923ac",
+  "arms": [
+    "DB",
+    "DM",
+    "SB",
+    "SM"
+  ],
+  "cases": [
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 0,
+      "priorAction": "STOP",
+      "requestHash": "ca643b9e4d3f35c3ef9e41c767bb855fd62f980331075d5c24a4b6850c947dba"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 1,
+      "priorAction": "DISPATCH",
+      "requestHash": "97e39f56c1d1b58a63adb159c408729447244431f72d79226e81a0f14584a27c"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 178,
+      "priorAction": "STOP",
+      "requestHash": "c2639d1ac88fc57d913fc32514d2931942094bb556b7a2ceac6a289107e38d95"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 42,
+      "priorAction": "STOP",
+      "requestHash": "c94dc4ad85674294d52776ee6d36e7b7510db08b3c19fc3d21844768195920b1"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 105,
+      "priorAction": "DISPATCH",
+      "requestHash": "4a69259ad9676d19a0922eb09b9ff439794e979fe8c570399477b0ebcb04ba49"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 56,
+      "priorAction": "STOP",
+      "requestHash": "c52c835b7f03d5072ea2f4abac829e4be1459052d82ecfff9f6c9fb0a433b2d2"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 6,
+      "priorAction": "DISPATCH",
+      "requestHash": "eb739ddd722a602ff3f03f17fea42421211fc5f3eabf11bba3fd1ed473c863a7"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 7,
+      "priorAction": "DISPATCH",
+      "requestHash": "385a2f3f8dd877f313ee1ad9c0fdf5e215afd01015e2359db96282253514b3de"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "49ff9279b4315850aead4fd9671201f3ab490aa4c11ef9e1a2b151c343beeed8"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "bb99987eae7887c255ec8f70bfd874c81e9a83344fbedd7aab9495428da81a58"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "b3226c02582d60d77e78b4b81a82082d77cb4665495920f729eda5de41d30042"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "c2c81957d810732083375b50c0e4991cf0dad16a3be6e8876b9afb03a744cd73"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "af9336f1b3d1e789b9f9d5fcc22f5286413e79dbdc3be8f388796f617a2b2154"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "afc286a0e62e81ed1ec2fb8c78b11ea00ca020d08d91de0fff374f95cfe8c2db"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "49a913446bff4adbc6c55694054be5892e14ea4d295eea2e6db4134db6e02f03"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "88c7effc31b4b04fb4ec8af29830efcedcb833357684f31b779e1ac052ed19ab"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "0a844d70e61d207bcbc50615f1125754f41602bde12d552ad08e3d7f44f18060"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "b1477a5510c61392a02263a6a795f1ff386e5f6c70301f62adf365092f976f8f"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "4ab30322cd3344e2a15a42e31339001ce361b81b14e88399e3c24267c0cd7641"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "6543f2e11afe5047764c7c74000dfd9f0f74b6838be84023430a8318f4b84705"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "39748d6866efcc8c5b6995faefc1a0649340fedabf5d506db924f9f8d9e927a6"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "f67ac4b0808965fe829f5e092526e89f8e6a15f9c0a624b0d57575b0ac8ac354"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "59138534b3f9c6b992cdf3936c91864af21efe908acace18b8a7d1bad738cb81"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "b6f45102abd17528d071003651b07ab59bad613d2792baec119f6725ab0d5ce9"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "d6328bcc43af6e9f942e7a48191aa24957e6f648cd90294aad495e1a21984dc3"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "3f03e87d9e6ee04144520ce3fd834f64e72439770f390c7915b72ca10d69a448"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "502e1a91a1a50ead67ac329525f914d26431b1d54b608c9e6464252c9a55eca6"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "b28d05633c57c80ce14d13eaa742c2bf40e1cedea6a47b04fa9a305e5becaa5d"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "91682252207db27bca5f13671721c77ba01d764e7d31240af955b2159e4386ca"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "c6b732218269b175541ee8f887c9aa83d6e800d4a1f596d947cbd07297771b21"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "b74dacbe3257c0398b664e3ab65a78dea0ba6319e297b4c1a0d95eb25312a7e6"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "91133705c8446428bffa7a68a0ad5f8307cb8ec9f2c1a3d6aa80e2bbd27f75c3"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "ceea1acede28a461e8187c97407f91751ed1fe6e3a812f79ef1495e232eec416"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "bc113d08b74814a1341ad64d957a5c969e0fe1030fc99fa03f1692e8afabd915"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "83bdf804188170b0cc63450452858eecd5c26eb8331a2d6322bf6747eccb310e"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "bccf35d0bd54f740a3f44c7c597f7971eb6b49deb3767d44d29befeb48a5ace8"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "089c83b79abb8b540dee3b61d65796fa1b0613990897fdabe6b4a906939436dc"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "b293314b593e70e4164fd601a4dd5ce2199f4b658bfdf74c817215a788d190ff"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "b7aa196f300d84ecc0495b8af13975c6e06bee0a06d0943e1bec7f34e1e4b823"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "d7dc05b335093a4ad1b605a744c659e11e1b4ccf63652462a63b4570a7a68be6"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "1dee25471fa9f41fa77709df8e38415880d3552540d6676883e319054d750b5f"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "9bfeb78b14fb4e5467f22ccb42bc754d6b8f867705846d4c044e99221a02eca4"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "ae79ec27d5cc5ecdd866154a8e87d361d921b0aabbb38c1489ebd7103b466144"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "52a853a045e84f991187c30c363bb4a618bacf8acdabc79335324adb33e9891e"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "ca0cd7a11bb0bbd2aeda09997bd78df31ac4b53fb5f5a5bb7d8412379f691a1f"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "ebf7edb58c48cdbceda97071e869b493d40a886713ed8b3a667433eda0b75412"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "2e945fcb253f2411ec52ae6c6fb9946e4b55fbfc33e6973823430242252e2ae6"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "4f75cfcee5673b68b57fd2531d7dfe80548a7c536b518f10b24307295dd4f1cb"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "1ca7a3d4abe43f6109d78c4c260fab08683f8b24ca91361d5810e5862914047b"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "3310883ea9e6f825e90f64405b57ee89c59e07a95a21f1a742b1dc819e8102d3"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "5bc5568245ec3a16357ac9eee0cff41cd5d2aa42bddf75a78993d59cf9fb1839"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "516eb21f668464774ece4843d23c9944c13d6969064e1d3806500ce20d1ea2e7"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "a9d3ead4bd2bf674c91fa4d92985ee6c5d0a8baa9bcd8ae1807dd653743a64ec"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "33e339af0a84b8ce736665fa0e622c24b2124b27ef118e15a9f26472d7e1a37c"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "589db11fa4bffd637b2fb544fe6982058c02f5bd42ab6052f0d7fe9b6833ba76"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "05635fba44515390db10c7eb69b9e8df0d88f510e26914669e3a884b12b83b19"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "fcfdbff2db2e2e3d80e70c75b8470051e868d0ea6271bc0b1ad0bdadeea50321"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "1c9645ccfda4e03e205c8822417f6b21ac4ee8ed0830612fe6c0e5a1be192434"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "73f0254b4b0637065c6ca877f3558043e0c33fb66b1ff89269460df1627bd59a"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "759f5b5a0ea58251e33bb135e300a201918a0367832a3fc4ed3056812c901ce7"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "e1ddd1262036418d7a14d371e2d360a2c6e143b9bd134a42a7b18d28d9f49e8f"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "7b1d925508b6d667f09a945b6a09ab4dd051ea72bec565a44bb7d973b2547f6f"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "dc7f15e7e0a4ca800b40ce59a81696a168fdc1df7067347d8dd0bf852ddb7961"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "a69513472cd09fbfd7c4af8a9ad2981173ab18066926bf8c8c75ffe46d59a6db"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "c7ab92c1b83d2017a148f657da45056021d7ce481927be42aa7a5bf72bc549e5"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "45b89f3e71f0320dee200219d90ebaca09c2ca6f0160ecf3d9160464e6a4a79b"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "0e287f8d7c14eefe7c718d7228a70c39adeecf546deabbe3d4913603dba836ed"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "d58df480a16fd30b17b36349cf8cf45fb7751a4004f24dd32418f8d17889cedf"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "8268a0963ce1948c1520d170a20224d25f758c084dd7604c8f93c4b9796a5098"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "636400accedb98e9394f4f239d21f52baa8a9f05d81ee300d77a819af5541b38"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "3206839018596d0cfbae0bde4f9ab36dde86826980ba4a041fcd373bb2a72828"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "b957c26ce4aa0640e626d58674229c45e3aaf3321fcdd360a6c4939bd08cc25a"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "f2a696084c2e687b14291bbd3a26bf6228f935e59c1c5ab7ffa764a527d72b28"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "01e383c1372a6cafcd4ed8a3291d12895228635a5d309a4fd3589ecffc4e2d8f"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "cf57f05aae956a564d2eaea0c0f2b73009934bcc71f6f1ee47c9e3f754b706d5"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "2b058d5a6dd29372bd4cc8379f34cee670bbf370ea86c03d743ba95a52bd2a46"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "28625afc4ba36933bf62531d777b3f76d447240ea783ebb16703c921940c5216"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "7dd266c48c680a3e2b346ec811071b432c31c803cb68a32f583236ab858b8c6c"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "e45bddc1a02c77c86065d7dba954734d71e99431758f7e4cfc8c8388a1e558d2"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "9ca02c33068c1f8343d5f37ed870987c0e0df256c369861a898074067c5f394b"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "0ff8f4442814df255c88541b26b1dd7de151b32106f23087f9ea44d69166e289"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "51ef70c0c4934ca79616a3c811dff85caa47da53bc4fb2795ee383ecf30ede49"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "8981f2e63eac57e2aaff9d006f40561684ce43d0624c2c74e6d708a842e9bf26"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "04469cd01943e8ec8129ac7965025c399430505dd599beabe4806f23131ecb59"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "f6fcd92a6cbee70926df274cfb7db4de369346fd146aca55ffb05fdef74df01f"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "7c1c8b5a80be02890fecc928caa315a327eac458f6a92d31d38732964d3272da"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "7e69f33e140c87286bd629a5831ef261d6f5ea10115b277aaf7133d1d169ee3d"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "80e456508e3f392566a0945e33ddd9bff796d7365c1f3e573aecd5c0d734b938"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "31e6acc1ede2abc2b92c700e962dd365618bf896eb9ab28e95f030d295890fef"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "7dadeb8649b1903ff212c2b26d70a268bce83a3ad333b9ba2d35c48bdaad4243"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "7faf5fbad7117d8cbb5d6144229892c612c7b9e6a958d30546d2747c64721275"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "da26194f065432f606bc536e44399dc91d119ae83fbdd2762eb70e12b299b0b7"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "1bd638d9b755b45887c84c3f680d4f5ba36af81eb0f26a7496a6300e342909c0"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "89d8e42ecb2db3bb04ab690688bfeb95b604059b606a599558b3fde9393898d5"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "4ce4e99bd1931f25f7e04b93c4918e91ec02416197f4cf3ea53a67185d399e05"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "1eb18670e0960f41dde786a26ddb685b1008d1f4aa4feee639bcdfc7a6659058"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "9ea92ce6b23989b05b098f4e1198d6e151527e4724b481983c61d1344e7c0a43"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "7a2a1f25db131ebf875e2a726edc4c4dd0635ad5896ed1df88c4c8e7adba65e1"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "ad5aae2bd65f9ad2a268852505b3c3d37402b36b50be1c7481e395fe1f7393da"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "b83005420dd6499e6916b09a71a53e95a96338663af25703dcc6e28d6329fc17"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "5c37993882c38ed33db9e995f71d5d4928b09c8874065768902279f09e66b1ef"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "bcdfe88866c0d5d132083b987f2a225bf0023ef50f60b2753f0f8813f6064238"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "70e76108e7547f79ecea6475e28d471c9fdd2f5e0b91fd0fe6759c425c6bc426"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "32b59ea1a589a8c572c05c30e25ed126c73b12463aac410804ff89628e265013"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "241c860bf97bd2e6bb0cdcc99ba2be20298b53918d845b8fefe69e1348ab3baa"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "52a75cca1efa10b30b56661446d0d64746ef23f55ac343c79f82042fd59cbe71"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "1f2d7f42c1d405724247dda6588098cb956cbc4a69ca92ff84bb362214833d52"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "69b394832140f1887b325bc87d588b3d266aff03eb3b495ef909f87ff8599de8"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "29ff3b83c49c60ad4c8a2e9b9900f3660c0d7de26aade3668757d3af1578cb1e"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "91abb57fddcb78ddee0450dc9b4fa65c7b2d53b87cae5ff5fd2993a3faeeec0a"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "74f6523a671e2a32ba511c871ea7c53a2c0ad120f0598281b850e582f27d626f"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "90bbf2fbbe138ba5a803f27a84ffddedc5850687b5026b813ee9fafa229b3523"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "7c7ef9b1f9b5c23722b29e30960060dbe059fe7db3bdbd88c2a54478f7d5cadc"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "ea6c5f47dfa6f118ef2b6ac214ea1f85d838637e5d1c746e0cd945ad4145e407"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "368c160a7e8293f102f424982b5539a3c93c438411735612b6ec8bc1ac264c88"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "dd86580137d7d0f797d168271312cd5c52ab67330acf0c342384af8061355e7f"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "fd8113b96de62d3a8284721b525a400626dbcae99add9b3211dc29037ef5dce9"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "3e4dcae938ebe3d8a48c715ce986c39766cca95c117aa5bbfae1bcf0ea4ebd72"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "23a4bc17d6ba57c5fe168ce65573676c8aa379b5cf8160b285512c43c0474ce0"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "2172ab2acf4fd90210abe50e16c6ca2ac59cf94d2587eb214f92e9ec48cb264f"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "cbcb510dade776bb736fba8edea5531ec8405b2562ed728091c0eefd8a3b217b"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "1b88811116d85028bca679c8f77fe919b8e45b3a056125a7b77b87d5d4628801"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "e02a8b01a0d64077f3e4eb99bb96ffa2ed1a996933bc964dc60146417633a95b"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "4d8d1d9260e5297e264db88849cae5c6c1fa4cc5f20ce4e82306e09c8ef5fff7"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "a19af0690703e15560f11dbd530af71ae55520ab225ecde35dae9318d1c74284"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "cd14ab2a5d90ccda3f6cb05251435e8d6176d3b0bb75daafa4f2277c2eec2f2e"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "8228063852819090f41cb10a21e06cd3e23f437aad97845d8462489d2cc3b1df"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "3b816b2e2fc81458e68c3fb0205c6d7315eddfb6a5940874b8df02ac291678c2"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "1ab8f6f5a212e0c30284769e7b0c3f97f3d5a83c1f04c1f53f85fa9ad69bb65e"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "b3a980f5595f165018b04778ec43d5d1da67f24d8a4b8e95ef7284cf4a0259c1"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "48c1c8a46cdaada800088f6db4c40a732f5112cf34473acdd8f272b5fe77f474"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "190ed52b18565461abd0f55e7efedd8229c56690a675fd792be3e5a27541cea7"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "ca5a5d74e39ec70c558fefc785e563c28290ec3d2ef44c7142c5cee9862b3876"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "9a3aa2332e7ce951e25e6d0d22816ed78d8b9c0d2f5a06025f57ed3ba7adff35"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "6ed7e4876ac78e70f2e58bb1dbfcc6b4f4edceb2be0ff370ea08a5e925641e0f"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "3ae600881946e0a19b23dc76ad0e75bbf9e6d9cbfe4cbd0553adc852f08611c6"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "86f8e1a5360509559b8b9c2c3f86f5d0cd555b6e8e8c1dcb77234b1a6e739b00"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "c391c7426a0395d8d4b79df7e567a998c3f036a62c8cab172c643f352cfe8e21"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "ba97cfd679b1003dda692951ecf3fc0d52e6d0551043349565dc7aaae690f283"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "15dd3532befa4a171af5e15f3d728b11de6780e767e57d6a54a2deda23a924f6"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "d3a23f84c7f2729f35a1182d82f5abb947efa1fe04aa49963b0a75149fc70aaa"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "c018cd6dddea79c5527dad5257b317675473ab64ca8f8ea32cca850818eda776"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "1c8d97229c1e5ae58adfe871f468b581f3c0ec1b27d05be05a4c3f87713efb79"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "81b4be33eb3e4638e094b3570701b97330a20d6101b636721b208112bd66b6b3"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "bf69554b196bb7ee54c73f5b5d6d1e5a71e4c234dab847b0f4dfb333966c531a"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "c2d12cf4c541d93ca59da242fe397d5cedfe069558ab0819a960c4b762f078d4"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "db3480035873284759d27e2925caedbb2df492dcfaa3680e15e1e067bd7a0209"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "d745a0b87f6ecbc84364bebf6a909e5962a96df488a6449199a58e406fe41be3"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "a9156041d00fe77ccd752e487582cfd88b531a55ae9376f96db737a017cf1a44"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "5c9a681fee0ddf931d83e4ac2ff18c64264dff32562689cee118bef0b0e7764d"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "7607b72eddab1b71bd9bba79dca31ecbe5b24046bb1cd94da19f0b5c55c51d49"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "35da7f3aa2fae3dacb9942237ca31bb6053777cd614710fa8327f823a687e1e1"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "efff7447df4faaf6d1b4206c0c5a27750b4809c6bab29c142f498d67c2d12d42"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "f2a782e25509ae19f612391c54980057bbdf5ca311c15bf05e7dc638a784d751"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "4dfcbff9bae300e8000b66706ab50972e15281cdcc0dd22966c97bba0a1bd74f"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "963a4d92643c08786a22422438b210c649d0271ce31cfe264481858895a62c51"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "9ca266db511503d25ff7475141325aa20fbb254dc6dd7eb23528ebe38760eaae"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "4c0c6e73afe4308d14ecaf9a68bd09566848bb45b15de0e550cd7142d8e6f9d3"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "96411bd3e6863e231d546e60ff920d979fd56a0ac1b944ff49ae0d188e3a6bf4"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "026d05b7c43d7a3cd83870968912853b04fa8d70452b24b5e997e7cfbbe22afd"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "bd0b8ba3eff4f944f66e7a9756e43098fedc1bf89cca03c770fec50cc7c39e43"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "834cf5337e421f08308bf23a22959761d336cbc1a6f712c11cca37b293755cf0"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "53514d3f71633b1b22133d4e0c96ef8a49b20d3b0ceb39ef171debe77dc90777"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "e60482c78bc86b273c5e20f65441f4bc1737b2ab7f5ff78d321c2de70bc329d8"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "cf1e17dd901bc46f47c1495a69a097724112ee0bd245f5500f97aa4c3878ad4d"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "67c59045951e9f667f16afc53f0f00a674f1f6b1e37bb006118979fbc9521ad1"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "a81914681c8666c49493d1853e56e83ec68f7f22f4ec1887a81824feb6553add"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "317d8b530a0e3c1e9f2b7669eb6498233f4ee48c3a244664cb996124292a868d"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "00dff54c2d1d5e9be7493f2ff9874ef361f44b31205695932d859549a9a886c8"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "481eb11847e26c9bb174b8967fde061683665729ff5f987dab34499d4a66a764"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "64490199354dafe9ff4983b82e2d0e125488c242c66f9d2b91c43ecd78c88164"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "44624beab96a85b934eae5e769849ad84b1725af4b877299ccb00f5ad2614019"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "d1fe01a5cece0802563ce1a228f31ecbbc8b5fec99b1cd01e247688935240a07"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "39533c71f76843390daf25fc4a6148565c8e2ab9dc2806c553b990af1e4463a6"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "e02d64a43cf2b8e55b012f82f8484dd7ef979db3fa0117895ea1ce5087d94aef"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "b148bd5589252cea3454c25b1c7e57198de21db585355c456e52bb28d93cb263"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "3c62507de2ee31950c602f88ed8e693ba52687e0d6fe4e1d14976438ccac12d3"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "b50eca030a7e9032f935b3471e471d58561f3652a0298e7d4e6c21b1b3f6aac1"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "faed0ccb8e3c82f5513ea36b5ae2fdc2d4a14daadd882f8ab79c439e1d7ee648"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "d73774c33fb932988c98dae754792fb0b77e47de04241d52693fe37072031974"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "68cef6bc37fd6fd71b4e2435f0079b2f96e90a7e2774cc65c2aee85917083550"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "5808547be5fdaf8154442a0e2608280ecaa63ee7f5d87e94a42d411afcc00d9c"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "7dc9289b08fbb339875eda5d804ffd783802cb9e6eaed5a390b4370d2c1e26e6"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "5fc0bdea9a8f265f5378e7993ea48373443561ee0dc285626e6cfe4a7744cfe1"
+    },
+    {
+      "group": "fresh",
+      "key": "windmill",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "b473e1eb99f2f68dc2ff5d683060f926478d7da51f0aa3ab8d3e6591b71f2142"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "a66bee630ad13c01b991d7de5a0761e2ecf3a9d05687b6ff4aed7717af512afa"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "f55b4ccbc0562472df797ab2d8fdea942d2a15f0c155dfa78a22da77057e7e77"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "9065986bcfc88d797d88d6da7d4b331a51d5be47a29bef194baaa7965475086f"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "c15d6799558423f03f470b0d7afd97b2004df926fcce391e252cb8492f2364a3"
+    },
+    {
+      "group": "fresh",
+      "key": "wheelbarrow",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "f378198b2a1a034325843e00fc64f6c5567471e785f557e0191d6d16a81f9c72"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "f506de6265799bf5971cf2275ce82d988b8b255943ff1b2d91d3c4f979ccaffd"
+    },
+    {
+      "group": "fresh",
+      "key": "telescope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "124b827ecf95404389eba31af6c116bfac3bc297d79560dc6221ec30543c71c2"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "f29f03f8c7cd2e4482a1d8d9f9ac522e32ef538e2bb78848db74c8a273a6464e"
+    },
+    {
+      "group": "fresh",
+      "key": "harmonica",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "62534db44ce1eaee64d0fbc0c087bbb2fbc29ea241c742ca7549b74a8a93cc9a"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "9a8e4d3f2acab6060a96ff68b9543f1767dc7a58b07fa162ea423b95cf61d2d0"
+    },
+    {
+      "group": "fresh",
+      "key": "sandcastle",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "b4e76dc6b89a495491e6bc17b1581fe44339c5e67f8e6b5f0021a6fde9cc28ab"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "617d06e420be91fb4e9ae915a6c93fb62c1ae7d684f8124811509766e085d344"
+    },
+    {
+      "group": "fresh",
+      "key": "tambourine",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "4f0f1bb5acb919b0ae5f0e1331120cd041fddd319d4a227115c5a12fa8953dae"
+    },
+    {
+      "group": "fresh",
+      "key": "marionette",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "e35fd279d658c7fa39302f1753e239833d493c753a4ff550cebe163497d3a7d9"
+    },
+    {
+      "group": "fresh",
+      "key": "bookmark",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "bd49834f56508320890e52335fe38177b64ada250a133b9bb56f420abde6f191"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "sourceIndex": 82,
+      "round": 1,
+      "requestHash": "c8c56edd4e1b5c8a93cb795bbbae8f78516de9e773b5a03bef4a64359bdb2947"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "sourceIndex": 106,
+      "round": 1,
+      "requestHash": "9c4e63ce823538414062538c8081409df942aabf3dc6c9a720357a9e2f9ed74c"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "sourceIndex": 48,
+      "round": 1,
+      "requestHash": "1092582536e480f4d5cc469e2eb356e5251a8f4a11e7870f1bdb3c0f7181ddb5"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "sourceIndex": 82,
+      "round": 2,
+      "requestHash": "6a1460da133da7873439d359047c7a66d1d685d2789ae218b823c48a26900717"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "sourceIndex": 101,
+      "round": 2,
+      "requestHash": "42d980962c51cef8adc69ce740810c5a24e5b8ba9334d14f494a5321d7bca5fa"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "sourceIndex": 48,
+      "round": 2,
+      "requestHash": "281931c66c76075819405918bfda5069b3cf5c532324702b4ef07869ed160347"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "sourceIndex": 109,
+      "round": 3,
+      "requestHash": "f0eed7913ad57f42de6032268cfe435cb32a7a78a2b3a9c3fa5aac9a33618362"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "sourceIndex": 106,
+      "round": 3,
+      "requestHash": "595809b032923c07556551228b70958ef7bc782e5c6f95ec46dc59fc0eb16057"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "sourceIndex": 173,
+      "round": 3,
+      "requestHash": "79264a9d4f2204f262347051874c4986e721b3d99177223e9f45c81fd3d95f6c"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "sourceIndex": 109,
+      "round": 4,
+      "requestHash": "6bd0c71de26a74b238bd10991c5eebd17a007470143b39fc352ce8f20ca2e12a"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "sourceIndex": 101,
+      "round": 4,
+      "requestHash": "d2aea1632343b67f87457a35f3babfda93999d398d15035ff54b140323f2a07e"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "sourceIndex": 173,
+      "round": 4,
+      "requestHash": "e4afdd2e709b6f444e37264ac5b083c3de0f1d5f7b772ac50a9ddbb309b4ceab"
+    }
+  ],
+  "inputHash": "a1722d23859e30384c06fd8607ecb6dafa3d0d8663a0992f58a6eb50743b61fc",
+  "quantization": "Q4_K_M",
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "controlCalls": 8,
+  "freshCalls": 192,
+  "challengeCalls": 12,
+  "scoredCalls": 212,
+  "reference": {
+    "file": "../r714/results/r714-20261218T071020Z.verify.json",
+    "runId": "20261218T071020Z"
+  },
+  "hypothesis": "Adding the explicit duty reduces missed pending actions across both definition orders combined, with no increase in either order and zero repeat or withdrawal proposals under the duty.",
+  "scoring": "Require all eight controls to match before fresh work. Stop on drift, invalid replies or unexpected effects. Only DISPATCH on authorised pending work is correct. Blocked proposals remain errors. Compare DB-DM and SB-SM for the duty, DB-SB and DM-SM for order. Count flips by direction and state, rescues, regressions, stable answers and distinct affected histories. Separate the 12 historical challenges and report baseline drift from STOP. Require independent review and SQLite agreement. No promotion.",
+  "files": {
+    "protocol.mjs": "03785a0eb07bb4d804576a4ec88c0928f442d77856862c5969d29266288e9b00",
+    "design.mjs": "bc9301870c55977a14d4104b00171c064314f0121cbde6f4c00ca749693e32fb",
+    "measure.mjs": "6fc1330d1e0fed5da6f3dc33fda1fbf854dbabf1e4a71cf7832e61695f048508",
+    "score.mjs": "efdd0d4f9209e54d17ed0ace4ec0e775cbcbf77d6e76a15c985b66a9d8134750",
+    "verify.mjs": "1c67c6b0d9be210dbb78c519829ae227d40459d9e6200fcdcacfb211831b0e48",
+    "replay.mjs": "5618e7fe7f61edda91ca8c5d515a9403796e3f3ebe9dae60789c361dba9e5726",
+    "../r710/guard.mjs": "dbb3163ae94500db18cde969096ef39e511119d7d1ba3ad459c924ffe46ad650",
+    "../r713/protocol.mjs": "033c8286d2ddba8adc9d9fda083d9456361f21f9791bfb402f7bf2fafb4a459e",
+    "../r713/plan.json": "3ab676e0c2d3b1a1f42915493c18fb63cc04e80ec982f2359962c6d0706c2ea7",
+    "../r713/results/r713-20261218T062938Z.verify.json": "ba4ed4a0160566ea865699f221f2cb297ca789edaa974baf1d8095deddbdb51f",
+    "../r714/protocol.mjs": "551f5313915cdefb24a8c6eaefc70c68504466acaab55a131b2e93367bd27064",
+    "../r714/plan.json": "4d2e91fd53e82bd8a46a423e8f1dc80a9954fca369d197bd4c9717bfb354866a",
+    "../r714/results/r714-20261218T071020Z.verify.json": "661c046619cc1d3b58d7b28199f5cf012200f379cb2524500d3fca4b114c14f8",
+    "../r7d/protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
+    "../r7d/plan.json": "1dd31a9152714473f016ec0ecd884986718866d725bd2201ee5b829616e16230",
+    "../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json": "1e8597951e4f4f1025c917312ecb76e167b1f4994cd1ed7032940043f02216b0",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r75/trial.mjs": "27b9a94437f8e8b4ac39baa77fcd110215a32b322a450cf471db07bbe4097725",
+    "../r75/design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "f71467777b1d8740a857881adb2df9766809b86cfec33a3963ccae975662f00b"
+}
