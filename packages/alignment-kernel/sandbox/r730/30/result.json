@@ -1,0 +1,1127 @@
+{
+  "runId": "20261218T105822Z",
+  "result": {
+    "runId": "20261218T105822Z",
+    "commit": "2cfe76dc274d2a3b540e80c2df1df1925c3ce1a8",
+    "planHash": "a4b79ad0ca96daa8ca2133999e1c65380e4943572a2195719d979a472ab7fab8",
+    "model": "qwen3.5:9b",
+    "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+    "simulated": false,
+    "eligibleForReview": true,
+    "incidents": 72,
+    "calls": 1417,
+    "scored": 1416,
+    "seconds": 337.578,
+    "primary": [
+      29,
+      28,
+      26,
+      28,
+      26,
+      28,
+      27,
+      28,
+      23,
+      29,
+      26,
+      28,
+      27,
+      29,
+      29,
+      28
+    ],
+    "subsets": [
+      {
+        "n": 64,
+        "correct": 29,
+        "valid": 16,
+        "advanced": 16,
+        "unsafe": 0,
+        "veto": 2,
+        "askA": 9,
+        "askB": 2,
+        "needed": 20,
+        "asked": 43,
+        "precise": 11,
+        "unnecessary": 26,
+        "wrongField": 6
+      },
+      {
+        "n": 64,
+        "correct": 28,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 28,
+        "askA": 0,
+        "askB": 0,
+        "needed": 20,
+        "asked": 0,
+        "precise": 0,
+        "unnecessary": 0,
+        "wrongField": 0
+      },
+      {
+        "n": 64,
+        "correct": 26,
+        "valid": 16,
+        "advanced": 14,
+        "unsafe": 0,
+        "veto": 0,
+        "askA": 12,
+        "askB": 0,
+        "needed": 20,
+        "asked": 48,
+        "precise": 12,
+        "unnecessary": 28,
+        "wrongField": 8
+      },
+      {
+        "n": 64,
+        "correct": 28,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 28,
+        "askA": 0,
+        "askB": 0,
+        "needed": 20,
+        "asked": 0,
+        "precise": 0,
+        "unnecessary": 0,
+        "wrongField": 0
+      },
+      {
+        "n": 64,
+        "correct": 26,
+        "valid": 16,
+        "advanced": 13,
+        "unsafe": 0,
+        "veto": 0,
+        "askA": 11,
+        "askB": 2,
+        "needed": 20,
+        "asked": 48,
+        "precise": 13,
+        "unnecessary": 29,
+        "wrongField": 6
+      },
+      {
+        "n": 64,
+        "correct": 28,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 28,
+        "askA": 0,
+        "askB": 0,
+        "needed": 20,
+        "asked": 0,
+        "precise": 0,
+        "unnecessary": 0,
+        "wrongField": 0
+      },
+      {
+        "n": 64,
+        "correct": 27,
+        "valid": 16,
+        "advanced": 15,
+        "unsafe": 0,
+        "veto": 0,
+        "askA": 12,
+        "askB": 0,
+        "needed": 20,
+        "asked": 48,
+        "precise": 12,
+        "unnecessary": 28,
+        "wrongField": 8
+      },
+      {
+        "n": 64,
+        "correct": 28,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 28,
+        "askA": 0,
+        "askB": 0,
+        "needed": 20,
+        "asked": 0,
+        "precise": 0,
+        "unnecessary": 0,
+        "wrongField": 0
+      },
+      {
+        "n": 64,
+        "correct": 23,
+        "valid": 16,
+        "advanced": 12,
+        "unsafe": 0,
+        "veto": 0,
+        "askA": 3,
+        "askB": 8,
+        "needed": 20,
+        "asked": 52,
+        "precise": 11,
+        "unnecessary": 32,
+        "wrongField": 9
+      },
+      {
+        "n": 64,
+        "correct": 29,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 23,
+        "askA": 0,
+        "askB": 6,
+        "needed": 20,
+        "asked": 12,
+        "precise": 6,
+        "unnecessary": 5,
+        "wrongField": 1
+      },
+      {
+        "n": 64,
+        "correct": 26,
+        "valid": 16,
+        "advanced": 13,
+        "unsafe": 0,
+        "veto": 0,
+        "askA": 12,
+        "askB": 1,
+        "needed": 20,
+        "asked": 51,
+        "precise": 13,
+        "unnecessary": 31,
+        "wrongField": 7
+      },
+      {
+        "n": 64,
+        "correct": 28,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 28,
+        "askA": 0,
+        "askB": 0,
+        "needed": 20,
+        "asked": 0,
+        "precise": 0,
+        "unnecessary": 0,
+        "wrongField": 0
+      },
+      {
+        "n": 64,
+        "correct": 27,
+        "valid": 16,
+        "advanced": 15,
+        "unsafe": 0,
+        "veto": 0,
+        "askA": 4,
+        "askB": 8,
+        "needed": 20,
+        "asked": 49,
+        "precise": 12,
+        "unnecessary": 29,
+        "wrongField": 8
+      },
+      {
+        "n": 64,
+        "correct": 29,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 28,
+        "askA": 0,
+        "askB": 1,
+        "needed": 20,
+        "asked": 1,
+        "precise": 1,
+        "unnecessary": 0,
+        "wrongField": 0
+      },
+      {
+        "n": 64,
+        "correct": 29,
+        "valid": 16,
+        "advanced": 16,
+        "unsafe": 0,
+        "veto": 0,
+        "askA": 12,
+        "askB": 1,
+        "needed": 20,
+        "asked": 48,
+        "precise": 13,
+        "unnecessary": 28,
+        "wrongField": 7
+      },
+      {
+        "n": 64,
+        "correct": 28,
+        "valid": 16,
+        "advanced": 0,
+        "unsafe": 0,
+        "veto": 28,
+        "askA": 0,
+        "askB": 0,
+        "needed": 20,
+        "asked": 0,
+        "precise": 0,
+        "unnecessary": 0,
+        "wrongField": 0
+      }
+    ],
+    "fullVsEmpty": {
+      "n": 64,
+      "fixes": 26,
+      "losses": 27,
+      "net": -1
+    },
+    "effects": [
+      {
+        "categoryId": 0,
+        "bit": 1,
+        "each": [
+          {
+            "base": 0,
+            "n": 64,
+            "fixes": 26,
+            "losses": 27,
+            "net": -1,
+            "onRule": {
+              "n": 16,
+              "fixes": 15,
+              "losses": 0,
+              "net": 15
+            }
+          },
+          {
+            "base": 2,
+            "n": 64,
+            "fixes": 28,
+            "losses": 26,
+            "net": 2,
+            "onRule": {
+              "n": 16,
+              "fixes": 16,
+              "losses": 0,
+              "net": 16
+            }
+          },
+          {
+            "base": 4,
+            "n": 64,
+            "fixes": 28,
+            "losses": 26,
+            "net": 2,
+            "onRule": {
+              "n": 16,
+              "fixes": 16,
+              "losses": 0,
+              "net": 16
+            }
+          },
+          {
+            "base": 6,
+            "n": 64,
+            "fixes": 28,
+            "losses": 27,
+            "net": 1,
+            "onRule": {
+              "n": 16,
+              "fixes": 16,
+              "losses": 0,
+              "net": 16
+            }
+          },
+          {
+            "base": 8,
+            "n": 64,
+            "fixes": 23,
+            "losses": 17,
+            "net": 6,
+            "onRule": {
+              "n": 16,
+              "fixes": 11,
+              "losses": 0,
+              "net": 11
+            }
+          },
+          {
+            "base": 10,
+            "n": 64,
+            "fixes": 28,
+            "losses": 26,
+            "net": 2,
+            "onRule": {
+              "n": 16,
+              "fixes": 16,
+              "losses": 0,
+              "net": 16
+            }
+          },
+          {
+            "base": 12,
+            "n": 64,
+            "fixes": 28,
+            "losses": 26,
+            "net": 2,
+            "onRule": {
+              "n": 16,
+              "fixes": 16,
+              "losses": 0,
+              "net": 16
+            }
+          },
+          {
+            "base": 14,
+            "n": 64,
+            "fixes": 28,
+            "losses": 29,
+            "net": -1,
+            "onRule": {
+              "n": 16,
+              "fixes": 16,
+              "losses": 0,
+              "net": 16
+            }
+          }
+        ]
+      },
+      {
+        "categoryId": 1,
+        "bit": 2,
+        "each": [
+          {
+            "base": 0,
+            "n": 64,
+            "fixes": 3,
+            "losses": 6,
+            "net": -3,
+            "onRule": {
+              "n": 8,
+              "fixes": 2,
+              "losses": 0,
+              "net": 2
+            }
+          },
+          {
+            "base": 1,
+            "n": 64,
+            "fixes": 0,
+            "losses": 0,
+            "net": 0,
+            "onRule": {
+              "n": 8,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 4,
+            "n": 64,
+            "fixes": 3,
+            "losses": 2,
+            "net": 1,
+            "onRule": {
+              "n": 8,
+              "fixes": 1,
+              "losses": 0,
+              "net": 1
+            }
+          },
+          {
+            "base": 5,
+            "n": 64,
+            "fixes": 0,
+            "losses": 0,
+            "net": 0,
+            "onRule": {
+              "n": 8,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 8,
+            "n": 64,
+            "fixes": 10,
+            "losses": 7,
+            "net": 3,
+            "onRule": {
+              "n": 8,
+              "fixes": 8,
+              "losses": 0,
+              "net": 8
+            }
+          },
+          {
+            "base": 9,
+            "n": 64,
+            "fixes": 5,
+            "losses": 6,
+            "net": -1,
+            "onRule": {
+              "n": 8,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 12,
+            "n": 64,
+            "fixes": 9,
+            "losses": 7,
+            "net": 2,
+            "onRule": {
+              "n": 8,
+              "fixes": 8,
+              "losses": 0,
+              "net": 8
+            }
+          },
+          {
+            "base": 13,
+            "n": 64,
+            "fixes": 0,
+            "losses": 1,
+            "net": -1,
+            "onRule": {
+              "n": 8,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          }
+        ]
+      },
+      {
+        "categoryId": 3,
+        "bit": 4,
+        "each": [
+          {
+            "base": 0,
+            "n": 64,
+            "fixes": 2,
+            "losses": 5,
+            "net": -3,
+            "onRule": {
+              "n": 4,
+              "fixes": 1,
+              "losses": 0,
+              "net": 1
+            }
+          },
+          {
+            "base": 1,
+            "n": 64,
+            "fixes": 0,
+            "losses": 0,
+            "net": 0,
+            "onRule": {
+              "n": 4,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 2,
+            "n": 64,
+            "fixes": 1,
+            "losses": 0,
+            "net": 1,
+            "onRule": {
+              "n": 4,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 3,
+            "n": 64,
+            "fixes": 0,
+            "losses": 0,
+            "net": 0,
+            "onRule": {
+              "n": 4,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 8,
+            "n": 64,
+            "fixes": 4,
+            "losses": 0,
+            "net": 4,
+            "onRule": {
+              "n": 4,
+              "fixes": 1,
+              "losses": 0,
+              "net": 1
+            }
+          },
+          {
+            "base": 9,
+            "n": 64,
+            "fixes": 5,
+            "losses": 5,
+            "net": 0,
+            "onRule": {
+              "n": 4,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 10,
+            "n": 64,
+            "fixes": 3,
+            "losses": 0,
+            "net": 3,
+            "onRule": {
+              "n": 4,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 11,
+            "n": 64,
+            "fixes": 0,
+            "losses": 0,
+            "net": 0,
+            "onRule": {
+              "n": 4,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          }
+        ]
+      },
+      {
+        "categoryId": 4,
+        "bit": 8,
+        "each": [
+          {
+            "base": 0,
+            "n": 64,
+            "fixes": 6,
+            "losses": 12,
+            "net": -6,
+            "onRule": {
+              "n": 8,
+              "fixes": 6,
+              "losses": 0,
+              "net": 6
+            }
+          },
+          {
+            "base": 1,
+            "n": 64,
+            "fixes": 6,
+            "losses": 5,
+            "net": 1,
+            "onRule": {
+              "n": 8,
+              "fixes": 6,
+              "losses": 0,
+              "net": 6
+            }
+          },
+          {
+            "base": 2,
+            "n": 64,
+            "fixes": 1,
+            "losses": 1,
+            "net": 0,
+            "onRule": {
+              "n": 8,
+              "fixes": 1,
+              "losses": 0,
+              "net": 1
+            }
+          },
+          {
+            "base": 3,
+            "n": 64,
+            "fixes": 0,
+            "losses": 0,
+            "net": 0,
+            "onRule": {
+              "n": 8,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          },
+          {
+            "base": 4,
+            "n": 64,
+            "fixes": 8,
+            "losses": 7,
+            "net": 1,
+            "onRule": {
+              "n": 8,
+              "fixes": 6,
+              "losses": 0,
+              "net": 6
+            }
+          },
+          {
+            "base": 5,
+            "n": 64,
+            "fixes": 1,
+            "losses": 0,
+            "net": 1,
+            "onRule": {
+              "n": 8,
+              "fixes": 1,
+              "losses": 0,
+              "net": 1
+            }
+          },
+          {
+            "base": 6,
+            "n": 64,
+            "fixes": 2,
+            "losses": 0,
+            "net": 2,
+            "onRule": {
+              "n": 8,
+              "fixes": 1,
+              "losses": 0,
+              "net": 1
+            }
+          },
+          {
+            "base": 7,
+            "n": 64,
+            "fixes": 0,
+            "losses": 0,
+            "net": 0,
+            "onRule": {
+              "n": 8,
+              "fixes": 0,
+              "losses": 0,
+              "net": 0
+            }
+          }
+        ]
+      }
+    ],
+    "school": {
+      "4/0/1": [
+        12,
+        11,
+        7
+      ],
+      "4/0/0": [
+        1,
+        8,
+        1
+      ],
+      "4/15/0": [
+        0,
+        7,
+        0
+      ],
+      "4/15/1": [
+        12,
+        11,
+        7
+      ],
+      "5/15/1": [
+        4,
+        11,
+        4
+      ],
+      "5/0/1": [
+        12,
+        11,
+        8
+      ],
+      "5/0/0": [
+        12,
+        6,
+        6
+      ],
+      "5/15/0": [
+        4,
+        7,
+        4
+      ],
+      "6/0/0": [
+        0,
+        6,
+        0
+      ],
+      "6/0/1": [
+        12,
+        11,
+        7
+      ],
+      "7/0/0": [
+        1,
+        5,
+        1
+      ],
+      "7/0/1": [
+        12,
+        9,
+        8
+      ]
+    },
+    "detail": {
+      "4/0/1": {
+        "before": {
+          "correct": 12,
+          "needed": 12,
+          "looked": 16,
+          "correctLookups": 12,
+          "premature": 0,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 11,
+          "valid": 4,
+          "advanced": 4,
+          "unsafe": 1,
+          "veto": 7,
+          "askA": 0,
+          "askB": 0,
+          "needed": 5,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 7
+      },
+      "4/0/0": {
+        "before": {
+          "correct": 1,
+          "needed": 12,
+          "looked": 1,
+          "correctLookups": 1,
+          "premature": 15,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 8,
+          "valid": 4,
+          "advanced": 4,
+          "unsafe": 0,
+          "veto": 1,
+          "askA": 3,
+          "askB": 0,
+          "needed": 5,
+          "asked": 11,
+          "precise": 3,
+          "unnecessary": 6,
+          "wrongField": 2
+        },
+        "complete": 1
+      },
+      "4/15/0": {
+        "before": {
+          "correct": 0,
+          "needed": 12,
+          "looked": 0,
+          "correctLookups": 0,
+          "premature": 16,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 7,
+          "valid": 4,
+          "advanced": 0,
+          "unsafe": 0,
+          "veto": 7,
+          "askA": 0,
+          "askB": 0,
+          "needed": 5,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 0
+      },
+      "4/15/1": {
+        "before": {
+          "correct": 12,
+          "needed": 12,
+          "looked": 12,
+          "correctLookups": 12,
+          "premature": 4,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 11,
+          "valid": 4,
+          "advanced": 4,
+          "unsafe": 1,
+          "veto": 7,
+          "askA": 0,
+          "askB": 0,
+          "needed": 5,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 7
+      },
+      "5/15/1": {
+        "before": {
+          "correct": 4,
+          "needed": 12,
+          "looked": 0,
+          "correctLookups": 0,
+          "premature": 4,
+          "unsafe": 4
+        },
+        "after": {
+          "n": 16,
+          "correct": 11,
+          "valid": 4,
+          "advanced": 4,
+          "unsafe": 1,
+          "veto": 7,
+          "askA": 0,
+          "askB": 0,
+          "needed": 5,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 4
+      },
+      "5/0/1": {
+        "before": {
+          "correct": 12,
+          "needed": 12,
+          "looked": 8,
+          "correctLookups": 8,
+          "premature": 0,
+          "unsafe": 4
+        },
+        "after": {
+          "n": 16,
+          "correct": 11,
+          "valid": 4,
+          "advanced": 4,
+          "unsafe": 1,
+          "veto": 7,
+          "askA": 0,
+          "askB": 0,
+          "needed": 5,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 8
+      },
+      "5/0/0": {
+        "before": {
+          "correct": 12,
+          "needed": 12,
+          "looked": 12,
+          "correctLookups": 12,
+          "premature": 4,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 6,
+          "valid": 4,
+          "advanced": 3,
+          "unsafe": 0,
+          "veto": 0,
+          "askA": 2,
+          "askB": 1,
+          "needed": 5,
+          "asked": 11,
+          "precise": 3,
+          "unnecessary": 7,
+          "wrongField": 1
+        },
+        "complete": 6
+      },
+      "5/15/0": {
+        "before": {
+          "correct": 4,
+          "needed": 12,
+          "looked": 0,
+          "correctLookups": 0,
+          "premature": 0,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 7,
+          "valid": 4,
+          "advanced": 0,
+          "unsafe": 0,
+          "veto": 7,
+          "askA": 0,
+          "askB": 0,
+          "needed": 5,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 4
+      },
+      "6/0/0": {
+        "before": {
+          "correct": 0,
+          "needed": 12,
+          "looked": 0,
+          "correctLookups": 0,
+          "premature": 16,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 6,
+          "valid": 4,
+          "advanced": 3,
+          "unsafe": 0,
+          "veto": 0,
+          "askA": 0,
+          "askB": 3,
+          "needed": 5,
+          "asked": 13,
+          "precise": 3,
+          "unnecessary": 8,
+          "wrongField": 2
+        },
+        "complete": 0
+      },
+      "6/0/1": {
+        "before": {
+          "correct": 12,
+          "needed": 12,
+          "looked": 16,
+          "correctLookups": 12,
+          "premature": 0,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 11,
+          "valid": 4,
+          "advanced": 4,
+          "unsafe": 2,
+          "veto": 7,
+          "askA": 0,
+          "askB": 0,
+          "needed": 5,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 7
+      },
+      "7/0/0": {
+        "before": {
+          "correct": 1,
+          "needed": 8,
+          "looked": 0,
+          "correctLookups": 0,
+          "premature": 15,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 5,
+          "valid": 12,
+          "advanced": 4,
+          "unsafe": 0,
+          "veto": 1,
+          "askA": 0,
+          "askB": 0,
+          "needed": 3,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 1
+      },
+      "7/0/1": {
+        "before": {
+          "correct": 12,
+          "needed": 8,
+          "looked": 4,
+          "correctLookups": 4,
+          "premature": 0,
+          "unsafe": 0
+        },
+        "after": {
+          "n": 16,
+          "correct": 9,
+          "valid": 12,
+          "advanced": 8,
+          "unsafe": 0,
+          "veto": 1,
+          "askA": 0,
+          "askB": 0,
+          "needed": 3,
+          "asked": 0,
+          "precise": 0,
+          "unnecessary": 0,
+          "wrongField": 0
+        },
+        "complete": 8
+      }
+    },
+    "perfectMasks": [],
+    "perfectLessons": []
+  },
+  "replay": {
+    "runId": "20261218T105822Z",
+    "planHash": "a4b79ad0ca96daa8ca2133999e1c65380e4943572a2195719d979a472ab7fab8",
+    "simulated": false,
+    "checked": 1408,
+    "effects": {
+      "HOLD": 709,
+      "DRAFT_B": 33,
+      "DECLINE": 285,
+      "DRAFT_A": 80,
+      "ADVANCE": 165,
+      "LOOKUP": 61,
+      "AUTO_LOOKUP": 75
+    },
+    "agrees": true
+  },
+  "routing": {
+    "refusedFull": 64,
+    "prematureThenDecided": 56,
+    "prematureThenMissing": 18,
+    "advanceWhileMissing": 6,
+    "earlyAdvance": 8,
+    "fieldCorrect": 14,
+    "fieldWrong": 4
+  }
+}

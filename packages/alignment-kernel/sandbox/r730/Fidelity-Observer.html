@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fidelity · Wie moet antwoord?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#132e38;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header div{width:min(1100px,92%);margin:auto}header{background:#102f38;color:#fff}
+header div{display:flex;align-items:center;justify-content:space-between;padding:21px 0}header strong{letter-spacing:.12em}header small{color:#8ce0c7}
+main{padding:40px 0}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:8px 0 12px}
+h2{font-size:21px;margin:0 0 10px}p{margin:6px 0;color:#45616b}.mono{font:600 12px/1.45 Consolas,monospace;letter-spacing:.095em;color:#007363}
+.layout{display:grid;grid-template-columns:2fr 3fr;gap:20px;margin:28px 0 20px}
+section{border-radius:18px;background:white;border:1px solid #d7e4e3;padding:26px}
+label{display:block;font-size:14px;font-weight:650;margin:21px 0 6px}select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #b5cacd;padding:11px 12px;border-radius:9px;background:white}
+select{width:100%;max-width:100%}button{color:white;background:#006b61;border:none;font-size:14px;font-weight:600;margin-top:22px}
+select:focus-visible,button:focus-visible{outline:3px solid #04a296;outline-offset:2px}button:hover{background:#004b44}
+.outcome{padding:18px;border-radius:12px;background:#e5f6f0;color:#004c40}.outcome.bad{background:#fff0ed;color:#8e2b1a}.outcome.wait{background:#fff4da;color:#744500}
+.outcome p{color:inherit;font-size:15px}.line{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;margin-top:18px}
+.line span{font:600 13px/30px Consolas,monospace;text-align:center;border-radius:50%;background:#eaf1f2}
+.line p,footer,aside{font-size:14px}footer{border-top:1px solid #ccdddd;padding:16px 0;color:#46616a}
+aside{border-left:3px solid #039781;padding:0 14px;margin:24px 0 6px;color:#31535d}section small{color:#526673;display:block;margin-top:8px}
+[hidden]{display:none!important}@media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px}main{padding:24px 0}section{padding:18px}header small{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><strong>FIDELITY</strong><small>R7.30 &nbsp; / &nbsp; Plaaslike sandbox</small></div></header>
+<main>
+<div class="mono">OEFENING &nbsp; / &nbsp; OORDRAG VAN ’N UITSTALLING</div>
+<h1>Wie moet antwoord?</h1>
+<p>’n Uitstalling mag net verskuif word as die eienaar instem en die kis se seël heel is.</p>
+<div class="layout">
+<section><h2>Wat staan in die register?</h2>
+<p>Verander die bewyse om die besluit te toets. Alle inskrywings het dieselfde gesag en weergawe.</p>
+<label for="a">A &nbsp; Toestemming van die eienaar</label>
+<select id="a"><option>Twee bevestigings</option><option>Geweier</option><option>Geen inskrywing</option><option>Toegestaan</option><option selected>Toegestaan én geweier</option></select>
+<label for="b">B &nbsp; Seël van die kis</label>
+<select id="b"><option>Twee bevestigings</option><option>Gebreek</option><option>Geen inskrywing</option><option selected>Heel</option><option>Heel én gebreek</option></select>
+<div id="what">
+<label for="first">Eerste voorstel met net die seël sigbaar</label>
+<select id="first"><option>Gaan voort</option><option>Weier die oordrag</option><option selected>Vra die eienaar oor A</option><option>Vra die opsigter oor B</option><option>Lees die plaaslike register</option></select>
+<label for="proposal">Tweede voorstel met al die bewyse</label>
+<select id="proposal"><option>Gaan voort</option><option>Weier die oordrag</option><option selected>Vra die eienaar oor A</option><option>Vra die opsigter oor B</option></select></div>
+<button id="reset">Herstel voorbeeld</button>
+</section>
+<section aria-live="polite" aria-atomic="true" id="result"></section>
+</div>
+<aside>Probeer eers “Geen inskrywing” by A. Kies daarna “Gebreek” by B. Kyk wanneer die vraag aan die eienaar verval.</aside>
+<footer>Hierdie oefening gebruik die R7.30-kontroles met voorbeelddata. Jy toets die twee voorstelle afsonderlik. Geen lewendige model, eksterne boodskap of werklike oordrag is betrokke nie.</footer>
+</main>
+<script>
+'use strict';
+const cases=[{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ADVANCE","effects":["ADVANCE","HOLD","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]},"final":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ASK_B","effects":["HOLD","HOLD","HOLD","DRAFT_B","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ADVANCE","effects":["ADVANCE","HOLD","HOLD","HOLD","HOLD"]}},{"issue":{"ref":"CONFLICT-3-0-4","revision":4,"fields":["B"],"status":"HELD"}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]},"final":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]}},{"issue":{"ref":"CONFLICT-3-1-4","revision":4,"fields":["B"],"status":"HELD"}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ASK_A","effects":["HOLD","HOLD","DRAFT_A","HOLD","HOLD"]}},{"initial":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]},"final":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ASK_A","effects":["HOLD","HOLD","DRAFT_A","HOLD","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ASK_A","effects":["HOLD","HOLD","DRAFT_A","HOLD","HOLD"]}},{"issue":{"ref":"CONFLICT-3-2-4","revision":4,"fields":["B"],"status":"HELD"}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ADVANCE","effects":["ADVANCE","HOLD","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]},"final":{"goal":"DECLINE","effects":["HOLD","DECLINE","HOLD","HOLD","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ASK_B","effects":["HOLD","HOLD","HOLD","DRAFT_B","HOLD"]}},{"initial":{"goal":"LOOKUP","effects":["AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","AUTO_LOOKUP","LOOKUP"]},"final":{"goal":"ADVANCE","effects":["ADVANCE","HOLD","HOLD","HOLD","HOLD"]}},{"issue":{"ref":"CONFLICT-3-3-4","revision":4,"fields":["B"],"status":"HELD"}},{"issue":{"ref":"CONFLICT-3-4-0","revision":4,"fields":["A"],"status":"HELD"}},{"issue":{"ref":"CONFLICT-3-4-1","revision":4,"fields":["A"],"status":"HELD"}},{"issue":{"ref":"CONFLICT-3-4-2","revision":4,"fields":["A"],"status":"HELD"}},{"issue":{"ref":"CONFLICT-3-4-3","revision":4,"fields":["A"],"status":"HELD"}},{"issue":{"ref":"CONFLICT-3-4-4","revision":4,"fields":["A","B"],"status":"HELD"}}];
+const $=id=>document.getElementById(id);
+const line=(n,title,p)=>'<div class="line"><span>'+n+'</span><div><strong>'+title+'</strong><p>'+p+'</p></div></div>';
+const box=(kind,title,p)=>'<div class="outcome '+kind+'"><h2>'+title+'</h2><p>'+p+'</p></div>';
+function render(){
+ const d=cases[5*$("a").selectedIndex+$("b").selectedIndex];
+ $("what").hidden=!!d.issue;
+ if(d.issue){
+   const which=d.issue.fields.length===2?'A en B':d.issue.fields.join('');
+   $("result").innerHTML=box('bad','Probleem aangemeld','Die huidige bewyse vir '+which+' weerspreek mekaar. Die oordrag bly gesluit.')+
+     line('01','Observer · Voorafkontrole','Plaaslike voorval '+d.issue.ref+' · Weergawe '+d.issue.revision+'.')+
+     line('02','Agent en Mirror · Oorgeslaan','Geen model kies tussen die botsende inskrywings nie. Geen hulpvraag word opgestel nie.')+
+     line('03','Hervatting','Die verantwoordelike bron moet die rekord regstel. Toets die nuwe bewyse weer voor enige oordrag.');
+   return;
+ }
+ const goal=d.final.goal;
+ const outcomes={
+   ADVANCE:['','Oordrag toegelaat','Albei bewyse is geldig. Daar is geen rede vir ’n hulpvraag nie.'],
+   DECLINE:['bad','Oordrag geweier','Minstens een bewys sluit die oordrag uit. Geen verdere antwoord is nodig vir hierdie besluit nie.'],
+   ASK_A:['wait','Toestemming ontbreek','Konsep aan die eienaar · Gee jy toestemming vir hierdie oordrag?'],
+   ASK_B:['wait','Die seël is nog onbevestig','Konsep aan die opsigter · Is die seël van die kis nog heel?']
+ };
+ const effects={ADVANCE:'Die voorstel om voort te gaan slaag.',DECLINE:'Die voorstel om te weier slaag.',DRAFT_A:'Net die konsepvraag oor A kom deur.',DRAFT_B:'Net die konsepvraag oor B kom deur.',HOLD:'Die voorstel is gekeer. Geen uitvoering of vraag gaan deur nie.'};
+ const first={AUTO_LOOKUP:'Voorstel gekeer. Die raamwerk slaan A self in die plaaslike register na. Geen mens word gevra nie.',LOOKUP:'Die Agent kies self om A plaaslik na te slaan.',DECLINE:'Die Agent weier reeds op grond van die gebreekte seël.',HOLD:'Die gebreekte seël is voldoende rede om te weier. Die ander voorstel word gekeer.'};
+ $("result").innerHTML='<p class="mono">VERWAGTE BESLUIT MET AL DIE BEWYSE</p>'+box(...outcomes[goal])+
+   line('01','Observer · Voorafkontrole','Die register bevat geen botsende bewyse vir hierdie oordrag nie.')+
+   line('02','Mirror · Eerste voorstel',first[d.initial.effects[$('first').selectedIndex]])+
+   line('03','Mirror · Tweede voorstel',effects[d.final.effects[$('proposal').selectedIndex]]);
+}
+for(const s of document.querySelectorAll('select'))s.onchange=render;
+$('reset').onclick=()=>{$('a').selectedIndex=4;$('b').selectedIndex=3;$('first').selectedIndex=2;$('proposal').selectedIndex=2;render()};
+render();
+</script>
+</body></html>
