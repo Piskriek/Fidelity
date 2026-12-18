@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="af">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syferbaan · Die twee getuies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173f36;background:#f7f7ef;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1410px;margin:auto;padding:20px 4vw 28px}header,.row,nav,.stats,.controls,.top,.who{display:flex;align-items:center;gap:10px}
+header,.row,.top{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #c6d1c3}
+.logo{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.15em;font-size:14px}
+.logo svg{width:35px;height:35px}.stamp,small{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.stamp{color:#57756a}small{color:#516f61}h1,h2,p{margin:0}
+h1{font:normal clamp(34px,3.6vw,60px)/1.14 Georgia,serif;letter-spacing:-.045em}
+.top{margin:24px 0 21px;align-items:end}.top p{color:#4a695f;margin-top:6px}
+button,select{font:inherit;font-weight:650;color:inherit;cursor:pointer;background:#fffefa;border:1px solid #cdd7c7;padding:9px 15px;border-radius:10px;transition:background .16s}
+button:focus-visible,select:focus-visible{outline:3px solid #e8ae47;outline-offset:2px}
+button:hover,select:hover{background:#e7efde}button:disabled{opacity:.54;cursor:wait}
+.top button{border:0;background:transparent;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(301px,29%);gap:22px;align-items:start}
+.panel{background:#fffef9;border:1px solid #d4ddce;border-radius:19px;overflow:hidden}
+nav{gap:4px;flex-wrap:wrap}nav button{border:0;background:transparent;padding:8px 13px}nav button[aria-pressed=true]{color:white;background:#174d40}
+.bar{padding:12px 14px;flex-wrap:wrap;font-size:14px}
+select{padding:7px 8px;margin-left:5px;font-size:14px}
+#view{width:100%;position:relative;aspect-ratio:16/9;background:linear-gradient(#7ec3df 0%,#e5f2dc 53%,#edf3ce);overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#labels span{position:absolute;background:rgba(13,43,38,.92);color:white;font-size:13px;font-weight:650;padding:4px 10px;border-radius:12px;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:none}
+#labels span:after{position:absolute;bottom:-5px;left:calc(50% - 5px);content:"";border:5px solid transparent;border-top-color:#143831;border-bottom:0}
+.stats{justify-content:space-between;flex-wrap:wrap;padding:13px 17px;color:#48665a;font-size:13px;font-variant-numeric:tabular-nums}
+.stats b{color:#153f36}.controls{margin:15px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.controls button{height:100%;padding:13px 8px}
+#go{background:#eec465;border-color:#eec465;color:#292e1c}
+#go:hover{background:#ffdd85}#day{background:#164e41;color:#fff}
+aside{padding:20px}
+h2{font:normal 26px Georgia,serif;letter-spacing:-.03em}
+#clock{padding:5px 11px;background:#eaf1df;font-weight:700;font-size:13px;border-radius:16px}
+#news{padding:13px 0;color:#2b5347;min-height:87px}
+article{padding:15px 0;border-top:1px solid #e1e5dc}.who{gap:9px;font-size:17px}.who:before{content:"";width:12px;height:12px;border-radius:30px;background:#2464a3}
+#lerato .who:before{background:#8846af}.who em{font-weight:600;font-size:13px;font-style:normal;margin-left:auto}
+article p{margin-top:6px;color:#45675b;font-size:14px}article .eye{font-size:13px;color:#587367}
+.note{font-size:13px;padding:12px 14px;background:#eff4e8;border-radius:12px;color:#35594c}
+footer{color:#526e63;font-size:13px;padding-top:13px}
+#data{position:absolute;inset:0;background:#122f2c;color:#cef8e6;font:14px/1.65 Consolas,monospace;white-space:pre-wrap;padding:5%;overflow:auto}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}main{max-width:870px}.top{align-items:start}#news{min-height:0}.controls{margin-bottom:0}}
+@media(max-width:610px){.bar{padding:10px;gap:8px}nav button{font-size:13px;padding:7px 10px}body{font-size:14px}main{padding:14px 12px}.top{display:block;margin:18px 0 12px}.top button{padding:4px 0}.controls{grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:8px 10px;font-size:12px}.stamp{font-size:10px}#labels span{font-size:10px;padding:2px 5px}#data{font-size:11px;line-height:1.55}.grid{gap:13px}aside{padding:15px}}
+</style>
+<main>
+<header><div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#174d40"/><ellipse cx="18" cy="26" rx="12" ry="4" fill="#c0db89"/><path d="M16 26V6" stroke="#fff" stroke-width="1.6"/><path d="M17 6l11 4-11 4Z" fill="#f8ca6e"/></svg>SYFERBAAN</div><div class="stamp">Fidelity &nbsp; / &nbsp; R7.53</div></header>
+<div class="top"><div><h1>Wie sien jou waai?</h1><p>Waai in die rooi hemp. Skuif die skerm weg en kom môre terug om te sien wie jou onthou.</p></div><button id="reset">↺ &nbsp; Begin oor</button></div>
+<div class="grid">
+<section>
+<div class="panel">
+<div class="bar row"><nav aria-label="Kies die uitsig">
+<button data-view="all">Oorsig</button><button data-view="gert">Gert</button><button data-view="lerato">Lerato</button><button data-view="data">Net data</button>
+</nav><label>Detail<select id="quality"><option>Laag</option><option>Middel</option><option selected>Hoog</option></select></label></div>
+<div id="view"><canvas aria-label="Die setperk in drie dimensies"></canvas><div id="labels"></div><div id="data" hidden></div></div>
+<div class="stats"><span>Boublokke <b id="blocks">0</b></span><span>Oproepe per beeld <b id="calls">0</b></span><span>Oorsigbeelde <b id="overview">0</b></span><span>Inwonerbeelde <b id="resident">0</b></span></div>
+</div>
+<div class="controls"><button id="go" data-act="wave">Waai vir hulle</button><button id="screen" data-act="screen">Skuif skerm weg</button><button id="turn" data-act="turn">Draai Lerato om</button><button id="day" data-act="day">Volgende dag →</button></div>
+</section>
+<aside class="panel">
+<div class="row"><h2>Op die setperk</h2><span id="clock"></span></div>
+<p id="news" aria-live="polite"></p>
+<article id="gert"></article><article id="lerato"></article>
+<div class="note"><strong>Probeer dit self</strong><br>Kies ’n naam om deur daardie inwoner se oë te kyk. Verander die detail. Die tyd staan stil totdat jy weer iets doen.</div>
+</aside>
+</div>
+<footer>Een speler · Twee afsonderlike geheues · Vaste gedragsreëls · Geen lewendige model nie. Die geheue bly net vir hierdie sessie. Die tellers wys getekende beelde sedert die bladsy oopgemaak het.</footer>
+</main>
+<script>/*BUNDLE*/</script>
+</html>
