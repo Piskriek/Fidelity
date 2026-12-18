@@ -1,0 +1,139 @@
+{
+  "experiment": "R7.41",
+  "commit": "136c37321a611c302f201af883a02f569703b8b4",
+  "planHash": "d78ea118737aefdc44f21266a68a238d3b6757eebff11b3e8bb96681d35cd34a",
+  "runId": "20261218T145507Z",
+  "tally": {
+    "calls": 26,
+    "digest": "7bde2276c94bb1b8a847ba8763ba9d9c06552433d8f0607bc8033f4dd8bdf9a3",
+    "results": [
+      {
+        "selection": [
+          39,
+          270,
+          0
+        ],
+        "repairs": [
+          30,
+          31
+        ]
+      },
+      {
+        "selection": [
+          25,
+          142,
+          5
+        ],
+        "repairs": [
+          -2,
+          30
+        ]
+      },
+      {
+        "selection": [
+          39,
+          270,
+          0
+        ],
+        "repairs": [
+          31,
+          30
+        ]
+      },
+      {
+        "selection": [
+          39,
+          271,
+          25
+        ],
+        "repairs": [
+          30,
+          -1
+        ]
+      },
+      {
+        "selection": [
+          39,
+          270,
+          0
+        ],
+        "repairs": [
+          31,
+          30
+        ]
+      }
+    ]
+  },
+  "stats": [
+    {
+      "t": 1,
+      "n": 5,
+      "tokens": 158.2
+    },
+    {
+      "t": 2,
+      "n": 5,
+      "tokens": 242.6
+    }
+  ],
+  "details": [
+    {
+      "snippetLength": 116,
+      "programs": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "snippetLength": 400,
+      "programs": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "snippetLength": 116,
+      "programs": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "snippetLength": 398,
+      "programs": [
+        [
+          2
+        ],
+        null
+      ]
+    },
+    {
+      "snippetLength": 116,
+      "programs": [
+        [
+          5
+        ],
+        [
+          2
+        ]
+      ]
+    }
+  ],
+  "reader": "ad2d1aab39a2e193515b72c8d344b19dd2594c0d2a761efa194a2a5f678a1cfa",
+  "sealed": "1ca466d926633c427d3b763af51133cd4adaa5ccd42b3b17fc81aad62e6f3793",
+  "meaning": "selection is [package id, file id, 400-character page]. repairs and programs are [bare, excerpt]. Repair values count inputs changed vs original, with -1 decline, -2 equivalent, -3 identity. Operations are zero-based indices in R7.39 catalog.ops."
+}
