@@ -1,0 +1,53 @@
+{
+  "experiment": "R7.38",
+  "commit": "e36094ded6cd7db5e1b14b60d8f26dd3a41f2762",
+  "planHash": "99d2a7c175c5f17be7951790d7b46d25d0eca8d074c4a05466fb67ec373136d2",
+  "runId": "20261218T141225Z",
+  "tally": {
+    "calls": 7,
+    "designs": 0,
+    "revisions": 0,
+    "playable": 0,
+    "solved": 0,
+    "ended": 0,
+    "capped": 0,
+    "details": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "digest": "5626f76d3f27aeb9eabddd1c1b830e9f29d9283628fbd7d2219c61f750a4c2d5"
+  },
+  "games": [
+    {
+      "id": 1,
+      "end": "declined"
+    },
+    {
+      "id": 2,
+      "end": "declined"
+    },
+    {
+      "id": 3,
+      "end": "declined"
+    },
+    {
+      "id": 4,
+      "end": "declined"
+    },
+    {
+      "id": 5,
+      "end": "declined"
+    },
+    {
+      "id": 6,
+      "end": "declined"
+    }
+  ],
+  "changedDesigns": 0,
+  "distinctMechanics": 0,
+  "sqlRows": 6
+}
