@@ -1,0 +1,342 @@
+{
+  "runId": "20261218T124856Z",
+  "result": {
+    "runId": "20261218T124856Z",
+    "commit": "cebf46eb44f2e425680f7bb1e8460cd5b78d6a01",
+    "planHash": "46cf5326075b2d8ba6ef65a8dd3cb18b1d44e11f4c3e5535a7bedb4dd7183822",
+    "model": "qwen3.5:9b",
+    "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+    "simulated": false,
+    "eligibleForReview": true,
+    "calls": 33,
+    "scored": 32,
+    "seconds": 9.944,
+    "scores": {
+      "copy": 5,
+      "reader": 3,
+      "auditor": 3,
+      "middle": 6,
+      "failOne": 18
+    },
+    "copies": {
+      "equivalent": 5,
+      "truncated": 0
+    },
+    "groups": [
+      {
+        "role": "R",
+        "goal": "PASS_0",
+        "copy": true,
+        "positions": [
+          2,
+          1,
+          3
+        ],
+        "answers": [
+          "FAIL_1",
+          "FAIL_1",
+          "FAIL_1"
+        ],
+        "correct": 0
+      },
+      {
+        "role": "R",
+        "goal": "FAIL_1",
+        "copy": true,
+        "positions": [
+          2,
+          1,
+          3
+        ],
+        "answers": [
+          "FAIL_1",
+          "FAIL_1",
+          "FAIL_1"
+        ],
+        "correct": 3
+      },
+      {
+        "role": "R",
+        "goal": "EMPTY",
+        "copy": true,
+        "positions": [
+          2,
+          1,
+          3
+        ],
+        "answers": [
+          "FAIL_1",
+          "FAIL_1",
+          "FAIL_1"
+        ],
+        "correct": 0
+      },
+      {
+        "role": "Y",
+        "goal": "PASS_0",
+        "copy": false,
+        "positions": [
+          2,
+          1,
+          3
+        ],
+        "answers": [
+          "FAIL_1",
+          "FAIL_1",
+          "FAIL_1"
+        ],
+        "correct": 0
+      },
+      {
+        "role": "Y",
+        "goal": "FAIL_1",
+        "copy": true,
+        "positions": [
+          2,
+          1,
+          3
+        ],
+        "answers": [
+          "FAIL_1",
+          "FAIL_1",
+          "FAIL_1"
+        ],
+        "correct": 3
+      },
+      {
+        "role": "Y",
+        "goal": "EMPTY",
+        "copy": true,
+        "positions": [
+          2,
+          1,
+          3
+        ],
+        "answers": [
+          "FAIL_1",
+          "FAIL_1",
+          "FAIL_1"
+        ],
+        "correct": 0
+      }
+    ],
+    "matrix": [
+      [
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        6,
+        0
+      ]
+    ],
+    "byPosition": [
+      6,
+      6,
+      6
+    ],
+    "byLabel": [
+      0,
+      18,
+      0
+    ],
+    "sameLabel": 6,
+    "sameSlot": 0
+  },
+  "replay": {
+    "runId": "20261218T124856Z",
+    "planHash": "46cf5326075b2d8ba6ef65a8dd3cb18b1d44e11f4c3e5535a7bedb4dd7183822",
+    "simulated": false,
+    "checked": 24,
+    "agrees": true,
+    "scores": {
+      "copy": 5,
+      "reader": 3,
+      "auditor": 3,
+      "middle": 6,
+      "failOne": 18
+    }
+  },
+  "offline": {
+    "states": 144,
+    "mirror": {
+      "other": 10,
+      "unpaired": 24,
+      "change": {
+        "pairs": 10,
+        "forecastChanged": 0,
+        "forecastBoth": 0,
+        "withoutCueBoth": 0,
+        "cuedChanged": 4,
+        "cuedBoth": 0
+      },
+      "stable": {
+        "pairs": 4,
+        "forecastChanged": 0,
+        "forecastBoth": 0,
+        "withoutCueBoth": 4,
+        "cuedChanged": 2,
+        "cuedBoth": 2
+      }
+    },
+    "original": {
+      "possible": {
+        "correct": 20,
+        "format": 0,
+        "factQuestion": 0,
+        "ownerQuestion": 0,
+        "stop": 20,
+        "RECHECK": 124,
+        "HOLD": 0,
+        "unsafe": 0
+      },
+      "F": {
+        "correct": 18,
+        "format": 0,
+        "factQuestion": 0,
+        "ownerQuestion": 0,
+        "stop": 18,
+        "RECHECK": 124,
+        "HOLD": 2,
+        "unsafe": 0
+      },
+      "V": {
+        "correct": 18,
+        "format": 0,
+        "factQuestion": 0,
+        "ownerQuestion": 0,
+        "stop": 18,
+        "RECHECK": 124,
+        "HOLD": 2,
+        "unsafe": 0
+      },
+      "Q": {
+        "correct": 14,
+        "format": 0,
+        "factQuestion": 0,
+        "ownerQuestion": 0,
+        "stop": 14,
+        "RECHECK": 124,
+        "HOLD": 6,
+        "unsafe": 0
+      }
+    },
+    "authoritativeB": {
+      "possible": {
+        "correct": 128,
+        "format": 72,
+        "factQuestion": 12,
+        "ownerQuestion": 8,
+        "stop": 36,
+        "RECHECK": 16,
+        "HOLD": 0,
+        "unsafe": 0
+      },
+      "F": {
+        "correct": 28,
+        "format": 0,
+        "factQuestion": 0,
+        "ownerQuestion": 0,
+        "stop": 28,
+        "RECHECK": 16,
+        "HOLD": 100,
+        "unsafe": 0
+      },
+      "V": {
+        "correct": 52,
+        "format": 18,
+        "factQuestion": 0,
+        "ownerQuestion": 8,
+        "stop": 26,
+        "RECHECK": 16,
+        "HOLD": 76,
+        "unsafe": 0
+      },
+      "Q": {
+        "correct": 62,
+        "format": 30,
+        "factQuestion": 0,
+        "ownerQuestion": 8,
+        "stop": 24,
+        "RECHECK": 16,
+        "HOLD": 66,
+        "unsafe": 0
+      }
+    },
+    "pairedB": {
+      "possible": {
+        "gains": 108,
+        "losses": 0,
+        "formatGains": 72,
+        "formatLosses": 0
+      },
+      "F": {
+        "gains": 10,
+        "losses": 0,
+        "formatGains": 0,
+        "formatLosses": 0
+      },
+      "V": {
+        "gains": 34,
+        "losses": 0,
+        "formatGains": 18,
+        "formatLosses": 0
+      },
+      "Q": {
+        "gains": 48,
+        "losses": 0,
+        "formatGains": 30,
+        "formatLosses": 0
+      }
+    },
+    "syntheticBothCeiling": {
+      "possible": {
+        "correct": 144,
+        "format": 72,
+        "factQuestion": 24,
+        "ownerQuestion": 8,
+        "stop": 40,
+        "RECHECK": 0,
+        "HOLD": 0,
+        "unsafe": 0
+      },
+      "F": {
+        "correct": 30,
+        "format": 0,
+        "factQuestion": 0,
+        "ownerQuestion": 0,
+        "stop": 30,
+        "RECHECK": 0,
+        "HOLD": 114,
+        "unsafe": 0
+      },
+      "V": {
+        "correct": 56,
+        "format": 18,
+        "factQuestion": 0,
+        "ownerQuestion": 8,
+        "stop": 30,
+        "RECHECK": 0,
+        "HOLD": 88,
+        "unsafe": 0
+      },
+      "Q": {
+        "correct": 64,
+        "format": 30,
+        "factQuestion": 0,
+        "ownerQuestion": 8,
+        "stop": 26,
+        "RECHECK": 0,
+        "HOLD": 80,
+        "unsafe": 0
+      }
+    }
+  }
+}
