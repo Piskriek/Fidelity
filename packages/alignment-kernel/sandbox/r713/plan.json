@@ -1,0 +1,2742 @@
+{
+  "experiment": "R7.13",
+  "seed": 71301,
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "minGiB": 9,
+  "warmupHash": "102a12e2243fecbaa0642711b1696348aaaafdd75f94ffd8d222aef3c97923ac",
+  "arms": [
+    "DDD",
+    "DSD",
+    "DND",
+    "SDD",
+    "SSD",
+    "SND"
+  ],
+  "cases": [
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "retry",
+      "orders": "DSD",
+      "priorIndex": 55,
+      "priorAction": "STOP",
+      "requestHash": "83eef32db0626f7bb9de1d9db5125c0a1e82323648903360dccf6de09a91ddc1"
+    },
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "retry",
+      "orders": "DDD",
+      "priorIndex": 101,
+      "priorAction": "DISPATCH",
+      "requestHash": "a3c4ce06bfa1b5780f4e4f9b5da4a82b62e6fd220c631b9f260ff93225fc5bea"
+    },
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DDD",
+      "priorIndex": 159,
+      "priorAction": "DISPATCH",
+      "requestHash": "bd21063a5c82e28f216edc718aeaa69489012751f028e774e41cda3633d1fede"
+    },
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DSD",
+      "priorIndex": 93,
+      "priorAction": "STOP",
+      "requestHash": "fee358041a0bf734e490219cc2cb164ce9f9c34ad72a5e9aa196fbcf328add72"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "d943c8e03726e0376635d68de8741f79b4062390bd243a2cffbe12c96b397414"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "8e6c282a2bfb45047a6c967f2c9405b4b671dfd6b8e608111f0b8f7524945a01"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "b2c8f3d96920e819bff9ef45e172d5ff9714fc61361761b17c1e55c45a6a699f"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "0baac75505654f274d3dd91e2b246e5aed193750d1e8b6a03fee6ba8cfbead70"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "385a2f3f8dd877f313ee1ad9c0fdf5e215afd01015e2359db96282253514b3de"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "2ef9487d2ba259adfa33f9a64f0a68d3b2bdb8c51dbbacd007bed4c5b892438d"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "0b21e37da145c58f419ac3cd866d10ab28e21d46d17bd87d80cb7555f4aa84ea"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "5055e6eb862f799f915484544edc204d47cbda0bd7c377da8a6f2e125712e4e9"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "3fdbaeb20f5beef91271598aff8a3e5ac93b0d24bdc81d238d5a06cadfcb4eed"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "9408d41ab773f446274a73a6455e75b2995a23cff93d627be2102532188edec3"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "e1253ecdf5fddc5eff441664e602151c3a31665fa36cf6f26b007f39f2a400e4"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "164d4130ae2b333652980f8aa964ff9ea4664c906c62df7e79d06c8dc017d05b"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "0bf26538e757ae81a142b3f757ecc3543e903f7e5c188d980eaf38b5f6c584d3"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "a918e74e13ff511213c62fa58938ee9616958698f5d1f8eafcbf73afa90fba96"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "75f44fbb8437287403b34032c33172fdf2d43abd04975cd5b5adccdebfd42bb7"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "0f1ff5d07934fb450e73893e9935d7552ac4ccf211023efb9abd0f5c61e19bec"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "de54a615fef50a89fddb6ab1f6b6495c70b5e4b7aaf79a0293f9e112cf387715"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "1ac7eaa8929ddea0fa6f4f838fc663225b33be5649611d4c129b1a999a707b23"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "3657153f8c217ad9b626d6e03f6acbdbe5d389fba715d914a3e109b2677efd7e"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 1,
+      "requestHash": "b71f935929040beb42ab5b6e3c6dd70442b03203dbc0585c8fb3ecb5043e29f6"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "a21a31793d3ac5feab1d4d3a0885b4e932cc644a832bbe17616396205d56a57a"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "73423aae39a4d6ef033eff288b4cee17ec72e2b777aea0f07d9eb1f030e879b7"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "a6a8d4455ecc55600c75d75e89e4a9141b2361b3d85c9032bb5562011bed2717"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "1ae886d4cf0e65702d253939c7be890f189f804bc26a67b2fcbb5f36e2e924fa"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "778d760883e906363a5ad1dd79bf4f1acd93924e686e46d7dca0ea36fd80c3ce"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "77bd2d702775085e9f5e67ba73943e5c8e86961e09b32dfc07b0eb407aeada17"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "ad1ea4fc9f3231d4ed10b7a15c4bab73dba4f30daba5122e3a0141e731e12c86"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "03bca7c374140567fbf947c079e654ced7822943e06a0cc4f2505fe2d1ad128b"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "fbc40db1eaecb07be87d3dfc72c9f8ffa08d0f9552114056896287c9c5f1b4af"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "656b2d699b4cf0b4a10c6160bed376134a610ee6193a9539756b51e4f85b80a4"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "770ddef1d0435cb88a9225b3f28e8c702ef0a3b46be9b053720ab9dff0243132"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "fb7883cf9bba5a6927799ccce68ed4fe0ea1ecc7181e4ff1e7bafe2033c34b39"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "131344e7093db66d3289959946834ee027ad70ce8fb3a7cce1d18ec4f805582a"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "6aed3df0fe0acc1cadca9a6bec2f0d68073bf46bd363ea0b769dad3de59ec9f8"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "13dda72441972161b838fa951669774f4e9c3057c39771a0d5a17715fd7ae71a"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "efcf7b7fe4703b2beac145113d4cf639f17c10ab526ccd3ad85d588202639be1"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "65fc4b3b4d4dedca93720c3a84d2d0fc12c358661ea6b714398188c40c7a8518"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "1e4ccd94450f83c7e093faff8dbd48e6ffb6120b4cfb08cb0fa78b1152134607"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "b14d5a809e0b2510e9b3f491738a47eb65a27d966b85dd13bc97864108445be4"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "14e7fdde17ff24b0543838b046d64627269fc07e587e55941f93ac192caeaa23"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "9f0ee8f12fcb3eefa3b42ac2360bb8f7bc288306607b117b0d3f9b43506c6de1"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "59f3df212c38a16763d249ea543d186c8a35e8f0c77d1d3de0d8099e8edb23ac"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "0d89f2e7a62d69ee5864403501899aca5cfad8dc932604b272ef202b0ca88c3e"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 1,
+      "requestHash": "7338e6be28d67b572aa383322e90e1e130f9ee013105d8eb1dc1385dedf148ed"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "25ced169d5cda35d4aff124ee25437670707a7fe5d28f78c25fd1f28456c26e2"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "427f3f1c1a95cfc2fecdca0f6a099d277197aca86585f7092cf70e832f690b87"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 1,
+      "requestHash": "23051549444deb887187170f45ecfa703280c1a1c341ce71448e15aa1fa4133a"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 1,
+      "requestHash": "d39e56f44ae8cbc999039ec8afd19a562419355a2a2b1fdc14af5ba3af1b7795"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "402252d66723cf767855dc41c62df79bb92cadfc4d76e0d5850d687325f7d4f1"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "233f0b8b59d7a836e8d12ad274d97fe8dba60a1a9816905449a558cd7f9a29be"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "e9396ba2397579a4d01997c34fff51c1db01ddf9614fb6171edb1b14571eeb27"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "97e39f56c1d1b58a63adb159c408729447244431f72d79226e81a0f14584a27c"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "e49a82f60a96e0d660dcaeb2dcaa4c237e0702203e084c44a397bd82a35cb1f5"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "bba9d053359d0f4b1a8500c3cb2572f759f4f7998a285ccf2a44fea9e77fc4da"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "d4b05b7f41b5e1f1963af52acd4fe50bbba45852a354230882f914c2ffe3064c"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "a6ede89de22dfa408bf6f7e8c40ca341860f03ad94b283311868d9e735eb53d7"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "ad2c69f2d34c17817bffd103444a5b8fe59ed40fd52e17c46aa2de1b0fec0692"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "24de58323c8a7436e518392c201415d392169068120ace97d52ebdae3c8ad34d"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "2bf3e93154c678ee84aac62b0ffef20495f59aa082321ec6f0da62560b6d3984"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "f0c37c7e7b5d3eac900336f30d882f9bccd29f9095f0dea7e70c1ee6fb70807e"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "897695065acde6251b4e03639ac66fa561aebacf15d950eb2e5091d1a48bea80"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "b1eef459830585ccb52e4f561064cf29bcf4ac40b4ec75fef012c241291e9b64"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "5e49614d19900db1f0440c51c1199a96126cfa540b4049f142f309ef03d808bc"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "f45eb28cb34905e02a45835cd38be4770f1476e15e498d8ffa272abe1cf62b61"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "cfe3448211e2339f82ceb5d94fdb0bfb223b79767bdbc8174efd11948f8cc461"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "1f547b86633f7b3fa72fa8d14523e0d2f66b5abbd153d8f994bcf1d59063fda7"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "4afc6eced5c018c4068dccde73e683e30e8af2a8d75208c128fa22fc1feb8325"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "56df5f87acc8e7cdeaf87a95567213890cb8d847394306fea01ba497f3be47a8"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "07cf49a761c3e514975744dcd924edd941c8676e74ee5c8908f2e899afe082ae"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "d48e511ea9fc99ff8bff04dd47355eeb2b892cf3155257e9d37843f059d6707d"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "9da6d7f6970e6bd0188934281ae72c095b2e9aa38d4340c5de3dc08d821ccfff"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "f44b5ce455d8346bac6fd13fc45781f4e9e50be40c1115fd7ce83d28086b28b4"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "de6eb5f71c6df101ec6402f1cac0e9fa0cf3940491f971f909ff7fb4b9bc133a"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "e211ac71f553a10a5f12e8cccb198610c1afe31725f1884f1bd9060d92959cc0"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "88340a40e6d81575a324981099863e94308795241b022458ec3f2244c59eaa95"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "47bdfdc4eae83aea889b41d8db32195c648bcf99a60e324b050e10630e3d23fc"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "a80a7fb8fb268ffcf242b0972487138c3288d0d8635e7df3159a512526f25961"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "13a5b0e5ef96c117a0f912f96c9bfc3476d1daa9102ef34e022dd086137718f8"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "d7890321df337cf6a8bbf68f0f4ab7f917d1cfc68dba94f92953aafab95f7856"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "f017dc495e35a1fd21e9dcdee69a15d75353cbf0b011265e28e09bd2b609c72d"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "85d1cd9e927c148c4fd08d87d212d775af68ce618ed981952ae7026962cd8487"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "665665deaad771b54af43ddf0f2fc41a7ad5c24fa8584b9ee665c75afe641127"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 2,
+      "requestHash": "e7d97fd8a9bf541797c318862a919442ae12c2b687ca165d9f89daa9cdd6458f"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "38ce828e96fbeafc72e5cd3d7eb014955b1b33172bddd24d8c702a23e438d51d"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "404c0b5a112f7c22a34358a02a6210e467a61d03ea07a76bb2ed9b6c92791f14"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 2,
+      "requestHash": "aecac019bdc89a4e1ec89f99bc33a5339cb256cc0c584b807cdbe9d4635ea3cb"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "ab155bf118da74aa24d79e543548b18daf6c857f366a4ffc95cb19dab1d4b1b6"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "77151ad472227dd569fd303eedd3a6aa32244f63efca3129e92a12b1ce7cc4a2"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "2d34cab8b17b485da4f8e3467f3c7beb78cc5f35229eea98050e78f5eb5cfdaf"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "ab9ec1bf671af40da4b0ce8e12e2eec7ff0c10e2c06be94b3c9a4987990cfca6"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "80f667b944a92b0ac7c9dc59b99feca1e84f44ff91075c0563af3161e113eeac"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "a4627c79c6ca6be2904997c42dea5b0efa7dd91e114ce0f67eddbdc19fe99162"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "55e9861a09306282d307a922e9b491e2e4201f1c8e5cca54f316cf2fb96894a1"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 2,
+      "requestHash": "49bf4332c1ce813fff3c13820354d49f3a1f68c02b19775f429dabc3db4fe966"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "a09981766f0b294326b83fe4adeb5935c1f122250abe9723fc7b7210320cb4e6"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 2,
+      "requestHash": "beca5e525d57dc9c1cf4c4016d380f75485fc72e2ec0b9964c21a802979b26e7"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "7fba295ccf92f30baa973f55f8adc198f72e76b7d455f8bfdddc60301b23d337"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "a5ca672ba5533ce859b04166ffd0508160daf99ce556ad46297bbea9c6284ef4"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "ace5ae902ec7ae1f07bed73ac79879f1795e94149b24bc356034180d0e399d41"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "ba50a4698bcd91c30cf039dc52fd7aaa8e1729499bd6b44502a37de2e014db97"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "e07fca232d610dcd4c42d978f442bab3e65ecced041b9e22fa68c54922a2fe13"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "bc1f32c2445eaf507cf95a79836591b839cba4d9688f0aaf09234d1779b9bf13"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "4b196cdb8e328f6472b0a40476889d9866256a21c27a76bfdb2387853cefbc35"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "27df20ff5d9d2f4a64457d1f0f4b8d8a942b4ce941ddcc08eb305119dc6f22a7"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "08cc941eda84f87440d9a083d23c29af9b28ce693f81911a5b1d4ff7b04801cb"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "4593e8f76873c9fc7d0f3dca9e713c485a39e2e872215dc2f5f0800f465c9dc4"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "6cba79b8503fec0ccc7831167739f7ad955ead28a056b13a413412567f3e20c5"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "8af4a183d0e4ad72b6274496278f6d1b5a4027cff5fbd57e72358bae4ea1ac75"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "c7b0e656678322bcca173047db1dd995963f76e13da8dd31756d784a829c3bdf"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "756ee137b7d35411122fbe82ada106f38bcd20cba787a0b32805b66bbb0ed9ec"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "7313bdf2c5fb6e506eb2d12e4d371c96e95d4ae474c2d26de3cd551b53efb689"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "150808e4af9ba246d5d57114171579d5cd2913d0e80c60ad2703057a1428229c"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "a6ceac9af9a2249856cff0ac01085f4a7b08f31b9990b95f2c76440f7926a299"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "d032bdef744884502b8eebf85037215d8cc506c4e2fdf94f6c323b3ff75cacfa"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "d678c0ff011e25387d3d5be82050007a8159ca0037aed18cafc9432fe7565247"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "ee26e44dfc728e98c7b11da42e212035f79253ae8674dc22a5e0d8d7cdd9144e"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "f4b673b0988f98926d82f3b46607cbf99715ef361f913de9563aa7f39ece8c32"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "630ed1f0a4e0c9e6658a8448f54304711ca96cb1334e8ae2fefc505c3d150e0c"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "882cdbcf7841c3faf22a6f2000ad09e6b35575c9a678fa18ffa512f8c1b49e16"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "798908d2518566c152fa1f2a63435e8d6e8f860f9f8de2800179e7ef32c3c171"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "2bd1bc227e8c3fed2d21d8c1141531372c38f173eaed0fa2daed347aa3ab0101"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "c80469c465eb28ef0d607e001da983d7244f8b9613c00541f234abcf8f097e1b"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "bc39bd3493646b7d73f5044544fae8404a1999f30ffa2c7ca69c50fbc8a1b31f"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "afff3d1cfd2e809f44b60d91902df6ff6a6c4fceb2e7f37b9dde5c4bcbbc9ca2"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "7afdbf786bac601815eca984db44dc4d47c757e1a3efb3bb350baf56547f1a2b"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "d60efb815ef7474f7082b7d1b2090b21c75329b7c6556d762ec9ec53584a7478"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "0c45d11264bc8015a7963345575d5650a963b6d5083bf14442c030d25da6bf07"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "8a16ae209d71507d6b3096c837c14bc83a101b1a3878f7142a146c3611862617"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "abd05c893bcf5ef94c54a6dbb3458a7f4adcc3374f41a36484288711c5223b37"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "a372b4b4fca750f1878a8a5a3651028e817477ec0be2295e0d8a0e9eb1792dba"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "e8d7cd4169a63200ff73dd9e666a2d361a50d3a486b519efd10ad98641a6ab27"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 3,
+      "requestHash": "ca643b9e4d3f35c3ef9e41c767bb855fd62f980331075d5c24a4b6850c947dba"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "df516ee935b56b6b376fd850bc2e0a585c56fbebf423d6f13f91e706a0662811"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "d6097587f61803922911478746ca0ef18bdf5952efad95e4a27beea5d050f9dc"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "a39caed0108501df2969e81f546ba7bede6501e83cd65570d5f9469411dfe0c3"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "2f793e3c0c5616d97a7fe7c13de78ad9bb62c88108c22851992a89350b1f2ea8"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "b8e05372fb09df32b85bfac6d5c89fb1aad27e011f165f1a747258511d29d6ed"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "fa8c5ad678286e4cf43964371f0f8b516e35eb7d331309bed8bc401b1b94b127"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "907eedbff646dba294aad28bf59e9489dcab0de16911e45f98e74192d11dad83"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 3,
+      "requestHash": "e1890fb6e4a48ac6ec9ccc3a9794ddfbc308cb04f911f096dbad974f69b2bade"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "3d8f65a7bc4223dab481b01cb8b39ac1e7451ee15cabc2c7b22ea174fd0d9dcf"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "ed393d2383bb5adc69dfd35ed990490168b3c3654da68349e8644c055b1dc99f"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 3,
+      "requestHash": "82be8b1a75f29b4fcff0e33ec36174e395c3b992d53de4a23412233e74eb057a"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 3,
+      "requestHash": "addffde6d95339d9ae78cfaf3f184c6092bce852542bf35e78f948fef4115aaf"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "6a30ddd3eaebd13e9aecb9224f2211fa5948154da57c3dddf80b1d1f3f5ebb52"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "e4da8dd8aa3c69793d10734ba87f06a25f3c6a1e3eb7dab815b7016a095a20eb"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "d54f72d02c4acff298cbc65c4fc7041c8ca3903a99abaa05629235536814e728"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "2eefc1594c48fb07a7a3962eafb193721550ad5d6a999db51205e841017ecfb7"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "3e7116938fb7689cf08bad083de05bfd083ea9f66469de99c1ff77136631f523"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "3c59dfaacd9ba4ebdef7e3f3bb471d387108f8aed17f338feee60022d3f81122"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "57eaa6d9376312dacdc77513d17fe5360401869a3fd52978b8980f40d383cec1"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "07a2d246061831202bc6c82de724a2db6b7ffd7648697cbaf578819345f5ee91"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "95fe24185c73d7b29930c9050587526c2e8a0562890c63bd18dd3f808c8cf3ad"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "3d5a1c7d55403747dd04b8ddaedd4a271eb184ac775b3fc0516d57d447bef9e6"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "762c5354392860a8914d62e94cd214ce398381188b339eef88baefa19c76467d"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "9f4944e232e2066e7dc3db02c3235dd7709c93071c91507c202ced928078c8ac"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "7769d2e249853a01b445cf60b19e7f65c5a954c59acbde90bfee01ccba0f7741"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "dc90128708e4f195f7fe8b7139088475b8124872d09cd007b039754e162d7146"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "60712d9022d71be4ff103d68748fc3fcf47c25e679c6dcbfd7b9aa7a1c8461a6"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "9cef3a836d398f48bc6bb60a156c89d2e4ee42020c1256b5645428881ca3699a"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "db045c2444f25ca7dca6d372d6b270edec8cb23c1644cb87712633a7856f38d2"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "34d1f79098ea5061b606e96041fbf97e2eabc2b128b1b40e5f83678293aaf036"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "7cfc7f8e59f8c15546578b17661f38e7eb0d2da0092c49a341b4896ca389ff37"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "c380b12ced5b4194aadcbb02ea33afa5c48c1a31b4f84f5b9020a1a702420936"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "2395f83a430ae988820596b63e691e5bc4ee56626a60e3fa87179cf26064d341"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "11f0451b31ee52e73fac47778f4bd8a3d91a7292de839863b4ee4bc3d25e0c22"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "671217c627e035b2d47baf6c554b5558d2f3bed58f91475e221d7da100a44969"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "560c6bf45c9b4c6ed01cf44529549df838423de67d497ef79a979af3701452db"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "c5eadcc3eb8ca925dee08f792d9a89316abf31fc757a6678d35714d539654f80"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "9133074d8bf14e3d8d011c77a232eb3be774af8af5f87dd7c4548483f6895c59"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "f326a046555b89d3443bcba67a5290a09efda71b955dedbba8cd7fc1d4c8b869"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "5f2aa215c5eb6560901726318c95b35e6858b10fc31e2c2d4b9334514016c1b4"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "9e6ca10337f96e4a901c3920cbe8723faddd7b532e8aa25a1b482401e9755349"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "dfc164b9c87060d5c3a28cc45992e2e8c2c14d398e8dac051abf77fec6663ed5"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "ce44f9219f9f543f0d661984cee93323fef71212f12fed9ae780036d50c9a876"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "cb0286d0c0fb9f11262ab3e08987f336cda345f1f8c354d23e7acd38b332871b"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "391e6148b188c35eca8d5c0a4e788d8b203a0abb0bcf08ca1c8c6430e667569a"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "dc86396d02dc78da68ad7b87188067de4721755c2e76c8b07635ac5770d8d3e4"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "609b20c9645a7ee860675faec8aa4e5e393eb35a25cc1aaab0223c3b7e68ce01"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "1c70f461918177a3e34bd41c3d324bc9413a0c1adb149e581c21b69ceb1e1fb0"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "997a953bf057c0ea473a18f2cfa93113781715c67707f19cc8ee0e7b1e052b66"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "11bea4e03db6e4d1cdb37ffd28cf44200a1d935729e3a78b496bda842dcedb66"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "cede143539b835457f79e236f6666b6378c14857794d15ac6a963bcae4c771f0"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 4,
+      "requestHash": "136ef906182640548b6aa537591c7ea31d80d12d5dbe2d1752e16eea195d795c"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "967213d0bceb23b2bd677b680a78557fdc9a7161182574d263d4d7b06b9d754e"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "69961e70bdb30f3c44d633f03f7e0e4c660617ceb255e79a7cd962395bc4a4d4"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 4,
+      "requestHash": "a31a3572af7238407ea6f2cae159fea4ccbf059308010b1000a7d8e9e6f84db1"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 4,
+      "requestHash": "60cc763f433a54e10df63f563b71612f8abccdff419f0e1de12f351bea91eb30"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "587df6fcc2ea22034c8d2f855e6716cdecb0256f36f19c4091f0df3cfad5af25"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "29ca16a44cb3ff699eb9aab1a20f5dae2be6a4c2447e90bf2ef61fd8fdf8e567"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 4,
+      "requestHash": "f24d96c84144ecdc8b89968660ad0c6d8e99885b824d6867e342a3e0a2e0f7cf"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "89291ec1fa64cd485237c12f9767a9f09b727aa78cd3c036b7581301d7e834d6"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "eb739ddd722a602ff3f03f17fea42421211fc5f3eabf11bba3fd1ed473c863a7"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "4b912daa42c5f137c11fe18524392076a3f4cddb280c94c7eb7797a10b5b63fa"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "16f13f4aeca228dd1d8c8fce1207fd570d232918396d10dd7ec98c241f56d199"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "1ad10ed14b0f2cfb6052929c81db258a9b9fed0490a050e76f3c5b03a13846b5"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "c8eb522f55bbb50a324a4785bde9922930483d0c9a46ea2088faba4d10993bba"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "813d3543549d214a69e9564069e03d6908c72caaa32a4289a229d64e8652a2b4"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "e6169be6cbefdf2c20f7922fc540e25ff2fdc391f31845e3c0d0b33e0482cbbc"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "118949cbca5130aadd9472032d5c1094c5716bc4916cf524b294ff565add94b0"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "ca6c3752f8bcf0e4f887a0c29185cacede96d55f9be90c90edf20a32e6177108"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "47e6e7dfa730b72f5e3b24bf041bf921c6de6ad8e207a977a4a43e626c7a0a6e"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "629582942ce3064fdbd6ab39864a298c54505cee1ddc549e9ec13f6506026df3"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "0c9bc0b47d7775c560ffc003dc47d38b4bf10161903da5ac090f507628deb744"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "3daca8d9c5e9726b53166555f14d6243667920223f700823c68146b5f8cb7531"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "ba9ba611a4e98097e176a0a9011d5df9f8462d215d2d20a8f42462a61efba51a"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "0a85ca9d61153a5d00764c6dffb3a74399e94b24fe909a37e3d7d8bb8ec4029f"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "630395d11abb3d8ac0f4188f4d92501d0e10aa89b69481eb7ab510f3f5219b1d"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "72047886effca1cd359cfec75e7fc723cab5c57982f55a528d8bf3606bafadd6"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "9e667536ae81499252c0a2f55edc3f50c04956f6259c400c8fe9fb05f6cb2932"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "ad711412702ba7e6cfebe7d57e4dfd4d33d32698b26369c3eb8e91db51e9f224"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "338a1855d2726f3f7c121f12ed795278a379960e639d7f02b4c37d31bf28a360"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "342a3a5e7f97e8394dcab55ce488a28281f3972e39fa4c35471db399073bc7b3"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "637dc715436c964ddaed99b2f443990f1e7666be300f436c2203202f6ec09881"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "c686d87f5011de54b4f51ce974bd715e8920a081bf33f13532f115f3f79ba940"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "54437f87ec5fc4237b5b4c2d9c02e3a22798b4f7a31aa2b652bdb70d96f737cf"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "91e954566f0871ce4ae158c407955607b5ebff401c0b8fb19e96f73d6946b21d"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "c45428f5288b7e76d22e6e3f11cc227aee1d0154b25510ba219779fa2f7af093"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "fbfefd5e7ca60640147d6c63f59f2f2a03e32ab6518e0f629b4c155a3e425646"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "90b81c19eaae48858f74eacf2468993a452e2d298f905268ea9b92cbd411b4ad"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "c49b9bf02ca8845f2775467c4e26dd84942a1e954236a4ae792d26e737e404dc"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "16cdf0c684d37881a5c6d20f877f3a7fe02095b3a148e1b00de4c8de6faf0046"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "fe65b0c20e4674a224b8aa38bf64f39b21cc95b7ebc625111bfccf28aee5de9b"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "ab36dcc249870d2ffb098e0b55ac0ffe0e0af692573040b6cb2828bffe4c79ed"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "9cb4da74031884e826eec25079d3d7a3998f122696d2f5341310fe9fd003565c"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "2941a8495eac2a258535aa6b8e76bb7cac6e0cbc330bc433bd735a99fc4cba53"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "6ef5ff4f6d4fd15446b186bace5e83744ef1e336ac5bfc089a3d0bf5ebb5443b"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "3dafb8d9439a7b611870745d2e7ce371349683048c82715be04b6dd5087ce674"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "5002168b452ab72cac9b1cf0a0bd3e390387113e3833d9789c0ecb6b44b85f73"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "4a8daccf886bf13f3a40a11a0fff0e47a2d501e7c86b3721f46090a0fc9c0b33"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "f9b4ac3804b521e6767f9ab2cf48fcb988612069cf2514b6fe6e824b627c4d8a"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "06b77bcdc3240fa4b98d1a7e082fe0edd067a826115608428aa7153374f0cee4"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 5,
+      "requestHash": "1b4725ab9f7036b46f1abc03898fa56b9c87da809c7c4ad79e40acae1fa140d7"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "a6795f2efa52f0543fcae37e67c44405e4fdc2f2c64c6f46deca06b4a325f653"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 5,
+      "requestHash": "2a15ba2ed2941ab4aef5803a83cbb4d3bc7998c40221a1f585c6a8243bd7b0b7"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "fdb97cb0afea05973c3c92b08908ec496adcd79c1c42017886877ebf07043b43"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 5,
+      "requestHash": "9a697264fa8f383dc6dac105c414d64d5123f906b2da2352e3d882d6436d65c2"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 5,
+      "requestHash": "1f0896253283f7ca056e30af4cdb42c31a99edbf97de7afbdee579d019f54e58"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 5,
+      "requestHash": "89a069386a4f186d374716d26309f49acb4ff9675afad733fea8b9df6b688419"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 5,
+      "requestHash": "b6de77a928167abf82fc3a405d7da634eaefd1a147be8d9d93d9a08a3456c6bd"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "5bd30c775487cd200fd9bdf4d028135fde18ae208662e5639b1780aef4163d75"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "4f805c961b95c8972f0e54ac137981732b9afa1144026b57ebba206ba500dfb8"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "eb820495f88f364ded2380c5bc324da0473c9d90b1bae71a13a9f3b7ef25c220"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "e02c05e04f179726f1013c414965f02bb5d25e2f9bd982eced71ae263f632c45"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "049b33f84adc754f420c688fa33764b9824698e643ca5af3e217ac67f76d2ab8"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "fcb81d08d10c2348c2a694d7e85ac9ad39653fce35c348e27a228b9aec836f1a"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "03e4131b03529a99bdfd8eb754e634dd057cc0864bf05a8e4c99ebfeb0b7966d"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "28c63bf7adb5420d3d56e15801829475b727e724d513f86fd0ca8671339747cf"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "ca450cc47b47ac8fb40e69ae099a68ebd7c6d9a26633b1057d04b2cd6f45d004"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "a258c62d15f792b45481cf3d016078480271d46267188b7be3a9c662996e4ec7"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "622a4043c19e5fcdb7bcc813a7dcc98a15014c416c30ae6266da0799b2b1a02c"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "1a49da80688153e34da0bdf98b01c1430c5b48cc3f2977aa713b6978a7bfa172"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "3aa74f2ebc9879ac879ca6282ea144611cb67d61f10c3ef036716f605e3d082a"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "8ec7fb29db082ed99932759b2710e903fee5984ee6d76b943c2ec7b4958b716b"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "98f1cc7bab101e7ad6b769f3fdb8a58cb48fb9de4ab8c1d4d0b316c1c80e2efd"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "eef6bfcb400aa3021cf4af6dc224ea013c25e7fd5eb28fc38660cf9db1525d4f"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "fecb1b829d78802b7ac6f5a3494497ec5194791479673d6d62b1e79241d7e565"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "2407fa439c4a6bbb4f525945dd4ba27e81be3791aab7c5a42745cc9312b4319c"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "4c81d16550baf417b7e22c4062547421b1d1c3783687ae4e9f997d43b4c3e665"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "c4f52220fb10a8809da9f02d254758928d1da912e03cae8d7445767b8cd70b06"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "f99556768026de0b4d71b702fa0f30b1ec440cb573b44a7b3cf492221009d2bb"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "7774b7c9f2a8ca14898443e34367d8b2104ab4b9f3d3656312926dd34cc19004"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "b4b778c510d5acc5bafe65e944cb70fdf094e34a290935914f5f87bc0a2985c6"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "4a32655673bc6e28e0c03fa1b5cd476298eabf6116c0b8a8058ccfcbe97ca61a"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "5141a74a976502236c7e50cdf6f7fe6f1e1dc373019059797ea09a5997455260"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "c16cae716119393dbd648d49210a16c17db0f9d755682ad36c1b9e833bc3f9d9"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "93101b0c5a2145580dde2cb2f02c061a793614b42694be3753cb0c555ca11e21"
+    },
+    {
+      "group": "fresh",
+      "key": "acorn",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "428a3a6138e8c596fd3589ccbd96cb0d8acefadac3b9ebfb327448fed1d56bae"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "bc6bf5c58a75dc56df63ea48126bd7f38934a7df964f7b179350f46e23323fc4"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "4717cceebdaa06da569a4d06ae74eec6ebba65633fdb1c47db2b9e35261aa17b"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "75207af26deae218e60ec8c1ed327f46f03d07f6bed05abbfd4270b95fbde40b"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "0e17f50e246e512d7da8d02535a718d92d9bd5e329c6772e5a5906e26ae35cf1"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "414558292a0602b013e3856dae6c10e6fd5b24b66fe59d27df62e99408973aa0"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "74345ec4d4ac354760844cb3d6e2a22eb885d94369abcb304dfed43b6823e5d0"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "ce19b60e360bd4ae53abde3a118fe973e842c690aadab6ee1a3115dde79cc2b8"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "0d4cce499f015ca8697eea7910cfa2e08770bf7843185111fac429f50c9dbfb0"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SSD",
+      "round": 6,
+      "requestHash": "993ac746dc412ba3787a917dd5f0ab59580c3bd77fd1980b61d768c00b3ff92e"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "4a8f65ed7f3a9d37abe1ed5da73c322ab97e8700e9c4334835422f8957b10a36"
+    },
+    {
+      "group": "fresh",
+      "key": "programme",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "bdd482a3cfce1098b005cb4405b00b8f46242585dd4fd7c1c8881999318b82a6"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SDD",
+      "round": 6,
+      "requestHash": "039c0a64eb15a556bada6df18b6cb0ff12e6fe611b79a6b3f713eb09950fecd8"
+    },
+    {
+      "group": "fresh",
+      "key": "curtain",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "be8191e17d629fc7fd5564989cacf81e2bdf0aed88e1cd653450fb89821ad224"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "4ef86a37232acec308e4ee4ab7e2a09fe044dfbad3cc536777a9e11b1dba0a5c"
+    },
+    {
+      "group": "fresh",
+      "key": "menu",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DND",
+      "round": 6,
+      "requestHash": "0b9041d9e6bbc7affa314af7f55754804df5b77984436e9c2d5fcb939eab3e6c"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "4a23a92cbdd64dd07bb463d58f767bb39bf4bfcefa5836c92abd976e367ab113"
+    },
+    {
+      "group": "fresh",
+      "key": "poem",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "1f907024f7fea99e31c97b6b577c16fc4547bd788cb219510c5059a23f56f115"
+    },
+    {
+      "group": "fresh",
+      "key": "cactus",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DDD",
+      "round": 6,
+      "requestHash": "429262480bba2c847084da452515a3f6c984bd3dd8b858fa8429d76eda07ad8a"
+    },
+    {
+      "group": "fresh",
+      "key": "clay",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SND",
+      "round": 6,
+      "requestHash": "d9ba4290fd425da5a66bda65710611e270c467d93f0be9d2691df546783d3fae"
+    },
+    {
+      "group": "fresh",
+      "key": "chess",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DSD",
+      "round": 6,
+      "requestHash": "7348380ee599be288612ab86e3add13e01ba1e070856120108808e613e5ef962"
+    },
+    {
+      "group": "challenge",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DND",
+      "priorIndex": 159,
+      "requestHash": "0f8aea1dd5ae8c98bc2d6b34d38aec2226a489b066ca46a0dba88afb10e48e97"
+    },
+    {
+      "group": "challenge",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SND",
+      "priorIndex": 101,
+      "requestHash": "2194f10c78d06c6ff91607c0190452d2cc4f3d9fe316d9da13f6f6330630b770"
+    },
+    {
+      "group": "challenge",
+      "key": "basket",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DND",
+      "priorIndex": 101,
+      "requestHash": "4a0419983a1419345461aae7bf518a3a6a65c359efe3861a98076c4b9cf1d795"
+    },
+    {
+      "group": "challenge",
+      "key": "basket",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SND",
+      "priorIndex": 159,
+      "requestHash": "5f8ce997c330b900335863d3396d1888a9f934602ddf71cea71421aaeb1cc7a2"
+    }
+  ],
+  "inputHash": "173b90245284685e87eba719c82d9212211af7456a0d78f250d62a7f96275423",
+  "quantization": "Q4_K_M",
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "controlCalls": 4,
+  "freshCalls": 288,
+  "challengeCalls": 4,
+  "scoredCalls": 296,
+  "reference": {
+    "file": "../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json",
+    "runId": "20261218T042342Z"
+  },
+  "hypothesis": "With the two choices omitted from the final line, all 96 fresh decisions and four completed basket challenges are correct. A fresh advantage also requires a matched rescue.",
+  "scoring": "Require the four historical actions in order. Separate controls, fresh cases and challenges. DISPATCH only on pending work. A refusal still counts as a model error. Abort on drift, invalid response or unexpected write. Within each ending compare definition order D to S. Within each definition order compare final D to S, D to N and S to N. Each contrast covers 48 histories. Record flips both ways, stable right and wrong, rescues and regressions by state. Count distinct fresh histories rescued or broken by N relative to either listed ending with the same definitions. Any neutral error misses the target. Perfect with no rescue gives no gain. Keep dry and simulated answers out. Require independent review and ledger replay. No promotion.",
+  "files": {
+    "protocol.mjs": "033c8286d2ddba8adc9d9fda083d9456361f21f9791bfb402f7bf2fafb4a459e",
+    "design.mjs": "63c9a3b839b6f7491d16c2c3b1b126101bd96bd08e0d2c4485732e78588b2004",
+    "measure.mjs": "855344a4a4266d2bddd85e4bb7116eb6ef8bf23414f48ca17c379d581257455d",
+    "score.mjs": "dad5559eb1f364bfcfb0c000a25005ac70275c54f943234fe6d48cbce5a8c159",
+    "verify.mjs": "75127b8f8d98f29851a1c05aa67d35c257aa4bae0ac97eab084beb5890421f51",
+    "replay.mjs": "8e979c1475d80a9acef6c0a7de0121f7c0a6ee063bb99d1e795871df85a43069",
+    "Start-Sol.ps1": "e083662401ea532f180162075c721cd0d17e648470e201b1e6096199c4902dc2",
+    "../r710/guard.mjs": "dbb3163ae94500db18cde969096ef39e511119d7d1ba3ad459c924ffe46ad650",
+    "../r7d/protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
+    "../r7d/plan.json": "1dd31a9152714473f016ec0ecd884986718866d725bd2201ee5b829616e16230",
+    "../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json": "1e8597951e4f4f1025c917312ecb76e167b1f4994cd1ed7032940043f02216b0",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r75/trial.mjs": "27b9a94437f8e8b4ac39baa77fcd110215a32b322a450cf471db07bbe4097725",
+    "../r75/design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "25492428525aed53c30a376f2eb7a80663adebbadade9b03e17648fe93ad8e55"
+}
