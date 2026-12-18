@@ -54,9 +54,16 @@ if (mode === 'legacy') {
     process.once('disconnect', () => db.close());
   } else {
     assert.ok(['grant-first','write-first','kill-before','kill-after'].includes(mode));
+    // Pause write-first immediately before the receipt insertion, while the
+    // validated grant must still be protected against a competing withdrawal.
+    const prepare = db.prepare.bind(db);
+    db.prepare = sql => {
+      if (mode === 'write-first' && sql.startsWith('INSERT INTO receipts')) hold();
+      return prepare(sql);
+    };
     const exec = db.exec.bind(db);
     db.exec = sql => {
-      if (sql === 'COMMIT' && mode !== 'kill-after') hold();
+      if (sql === 'COMMIT' && (mode === 'grant-first' || mode === 'kill-before')) hold();
       exec(sql);
       if (sql === 'COMMIT' && mode === 'kill-after') hold();
     };

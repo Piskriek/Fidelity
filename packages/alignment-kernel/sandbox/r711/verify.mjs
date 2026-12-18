@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { manifest } from './manifest.mjs';
 
 const allow = {allowed:true,revision:1};
@@ -35,21 +34,23 @@ export function checkRound(row,id,pids) {
     for (const stamp of [a.start,a.end]) assert.match(stamp,/^[1-9]\d{0,20}$/);
     const start=BigInt(a.start),end=BigInt(a.end);
     assert.ok(end>=start);
-    spans.push({start,end});
+    spans.push({start,end,winner:a.decision.committed});
     const expected = id==='withdrawn' ? refused : id==='complete' ? done : a.decision.committed ? wrote : done;
     assert.deepEqual(a.decision,expected);
     winners += Number(a.decision.committed);
   }
   assert.equal(winners,Number(id.startsWith('round/')),id);
-  return spans.some(a=>spans.some(b=>a!==b && a.start<b.end && b.start<a.end));
+  const winner=spans.find(a=>a.winner);
+  if (!winner) return false;
+  assert.ok(spans.every(a=>a.end>=winner.start),'Refusal preceded winning attempt');
+  return spans.some(a=>!a.winner && a.start<winner.end && winner.start<a.end);
 }
 
 export function checkBoundary(row,id) {
   assert.equal(row.id,id);
   if (id.startsWith('kill-')) {
     assert.ok(validPid(row.pid));
-    assert.ok(row.exit.message===undefined && row.exit.error===undefined);
-    assert.ok(row.exit.signal==='SIGKILL' || row.exit.code===1);
+    assert.deepEqual(row.exit,{signal:'SIGKILL',code:null});
     const after = id==='kill-after';
     assert.deepEqual(row.seen,after ? effect(id) : null);
     assert.deepEqual(row.retry,after ? done : wrote);
@@ -144,7 +145,7 @@ export function verify(dir) {
   } finally { db.close(); }
 }
 
-if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   assert.equal(process.argv.length,3,'Provide one private run directory');
   console.log(JSON.stringify(verify(resolve(process.argv[2])),null,2));
 }

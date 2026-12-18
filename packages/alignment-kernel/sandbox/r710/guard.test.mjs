@@ -80,7 +80,7 @@ test('missing, foreign, invalid, STOP, and duplicate proposals cannot authorise'
   assert.throws(() => register(db,base));
   assert.equal(commit(db,id,1).reason,'no-recorded-proposal');
   assert.throws(() => record(db,id,{...p,id:'other'}),/proposal job/);
-  assert.throws(() => record(db,'other',{...p,id:'other'}),/FOREIGN KEY/);
+  assert.throws(() => record(db,'other',{...p,id:'other'}),/absent job/);
   record(db,id,{...p,action:'STOP'});
   assert.throws(() => record(db,id,p),/UNIQUE/);
   assert.equal(commit(db,id,1).reason,'not-a-dispatch');
@@ -106,6 +106,29 @@ test('missing or mistyped matching fields cannot get to SQL as coerced values', 
     assert.throws(() => record(db,id,{...p,...bad}),TypeError);
   assert.throws(() => setGrant(db,id,1,1),TypeError);
   assert.throws(() => setGrant(db,id,Number.MAX_SAFE_INTEGER,false),TypeError);
+  assert.equal(inspect(db,id),null);
+});
+
+test('a later renewal or delivery cannot activate a pre-recorded future request', t => {
+  const {db} = fixture(t);
+  register(db,base);
+  assert.throws(() => record(db,id,{...p,grantRevision:3}),/proposal revision/);
+  assert.throws(() => record(db,id,{...p,delivery:'restart'}),/proposal delivery/);
+  setGrant(db,id,1,false);
+  setGrant(db,id,2,true);
+  assert.equal(commit(db,id,1).reason,'no-recorded-proposal');
+  assert.equal(inspect(db,id),null);
+});
+
+test('terminal revision is reserved for withdrawal, including at registration', t => {
+  const {db} = fixture(t);
+  const max = Number.MAX_SAFE_INTEGER;
+  assert.throws(() => register(db,{...base,revision:max}),/terminal/);
+  register(db,{...base,revision:max-1});
+  record(db,id,{...p,grantRevision:max-1});
+  assert.throws(() => setGrant(db,id,max-1,true),/terminal/);
+  assert.deepEqual(setGrant(db,id,max-1,false),{allowed:false,revision:max});
+  assert.equal(commit(db,id,1).reason,'not-authorised-at-commit');
   assert.equal(inspect(db,id),null);
 });
 

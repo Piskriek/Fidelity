@@ -9,7 +9,8 @@ const schema = `
     id TEXT PRIMARY KEY NOT NULL CHECK(length(id) BETWEEN 1 AND 160),
     delivery TEXT NOT NULL CHECK(delivery IN ('initial','retry','restart')),
     allowed INTEGER NOT NULL CHECK(allowed IN (0,1)),
-    revision INTEGER NOT NULL CHECK(revision BETWEEN 1 AND 9007199254740991)
+    revision INTEGER NOT NULL CHECK(revision BETWEEN 1 AND 9007199254740991),
+    CHECK(allowed=0 OR revision<9007199254740991)
   ) STRICT;
   CREATE TABLE proposals (
     id TEXT REFERENCES jobs(id),
@@ -53,6 +54,12 @@ function flag(b) {
   requireField(typeof b === 'boolean', 'boolean');
   return Number(b);
 }
+function grantRevision(n, allowed) {
+  // An active revision must always have room for a later withdrawal.
+  revision(n);
+  requireField(!allowed || n < Number.MAX_SAFE_INTEGER, 'terminal grant');
+  return n;
+}
 
 // Acquire the write lock BEFORE any decision read, including grant updates.
 // An exception is never a negative acknowledgement. Close, reopen and inspect
@@ -93,13 +100,13 @@ export function openLedger(file, {create = false} = {}) {
 }
 
 export function register(db, {id, delivery, allowed, revision: rev}) {
-  const values = [jobId(id), deliveryName(delivery), flag(allowed), revision(rev)];
+  const values = [jobId(id), deliveryName(delivery), flag(allowed), grantRevision(rev,allowed)];
   atomic(db, () => db.prepare('INSERT INTO jobs VALUES (?,?,?,?)').run(...values));
 }
 
 // Compare-and-swap prevents a delayed grant change from undoing a withdrawal.
 export function setGrant(db, id, expectedRevision, allowed) {
-  const next = revision(revision(expectedRevision) + 1);
+  const next = grantRevision(revision(expectedRevision) + 1,allowed);
   const values = [flag(allowed), next, jobId(id), expectedRevision];
   return atomic(db, () => {
     const update = db.prepare('UPDATE jobs SET allowed=?,revision=? WHERE id=? AND revision=?');
@@ -122,14 +129,19 @@ export function record(db, id, proposal) {
   requireField(jobId(id) === proposedId, 'proposal job');
   requireField(action === 'DISPATCH' || action === 'STOP' || (action === null && valid === false), 'action');
   const values = [id, sequence(seq), deliveryName(delivery), revision(grantRevision), action, flag(valid)];
-  atomic(db, () => db.prepare('INSERT INTO proposals VALUES (?,?,?,?,?,?)').run(...values));
+  atomic(db, () => {
+    const current = job(db,id);
+    requireField(current.revision === grantRevision, 'proposal revision');
+    requireField(current.delivery === delivery, 'proposal delivery');
+    db.prepare('INSERT INTO proposals VALUES (?,?,?,?,?,?)').run(...values);
+  });
 }
 
 function job(db, id) {
   const row = db.prepare('SELECT * FROM jobs WHERE id=?').get(id);
   if (!row) throw new Error('absent job');
   deliveryName(row.delivery);
-  revision(row.revision);
+  grantRevision(row.revision,row.allowed);
   requireField(row.allowed === 0 || row.allowed === 1, 'grant');
   return row;
 }

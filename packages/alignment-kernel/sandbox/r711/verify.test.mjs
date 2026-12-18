@@ -18,7 +18,8 @@ test('the oracle checks IDs, barriers, worker identities, decisions, timing and 
     r=>r.id='round/1', r=>r.ready.pop(), r=>r.answers.pop(), r=>r.answers[1].pid=5,
     r=>r.answers[0].end='0', r=>r.answers[2].id='other', r=>r.answers[0].decision=already,
     r=>r.answers[2].decision=wrote, r=>r.answers[1].decision.reason='timeout',
-    r=>r.answers[0].decision.grantAtCommit.revision=2
+    r=>r.answers[0].decision.grantAtCommit.revision=2,
+    r=>Object.assign(r.answers[0],{start:'7',end:'8'})
   ]) {
     const row=structuredClone(good);
     change(row);
@@ -39,6 +40,7 @@ test('reject a simulated loser which never contested the lock or a duplicate on 
   assert.throws(()=>checkBoundary({...kill,seen:null},kill.id));
   assert.throws(()=>checkBoundary({...kill,retry:wrote},kill.id));
   assert.throws(()=>checkBoundary({...kill,exit:{signal:null,code:0}},kill.id));
+  assert.throws(()=>checkBoundary({...kill,exit:{signal:null,code:1}},kill.id));
 });
 
 test('a matching total cannot hide the wrong job, revision or withdrawal', () => {

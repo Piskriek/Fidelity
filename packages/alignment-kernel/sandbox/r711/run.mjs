@@ -28,8 +28,15 @@ function spawn(mode) {
   });
   const result = {};
   const ended = new Promise(resolve => {
-    child.once('error', error => { result.error = error.message; });
-    child.once('close', (code,signal) => {
+    // On Windows Node 22 a manually disconnected IPC child can exit without
+    // emitting close. Wait for the process itself and handle spawn failure.
+    const timer = setTimeout(()=>child.kill('SIGKILL'),mode==='pool' ? 600000 : 45000);
+    child.once('error', error => {
+      result.error = error.message;
+      if (!child.pid) { clearTimeout(timer); children.delete(child); resolve(result); }
+    });
+    child.once('exit', (code,signal) => {
+      clearTimeout(timer);
       Object.assign(result,{code,signal});
       children.delete(child);
       resolve(result);
@@ -64,13 +71,13 @@ function call(c,op,id) {
     function done() {
       clearTimeout(timer);
       c.off('message',receive);
-      c.off('close',closed);
+      c.off('exit',closed);
     }
     function fail(error) { done(); reject(error); }
     function closed() { fail(new Error('Worker exited '+id)); }
     function receive(msg) { done(); resolve(msg); }
     c.once('message',receive);
-    c.once('close',closed);
+    c.once('exit',closed);
     c.send({op,id});
   });
 }
@@ -117,20 +124,23 @@ async function ordering(db,id) {
   setup(db,id);
   const c = spawn(id);
   await held(id,[c]);
-  db.exec('PRAGMA busy_timeout=0');
-  const compete = () => id==='grant-first' ? commit(db,id,1) : setGrant(db,id,1,false);
+  const compete = conn => id==='grant-first' ? commit(conn,id,1) : setGrant(conn,id,1,false);
   let busy;
-  try { compete(); } catch (error) {
+  const contender = openLedger(file);
+  contender.exec('PRAGMA busy_timeout=0');
+  try { compete(contender); } catch (error) {
     if (error.errcode!==5) throw error;
     busy=error.errcode;
-  }
+  } finally { contender.close(); }
   assert.equal(busy,5);
-  db.exec('PRAGMA busy_timeout=10000');
   save(id+'.go',true);
   const winner = await finish(c);
-  const seen = inspect(db,id);
-  const loser = compete();
-  log({id,busy,winner,seen,loser});
+  const reopened = openLedger(file);
+  try {
+    const seen = inspect(reopened,id);
+    const loser = compete(reopened);
+    log({id,busy,winner,seen,loser});
+  } finally { reopened.close(); }
 }
 
 // Leave exactly one connection, kill the child without an ACK, then reopen.
@@ -141,7 +151,7 @@ async function crash(id) {
   await held(id,[c]);
   assert.ok(c.kill('SIGKILL'));
   const exit=await c.ended;
-  assert.ok(!exit.error && !exit.message && (exit.signal==='SIGKILL' || exit.code===1));
+  assert.deepEqual(exit,{signal:'SIGKILL',code:null});
   const recovered=openLedger(file);
   try {
     const seen=inspect(recovered,id);
