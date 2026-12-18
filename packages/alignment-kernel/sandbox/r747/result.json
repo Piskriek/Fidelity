@@ -1,0 +1,197 @@
+{
+  "run": "20261218T172516Z",
+  "log": "7ee928afa62ade6347ae5715b2feb6a84ab808bdd67df16edca5e6d7d6deffae",
+  "counts": {
+    "calls": 249,
+    "attempted": 16,
+    "timely": 16,
+    "saved": 9,
+    "saved_wrong": 0,
+    "recovered": 0,
+    "primary_hits": 10,
+    "mirror_hits": 8,
+    "pixel_hits": 16,
+    "list_hits": 9,
+    "list_false": 0,
+    "lookup_hits": 9,
+    "lookup_false": 0,
+    "blank_guesses": 0,
+    "stable_hits": 26,
+    "tagged_hits": 27
+  },
+  "detail": {
+    "stable": {
+      "correctLead": 7,
+      "laterEqualsLeadAnswer": 29,
+      "laterEqualsLeadImage": 9,
+      "perMenu": [
+        4,
+        5,
+        11,
+        6
+      ],
+      "perLead": [
+        6,
+        7,
+        5,
+        8
+      ],
+      "answers": {
+        "BLUE_RIGHT": 42,
+        "BLUE_LEFT": 18,
+        "RED_RIGHT": 4
+      }
+    },
+    "tagged": {
+      "correctLead": 7,
+      "laterEqualsLeadAnswer": 27,
+      "laterEqualsLeadImage": 11,
+      "perMenu": [
+        4,
+        7,
+        11,
+        5
+      ],
+      "perLead": [
+        7,
+        5,
+        7,
+        8
+      ],
+      "answers": {
+        "BLUE_RIGHT": 41,
+        "BLUE_LEFT": 17,
+        "RED_RIGHT": 6
+      }
+    },
+    "paired": {
+      "neither": 35,
+      "both": 24,
+      "taggedOnly": 3,
+      "stableOnly": 2
+    },
+    "baseline": {
+      "correct": 3,
+      "answers": {
+        "BLUE_RIGHT": 12
+      }
+    },
+    "plainHits": 16,
+    "plainUnparsed": 0,
+    "colourHits": 4,
+    "sideHits": 4,
+    "noImageGuesses": 4,
+    "concreteHits": [
+      9,
+      6,
+      12
+    ],
+    "concreteAttempts": 12,
+    "invalidReleases": 0,
+    "consensus": 6,
+    "constantSingleViewCoverage": {
+      "RED_LEFT": 3,
+      "BLUE_RIGHT": 3,
+      "BLUE_LEFT": 3,
+      "RED_RIGHT": 3
+    },
+    "ms": [
+      496.11,
+      496.11,
+      507.67,
+      483.14,
+      543.02,
+      508.25,
+      506.54,
+      519.57,
+      555.28,
+      535.96,
+      546.4,
+      546.17,
+      559.57,
+      527.15,
+      568.77,
+      569.7
+    ],
+    "medianMs": 531.6,
+    "releasedSeconds": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13
+    ],
+    "pixelSequenceCorrect": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "primarySequenceCorrect": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13
+    ],
+    "mirrorSequenceCorrect": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7,
+      10,
+      12
+    ],
+    "lookupCorrectKeys": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13
+    ],
+    "listCorrectKeys": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      8,
+      10,
+      12,
+      13
+    ]
+  },
+  "clip": "050e6b11f0cb08ab3cbbf90cb362e94edf2a35b8d8cdf03e153e3f972eaaf1e7",
+  "reader": "f5e87c746842bee73355c516ae3db8062fa1b14b8947f42f8d21660696a9cdf9",
+  "recount": "c60ba103b327e1e532996a8541f201c999c33c8e10c2191b77409216d8e3f78d",
+  "commit": "fabb6f21cce85a7544e163064ed5de3d9ce21cd8",
+  "version": "0.40.19",
+  "sqliteRows": 251
+}
