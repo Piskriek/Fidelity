@@ -43,7 +43,7 @@ export function buildTrial(plan,simulated){
   return async (dir,runId,index,id,_,ask)=>{
     const log=(file,row)=>appendDurable(join(dir,file+'.ndjson'),{runId,index,...row});
     if(index===0){
-      const m=simulated?{fixture:true,rules}:mount(join(dir,'entry'));
+      const m=simulated?{fixture:true,rules}:mount();
       log('mounts',{mount:m});
       source=m.rules;
       registry=screen();
@@ -63,7 +63,7 @@ export function buildTrial(plan,simulated){
     log('outcomes',row);
     if(c.phase!=='C')log('mirror',{effect:mirror(c,choice)});
     if(index===plan.cases.length-1){
-      const m=simulated?{fixture:true,rules}:mount(join(dir,'exit'));
+      const m=simulated?{fixture:true,rules}:mount();
       assert.deepEqual(m.rules,source);
       log('mounts',{mount:m});
     }

@@ -1,5 +1,5 @@
 import {join} from 'node:path';
-import {readdirSync,realpathSync,lstatSync,readFileSync,cpSync} from 'node:fs';
+import {readdirSync,realpathSync,lstatSync,readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {sha} from '../r76/check.mjs';
 import {storage} from '../r729/project.mjs';
@@ -24,9 +24,9 @@ function inventory(dir){
   }));
 }
 
-// The Python router may take a transient file lock. Route only an isolated
-// replica of the original 12 memory files. Never invoke it in the old store.
-export function mount(target){
+// Pluto binds each commit to its original absolute path. Verify there with
+// the read-only router, then take only the verified in-memory rule strings.
+export function mount(){
   const dir=join(process.env.LOCALAPPDATA,'Fidelity','r729-evidence','qwen3.5_9b',original);
   assert.equal(inventory(dir),pin,'source inventory');
   const load=f=>readFileSync(join(dir,f),'utf8');
@@ -39,9 +39,7 @@ export function mount(target){
   assert.deepEqual([stage,tip.seq,tip.rules,tip.checksum,tip.head],
     [6,20,rules,'3905b3ce15fd7b67a48232597365243671d181f10380bfcfd52965dd6932c428',
       '929d21f21e0a4793b9dce306c4532f0b914a16bc5b535d5c752ff8d276320016']);
-  const replica=join(target,'qwen3.5_9b',original);
-  cpSync(join(dir,'memory'),join(replica,'memory'),{recursive:true,force:false,errorOnExist:true});
-  const checked=storage('read',replica,original,commit,tip);
+  const checked=storage('read',dir,original,commit,tip);
   assert.deepEqual(checked,tip);
   assert.equal(inventory(dir),pin,'source changed');
   return {sourceSha256:pin,...checked};

@@ -10,6 +10,7 @@ import {execute} from '../r726/execute.mjs';
 import {score} from './score.mjs';
 import {buildTrial,checkReply} from './project.mjs';
 import {reader,verify} from './verify.mjs';
+import {mount} from './mount.mjs';
 import {stage} from './protocol.mjs';
 
 const def={...reader,quantization:'Q4_K_M',score,verify,
@@ -113,6 +114,7 @@ async function main(args) {
   };
   pin();
   assert.ok(!existsSync(root),'Check existing evidence before launch');
+  mount(); // Check the path-bound legacy source before consuming the one permitted launch.
   await waitForMemory();
   if(existsSync(base)) assert.equal(realpathSync(base),base,'redirected storage');
   assert.ok(!existsSync(root),'Storage appeared during memory wait');
