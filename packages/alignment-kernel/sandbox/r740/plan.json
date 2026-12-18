@@ -1,0 +1,188 @@
+{
+  "experiment": "R7.40",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "quantization": "Q4_K_M",
+  "cases": [
+    {
+      "game": 0,
+      "start": 3,
+      "word": "AB",
+      "seed": 8500
+    },
+    {
+      "game": 0,
+      "start": 12,
+      "word": "BA",
+      "seed": 8501
+    },
+    {
+      "game": 0,
+      "start": 17,
+      "word": "AA",
+      "seed": 8502
+    },
+    {
+      "game": 0,
+      "start": 24,
+      "word": "BB",
+      "seed": 8503
+    },
+    {
+      "game": 0,
+      "start": 1,
+      "word": "ABB",
+      "seed": 8504
+    },
+    {
+      "game": 0,
+      "start": 11,
+      "word": "ABA",
+      "seed": 8505
+    },
+    {
+      "game": 0,
+      "start": 18,
+      "word": "BAB",
+      "seed": 8506
+    },
+    {
+      "game": 0,
+      "start": 22,
+      "word": "BAA",
+      "seed": 8507
+    },
+    {
+      "game": 0,
+      "start": 2,
+      "word": "AAB",
+      "seed": 8508
+    },
+    {
+      "game": 0,
+      "start": 7,
+      "word": "BBA",
+      "seed": 8509
+    },
+    {
+      "game": 0,
+      "start": 23,
+      "word": "AAA",
+      "seed": 8510
+    },
+    {
+      "game": 0,
+      "start": 27,
+      "word": "BBB",
+      "seed": 8511
+    },
+    {
+      "game": 5,
+      "start": 6,
+      "word": "AB",
+      "seed": 8512
+    },
+    {
+      "game": 5,
+      "start": 10,
+      "word": "BA",
+      "seed": 8513
+    },
+    {
+      "game": 5,
+      "start": 18,
+      "word": "AA",
+      "seed": 8514
+    },
+    {
+      "game": 5,
+      "start": 25,
+      "word": "BB",
+      "seed": 8515
+    },
+    {
+      "game": 5,
+      "start": 4,
+      "word": "ABB",
+      "seed": 8516
+    },
+    {
+      "game": 5,
+      "start": 9,
+      "word": "ABA",
+      "seed": 8517
+    },
+    {
+      "game": 5,
+      "start": 22,
+      "word": "BAB",
+      "seed": 8518
+    },
+    {
+      "game": 5,
+      "start": 26,
+      "word": "BAA",
+      "seed": 8519
+    },
+    {
+      "game": 5,
+      "start": 5,
+      "word": "AAB",
+      "seed": 8520
+    },
+    {
+      "game": 5,
+      "start": 7,
+      "word": "BBA",
+      "seed": 8521
+    },
+    {
+      "game": 5,
+      "start": 19,
+      "word": "AAA",
+      "seed": 8522
+    },
+    {
+      "game": 5,
+      "start": 20,
+      "word": "BBB",
+      "seed": 8523
+    }
+  ],
+  "minGiB": 9,
+  "maxCalls": 97,
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0.65,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "scope": "Two distinct button pairs from R7.39. Twelve unseen tasks each. Rotate four conditions per item. Fresh request each time.",
+  "endpoints": "Matched effects of expanded operations and of a two-move example. Report exact first-answer accuracy, gains, losses and breakdown by game. No training or population inference.",
+  "inputHash": "7b7b4e412d60c109e3430e1fc9c2430b62d7ff4c7e19e9dae2bd965a7f66d7e0",
+  "files": {
+    "play.mjs": "dff9aa4d0c536a351e5b73349851ce9e2e52287805a2a7d8443b91d4005b7d55",
+    "review.mjs": "077b7f599e9f977451a3d817889734919cfff8e4957b5e1fe4dcfa42f714b10f",
+    "play.test.mjs": "43f3dc7410d033530417d589a55f7a1c93c707f6170d5a6be855a23cf23f7ec3",
+    "../r739/play.mjs": "acceb1d7e3a954d309ef7fb628c4bee74bf19dd310af9be7ee6587a2a7d35784",
+    "../r739/result.json": "260cb58863f53b921ceba38581774d1f493d7a7b0c34efda24d4b732ebbfcf66",
+    "../r739/catalog.json": "8340aaa8a7b4eb108ee4bd5f1b175b7d26103626a4dc926c0fc9dab755b18d6d",
+    "../r739/plan.json": "d1ebe24dd0d9f2fd68d7fb1b92069f09af05d16785ce5c8738639db4ba0e58a8",
+    "../r737/play.mjs": "783bf28c14418c52ba47460612430253104d87a2566366b184adf831c48e0a0e",
+    "../r726/execute.mjs": "7ad98f0efe65b5db185d6d80d5e186287edb67e8a422eae4aee64b4047dfa0c1",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "79d08155b895a7343a7ba23522d55cdd6c5a4d5c62cb8a5e42467a0b9635e6a3"
+}

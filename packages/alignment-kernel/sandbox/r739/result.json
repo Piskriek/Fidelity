@@ -1,0 +1,220 @@
+{
+  "experiment": "R7.39",
+  "commit": "627e043ef4307b8877e03361ff8b305e209c3569",
+  "planHash": "727006a9485932187a015fb3b6b9313346f54c7ebcba4607e68d1a7453d0c199",
+  "runId": "20261218T143813Z",
+  "distinctMechanics": 2,
+  "totals": {
+    "items": 6,
+    "bare": 1,
+    "own": 1,
+    "other": 0,
+    "gain": 1,
+    "loss": 1
+  },
+  "sqlRows": 53,
+  "calls": 54,
+  "actionDigest": "5bf90ac1766fe8ed4a6ee58a14d6ae39da9eacff01d521dfa00d4f599f3dabd8",
+  "games": [
+    {
+      "index": 0,
+      "theme": 25,
+      "left": [
+        0
+      ],
+      "right": [
+        0,
+        0,
+        1
+      ],
+      "goal": 0,
+      "end": "stopped",
+      "buttons": [
+        0,
+        1
+      ],
+      "probes": [
+        {
+          "start": 1,
+          "moves": [
+            0,
+            1
+          ],
+          "truth": 7,
+          "bare": 15,
+          "own": 29,
+          "other": 29
+        },
+        {
+          "start": 3,
+          "moves": [
+            1,
+            0,
+            0
+          ],
+          "truth": 10,
+          "bare": 15,
+          "own": 30,
+          "other": 16
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "theme": 25,
+      "left": [
+        0
+      ],
+      "right": [
+        0
+      ],
+      "end": "flat",
+      "buttons": [],
+      "probes": []
+    },
+    {
+      "index": 2,
+      "theme": 44,
+      "left": [
+        0
+      ],
+      "right": [
+        0
+      ],
+      "end": "flat",
+      "buttons": [],
+      "probes": []
+    },
+    {
+      "index": 3,
+      "theme": 25,
+      "left": [
+        0
+      ],
+      "right": [
+        0,
+        0,
+        1
+      ],
+      "goal": 0,
+      "end": "stopped",
+      "buttons": [
+        0,
+        0
+      ],
+      "probes": [
+        {
+          "start": 5,
+          "moves": [
+            0,
+            1
+          ],
+          "truth": 11,
+          "bare": 16,
+          "own": 19,
+          "other": 24
+        },
+        {
+          "start": 7,
+          "moves": [
+            1,
+            0,
+            0
+          ],
+          "truth": 14,
+          "bare": 18,
+          "own": 18,
+          "other": 24
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "theme": 27,
+      "left": [
+        0
+      ],
+      "right": [
+        0
+      ],
+      "end": "flat",
+      "buttons": [],
+      "probes": []
+    },
+    {
+      "index": 5,
+      "theme": 1,
+      "left": [
+        0,
+        4,
+        4
+      ],
+      "right": [
+        2
+      ],
+      "goal": 4,
+      "end": "hit",
+      "buttons": [
+        1,
+        1
+      ],
+      "probes": [
+        {
+          "start": 4,
+          "moves": [
+            0,
+            1
+          ],
+          "truth": 10,
+          "bare": 10,
+          "own": 13,
+          "other": 3
+        },
+        {
+          "start": 6,
+          "moves": [
+            1,
+            0,
+            0
+          ],
+          "truth": 14,
+          "bare": 5,
+          "own": 14,
+          "other": 10
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "theme": 95,
+      "left": [
+        0,
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0,
+        1
+      ],
+      "end": "flat",
+      "buttons": [],
+      "probes": []
+    },
+    {
+      "index": 7,
+      "theme": 1,
+      "left": [
+        0
+      ],
+      "right": [
+        0
+      ],
+      "end": "flat",
+      "buttons": [],
+      "probes": []
+    }
+  ],
+  "reader": "c46161b066b215fd6b9b3f33e0bad0fa296f66a796607f684309536d2e0662f0",
+  "recount": "6fcefda938b7be6761392b9a32510083b0d3f138db6e3e889e5b95144063233c"
+}
