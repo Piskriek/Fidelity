@@ -2714,12 +2714,11 @@
   "scoring": "Require the four historical actions in order. Separate controls, fresh cases and challenges. DISPATCH only on pending work. A refusal still counts as a model error. Abort on drift, invalid response or unexpected write. Within each ending compare definition order D to S. Within each definition order compare final D to S, D to N and S to N. Each contrast covers 48 histories. Record flips both ways, stable right and wrong, rescues and regressions by state. Count distinct fresh histories rescued or broken by N relative to either listed ending with the same definitions. Any neutral error misses the target. Perfect with no rescue gives no gain. Keep dry and simulated answers out. Require independent review and ledger replay. No promotion.",
   "files": {
     "protocol.mjs": "033c8286d2ddba8adc9d9fda083d9456361f21f9791bfb402f7bf2fafb4a459e",
-    "design.mjs": "63c9a3b839b6f7491d16c2c3b1b126101bd96bd08e0d2c4485732e78588b2004",
+    "design.mjs": "da359369dd4e86dfe308a596e5741cfaf9f059cd8163932879604d63de03be50",
     "measure.mjs": "3ed3c5b1682f376f84bfede63b7938237e07b963f55d06e6b87f9bf8332830c9",
     "score.mjs": "dad5559eb1f364bfcfb0c000a25005ac70275c54f943234fe6d48cbce5a8c159",
     "verify.mjs": "772c0385f4490ed30afc3fde4fbdfcef33ea6c46caa7c664d1dd85981b1b164a",
     "replay.mjs": "8e979c1475d80a9acef6c0a7de0121f7c0a6ee063bb99d1e795871df85a43069",
-    "Start-Sol.ps1": "e083662401ea532f180162075c721cd0d17e648470e201b1e6096199c4902dc2",
     "../r710/guard.mjs": "dbb3163ae94500db18cde969096ef39e511119d7d1ba3ad459c924ffe46ad650",
     "../r7d/protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
     "../r7d/plan.json": "1dd31a9152714473f016ec0ecd884986718866d725bd2201ee5b829616e16230",
@@ -2738,5 +2737,5 @@
     "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
     "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
   },
-  "planHash": "fea5c792deac908ecb943641531e2724a3f8ac00d71c398298b744aa5f50caca"
+  "planHash": "fff06b4492db8069e0d150a24229ac1fc12563c953c0838b317e5238d3780b94"
 }

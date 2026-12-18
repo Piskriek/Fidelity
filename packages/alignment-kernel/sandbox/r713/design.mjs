@@ -6,7 +6,7 @@ import { protocol, reference } from './protocol.mjs';
 export const here = import.meta.dirname;
 export const PIN = '173b90245284685e87eba719c82d9212211af7456a0d78f250d62a7f96275423';
 const sources = [
-  'protocol.mjs','design.mjs','measure.mjs','score.mjs','verify.mjs','replay.mjs','Start-Sol.ps1',
+  'protocol.mjs','design.mjs','measure.mjs','score.mjs','verify.mjs','replay.mjs',
   '../r710/guard.mjs','../r7d/protocol.mjs','../r7d/plan.json',reference,
   '../r76/kit.mjs','../r76/check.mjs','../r75/trial.mjs','../r75/design.mjs',
   '../r74/design.mjs','../r73/design.mjs','../r73/trial.mjs',
