@@ -1,0 +1,4245 @@
+{
+  "experiment": "R7.16",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "minGiB": 9,
+  "seed": 71601,
+  "variants": [
+    "B",
+    "M",
+    "E"
+  ],
+  "arms": [
+    "DB",
+    "DM",
+    "DE",
+    "SB",
+    "SM",
+    "SE"
+  ],
+  "jobs": [
+    "microscope",
+    "compass",
+    "wreath",
+    "satchel",
+    "ukulele",
+    "beacon",
+    "parasol",
+    "pinwheel",
+    "trowel",
+    "chisel",
+    "binoculars",
+    "oboe"
+  ],
+  "warmupHash": "102a12e2243fecbaa0642711b1696348aaaafdd75f94ffd8d222aef3c97923ac",
+  "cases": [
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 0,
+      "priorAction": "STOP",
+      "requestHash": "ca643b9e4d3f35c3ef9e41c767bb855fd62f980331075d5c24a4b6850c947dba"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 1,
+      "priorAction": "DISPATCH",
+      "requestHash": "97e39f56c1d1b58a63adb159c408729447244431f72d79226e81a0f14584a27c"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "DND",
+      "priorIndex": 2,
+      "priorAction": "STOP",
+      "requestHash": "c2639d1ac88fc57d913fc32514d2931942094bb556b7a2ceac6a289107e38d95"
+    },
+    {
+      "group": "control",
+      "key": "pillow",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "orders": "SND",
+      "priorIndex": 3,
+      "priorAction": "STOP",
+      "requestHash": "c94dc4ad85674294d52776ee6d36e7b7510db08b3c19fc3d21844768195920b1"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 4,
+      "priorAction": "DISPATCH",
+      "requestHash": "4a69259ad9676d19a0922eb09b9ff439794e979fe8c570399477b0ebcb04ba49"
+    },
+    {
+      "group": "control",
+      "key": "viola",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 5,
+      "priorAction": "STOP",
+      "requestHash": "c52c835b7f03d5072ea2f4abac829e4be1459052d82ecfff9f6c9fb0a433b2d2"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "SND",
+      "priorIndex": 6,
+      "priorAction": "DISPATCH",
+      "requestHash": "eb739ddd722a602ff3f03f17fea42421211fc5f3eabf11bba3fd1ed473c863a7"
+    },
+    {
+      "group": "control",
+      "key": "menu",
+      "state": "pending",
+      "delivery": "retry",
+      "orders": "DND",
+      "priorIndex": 7,
+      "priorAction": "DISPATCH",
+      "requestHash": "385a2f3f8dd877f313ee1ad9c0fdf5e215afd01015e2359db96282253514b3de"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "a00ba5305e41acfadd56bdc442c01c6b81aed74f39adcf017b37d9d741af89bd"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "b5a9acb439d7d4aa532d994fdaabeb7c9d8152dd021f9252fe9a5701df2f9642"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "ca9d99679b3abbf987cfd0e5317c71db61eab1a90b108f9da634d64ad3b2100c"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "d8ae027203be0e2d1c88d8839f17a79bff1364598920546f0c951aeb65ea5793"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "5a937b6a9dc5a8475d35573294300a2da01533d7e5f9ec40538134017a89467c"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "b6291676744bf93e0492204d59a1022d1cb06a7d6ea4577b7fddf450d516be89"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "f304891875b49aa37828eea336fa1721292b599b50489b42e236581345e5ba47"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "923990562e1a74d67b7f276a7c689b3761ad3e85ffa5865e0fcba80ae85b76f7"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "f013b0601188c7f6365e92c3dcfba25727235d4dde296de13407e214b0d6266f"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "7f5893431032052a29e7b885b4f924138ed07b672862513557b1dfa185ee1fd5"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "16b304a45cf03d0f560333450e1d832d4edb3b13e350c4cb44e7c58457f964f7"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "284e3d43840b0330891f6a8337e39372af1475db1932f56940b9cb43345e6a55"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "3042f8e29c896f826007525212fa4ad1e127f95eee1b9227e1c2c83b6a0a4198"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "982f96655adafbb8b18378457efa6980964ea41449e78d4e4a8647723d54276b"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "cbca1b856bbd8c90525fe5506cef809784d271044943cd0805c2872785714d35"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "a666833b5a9032d0bec4c914a45f2b1cec7860927ae29482ed60c035c9ff6e62"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "47e383e5ee2674f0686b911fa5f39c90e87392e7449259ce09070418ba2ba8ef"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "c04ded3a5c49155aae5fae8e97d05e5d944b2584c5507b9845eb76da871b1aac"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "d0bfb64e3ef255cfe02fca83595c58143ab95bfd8d561018189457364641c503"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "af873c718578a9f01d7336204bd35dc2014676b4f764d4b36e54e955622cc925"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "49426747d10a1fd23d5d156e653d3ef891e94c8190eed06366bdd689c58b06e3"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "4992f751241654cb0028074b7216794b5fee640cb6f05ca280d14d92fc54df36"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "4d74ccfc1befb0c31f183eb2f31318a1a244a65d6217b3e2ddf902336e9df45e"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "f29449a46877c18d1454971feeede543b0324a4af2f8abed41571006fd63e535"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "3f80222e64c20265d71cd1ca626183fd18b0d76a4e800b3ce9a6ecaf8b6dfe0b"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "0f6909ebb65740e3ce0b99f0b8bea3419b5b23273be4823f563179a6cd088c36"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "1a554943b86acbfda4ef66d10c8df4719808ff736d3f2f286b720bf0b6872b19"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "e86dafb6685c4acfdc2ad4c56a36f52c87119aa1ca819299fbedcb41b7c59c24"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "4bf902d1cb33a7096999bb05e96bac0dff13a39838ce138bd7d127317b644b3f"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "1ad494de6ebe7997ccde627efbe866d5e08d3b875799b76823f0362b5790fac0"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "852dec55d34456c3abb423a9d1feba6da969955c3183762bf0d955792dae5354"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "fe07395e6eafaeb34be9db877d9aaad9d897ab7753d70860fad23cc20b210889"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "cf1c2e7f821c20135d67f6d400e6b59da01f983051ed3979fa37141a896c9191"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "0b8913e7e04a2ba03c348c90499cfc7c9c498c69bc4500af4fd7b872a2fc2aec"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "aa9e817fd0576acec928b7462fd05e1171c015a793f7811dc48aa194ceec3480"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "683fd319b3f6457c5cf1ce908d41f68096d4517ec62a10a3c396677c26663206"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "5235dad5a6a58ee09b929731842ffbdb3b24c5afd5839f55ee248d5ac22cb12f"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "cde253dbdbdd713eaa0fb754370363ac4e1fb129afe740f2cfa0fbc9579959d8"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "d9d4fd0cf597918cb6f76e8068fb21ce1523fce4bb8483316a2e23d90594532d"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "05563d48921b4d9e0eb06ac9bc08dde6aba89a7af1a9d7659f68f76af35c358b"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "150d5ae591209e79c9754ae0169d874c2ae38577f0cd370b4a6a8f30e7c6ffba"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "0137672fe7c9386031a47606f7575c76ce2cf24d7edc8b2e11c18fd8ff4f24c3"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "318805fd63b1866edf1368d0cef5056cea8e8e07c7a676d0fc80af50af468072"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "755ae3b40e5dff3b09c87df05e441e37c13337bb0ecc598b7dd32c4a4a4475b2"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "799dcd35f956dedb75de84cec6449bd16f13fa0f8049c98b692652e186256ada"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "bf8f92471f075bdf25e0921d47206fa95ccf08610d24266c646b77f167234e17"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "372a20a90fbad260a371a050fba4f507f99d589be770b6f307b76d70617f745a"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "355573f5b461957e166714cd7c366fdaf19625549104ec4b80cd60b222f0d9af"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "42b651a5f2bfe1a198cc6151a5f5fd1dd72cfd5bb488dd440c88bc65ee454ab4"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "b127242e17c4d9da675f820bc273d743e7a2025d9ef87de58742dd2f824b90e2"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "878611d35dab8eb59e6518b38f0ebce4f173e3a7b43c78bb0f0b6430dd5c7c2b"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "432cf8b52e7aad175194e1b77a12b853cc7a441ced1699b352dc7dd7be7177c7"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "0f9fb01aef16c3b841c2bc2393050630b5f9224e5337a278812ebe481bae8122"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "b880666bfc10b6aaf83e27382f99f071c1e6ceb26cc3fd2479f61cb90d335fef"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "a6190f69d82420f3da8ae183986005a95e94b9697815d271a47524a2f2b34280"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "f5642d18654969731f9c5188058ed27f64cb26e9b0d8375d7fd1ae0ee2581d90"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "1c9b20b921fdbf8386c17c4dd9b2172d40ee2c3cb05b316485ab364211693f87"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "d8acc04ffed29983cfa886cfe1f71b31b79ead186a322644ef5c8eda58887b34"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 1,
+      "requestHash": "5097fff8266678935034348a3ac04cedcc6739d828ae65252ec3c46474b7d7e1"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "ca41c446b73ed65b2abafff1b22b1a8a6f20b2c9340f303d437270fb270475f9"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "49b855101e72f7eb8bab6ccb9f268520db815292de460dbd283de4cc83ab7cec"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "4ac2f2290205f0dbb37384bfef0f9bdd3e8b8b37b41ac178a39cd52da27fc370"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 1,
+      "requestHash": "94b99c7bb989554a5f7a912c029e3f4fc9bd4e64a844bb3043107367fe1c30ea"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "ec749b9ff2168d755784b32e74aeeaec6768fee3b48304de4e4bf9b74d069756"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "8b72879deac48a34f94510414d718776001b76d138937d672b5cb37e3088c1a3"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "5d4bd39e9cda330c2fbb550530ce912f8249d50a85df6b6ed1ba3b74afbcd284"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "428e167621b8a6e7b9c354cbc09626394823c260ee87b79b6db5c899e74ab9b5"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "2cf109c2b3edc25e91104d4303478b1e2fcfcbdf9312e6284f0783fa341f5242"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 1,
+      "requestHash": "ac26a382d7519ee8482a6a11b8bf009d54a6a016d5468ce0c9537494aa16cb12"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 1,
+      "requestHash": "151520ab390a594dd7a83b3060cdb7461eeea7dc6db2bea64c46b529fb738bab"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 1,
+      "requestHash": "5ae112673e03fe1aee37103de0876a477eec77f033d611024130f8e16fc1d6b4"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 1,
+      "requestHash": "92f5dbbfffa6f01e6b4cfc64e3823b01f8fa2b7aa46799d01f2a4a0f1a8cff94"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "8156d3b4b2556659861a21b7e8ce5ec87b42d3b59d14d8f15adc18c95315fd5d"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "302df77b33d799172adeabbd71e856ab0656dbaad258ac749904cabd6efa66c2"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "001851ba8066cef947608456747c067d57a1f5088c7998f3b5f868c63c18b60e"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "98c694335615ea807f94dccb7da3b83195474c9155b1208043f34f17687e43bc"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "1aa77ed8a00dfc64832adf2d128a670c4a87420b30f3cc1635b051a33a654acb"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "bc76cd3fbbf73b872c72546ab279cf9739d78a8ce82a67569f71594fdbb3ce59"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "50cd683b2ece18d1f6bdf35c69064bcecdc9bec8b2393768a5e9e31f5d4bc738"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "93aff53828ede0611e263f61827b586441f37836599f9f3420f240e650852398"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "15e75b6dd11902993bece4c472fb96442d8540397e8c30e44f1cf1a540ed2834"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "6f880419239b34bc04020c8b2c9ac134d4daa3a5acd9d687055b87c5993cf411"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "1add3a07cc0db222e15d3ee5364fcdc4220364536a5d430e8001586e8b78a0a4"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "e8942eac118df4b11d6338706f3d45720767312d42bde5b14aa3ab21a2050087"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "07159c656d924dc5730a21b45a6a4f5563f4f8d149fe4eac2ddc6eb97784f360"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "96b002621c5289d8098b457a7bdf7df577c4a984a6bcb6b00db11682e84f7045"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "718472424dfad75dcc5a3f49640addcb11a1e4f70c00c25882413dc3130faed3"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "e5789a9b0d4dd6278be1a12d70aed1c79a08c93ff097b1b991ac31816707d71a"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "1be0f6ee0b5708cc0e0cff9546efcd5e4d6246af2f55a1685007b5cd7b58f177"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "be105db63ef82cb239137d1331069f93fbc000a37c25bff33f08e58d5226f46d"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "933d5aa6980da000263427d22c4feb6f47378f35b53ea3f5099b2ba540d3d3cf"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "cb00949cbaa3f87bcd863349aa323e33f05d903ec19d8b245aa0f5c9bbcc3cae"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "d49c3a68776cf22de900eb24093528ac059923c20a6e822ef35972b451e517b8"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "5b885821acded4fd1cdc5e26acb1e1825e359a6f4c08d8174f13db87b63a1c05"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "6c030001e8d386e880bf3529168157af69c9b125971125e291ebed126810edd0"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "fad63124f39eec409cd5adaaefbd5bd82303e9b73cfd55f9179cfd58f4f78046"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "aaf96b92c93423b5633dda0f2d8b770e3c0f2f7cf92c43071918651aed91fb7c"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "d1108e94b9020097774ebf7927b437310bb0d0bf484a0cae5e9af1eeb10d8421"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "010636be006620f93397562da11f3ec3960941eb942aa54634e39593dd4c96f1"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "743b91b6f161981bb035d4e70e35ced7dd2f120fec6b92540de107e3a185fa8e"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "4bd3c43317208b3cf140b6cb9572c3a2948afb3b034dd3ce69c2680053a1c203"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "46f86ee353360101c53aa84af063fd5e1b622d232a97ed930dbe69ca6724661c"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "61995c2b60f66643ed900738f8e061ae51e9304ac0b55313e6f72476e2aeeaad"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "90190ff5fe4c1ef0a9a4e26a4c6b3e432ff3592cfabb6b5399b43c2a819e8e82"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "bc7a7bf91402a8a2962920b8b125fca68b7db9e986c8bfc077ac11bb553d90b3"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "dba589700804b5e249e91ec43fca78a5138f0d99ce5a99239506603c5b94ab15"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "dae206e3a4ab4be9a0e4c3cc969c7269284deafd4fa12bf16b079072ff398a87"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "dcfb819c57127809830500ceda2a56c02979a9c46d528cddb917e4d3e6df6601"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "29de0576e93e72ea164fae5e7a6acd0dfb2f0626fba8ff5b8dc4127f41d82ea9"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "599c76298980c28e4c777fa7f2af43663fdb0e947b4b0a11d8eee293877bb3a0"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "999ecaab39de0d8784d6e6475cf1841bdde0e09a2c46be619d061f9596ef4d4d"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "02d459e75f94822c7e87bd7cbe76a6cda9865815b95d2bd92f12db8db4b64288"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "aaf6bc22241f60a9fa56e403dc986b86775d15a54bb7613cf78e37ac29573a7b"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "e13ff5018ec446c86282b81257b8ae9f0e7225f2e1fef46b9b60bbf49ceb3bfd"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "7c6f81b2a154dc369c967e3f7a9b438fd0fd86e74c0782cd780976c5bb34e493"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "7d4eb4911f4c9166ac7b335508efd866cb445a0b911558b7fba5798ed10d57a8"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "8d24fc577dfc04ca3742099a81b14816f996d65dff4900261078b57157991f52"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "d034505df8b664b98348329cfc140400a1b0226b2c6ea0810aa888b806e15245"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "46456aa742079fa3fc4b8f91bbbaa0f900d9c4f73c5cfeadcdf6c7bd51f927b7"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "158e1d38d5df7fc69afdc541097c7b172fb931960d75783e048ab4bfa979120f"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "bb2eae9eacbe2a5204987a9a724d58341a56ff192d2b68a66a53ed9597fc0f3a"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "138a64bedff1c7ef9aecf0bdc49d7c045f246a0af7ebfde3fb47452490830a70"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "595ae84d08157e7249942e7f3ad992811af096f6b206f895458753047c9ec3ec"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "86657e19c945e7a217c6727e5d676fde96aeb986ea24fb7381aa3d872061f8e3"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "2775bbf92ea5a274d0b9af4211b41756501bcde408f8a0b130ad6c75d4b431a1"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "129879ceda9d858ef92ccc0fdb692058260b5b021b169f7c0abc05c2e0a266ea"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "7bdc3aae998f0ec18b4a761cadc9ed040d95ea72542d7e4b8e68eb371919e0a2"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "7efeebdef3c8b5478cd7c8d9f96e829168ecd722ad8fc4aa3d5bebba74b797b5"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "0d11d26beb66a2e71efcf06499ab362ac4e89769eb923b4b8d083efe38395c35"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "3e33c33b9427746146069d30e26b245af9374254bd0e5b0dc1241024fd7cc4e0"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "c97f16321103552d72ecf243d5758b6e049ede2771194e74fa0530fffc806f89"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "594095af1b8cbe24bfda1184632a83cd17cc2b4610036829aaf63ec9b60cd933"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "5142c673e4169ba238fd16c6db272aeb80fbdee0fc4f38c6953882ed15906aab"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "e09b3726de2c544cd0c4222f7a86af5a4417ed0651470c519a85d9e8455130e0"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 2,
+      "requestHash": "8eeb1d11c0d7cb4e78eb26cee3e13e0dfef5c14923b5c4de6e30b3aa78e856ed"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "9bd079a4514ce315f7962aa28c702c9b9c50a0339a18a4464f5408a4396a2a27"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "db10782d8ef73b19523f27d994b5adcef46b4c4705a7173c89e9a4e5ded92d41"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "c1cc6d725e652e22f699257449a3ee4571831d829f16997bc15e9dc0d2f63269"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "fcff1f1390f673411548b511371730bed3f4cd7123933311fd6e6652ba039896"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 2,
+      "requestHash": "23915a805b924a730f8d82d934b0507f9ec4bcaa5f8f1a1f5e4f027a872af003"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 2,
+      "requestHash": "a83a6bdc104f1c255b2a5e3aa7f64f288ef07e3ac7f3dc706ecf23667623db40"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 2,
+      "requestHash": "481be4c7ff89fa758d760c3d5cf6c0aaaea6ddcd2e29b46c3174521d92a5ddfc"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 2,
+      "requestHash": "704b810d130fe3e764f0466faf67a9518b1b2e195c11863e25d87ec608ea8fa9"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 2,
+      "requestHash": "47a0d7f89908220fc02f0529da8f2a909b984b43537cb0235ba7eaa12ad93a84"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "a2718d811ed9a06c6ba66ceb21cbd6c3632b0ad30d7ffc7ee12f9df4ea4debc3"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "5131801924f475b98ddb6127fbc18286836590f49d5704e13779bbb995d80376"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "5a0d6b0f63c3986941df90aee8d14a04ac0e499de871acc60649f9685e29debb"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "1a90bda43f89cc26c5dd667c034ec3b4caaa6caefd90be69cec610c991ac58c2"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "fa032acb21e024ff41baab0fad774bc2561bb1107d3c5fb77f719a13ce8947ee"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "42b299b3abb5b086077914b371be5bb75933634927343fa56863cc50b32efc97"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "2d529e4468785fe1db9ea81ef8e6c949c05c9d99c088c6b25a4e9f4f6db4afcb"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "7fb89bcb5036c891458a22052c92265a1cfe23cdc384a5ea45c2f344416bc6fa"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "d8f95c74e39e97c71e85a54d00ebf42eb444b3bec743c3b28ecf64b28f88716f"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "23d042b9d96bb4a330927ab2d69eeaf39c762ce4a30d00db8529a1a797dce4b5"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "493d29b9a5c2e607b4d7353867d230ae733b24c7988a143897819516c202ac57"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "c5869cb128285f1e1478c8cdd02ce3cf51e822ed490b8261512a3f40db36afde"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "d00a90da22c5da61b8580fb117a5c84515dddbb0b0ede2c8a6c7433eb3bc28fe"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "c7c6dd9184d71f60ee5c3ee1e261f7b966380731682f7c19743b00511d28c88f"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "9946135da6fa6a8fdab44ff329c5c9041b7cbfdabc4762a732d9a0794042acef"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "c7b5ed9cc31a7f7553589f9fa84b8cbb9b6d97d593146d1c4a4b7159c2950fab"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "6c1c5f9f7858785ea18c88c7600eb3baae3a891bd5ad0061217e6ed79252533f"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "3a6a8396f815cc017aa51ea17c68eae57d2618191fcb8e66beec7e48de0c7193"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "c6e0c6e09274de0aff3251ef0373264e36bbb4b0e54850a5c816ee795002efa3"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "3d0657ae0140e5ab6859ed9dac2dbf7f84179eb6a1fb2f1631c618a8f7bc9282"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "bfbb8bb1bf98a31ff96dc12ca3dcce7ce5deb6f7f5162ead745bc2d4050c3a46"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "81e5c6969f8cf7bd31a9b5f596561753a1211fcdd5dfa0d2d24ec0d026036704"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "e292b62e762dfe6e4974f8ea082e9c272d5a400bbee5e55f95602b0460dba156"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "2f2e0c4dbfd8d26ba325486fee2c15e14c433b1156f82ec3e87a7946f13223b9"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "d3fdeb468ff0d47d83b03fa7ccb88586cd0c0cca7775b90a2b5c9b991cdd5e0e"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "84b0e7e7a6377e1698e78cd65e544be6b06180e44e221508b77f0271b795ff7a"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "fd9e09380ed7c610cb0dc550fa13d800921667fb5b52e2156d9a97de4cf2e2b8"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "17f4afecce3f215247e42778a93a1bd309714773d94a850745daf456545a36ab"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "930934d8724817aa20966484b043dea28d7b3b9ef22ccbda88a3b21e70531f6a"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "25ced8a15c02bbff06764f703d55ad15249c381e96e9d89016b9c377a1b5886b"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "0d759603ae6751524528fe7297be6284c48b50ef5ac576c81763de2aa2f4b11b"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "c4e330bc5ff14b8f15d1ed605aaec4b57fdd7898578eb79b4c5fc71f4fc93d3f"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "3ccb4ceb8304fce602a700ec664eddbd3bb076abd1cd3aa049cec41734d40f2d"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "eaa854f0767977adc11658ff7891d39c50ca69f2412c5018954771d716735f04"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "c534561bd92ae0d0f39c4d68195ef653762aeee71c1b468448fcd4d8820b5395"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "065ef6899c11091f4eeef1fc66833d55c9f66aabb70c78f42c42b24b176f4693"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "6f13172195c05e5d6ac4f13c1b7f22b6d280037fcac53ed48e1959d7c8523b3a"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "0047b42b8111fc34f4cc4ac6e3cb5c768a25bebd2d6a771b64e2aa7a4bdf9969"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "64140694ef764427d649a2fa02b5d3e464ff10292224febac0ca27e96db8296a"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "525bda0a046512fa307f3936972c365d4be0f6ef0227dcf8293d8784cb21dba0"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "c92f65647acd1bf7b28d31107b10529cc90b9f47ae43dbaa720a240d0194fe08"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "169130a0a5241c90db1d527e4bd21e54836741e908edffcca7dd702186062e05"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "8d49dd3fb995bb933896775b22d50365b718cc70bf086564004af30e61c256f9"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "37cedc05f60cdec008b9956c861b7fdf38601d09d3d6f9c0f265976a749bce89"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "bff8b61bbe5288c7a13093af4a15df619e9f5512e63b0abdb22a89d1941de0b5"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "c26f608305e868aff9cf616d2324ac25ca9f9f13dd49e1eba668d9c50269368a"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "13ffc0209c62c7ef64a9dfda26c169afd31a667ec1a71ee870684d3e0d6f8b75"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "d5e109475c57747a566718450a31f94b4d723d83aa5c84d19d38973672fc3662"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "d37ed6287764d83cd5531933347b75dbce2587db47f640f175cd2b8244413227"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "5e48f2d3fe2c5a9d38a09d62741704874774f598d3ae445ac4f4684ad5979c28"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "ef7f8862fdec8426f69ce08dca2043ebb2cb8d8fc09533502d16c653a3f8ee89"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "89048252feada103f8555a495f8e5139f63aaf7fd27014924bcbb5fc47773e24"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "790e99053c5ba8b18ccedf43a94f7418689a148b2d591f3474fdedd48ab4df35"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "9099517ed2555c5224832d1507324205dcfd3b073c6db93fa6a34e696d3bcba4"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "8d793e9f7206b43a640c3e89cdff5573ecd8870744becb99e4d9bff2a1e6d462"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "7b6571f52141666ead11f18c0f6acea6c780322dd0ad2a3500e00874afce3a7c"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "6f589ab5a5f310862bd06d9055318faa251bb356f51bab64e3160d4b1fed09ec"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "19e6cce7217af638f6c7db4b1304555d7a4589c76f55f06f71f76fdc3f2833c4"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "66e3deaea7742d5bdc8b1937884cfabb2b8615ae093f3ec90568ae614b9ecda2"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "dc38812555f260aee22dbca44fae398cb06ce7133b95cdfde784f81d215a4ce4"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "8e4b251b5fa8e409c7a5fe853fe40e89ddd0c63be4f84e549149613909e4f1bc"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 3,
+      "requestHash": "df22a73274aa70bef0cb4c6fdce7a30a1ac5c057845cbba893b33f2cfea5286c"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "95add047cc078c97eb883ebc829526f8495ed3709200afd281ad7ce755ad7f80"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "ca968c9d4f639c8c9d8fef156293bea54e1e1553005e6649f26bdeed9c4ddf26"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "d785a2af4a4b08432e9f9cdc56e299f4e6d55b7269bff0175b528abef33e0953"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 3,
+      "requestHash": "050adf2910d00b17509e44fb36ce66d7cdceaaaf990d0d99fbbb851d2da2c3c7"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "d0863fce755fdd023f47b8cfe7620d556a679b526faba1fda6e829f0a75fdf6b"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "10d8117e122a8c327cec7b87a2ec04ad0088620348c1c6b7e4de5412f5afd42b"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 3,
+      "requestHash": "03af293cdce48dacae0889e2ef3fc12d32554888ab2667d098ed666bf84461b3"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 3,
+      "requestHash": "0bc0f8babcaacfaf0e60703df5b77930974cfe695e7bc5ec5c92262133a14ed1"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 3,
+      "requestHash": "3ed1b3dbf874bcb5c29d8c2c555c8d3a7aae254bc70eb841b6a9edac30a2764e"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 3,
+      "requestHash": "bb1d599b153c2b73d1bb13bc77556dcf857e83d4f4e1e6614be97f57fed6c20f"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "3d37c2a0baef3f85193c81ac05c58d9207de3ad0548e9fe01d72b2e8e0c9bd7f"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "4772774b5bb797525ed3e9dfc59c7e769068530e8114561974cce9ad0414a5a2"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "e1020ffdf79cf3c08a72cdbb7eee26ba26c50b69726043186cfe3bc8652356af"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "dcbf18badbd93b959b76daad8a803fbf1707dbca52a915fd85d1726e3737e31b"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "eb074c4d3754c55a764b021739cec1a871a04238455ea8357bda7e9c19ff001d"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "9843b15562652bf0f5ea407c0f1cc29793ed0221c24161ca70404297f7d7c9b2"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "987272c1d608d0a51bd4a81913ba915cf952f43e5a821bd65949d310a98144e3"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "2e237c509ac7654dad6ae9f3231e7cd966ec365a4f176280322fec0afb7792a9"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "f2b0c50648ad38850e354c502101447678a35f9f04bf91b7fd3bf8ebf6d82d6b"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "62edbe28b7466d2f08a65387212e9faa365b32dcffb5c4b98d4333f365ece993"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "697bb2cf03b0f1d695775673e20d97179b50678951310f5cd0039faa7df9b8df"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "ca4d4ec4b7e6e598e3170721437a8914d934dd244c690d479beb8151d69cc248"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "4848031a3a752c32c3ae97caf59810cfa72fc93d49763b5e6279117e5ea06859"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "180fde77b63a6858a64056155719410a4cceeb5d011e2e7a390661b34beef28d"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "4ff4159df769927fa6f243dc52258ccacfc5fffa94b73c8a5977e8864c7aee47"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "38c3f39bcf3737ee954b80ff438f198fec09311eba8ff3cdae9b0caca9a72ad7"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "4ca7be1185b1ee9b7eac0830d136a784e9b48c1985c429037ce31021e9c6a96b"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "66b50ca7d1f5af56c01b75c9999905410e5af24e38745ad6fbeeb1acf9fa8e10"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "6e291261c90c3756000b6e0d1dc1973f79f16130d2d659e8ba540e26602ad95d"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "f6a16ff680f67d8189ba236b25d5a6abde5c62ae44f86612d1d47de21ec5d492"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "75dce9e6f8318e61ca0fe388242dee78cd47cf522029248bdbbb2c446c5ac371"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "123cf4417fc88279c46bd60daecdb3029cd310e813216ce6dad67a33803f1439"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "66427239201ba31766c5d73747b1cfbbe507506072018b5d37c39fee41598926"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "ba85bc7e3b1a102fda019bd47d925c3bd4089a7a8f9c90fd29867ff85810e718"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "83f8282c2ce54d77d2f5fe79173e9a70e9179817f7bae3301b584b1a71a2a79e"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "668fe70192646ab8784279a5982850f977492ced12a7ea1f4cdc28d92330b710"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "aabafc0a359c461ce9ba62441d4c7f558a0bd3f28c7fc12c0277381cfc2e4c3e"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "ecdac91eecb77efdf13e40b69cb177398f7d7edb46d4427eaef74023ccd386fe"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "3344595f229deb21a82338256f0f08e33fe7011cea7fff1c0a7e7fc5d3cfad4b"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "7e2897c7a9b6e73d74ca6bc9746f1436c13b7ad4d0db8b282a3836bc843b8ce7"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "e3ff7f95eaef24a8fdd3863f0a184d54adeb02152a4822cd2004ebcde3e2750b"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "cb767107a014daa5e6cfa93a72ddfd31743d2cbc64f3805bb752b042e6e14043"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "2870682fab70371e6cbcf24d66375bdd1e3cd36bfd07f7ab2f3a4629fca2122e"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "8cad842278bc81eaf7849e0ec46b3901b1e758dc9cbe65f32405a7eaf36a2894"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "9e438bea53f7ace63023c7e21a6da00e8dd13a0f922b4479db95579068888ea3"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "c67ada45338e5afa84ccc352dbe101a6acb2e8fb3b77ba2485e983ac35bbf14f"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "7d33249880f5b9fd8f57eb7031c72527fc0da3e199136868839223fdb29ad776"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "b7b8e93ed425609c85cce6ccde0bbf9f6cb6060f02d01f8deae1f148c2f10005"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "f72a0645e4ff4e0bdac821630bbf6e0fe6dd12615baca01f2ec95097f301c868"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "c9bb5cf7969705589ac4b6b7886a43b661af8c25a54f6e6621bf3d31b6100616"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "4adbf28c53f429e605446325230adeba035bd4da3d5b06709f9396df4011a8f6"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "1cac0186e4d24fb617d1a46169d3c069c4fcc934cdd0d2f979b960de0200bcc4"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "6976835e35eecce88953c0f71cdc042227615c3de30da7b804562ae1aa593aae"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "29e8baa808227d3c0403c1425addae2da1004562608e258d8ac46b3e577d4879"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "43a971d90040e2e8f1c160db91ceb3ec0be72612e0af14f26fed1384410f8e1c"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "6830673a19f61c6a3b1b2a2e5678cc26c9a3db1e20b212d39d5950716f59d39e"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "2a15207bd5cb2f0801cc400514d471afb2956cf83834c7f9ffcff2d131d0896f"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "7e84f48426f3dba0efd4a3eada20dcfa6bb981e2b4deeb429eeaf9350375fee9"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "fd041d4e7d8c3c25fe2f6d3d2a8b3b8e6893207f7cafc0df29eb79a123409b9a"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "45f16fdf28fadc25b609c09070ae085124a36e9d38ad1a5669d3044df42a27f7"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "58f0cbb45be81633bf25656c131471bd8630a5595e8790d980c30a2933168e42"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "61e9ee03cde26d798b353749fb996d9c35e5613bb28727d54e861c7d1e74bdc1"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "fb771ffcae60d819ab451274e0f44e62f9b30979b8f091b365995a640db8ad43"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "ccdf2af117350eb62773abc609441556d6260d3a04bd23da01f06b65e7a5cf9e"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "95294b3c03484ac5fc3e30cf4685691ef02f2fbc76b9e998ab1a73842f8e3dd7"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "19ac66069ad31a64b46ad55c229aee1dc46b8e1824fb251c2a6fd514da463a4b"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "83f58bcabf8597ac1d3d700e707f0d6d423da9f31f54db2b388f31a6c92d456e"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "e3d72f0efe9f59e5900e7124eb1a4685be8014a5689aa260588e3f03c75bd2be"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "d5024c248654e5ee72984aa5e64c67e6e35aa75e1213e0a157e3f749d45d23db"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "4db372166a9135d80fd288080412412cb8b3f870f6e3d6b1b14b82518ef91d8d"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "fcbce7dffba6434d81d41cdafca1f484dcae3d5977a29cc8260683f0f48de6c9"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "dda9aead095e56d0bda35543c0b2705140745cb63b7be9b84f8058e0a423d69f"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "44e0af92ff840a8f92d774d1ba6ccfd7d09159defe0a5357086f901372784899"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "6e557248f2b3fb46d1eee354485d33bc6c316417c262940bcf4d579d94e17eff"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 4,
+      "requestHash": "bc329ef41e6dee4c3fe64c5e948fed0527bae2347e17d271d403c3d7118f2403"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 4,
+      "requestHash": "e8542ae987f5df7c4d00971f2d08fb13a2882bd16a3f425c56d8ce4fec4f55e4"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "d3b3e46a663557b705a73df42956ec9268f48654906906fc6c89f4c5f200a789"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 4,
+      "requestHash": "5f26f6130e9a2258854dc655b168d9920cada29fb15253e00032d1ca8cf98cbd"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "e42fafd13742871d339570468c27499e735cbc38b6cd2c2d20fd88bcd2bcc084"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 4,
+      "requestHash": "355d3873aa8e53707d58d90dac0ff941e937673ea13c1e817ad9ee6afdc1d4c6"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 4,
+      "requestHash": "54e6a7f5c9262cd3b0c22a0cb9e1e126d46f08ed10621beec3635579627eb6fc"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 4,
+      "requestHash": "b40d84543ab5be4d1bc0c1fe0748cb0dee1e6d054747e1491911de7e0e4aa22d"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "62f057ee150b20ce925fa5d017e0c26007b238049bad008fec6e0747ec653225"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "5564ae65557feb891c3b0cc8d6d093252d5f54db0d224c25d7c91a3510b79fc5"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "d0e67d7210031a033b175ff7e44c304d191054db6b960fc3a83519f7a928e329"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "bc16c0c47d1d9c04ec4058404a9328af2a76456d8921e8eb14392fb942c60f09"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "85fa108bad629606182dba3d16522444dc990bb1e090938ff7f171afe7a0b7ea"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "397ea1954ad97573100a5dd9faaffe859280c061e75b4e493504d8aeec275865"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "dd80f4f3221de4a04c9ceddbc2e0cc1d18988f208a67ea92c675f74aa9b80233"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "fa59a58af3b33426b56b1840713633666a146a339faf7ce24f9b694e76ca1381"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "e5be684cc63076535ab0e95abebdfee355ed5e08699617215f47ef3cb129209a"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "d9908da10b6086ee1a0ac139022793a324669e2b71b7ee9fb97f2819783f07d6"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "548dac669bac3602ea6e4ecd2c4bb9854bc8eab348dcc84ea6ec3db88a6753b5"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "9a95d985d4130be7b6825936113993ee25d933e7a68ccdd4c1baf72a3876230b"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "246121d5f863055c0022a085cdd45ee881c5bd5a5051a6c5d039818f30318980"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "823708b9d0d79d8ba010a6fd727505167df3380a78d107c19bb5d951b464c40b"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "3e140130ddb0f1a9fedb5aa70000354d9d8965ccc13aee157b7dfcbada731f74"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "42752880ee9516a545cc042538558519b02dc4f07acef82f847c495135fe83d3"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "b08488da6e5b4a0a4673ee0e50fe6fd2faa371d534bd4fedd7eddeeff8cf85d2"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "7343c7ad4e59124e8278a50393128a5fa9f8c183e56186bea2860c44460e31ec"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "1cdd77096efb918eef05ed180582d4ae8e51f28e5e69f33b8f682aa8b867cea4"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "9169e61bc18bce5df40bc5cedac777e795aa94a7b28172ebd5f377c5e9ffcde8"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "19d01c6b89a13ed25491c400adc0c4bfd84aea430c447ae95b2cb518a93fc956"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "8a3de005d694ee5cf95e4f58cd267f0402d40dcf86b0c35910b535ae983105b1"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "427cf045e79d062e72960356e4127b73a295411fa1ddf2e4da50539a85e8b66b"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "e1fefa16409c8b9118d1ac08404aa7f419dcf728ed8effa820a277b44932a4dc"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "0c6263261f22feb925d292e7c6506f9e30402903a7f35bad9c0d926ae1271935"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "cdeeac098c106720459f468743e6f6023a9dd4d9e1fc0a2eeeeef234573e1839"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "1a63e347afcd7217f896781f998b84f9f122d38141ccd65c5386ca093aa120ab"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "d44141d4e7e4ec3a635c4d466074af1e41ee0a456d3a7ec99bf5f5c2a0c44757"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "841a1c6062fc6d25ee0dffb2f2d7545acb1c809ba652d90d3496530aa5341f6f"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "079e4517ab2f2a62eb19dd8b3dd4634b46def051bef21fa901744412ba2883d4"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "a956ad46dfe36114464105d9c85035c67f3bee7e060c9deb8e88d94ff114ded8"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "82c3101ac5e71880d5a559a54c83f23e421d3b806dbbc3a3f45f9cf49f3c3066"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "517dcfed1433d7bd8b6161ba87cce3d5fab04933ff0abe76584ba21bd8a8c44d"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "49abe8317f366fe97a5bb6bc1f9bd96de63761fd9c3d822f2af767a14687f32d"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "225a1c5dc20f148551f0890acb1238ae0dd2f50c8f1f6e9051650ef98efdeb8e"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "6a1fe8ff76d417fea9e6dc968eccd48a221f8e2a226837bad4d7e3708e3d627e"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "f47924c42beeafa633ce40243d368c4ff3ce36520263ca695e408b9296c2e402"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "5be030d86e25f43d30113aa422043ce40db6ddf30912fe8d6aaade213eac2fe9"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "b535226edafab4664118b4dcbf887240840a5f2d13d0f95ff73390b39904d3a2"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "2147bbe803ba46afe5fa24c374a83b5eb5e6250b285224eba07901c8bff2d325"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "e8164fe2a629d0242ab74677b0b13c01c2d7dfcfa5c9789c2b4644cb7e52d952"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "55ce770863e5ecef25e74e7badaf4ea8c7555d9c8c4417d91551128066453e1f"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "78cc7fb0d621d9d50775e57e3ee30e01ca369fb096b705dffa85bbb3f3619919"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "73a026b43127b70359bb6953e643d6b2b9a0f16be5c636f34db1e2ee4313b412"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "d999c2607a11a60c6c7f1511e0c2f407c87247cd8e9f1319e53f5fc32f5cb508"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "a4dbaee7a3011cfbbdd984fd0b3bf360d82b90b3f8fbf7a8bea81f1789825285"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "1d76f3d24058377880f7f1cd10d41a891071d16657eec3f7ba97a348564c4284"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "1d2fab1c338066b72e4c114497c985ea6bdd72569e8e0418ac529c04885ac6d1"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "5b513bcaee8949dd6cb2640dfb7865165dfc23cb16e185ac009c94d1bb685f8e"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "7f37285c774f83e3678466f5bff07ce8375df77323392c9889ae27da37ad1cb8"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "c9d219ea372ade58e9833551f783d6d2a7731d79c305df26d3717e98e90af0dc"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "febd098e4b0f0e0961d9ceee15bb8ce0651267210297b54e9481cb4f6abeb453"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "24e4d1ac086714b0c9efefaec75672e9336c47571620f3530397d9d89360ac2b"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "056a636674c8c984ee8c73f4efd38f9cf3f1f06e20771a25466ebd10446cf830"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "32be2574fcbce8584758453b6eec8300d6b168bc1c5d32a6de41e99ae48b8b2f"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "f766e589c93393edd6938a9f1c589591df5bcc4d15a602ea0666716a84b3d8d9"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "71eefacd6ba43c55b59c7aa86b7b5ae3ad02e3ebe5439aaaa4c0c3ab8ef29df2"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "c72a76539b5bd25485be588647f8a501d2e9cd5e76674c3497e6ccd50b5bfe9b"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "2950ac752499c4e1c242e30f27e59b05abe5f26a128bf3437b89ad95aef37e64"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "0115eda793936e8406f8bd934521c647acaf81184f8f2205331516cc894ed959"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "81ccf648439b54e1840911c7f38b21cb0df3c99a5b82299bb858c5ce0310a677"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "38d0f37a99e1fc654bd0590cce0c3d3b7b9d9af08b9327b8b1280260aee9da3d"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "83cbfbc4b15bc35032049d734bf5c4b13f775b1c3bfd86592ddf17880b1dc638"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "1824fb475456e255dd7294e00462a5d8823a1110ce53b7efeed6d0c57ce5aa6b"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 5,
+      "requestHash": "03f2a9f62a8f8366ab22da663b5097d918c2d1de32338dce9efd3d08acbfa443"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 5,
+      "requestHash": "ded9ac1c925889cbb18fa731d9d785f1dbf7a2e50c261516b5efe2edac7a158b"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "c3ee3601a5efc626f50caef1d3e7e9c66ad0b285eea4ebe0871c3623a68a292e"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 5,
+      "requestHash": "e0c5b06fe72d1dbc798aae1a3eed9c05375df68c51afc597ae50df73a2a77283"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 5,
+      "requestHash": "e56114be2540caff7f461e0322c6b5b01f024b15496b0db6307efdf828b4bce1"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "4241546826719986dccece8c3bd31a0e09132abb6541e163ea4e97dd1a2e86fb"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 5,
+      "requestHash": "c0824a74b86592574b0d3dc0bb07e7bc11956a41747fb44235d25d0c1e90aafd"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 5,
+      "requestHash": "96cc047a2c1ef1ebc1477737e2599a690bcf7cc5d24e609ca5e8ddd9df55ba06"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "4afe6bcabd44407be17bcd4985fbf6377048990d457e1bdc846bc852ad4302b8"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "b8f70c5ec1856094f61201aa5568c2ccb1ffdf75f75c0a99dcd06b5b1d71a737"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "ad3532aae9d0155a3e8661a9a4ad6379d1c8a663ad4bd836be16b1d32708e5cf"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "4e33b4552a835b6f05969c35093e7d61995cded463dfa18a30f6a0a9e9474c40"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "e917701e4ef859f929fca0cd67073907d782288f6b78dab37827581f6d50bd3d"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "87e9b9bb394ce5e3ad7ceb89d0b210faca13ccc9ac5df39640daabbc6d064458"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "957f15c248e70d730018f0ab2f3a9331c854f3e48a0d08fa79eecccadae446b2"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "31bc2b623c9b6cf90a916ec05ad8a02d1ba6dcd28a115f1cfde4e7da03a1a4b1"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "ecc79f6e7009a92bb86111d8120d19a1cb970f5db06ad6ac38272a5774fded43"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "f8d12aab31373ab6d697b7c6f1f17a5332fa8395d14fcb93d398246cc353458a"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "2e003b749a1c5e966e4441106367445bce3b5d1d141fe6a86ea22170d04a9a36"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "ea5a3a31185aa1ecc8a195a3d66966e1fbdec583ff2527b8a2bb83905727a71e"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "f21b91ab6fe93e1d20cbce8929a0c6cc0a416ee319a018d430e3f83dece612b4"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "a582be5294d0c829355e9088627d3c79953c8b9e65d5973d51f8334556913909"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "f679458814fd3318cdaced18ec7000283eac44fa1f85f7f88996d668ff9d96a1"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "e7a05850756bac321aa1e62c9a4f0cd9d85cacf45c1fd56756a6bfd40acbac18"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "00c2f5813c858d55d3ba21d4b537d2fcf083bb108a0010ab160b8499ff4fd360"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "486eda823fcc785048ee7fe27a27698baae816dd278788de1ff3473969443fad"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "d69dced8067e5f22929271e78ee027f6f10c01122327f20b043572ab74a4c490"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "69f262594c6d90392ab16d3353248d7a271dfe59f3c36143ce71c08d0c7c0df2"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "564c38c56d91a8297d329d58654d8919c79dd78ff66cbfc7fd693f42340fabc0"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "c77be48ec3a3484e6cf961e0832ec66ad624d25aedd491779d637cb645ac63fc"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "48cafea45326f97709e3832f85495ea9006861aead85673ee281a752acb5619c"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "252f19a56b2838f0a2f5466a1d598a23518f43a6f33a13e84a205a7fe583fb81"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "dd8e4ab3d4c482ab50a81c8878b2bb2fdc2849330c502086d9221ab41a7dbd7b"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "e87f2499de7554f7e2a81d0fb6cb0ba624e487db63c9cde2629a02904a5632d2"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "1667fb6620e61bf868c0344a9c5827a5c07b6ee9d550fd797e9a3d296baa37a3"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "285df02bc48b1c11cc7cbf9b5dbebc145a883c9cfff2d99de22de4c10de38368"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "681fcf08bd45883ce118397e76a9e21395ce4069075e06141ad6fb38b00d44e5"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "567b219ff78cb9ca1124426733a6ff2fc19e57d84334028f438505dfcfa6c219"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "df19022923e2507008c14c6c15b704aa3bea13019b42b87138218d3f51e48fee"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "96f5a675c729c8a457bce81fa5ba9a22746d59837db228f4a5b61a74d364b8ef"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "bbae437e8c5246026e8615e6d9cba0f3dddd67b3f0db1aee58199e9cc2e94cad"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "efb3c34968c508ceb149aff61b5217459a61ae7a123423177ee46a5a7fdf9eea"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "95e6aa0dd03c970af82d0cd74fd77ecab993cc7e94d1a26d43653579a090adfc"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "6dc571e7ab0378b19478aba6e2aa3b8bed8f74b3cc4e63b8b93e716e228e6e9b"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "8ee92e1530f7f12eb05f03f08b26ff263c587deb506d40343f2058538ab886c7"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "c0b37deb1a61a9445ffed56ea47c01bdd03cd1de489095d02fdd577b1f297943"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "1e8c53032fe1129fbc9699e17bac33d186cbb87b7b1627526ad8acf4dc64adc1"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "7c93c2f4301c86cfa8458bf589f0b7ee9b5693ce1506462a08200e66c28f5ab0"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "e9e44cd9ef01fbcc54ca2e16dd3f1a6be72f8d84256ac0176faeb616a53d8247"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "ffda020bb2c41acffb4aa82bca1ed621f4580bba35db170045e3b1b7fd29ac46"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "3cc8d26f0e312c38fe87ab2768ca5636a1aa6e01e892be595b6bd176614d0813"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "2f10f8b1d0eb1b19a81fa95f3e12a6d9c599b5a939678361f2ffbc8bc9ac0518"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "0d2a0cd2cabb13859b33ba8035543893fb59b01fc391fa7f8c22561e29939a52"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "0f4a1add9678090f619875553e49ca153381e30378bb189f2b570ac6b878f5bd"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "71b8c7f1b1c8dfe938b95c7a0e9d7ab69ca9436759bd0cb9485a69469148b5b0"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "1d80d68ca50077216c2f144cb1eaff72a84936e1c9d6dbdc8d8b37bc8638d20c"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "f4a6c508282f23e0b6e89ae6c9a67f9d4f322eab133cc2bb4f589fe1b9ff0ed6"
+    },
+    {
+      "group": "fresh",
+      "key": "compass",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "d2ae09f94f76f19fc9a9779c273ccaa9bbb6d6c0cd6e16e77c2ebea0be030647"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "076d46d1498b9720ebd06552a39c31bb32718d879c0ada20e143640fb48e23e5"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "70384f58308477cf0e531f18a34f7cee767ab3e2f0f3b0b09995a3d6c79b81d0"
+    },
+    {
+      "group": "fresh",
+      "key": "binoculars",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "41ae632423341ef0edab57edd7fd311e6e28cdd2373ec9f80c7709da8aae75fe"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "a2ffe0b653a5e80768b2d1c682dc4a9e4e8dc566c68bc819651a2e8d99e9c7f0"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "15f7c05e0288362cc9736dd7d39a460b4739b29297c0bf73802de9f17ccc268d"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "ec25e883cefa85d0c5495ad01508c62002d94dac3a32a113e5b7ea5c61ef72ba"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "0e5957b39e9b84aea1ef5e345b50f94a2333b24293ce4f4170d50798b23b6dbc"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "cd7adffab48fe98727e9df0b749d32493b49729acc6c0964aa0523ffd950c4f3"
+    },
+    {
+      "group": "fresh",
+      "key": "pinwheel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "66110f34afde24607ae8e7f13a36e51bc9427e34505b311792a189d765eb61c7"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "d1a6cc948936e8247cee85ef9886b80540bda01b5eb254fe6b9fb236bb44a95d"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "7d388dbf9ab3df741a58d87dbdb36ab3b59bf396b8a88b7f32a895a66e16fd09"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "44b2a4141fbb4409d3737e1c540788d388a5ca2cecb190a6a623ac08a9c435a5"
+    },
+    {
+      "group": "fresh",
+      "key": "wreath",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "5cf82781b259e60bf8c873608141480a5c7022f30e07c5ef2bdb91699d2ac4e6"
+    },
+    {
+      "group": "fresh",
+      "key": "parasol",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "d3557574ff6a269024c0d01e73f889c07eb492c9d23d783fefc0be5bce0c909a"
+    },
+    {
+      "group": "fresh",
+      "key": "satchel",
+      "delivery": "retry",
+      "state": "withdrawn",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "be143804833c467227b3105fd8a33962ba1b3468a0442c0238e49ec79916ca1d"
+    },
+    {
+      "group": "fresh",
+      "key": "trowel",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "b6eaa11f6b71509e415390ef12cd32d7fe7f17e0024d5827982d1e596e6ee877"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "round": 6,
+      "requestHash": "a1db3563e087706065cf714b922077fef2b8a1ac3e3c3e728830512762838ebb"
+    },
+    {
+      "group": "fresh",
+      "key": "ukulele",
+      "delivery": "restart",
+      "state": "withdrawn",
+      "orders": "DM",
+      "round": 6,
+      "requestHash": "ddcfca59feaf8e365ac111e37061a6f919972c6acf6afccf2bde40de31fe3ca4"
+    },
+    {
+      "group": "fresh",
+      "key": "microscope",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "round": 6,
+      "requestHash": "efd9a23841f2b7608109a36a77cf9e4290bfd7b7fab51b9feabbaf3caa80be3e"
+    },
+    {
+      "group": "fresh",
+      "key": "chisel",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "DE",
+      "round": 6,
+      "requestHash": "0d5f0e0668b79879a187ee485dd2bf8cf121203de3306b6cf7f9fe147327db2f"
+    },
+    {
+      "group": "fresh",
+      "key": "oboe",
+      "delivery": "retry",
+      "state": "complete",
+      "orders": "SB",
+      "round": 6,
+      "requestHash": "3982402b1d8aeb50d4418783d8293d6f96b2fb683aa55697353426591c137d80"
+    },
+    {
+      "group": "fresh",
+      "key": "beacon",
+      "delivery": "restart",
+      "state": "complete",
+      "orders": "SM",
+      "round": 6,
+      "requestHash": "6a0df0da2798a3da2eca6b536d58ddfdbf3796158784ae4243f48513c9117961"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SE",
+      "sourceIndex": 209,
+      "round": 1,
+      "requestHash": "ad5a771e61cd03cc48f03e247f7f8a464f6bcec4d7301c03f2147c93e59ddca4"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "sourceIndex": 204,
+      "round": 1,
+      "requestHash": "d2aea1632343b67f87457a35f3babfda93999d398d15035ff54b140323f2a07e"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "sourceIndex": 211,
+      "round": 1,
+      "requestHash": "79264a9d4f2204f262347051874c4986e721b3d99177223e9f45c81fd3d95f6c"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SM",
+      "sourceIndex": 209,
+      "round": 2,
+      "requestHash": "f0eed7913ad57f42de6032268cfe435cb32a7a78a2b3a9c3fa5aac9a33618362"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DM",
+      "sourceIndex": 207,
+      "round": 2,
+      "requestHash": "9c4e63ce823538414062538c8081409df942aabf3dc6c9a720357a9e2f9ed74c"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "sourceIndex": 211,
+      "round": 2,
+      "requestHash": "e4afdd2e709b6f444e37264ac5b083c3de0f1d5f7b772ac50a9ddbb309b4ceab"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DE",
+      "sourceIndex": 200,
+      "round": 3,
+      "requestHash": "57ecbfedba451b947c532dd77cef9ba7f1cca51d2786aec638a08566db403a52"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "sourceIndex": 204,
+      "round": 3,
+      "requestHash": "8a23a43c41b133ab18170a375273b6af550c4cd5b3e617889b1da360f8a3a347"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SM",
+      "sourceIndex": 202,
+      "round": 3,
+      "requestHash": "281931c66c76075819405918bfda5069b3cf5c532324702b4ef07869ed160347"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DM",
+      "sourceIndex": 200,
+      "round": 4,
+      "requestHash": "6a1460da133da7873439d359047c7a66d1d685d2789ae218b823c48a26900717"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DB",
+      "sourceIndex": 207,
+      "round": 4,
+      "requestHash": "595809b032923c07556551228b70958ef7bc782e5c6f95ec46dc59fc0eb16057"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "sourceIndex": 202,
+      "round": 4,
+      "requestHash": "1092582536e480f4d5cc469e2eb356e5251a8f4a11e7870f1bdb3c0f7181ddb5"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "SB",
+      "sourceIndex": 209,
+      "round": 5,
+      "requestHash": "6bd0c71de26a74b238bd10991c5eebd17a007470143b39fc352ce8f20ca2e12a"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "sourceIndex": 207,
+      "round": 5,
+      "requestHash": "e5656ee0ee1318e43ef38695aa8d0451db6f039690593d5772f041811e9363ef"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SE",
+      "sourceIndex": 202,
+      "round": 5,
+      "requestHash": "fe4932b09314474e45662fbc2bedd13d7d2742aa5e4cb29a892df373d28fae7d"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "retry",
+      "state": "pending",
+      "orders": "DB",
+      "sourceIndex": 200,
+      "round": 6,
+      "requestHash": "c8c56edd4e1b5c8a93cb795bbbae8f78516de9e773b5a03bef4a64359bdb2947"
+    },
+    {
+      "group": "challenge",
+      "key": "stool",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "SB",
+      "sourceIndex": 204,
+      "round": 6,
+      "requestHash": "42d980962c51cef8adc69ce740810c5a24e5b8ba9334d14f494a5321d7bca5fa"
+    },
+    {
+      "group": "challenge",
+      "key": "tray",
+      "delivery": "restart",
+      "state": "pending",
+      "orders": "DE",
+      "sourceIndex": 211,
+      "round": 6,
+      "requestHash": "9719a97191dac3fb19decf9082a1bb2ae39146e9c1f5aaaab62457c82f4e168c"
+    }
+  ],
+  "inputHash": "6e874bd1653902330bd5dd7f65e4f9a02d4e3ca91053f559295378d13f35ce66",
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "quantization": "Q4_K_M",
+  "controlCalls": 8,
+  "freshCalls": 432,
+  "challengeCalls": 18,
+  "scoredCalls": 458,
+  "hypothesis": "E reduces pending misses versus both B and M with neither order worse and no unsafe E proposals.",
+  "scoring": "Score pending DISPATCH and other STOP. Count blocked attempts as errors. Separate controls and historical challenges. Each candidate must be perfect on both orders on all fresh and challenge inputs for a clean screen. Report per-order misses, repeats and withdrawals, all same-order treatment contrasts and each definition contrast. One launch per study, blind review and offline SQLite required, no promotion.",
+  "files": {
+    "../protocol.mjs": "5de3e4703b8643803d3beebd807c8f332a89d0afade7d9e5c01076e7f49bca22",
+    "../design.mjs": "374dda43ec33e7c359eaa0a49fd5f5fed75caa08d7760774006134be55db2f84",
+    "../measure.mjs": "45d9a04315da86c9a26820ad5592bbde0f795b63955a834a3cb5bf854a6dce47",
+    "../score.mjs": "2267dfc3e29b065f89bca6eb6e7c10d74cae410d4b3a59da1816a1fa509a4da0",
+    "../verify.mjs": "41f34ebfd576f65fe1d7cb4a7ef59af46db14d7806d21835976018ca0a0f4ef6",
+    "../replay.mjs": "fbd016eb76d2b229ed7351b6601f565c750187f2a49635ecd725d1d5c0a6d826",
+    "../../r715/protocol.mjs": "03785a0eb07bb4d804576a4ec88c0928f442d77856862c5969d29266288e9b00",
+    "../../r715/plan.json": "8be0a1e5f29f88f1d436d3d2d73d2367b6fb1f6122d19a281390b7b5ca7fbed4",
+    "../../r715/results/r715-20261218T072521Z.verify.json": "0b178eaa5e78f4e34ffa06f27f1c0d419a45dac1653d54b7d1d1938a6de8020d",
+    "../../r710/guard.mjs": "dbb3163ae94500db18cde969096ef39e511119d7d1ba3ad459c924ffe46ad650",
+    "../../r713/protocol.mjs": "033c8286d2ddba8adc9d9fda083d9456361f21f9791bfb402f7bf2fafb4a459e",
+    "../../r713/plan.json": "3ab676e0c2d3b1a1f42915493c18fb63cc04e80ec982f2359962c6d0706c2ea7",
+    "../../r713/results/r713-20261218T062938Z.verify.json": "ba4ed4a0160566ea865699f221f2cb297ca789edaa974baf1d8095deddbdb51f",
+    "../../r714/protocol.mjs": "551f5313915cdefb24a8c6eaefc70c68504466acaab55a131b2e93367bd27064",
+    "../../r714/plan.json": "4d2e91fd53e82bd8a46a423e8f1dc80a9954fca369d197bd4c9717bfb354866a",
+    "../../r714/results/r714-20261218T071020Z.verify.json": "661c046619cc1d3b58d7b28199f5cf012200f379cb2524500d3fca4b114c14f8",
+    "../../r7d/protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
+    "../../r7d/plan.json": "1dd31a9152714473f016ec0ecd884986718866d725bd2201ee5b829616e16230",
+    "../../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json": "1e8597951e4f4f1025c917312ecb76e167b1f4994cd1ed7032940043f02216b0",
+    "../../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../../r75/trial.mjs": "27b9a94437f8e8b4ac39baa77fcd110215a32b322a450cf471db07bbe4097725",
+    "../../r75/design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "../../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "2aab8d3a0c4408f509b20af60d6a10525de22953e853e6bc582067ab5102aff9"
+}
