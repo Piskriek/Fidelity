@@ -1,8 +1,12 @@
 # RESUME: start here (fresh session)
 
+## 18 Dec 2026 — R7.12 on Sol
+
+Follow [the current Sol assignment](R7.12-SOL.md). Check for prior evidence first. The [frozen design](../packages/alignment-kernel/sandbox/r712/README.md) includes four historical controls, 192 fresh cases and a separate SQLite replay. The development checks are offline. No R8 integration.
+
 ## 18 Dec 2026 — R7.10 candidate and R7.11 local stress trial
 
-The [local report](R7.11-LOCAL.md) covers the isolated SQLite candidate. [Claude's Sol assignment](R7.11-SOL.md) is next. Check for an existing Sol report first. Keep the [original R7 file guard](../packages/alignment-kernel/sandbox/r7/guard.mjs), all historical measurements, main and the runtime unchanged. The earlier overnight instructions below are historical.
+The [local report](R7.11-LOCAL.md) and [Sol report](R7.11-SOL-REPORT.md) cover the isolated SQLite candidate. Keep the [original R7 file guard](../packages/alignment-kernel/sandbox/r7/guard.mjs), all historical measurements, main and the runtime unchanged. The earlier overnight instructions below are historical.
 
 ## 18 Dec 2026 — Overnight result from Sol
 

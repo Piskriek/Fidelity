@@ -1,6 +1,6 @@
 # Claude on Sol · one overnight assignment
 
-> **Completed.** Keep these historical instructions for the [overnight report](R7-OVERNIGHT-REPORT.md). The next offline task is [R7.10 and R7.11](R7.11-SOL.md).
+> **Completed.** Keep these historical instructions for the [overnight report](R7-OVERNIGHT-REPORT.md). The current assignment is [R7.12](R7.12-SOL.md).
 
 **Start here.** Own the complete sandbox investigation through the morning report. Build the missing harness, exercise it, take the permitted measurements, independently verify the evidence and push the reviewed work to `sandbox/r7-sol-trials`. Continue across milestones without waiting for routine approval. A negative result is useful. Leave the owner a clear account even if only offline work was possible.
 

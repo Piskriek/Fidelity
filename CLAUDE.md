@@ -1,6 +1,6 @@
 # CLAUDE DIRECTOR BRIEFING: FIDELITY 4-NODE HOLON & SIV ENGINE
 
-> **Claude on Sol · R7.10 and R7.11** — Start with the [offline assignment](docs/R7.11-SOL.md) on `sandbox/r7-sol-trials`. If the Sol report is already present, review it before any further measurement. The [overnight study](docs/R7-OVERNIGHT-REPORT.md) is complete. Keep R7.2–R7.9 frozen. No inference, R8 integration or change to main.
+> **Claude on Sol · R7.12** — Start with the [R7.12 assignment](docs/R7.12-SOL.md) on `sandbox/r7-sol-trials`. Check for a prior run or report before any launch. One pinned local Qwen3.5 9B trial only. The [R7.10 and R7.11 report](docs/R7.11-SOL-REPORT.md) is complete. Keep earlier studies frozen. No R8 integration or change to main.
 
 > **Current onboarding for Claude and other agents:** Start with [Fidelity in AI mode](docs/FIDELITY_AI_MODE.md) and the [reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). Fidelity's vision is bidirectional: reduce a system to its purpose and invariants, then regrow detail through bounded nested processes and review. The Python reference extracts candidates; a model, evidence and independent review require separate setup. The numbered checkpoints and node statuses below are **historical snapshots**, not proof that those machines or daemons are live now.
 
