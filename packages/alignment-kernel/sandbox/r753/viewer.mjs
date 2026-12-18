@@ -17,6 +17,9 @@ function news(){
   const {player,gert,lerato}=frame.bodies;
   if(player.pose==='arrive'){
     const who=residents.filter(id=>frame.bodies[id].pose==='welcome').map(id=>names[id]);
+    if(!who.length && residents.some(id=>frame.seats[id].yesterday &&
+      frame.seats[id].sight.some(o=>o.id==='player')))
+      return 'Jy is terug op die setperk. Kyk wie jou herken.';
     return who.length?who.join(' en ')+' groet jou omdat julle mekaar gister gesien waai het.':'Niemand wat jou nou sien, onthou ’n groet van gister nie.';
   }
   if(player.pose==='wave'){

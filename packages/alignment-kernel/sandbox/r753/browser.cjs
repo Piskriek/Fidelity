@@ -74,7 +74,12 @@ const url=pathToFileURL(process.argv[3]).href;
        expected.push(...steps.map(s=>'Dag '+s.day+' · '+s.tick));
        await go(action);
        assert.deepEqual((await audit()).ticks.slice(before),expected.slice(-steps.length));
-       frames.push(...(await audit()).frames.slice(before));
+       const shown=(await audit()).frames.slice(before);
+       if(action==='day'){
+         assert.equal(shown[0][3],'Jy is terug op die setperk. Kyk wie jou herken.');
+         assert.match(shown[1][3],/^Gert groet jou/);
+       }
+       frames.push(...shown);
        states.push(await inspect());
      }
      assert.match(states[0][2],/Knik vir Gert/);
@@ -85,6 +90,9 @@ const url=pathToFileURL(process.argv[3]).href;
      return {states,frames};
    }
    await page.goto(url+'?data');
+   await go('day');
+   assert.match(await get('#news'),/^Niemand/);
+   await click('#reset');
    const baseline=await play();
    assert.equal((await audit()).contexts,0);
    assert.equal((await audit()).draws.length,0);
