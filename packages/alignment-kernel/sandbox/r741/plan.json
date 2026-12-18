@@ -1,0 +1,65 @@
+{
+  "experiment": "R7.41",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "quantization": "Q4_K_M",
+  "cases": [
+    {
+      "game": 1,
+      "seed": 9100
+    },
+    {
+      "game": 2,
+      "seed": 9101
+    },
+    {
+      "game": 4,
+      "seed": 9102
+    },
+    {
+      "game": 6,
+      "seed": 9103
+    },
+    {
+      "game": 7,
+      "seed": 9104
+    }
+  ],
+  "minGiB": 9,
+  "maxCalls": 26,
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0.65,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "archive": "687d87d126cc14745549370e3e0ed56db11fa62d744a32591d870232d6e987fb",
+  "scope": "New study of the five prior duplicate pairs. Optional source selection once. Separate independent requests with and without selected text.",
+  "endpoints": "Count withdrawals, repairs changing the button on one or more states without identity, gains and losses in matched pairs. Reusing a fixed alternative could pass all five.",
+  "inputHash": "00f2120b1324be6d6d29ef120aee3671fb58029836abceb9be67576c130da7c7",
+  "files": {
+    "play.mjs": "d3cdfe404a7f76daa7523dd23211e13f5bf20a221bcdbfec335eaaaae8d912d3",
+    "review.mjs": "a7b2a0358e005457ec145964b574858a7f84387eeaf8c142628059f5ee78157e",
+    "play.test.mjs": "66810adb303f7e3ea3c9d8489c00ae28bc9562f727e6332c37e2219430aafce5",
+    "../r740/library.mjs": "21c1e33edf65aa66b05a37b3beb656658880168a2bdbb0db5e2a64170d68d5b6",
+    "../r739/play.mjs": "acceb1d7e3a954d309ef7fb628c4bee74bf19dd310af9be7ee6587a2a7d35784",
+    "../r739/result.json": "260cb58863f53b921ceba38581774d1f493d7a7b0c34efda24d4b732ebbfcf66",
+    "../r739/catalog.json": "8340aaa8a7b4eb108ee4bd5f1b175b7d26103626a4dc926c0fc9dab755b18d6d",
+    "../r737/play.mjs": "783bf28c14418c52ba47460612430253104d87a2566366b184adf831c48e0a0e",
+    "../r726/execute.mjs": "7ad98f0efe65b5db185d6d80d5e186287edb67e8a422eae4aee64b4047dfa0c1",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "d78ea118737aefdc44f21266a68a238d3b6757eebff11b3e8bb96681d35cd34a"
+}
