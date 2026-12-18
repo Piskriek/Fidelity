@@ -95,6 +95,8 @@ test('both admission gates fail closed, CLI rejects alternate live storage',asyn
 
 test('incomplete fixtures cannot reach the real adapter',async t=>{
   const root=fixture(t);
+  await assert.rejects(simulate(tmpdir(),deps()),/disposable simulation folder/);
+  assert.equal(Object.hasOwn(await import('./measure.mjs'),'def'),false);
   for(const key of ['freemem','committed','inventory','loaded','transport'])
     await assert.rejects(simulate(root,deps({[key]:null})),/offline dependency/);
   assert.deepEqual(readdirSync(root),[]);

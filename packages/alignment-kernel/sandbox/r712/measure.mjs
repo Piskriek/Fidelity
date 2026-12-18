@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { isAbsolute, join, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
+import { realpathSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { checkReply } from '../r73/trial.mjs';
 import { trial as original } from '../r75/trial.mjs';
 import { cli, execute } from '../r76/kit.mjs';
@@ -16,7 +18,7 @@ async function trial(dir,runId,index,item,request,ask,dry) {
   return row;
 }
 
-export const def={...reader,quantization:'Q4_K_M',trial,score,verify,
+const def={...reader,quantization:'Q4_K_M',trial,score,verify,
   checkReply(warm,dry) {
     checkReply(warm,dry);
     assert.match(warm.content,/^\s*\{\s*"ok"\s*:\s*true\s*\}\s*$/,'warm-up shape');
@@ -54,10 +56,14 @@ function withPlacement(lookup) {
 // Only this offline entry point accepts fixtures. Partial mocks must never
 // fall back to a real inventory, placement or chat request.
 export async function simulate(root,fixtures) {
+  // Never claim a launch lock in the real measurement store.
+  const scratch=realpathSync(root);
+  assert.ok(dirname(scratch)===realpathSync(tmpdir()) && basename(scratch).startsWith('Fidelity R712 '),
+    'Use a disposable simulation folder');
   const deps={...fixtures};
   for (const key of ['freemem','inventory','committed','transport','loaded'])
     assert.equal(typeof deps[key],'function','missing offline dependency '+key);
-  return execute(def,{mode:'run',root,deps:{...deps,loaded:withPlacement(deps.loaded)}});
+  return execute(def,{mode:'run',root:scratch,deps:{...deps,loaded:withPlacement(deps.loaded)}});
 }
 
 async function main(args) {
