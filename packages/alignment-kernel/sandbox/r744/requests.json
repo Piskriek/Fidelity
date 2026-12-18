@@ -1,0 +1,26 @@
+[
+  [
+    "I would like to watch the entire route.",
+    "Can you demonstrate the whole solution for me?",
+    "Show every step before I try this one.",
+    "Please show a complete example from start to finish.",
+    "Walk me through all the moves this time.",
+    "I'd like to see the full sequence now."
+  ],
+  [
+    "Please give me only the first move.",
+    "One clue is enough for this turn.",
+    "A single pointer please, keep the rest hidden.",
+    "I want just a hint, nothing further.",
+    "Could you suggest how to begin and stop there?",
+    "Give me one tip so I can finish on my own."
+  ],
+  [
+    "This time I would like to figure it out by myself.",
+    "Please keep quiet while I try it.",
+    "I want to play without any advice.",
+    "Leave this one to me, no hints.",
+    "I need space to think on my own.",
+    "I'll try alone now. Please wait."
+  ]
+]
