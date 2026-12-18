@@ -1,0 +1,66 @@
+{
+  "experiment": "R7.39",
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "quantization": "Q4_K_M",
+  "cases": [
+    {
+      "seed": 821
+    },
+    {
+      "seed": 1373
+    },
+    {
+      "seed": 2467
+    },
+    {
+      "seed": 3691
+    },
+    {
+      "seed": 4337
+    },
+    {
+      "seed": 5077
+    },
+    {
+      "seed": 6673
+    },
+    {
+      "seed": 7411
+    }
+  ],
+  "minGiB": 9,
+  "maxCalls": 121,
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0.65,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "scope": "Eight invitations. Choose a theme, compose two programs and a goal, then fresh play up to five actions.",
+  "endpoints": "All invitations, distinct mechanisms, nonempty play, hits. At most two novel chains per played game, each answered once per condition. Report gains and losses per game. Evidence use only.",
+  "inputHash": "6d04503670de5547d3b9524488eba1e8fc37e98809d2c4bad11e51021b87e695",
+  "files": {
+    "play.mjs": "acceb1d7e3a954d309ef7fb628c4bee74bf19dd310af9be7ee6587a2a7d35784",
+    "shelf.mjs": "1cb7f8e65806685c2294d067a477362b1de4c4eb544d356baec8aedcee0942af",
+    "catalog.json": "8340aaa8a7b4eb108ee4bd5f1b175b7d26103626a4dc926c0fc9dab755b18d6d",
+    "review.mjs": "0c61e23f237f3bf868141692d2db512b23c1ef9da873414f87319e9b6155b4c8",
+    "play.test.mjs": "3df1df1f350d462a0593cdcf161caafc3c5bf539f2ca16270207303a3ff66a56",
+    "../r737/play.mjs": "783bf28c14418c52ba47460612430253104d87a2566366b184adf831c48e0a0e",
+    "../r726/execute.mjs": "7ad98f0efe65b5db185d6d80d5e186287edb67e8a422eae4aee64b4047dfa0c1",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "727006a9485932187a015fb3b6b9313346f54c7ebcba4607e68d1a7453d0c199"
+}
