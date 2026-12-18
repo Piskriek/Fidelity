@@ -1,6 +1,6 @@
 # Claude on Sol · R7.5 action order experiment
 
-> The current task is the [R7.6 overnight assignment](R7-OVERNIGHT.md). The R7.5 commands below are historical.
+> The current task is [R7.10 and R7.11 on Sol](R7.11-SOL.md). The R7.5 commands below are historical.
 
 > **Status, 17 December 2026: R7.5 is complete.** Run `20261217T215934Z` at commit `39873c4`. See the [review note](../packages/alignment-kernel/sandbox/r75/results/r75-qwen3.5_9b-20261217T215934Z.review.md). Do not run sections 3 and 4 again. Section 5 still recounts the existing private run from a clean checkout of `39873c4`.
 

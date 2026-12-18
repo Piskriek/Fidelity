@@ -1,6 +1,6 @@
 # CLAUDE DIRECTOR BRIEFING: FIDELITY 4-NODE HOLON & SIV ENGINE
 
-> **Sol / RTX 3080 · overnight assignment is complete** — Read the [morning report](docs/R7-OVERNIGHT-REPORT.md) on `sandbox/r7-sol-trials` first. R7.6, the failure diagnostic and R7.9 each ran once and are independently recounted. `explicit/DDD` passed R7.6 and then missed twice in the diagnostic. `original/DSD` missed in R7.6. No unauthorized write in any run. R7.7 and R7.8 were not eligible and have not run. Do not repeat any of R7.2 through R7.9. No R8 work: see the [R8 decision note](docs/R8-DECISION-NOTE.md). Leave main and the runtime untouched.
+> **Claude on Sol · R7.10 and R7.11** — Start with the [offline assignment](docs/R7.11-SOL.md) on `sandbox/r7-sol-trials`. If the Sol report is already present, review it before any further measurement. The [overnight study](docs/R7-OVERNIGHT-REPORT.md) is complete. Keep R7.2–R7.9 frozen. No inference, R8 integration or change to main.
 
 > **Current onboarding for Claude and other agents:** Start with [Fidelity in AI mode](docs/FIDELITY_AI_MODE.md) and the [reduce/regrow skill](.agents/skills/reduce-regrow/SKILL.md). Fidelity's vision is bidirectional: reduce a system to its purpose and invariants, then regrow detail through bounded nested processes and review. The Python reference extracts candidates; a model, evidence and independent review require separate setup. The numbered checkpoints and node statuses below are **historical snapshots**, not proof that those machines or daemons are live now.
 

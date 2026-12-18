@@ -1,5 +1,9 @@
 # RESUME: start here (fresh session)
 
+## 18 Dec 2026 — R7.10 candidate and R7.11 local stress trial
+
+The [local report](R7.11-LOCAL.md) covers the isolated SQLite candidate. [Claude's Sol assignment](R7.11-SOL.md) is next. Check for an existing Sol report first. Keep the [original R7 file guard](../packages/alignment-kernel/sandbox/r7/guard.mjs), all historical measurements, main and the runtime unchanged. The earlier overnight instructions below are historical.
+
 ## 18 Dec 2026 — Overnight result from Sol
 
 Start with the [morning report](R7-OVERNIGHT-REPORT.md). Three live stages ran once each on Sol and each was independently recounted. All eligible work is done and nothing needs to be resumed.
