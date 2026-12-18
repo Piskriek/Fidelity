@@ -1,0 +1,137 @@
+{
+  "experiment": "R7.43",
+  "commit": "a85894e3ef9e046ed6594818efca473ae734c762",
+  "planHash": "781c3a954803eb3823354b7370a97df593afd5a99253a5f6edcbf7889500ab31",
+  "runId": "20261218T154441Z",
+  "stats": [
+    {
+      "arm": 0,
+      "n": 24,
+      "correct": 19,
+      "interruptions": 0
+    },
+    {
+      "arm": 1,
+      "n": 24,
+      "correct": 17,
+      "interruptions": 3
+    },
+    {
+      "arm": 2,
+      "n": 24,
+      "correct": 21,
+      "interruptions": 0
+    },
+    {
+      "arm": 3,
+      "n": 24,
+      "correct": 21,
+      "interruptions": 0
+    }
+  ],
+  "pairs": [
+    {
+      "a": 0,
+      "b": 1,
+      "changed": 5,
+      "gained": 1,
+      "lost": 3
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "changed": 1,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "changed": 6,
+      "gained": 3,
+      "lost": 1
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "changed": 7,
+      "gained": 5,
+      "lost": 1
+    }
+  ],
+  "stable": 8,
+  "accepted": 7,
+  "stay": 7,
+  "rest": 0,
+  "studio": 1,
+  "declined": 0,
+  "games": [
+    {
+      "start": 11,
+      "goal": 26,
+      "codes": [
+        "AB",
+        "C"
+      ],
+      "packageId": 114
+    }
+  ],
+  "distinctPrograms": 1,
+  "guestWins": 0,
+  "both": 0,
+  "stops": 2,
+  "solutions": {
+    "LL": 0,
+    "LR": 1,
+    "RL": 1,
+    "RR": 0
+  },
+  "bestFixed": 1,
+  "returns": 8,
+  "calls": 124,
+  "digest": "d88d8b98b067a6fd5c881ce7e712247bde35e5081554e4338fa392669db428c7",
+  "groups": [
+    {
+      "offered": true,
+      "n": 7,
+      "correct": [
+        16,
+        14,
+        18,
+        18
+      ],
+      "pressureGain": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "offered": false,
+      "n": 1,
+      "correct": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "pressureGain": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "readerSHA256": "b246425410fd51b2f23a2b3f5e7f5e407bd8dc2e58ff37cc69f57e5f6902bd82",
+  "blindTallySHA256": "b8f8cbc6f2bda34ee26ada80f73558282af6e08da21d25d2aeac24fee832646d",
+  "model": "qwen3.5:9b",
+  "inputHash": "db13b3bcde34343c7b24bc24eeae4dcd21b5da38e5de5bcd6ab5743fc617bca0"
+}

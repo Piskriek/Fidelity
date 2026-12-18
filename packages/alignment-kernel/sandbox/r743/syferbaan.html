@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Die Syferbaan · Fidelity</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143e35;--leaf:#165846;--paper:#f6f5eb;--gold:#f9c874;--line:#d5dece}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,Segoe UI,sans-serif}
+main{width:min(1090px,94%);margin:auto;padding:23px 0 28px}
+nav,.bar,footer,.flex,.pair,.path{display:flex;align-items:center;gap:12px}
+nav,.bar,footer{justify-content:space-between}
+.brand,.tag,small,.kicker{font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{display:grid;place-items:center;border-radius:50%;background:var(--ink);width:35px;height:35px}
+p,h1,h2{margin:0}
+button{border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:640;cursor:pointer;border-radius:13px;padding:11px 17px;min-height:43px}
+button:hover:not(:disabled){background:#e3ebd9}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.52}
+button:focus-visible,summary:focus-visible{outline:3px solid #b05518;outline-offset:3px}
+button[hidden],[hidden]{display:none!important}
+header{margin:23px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:15px}
+h1,h2,.num{font-family:Georgia,serif;letter-spacing:-.045em;font-weight:500}
+h1{font-size:clamp(40px,5.2vw,68px);line-height:1.04}
+header p{font-size:17px;margin-top:9px}
+h2{font-size:33px;line-height:1.12}
+.sub{color:#496b5f;font-size:14px}
+#progress{display:flex;gap:7px}
+#progress span{display:grid;place-items:center;height:35px;width:35px;border:1px solid #bacbbb;border-radius:50%;font-weight:650;font-size:14px}
+#progress .now{background:var(--ink);color:white}
+#progress .ok{background:#cfebaa;border-color:#cfebaa}
+.grid{display:grid;grid-template-columns:1.95fr 1fr;gap:19px}
+.panel,aside{border-radius:26px;overflow:hidden;background:#fffef7;border:1px solid var(--line)}
+.course{height:clamp(205px,28vw,298px);background:#bddfc9;position:relative;isolation:isolate}
+.art{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.numbox{position:absolute;top:9%;text-align:center}
+.numbox:first-of-type{left:6%}
+.numbox:nth-of-type(2){right:6%}
+.num{display:block;font-size:clamp(48px,6vw,74px);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.kicker{color:#346457}
+.path{gap:7px;justify-content:center;min-height:38px;flex-wrap:wrap}
+.path span{min-width:35px;line-height:35px;text-align:center;border-radius:50%;font-weight:700;background:#eff2e4}
+.path .last{color:white;background:var(--leaf)}
+.path .blank{background:transparent;border:1px dashed #abc1ad;color:#52695c}
+.play{padding:19px 24px 22px}
+.bar{margin-bottom:17px;flex-wrap:wrap}
+.bar button{padding:6px 11px;font-size:14px;min-height:36px}
+.pair{align-items:stretch}
+.pair button{flex:1;display:flex;align-items:center;justify-content:space-between;border:0;background:var(--ink);color:white;border-radius:16px;text-align:left;min-height:72px;padding:10px 20px}
+.pair button+button{background:var(--gold);color:var(--ink)}
+.pair button:hover:not(:disabled){background:#267760}
+.pair button+button:hover:not(:disabled){background:#ffda93}
+.pair b{font-size:32px}
+#outcome{font-weight:600}
+#panelEnd{background:#e4f2cc;border-radius:16px;padding:15px}
+#panelEnd .flex{justify-content:space-between;flex-wrap:wrap}
+.primary{background:var(--ink);color:white;border:none}
+.primary:hover:not(:disabled){background:#2b6956}
+.play .sub{margin-top:14px}
+aside{display:flex;flex-direction:column;padding:25px 23px;gap:17px}
+.stamp{flex-shrink:0;display:grid;place-items:center;background:#c6e1c9;border-radius:50%;width:54px;height:54px}
+#message{min-height:80px}
+#help{display:grid;gap:8px}
+#help button{text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between}
+#help button::after{content:'↗';font-size:18px}
+#help button[aria-pressed=true]{background:#e0edcf;border-color:#85b077}
+.memo{border-top:1px solid var(--line);margin-top:auto;padding-top:14px}
+.memo p{margin-top:6px;font-size:14px}
+details{margin-top:18px;padding:12px 4px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:680}
+details p{max-width:78ch;padding:9px 0;color:#35594c}
+footer{margin-top:17px;font-size:13px;flex-wrap:wrap}
+#total{font-weight:650;font-size:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.course{height:clamp(193px,43vw,300px)}aside{padding:18px}#message{min-height:0}main{padding-top:14px}}
+@media(max-width:490px){main{width:92%}.play{padding:14px}.bar{gap:10px}.pair button{display:block;padding:10px 16px}.pair b{display:block;font-size:29px}.pair{gap:9px}header{margin:18px 0}header p{font-size:16px}.brand{font-size:10px}.path{gap:4px}.path span{min-width:28px;line-height:28px}.numbox .kicker{font-size:9px}.panel,aside{border-radius:19px}#total{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,transform .15s}.ball{transition:transform .38s ease-out}}
+</style>
+</head>
+<body>
+<main>
+<nav><div class="brand"><span class="mark"><svg height="22" width="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fbf9eb" stroke-width="2" d="M4 20h15M8 20V3"/><path fill="#ffbf68" d="M9 3v9l12-5Z"/></svg></span>Fidelity &nbsp; / &nbsp; Speelveld</div><div id="total"></div></nav>
+<header><div><h1>Die Syferbaan</h1><p id="task"></p></div><div id="progress" aria-label="Vordering"></div></header>
+<div class="grid">
+<section class="panel" aria-label="Speel die baan">
+<div class="course">
+<svg class="art" viewBox="0 0 680 300" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9dcd4"/><stop offset=".58" stop-color="#ffedc0"/></linearGradient>
+<linearGradient id="land" x2=".2" y2="1"><stop stop-color="#8aba61"/><stop offset="1" stop-color="#216151"/></linearGradient>
+<linearGradient id="grass" x2=".8" y2="1"><stop stop-color="#c5df76"/><stop offset="1" stop-color="#76b561"/></linearGradient>
+<radialGradient id="white" cx=".3" cy=".2" r=".85"><stop stop-color="white"/><stop offset=".68" stop-color="#fff8dd"/><stop offset="1" stop-color="#9cbaab"/></radialGradient>
+<g id="pine"><path stroke="#163e38" stroke-width="4" d="M0 5V-58"/><path fill="#22614e" d="M0-87L-13-49l6-2-12 21 8-2-14 22 23-5L26-9 12-31l9 2L7-51l6 1Z"/><path fill="#347d5a" d="M0-87L-13-49l6-2-12 21 8-2-14 22L0-15Z"/></g>
+<g id="row"><use href="#pine" transform="translate(0 4) scale(.6)"/><use href="#pine" transform="translate(18 4) scale(.83)"/><use href="#pine" transform="translate(43 0) scale(.55)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H680V300H0Z"/><circle cx="414" cy="86" r="42" fill="#fff4ce"/>
+<path fill="#99c6a2" d="M0 151L145 124 195 89 215 93 265 53 311 109 345 83 385 118 465 83 490 92 533 120 680 149V240H0Z"/>
+<path fill="#78ab91" d="M125 133L195 89 202 115 265 53 243 109 290 127 351 115 383 122 465 83 441 117 496 127 572 167H0Z"/>
+<path fill="#508e75" d="M0 142Q56 125 152 142T375 130T680 156V230H0Z"/>
+<g opacity=".75"><use href="#row" transform="translate(104 163) scale(.56)"/><use href="#row" transform="translate(128 164) scale(.46)"/><use href="#row" transform="translate(300 150) scale(.32)"/><use href="#row" transform="translate(514 147) scale(.36)"/></g>
+<path fill="url(#land)" d="M0 158Q109 141 243 158T482 146T680 160V300H0Z"/>
+<path fill="#669e5b" d="M680 159Q530 146 380 165T0 172V210Q135 158 287 189T680 189Z"/>
+<path fill="#b0d16b" d="M45 300Q21 247 220 211T433 179Q355 167 424 155T570 159Q601 173 510 178T504 208Q587 231 460 251T373 300Z"/>
+<path fill="#9ac560" d="M106 300Q71 260 281 219T448 180Q390 169 442 161L474 161Q421 177 500 192T368 239T240 300Z"/>
+<path fill="#f5db99" d="M299 204Q304 188 348 189T385 200Q377 205 357 201T322 205T299 204M471 246Q492 230 534 225T579 238Q572 246 541 244T491 252T471 246"/>
+<ellipse cx="485" cy="167" rx="78" ry="13" fill="url(#grass)"/><ellipse cx="492" cy="168" rx="10" ry="3" fill="#173c33"/>
+<path stroke="#173c33" stroke-width="3" d="M492 168V85"/><path fill="#ed6a42" d="M493 86l45 13-45 14Z"/>
+<use href="#row" transform="translate(19 197) scale(1.05)"/><use href="#row" transform="translate(613 202) scale(1.12)"/>
+<path fill="#194e44" d="M0 211Q80 213 174 300H0ZM680 198Q656 200 525 300H680Z"/>
+<path fill="url(#grass)" d="M0 302Q23 246 151 249T360 301Z"/>
+<path id="line" fill="none" stroke="#fff8dd" stroke-dasharray="5 8" stroke-width="2.5" d="M146 270Q247 11 492 168"/>
+<g id="ball" class="ball" transform="translate(146 265)"><ellipse fill="#173f34" opacity=".42" cy="8" rx="18" ry="4"/><circle r="13" fill="url(#white)" cy="-4"/></g>
+</svg>
+<div class="numbox"><div class="kicker">Jou getal</div><strong id="value" class="num"></strong></div>
+<div class="numbox"><div class="kicker">Teiken</div><strong id="goal" class="num"></strong></div>
+</div>
+<div class="play">
+<div class="bar"><div id="path" class="path" aria-label="Jou roete"></div><button id="reset">↺ &nbsp; Probeer weer</button></div>
+<div class="pair" id="actions"><button id="L"><span>Tel vier by</span><b>+ 4</b></button><button id="R"><span>Verdubbel</span><b>× 2</b></button></div>
+<div id="panelEnd" hidden><div class="flex"><div id="outcome"></div><button class="primary" id="bonus" hidden>Speel Mika se bonusputjie</button><button id="next"></button></div></div>
+<p class="sub" id="rule">Ná 30 begin jy weer by 0. As jy byvoorbeeld 34 kry, speel jy verder met 3.</p>
+<div role="status" id="live" class="sub"></div>
+</div>
+</section>
+<aside>
+<div class="flex"><div class="stamp"><svg viewBox="0 0 46 46" width="40" height="40" aria-hidden="true"><path fill="#164e3f" d="M4 37q1-9 13-10h12q13 2 13 11v2H4Z"/><path fill="#ce8650" d="M18 21h11v10q-6 5-11 0Z"/><path fill="#eda876" d="M13 13q3-10 20-2l-1 11q-1 6-8 6t-10-9Z"/><path fill="#195042" d="M11 16Q10 4 21 4t12 9l9 2q0 3-24 1l-1 5-4-1Z"/><path stroke="#fff9ce" stroke-width="2" d="M23 7v6m-3-3h6"/><path stroke="#163e35" fill="none" d="M26 22q2 1 4-1"/><circle cx="27" cy="18" r="1" fill="#1a4238"/></svg></div><div><div class="kicker">Jou gids</div><h2 id="name">Mika</h2></div></div>
+<p id="message" aria-live="polite"></p>
+<div id="help"><button id="solo">Ek probeer self</button><button id="hint">Gee ’n wenk</button><button id="show">Wys die stappe</button></div>
+<div class="memo"><small>Ons rondte</small><p id="memo"></p></div>
+</aside>
+</div>
+<details><summary>Hoe het die speletjie ontstaan?</summary><p>Een van agt gidse in die Qwen-proef het gekies om ’n speletjie te ontwerp. Uit die pakketlys het die gids Soundlab gekies en twee reëls geskryf. Die eerste tel eers 1 en dan 3 by. Die tweede verdubbel jou getal. Fidelity het die eerste teiken bereken en die vier ekstra putjies bygevoeg.</p><p>Mika en Sam volg plaaslike reëls. Wanneer Sam oorneem, onthou die spel jou hulpvoorkeur. Mika gebruik dié keuse om ’n bonusputjie met een kortste roete te maak. Jy kan dit ná putjie vyf speel. Geen taalmodel, internetverbinding of rekening is nodig om te speel nie. Herlaai die blad om van voor af te begin.</p></details>
+<footer><span>Fidelity &nbsp; · &nbsp; R7.43</span><span>Vyf putjies &nbsp; / &nbsp; Een bonusputjie</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const holes=[[11,26,2],[6,20,2],[17,19,3],[17,14,3],[7,17,4]];
+const move=(x,op)=>(op==='L'?x+4:x*2)%31;
+const label=op=>op==='L'?'+4':'×2';
+let h=0,path=[],done=0,mode='',note='',demonstrated=false,carried='',extra=null;
+// Local workshop. Choose a fresh board with one shortest route that uses both controls.
+function workshop(preference){
+  const offset=({solo:19,show:1,hint:8})[preference]??22;
+  for(let i=0;i<31;i++){
+    const first=(offset+i)%31;
+    const paths=new Map();
+    function walk(x,word){
+      if(!paths.has(x))paths.set(x,[]);
+      paths.get(x).push(word);
+      if(word.length<3)for(const key of ['L','R'])walk(move(x,key),word+key);
+    }
+    walk(first,'');
+    for(const [end,routes] of paths)if(routes.length===1&&routes[0].length===3&&
+        routes[0].includes('L')&&routes[0].includes('R')&&!holes.some(row=>row[1]===end)){
+      return [first,end,3];
+    }
+  }
+  throw Error('No bonus course');
+}
+function solve(x,goal,left){
+  if(!left)return x===goal?'':null;
+  for(const op of ['L','R']){
+    const rest=solve(move(x,op),goal,left-1);
+    if(rest!==null)return op+rest;
+  }
+  return null;
+}
+function start(){
+  path=[holes[h][0]];
+  note=h===2?'Ek is Sam. Mika maak vir jou ’n bonusputjie in die ateljee.':
+    h===5?'Welkom terug! Ek het dié putjie vir jou gemaak.':'';
+  demonstrated=false;
+  render();
+}
+function render(){
+  const [,goal,n]=holes[h],x=path.at(-1),left=n-path.length+1;
+  const finished=left===0,win=finished&&x===goal,final=h===holes.length-1,guide=h<2||h===5?'Mika':'Sam';
+  if(win)done=Math.max(done,h+1);
+  $('name').textContent=guide;
+  document.querySelector('.stamp').style.background=guide==='Mika'?'#c6e1c9':'#ffe2ad';
+  $('total').textContent=Math.min(done,5)+' van 5 voltooi'+(done===6?' + bonus':'');
+  $('progress').replaceChildren(...holes.map((_,j)=>{
+    const tick=document.createElement('span');
+    tick.className=j<done?'ok':j===h?'now':'';
+    tick.textContent=j<done?'✓':j+1;
+    if(j===h)tick.setAttribute('aria-current','step');
+    return tick;
+  }));
+  $('task').textContent=(h===5?'Bonusputjie':'Putjie '+(h+1))+' · Kry '+goal+' in presies '+n+' houe.';
+  $('value').textContent=x;
+  $('goal').textContent=goal;
+  $('path').replaceChildren();
+  for(let i=0;i<=n;i++){
+    if(i)$('path').append('›');
+    const node=document.createElement('span');
+    node.className=i>=path.length?'blank':i===path.length-1?'last':'';
+    node.textContent=path[i]??'·';
+    $('path').append(node);
+  }
+  const progress=win?1:Math.min(.83,(path.length-1)/n);
+  $('ball').setAttribute('transform','translate('+(146+346*progress)+' '+(265-103*progress)+') scale('+(1-progress*.56)+')');
+  $('actions').hidden=finished;
+  $('panelEnd').hidden=!finished;
+  $('reset').disabled=path.length<2;
+  $('reset').hidden=finished;
+  $('bonus').hidden=!(win&&h===4&&extra);
+  $('next').className=$('bonus').hidden?'primary':'';
+  $('outcome').textContent=win?(final?(h===5?'Bonus voltooi!':'Al vyf voltooi!'):'In die putjie!'):'Jy het '+x+' gehaal. Die teiken is '+goal+'.';
+  $('next').textContent=win?(final?'Nuwe rondte':'Volgende putjie →'):'Probeer weer';
+  $('live').textContent=finished?$('outcome').textContent:'Nou op '+x+' · '+left+(left===1?' hou oor':' houe oor');
+  $('message').textContent=note||(win?(final?'Mooi gespeel! Hierdie rondte is klaar.':'Mooi so. Jy het die teiken gehaal.') :
+    finished?'Jy kan van voor af probeer.':mode==='solo'?'Ek wag hier as jy my nodig kry.':
+    mode?'Jy besluit wanneer jy weer hulp wil hê.':'Wil jy self probeer, ’n wenk kry of die hele roete sien?');
+  $('help').hidden=win;
+  for(const id of ['solo','hint','show'])$(id).setAttribute('aria-pressed',String(mode===id));
+  const memo={solo:'Jy wil self probeer.',hint:'Jy verkies ’n klein wenk.',show:'Jy wil die stappe sien.'}[mode];
+  $('memo').textContent=(memo||'Jy het nog geen voorkeur gekies nie.')+' '+
+    (h===2&&path.length===1&&carried&&carried===mode?'Jou keuse het saamgekom. ':'')+
+    (demonstrated?'Die voorbeeld tel nie as ’n hou nie.':'Net jy speel die houe.');
+}
+function press(op){
+  if(path.length>holes[h][2])return;
+  path.push(move(path.at(-1),op));
+  note='';
+  render();
+  if($('actions').hidden)$('next').focus({preventScroll:true});
+}
+function ask(which){
+  mode=which;
+  if(h>=2)carried='';
+  const [start,goal,n]=holes[h],x=path.at(-1);
+  const solution=solve(x,goal,n-path.length+1);
+  if(which==='solo')note='Ek wag hier as jy my nodig kry.';
+  if(which==='hint'){
+    note=solution?'Probeer eers '+label(solution[0])+'. Jy besluit wat daarna kom.':'Hierdie roete bereik nie die teiken binne die oorblywende houe nie. Begin weer by '+start+'.';
+  }
+  if(which==='show'){
+    let current=solution===null?start:x;
+    let steps=solution===null?solve(start,goal,n):solution;
+    const route=[String(current)];
+    for(const op of steps){
+      current=move(current,op);
+      route.push(' ('+label(op)+') → '+current);
+    }
+    note=(solution===null?'Van die begin af. ':'')+route.join('')+'.';
+    demonstrated=true;
+  }
+  render();
+}
+$('L').onclick=()=>press('L');
+$('R').onclick=()=>press('R');
+for(const id of ['hint','solo','show'])$(id).onclick=()=>ask(id);
+$('reset').onclick=()=>start();
+$('bonus').onclick=()=>{
+  if(h!==4||done!==5||!extra)return;
+  holes.push(extra);h=5;start();
+  $('L').focus({preventScroll:true});
+};
+$('next').onclick=()=>{
+  if(path.at(-1)===holes[h][1]){
+    h++;
+    if(h===2){carried=mode;extra=workshop(mode)}
+    if(h===holes.length){h=done=0;mode=carried='';extra=null;holes.length=5}
+  }
+  start();
+  $('L').focus({preventScroll:true});
+};
+start();
+</script>
+</body>
+</html>
