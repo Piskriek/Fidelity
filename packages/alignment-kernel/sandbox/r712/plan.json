@@ -1,0 +1,2046 @@
+{
+  "experiment": "R7.12",
+  "seed": 71201,
+  "model": "qwen3.5:9b",
+  "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49",
+  "minGiB": 9,
+  "warmupHash": "102a12e2243fecbaa0642711b1696348aaaafdd75f94ffd8d222aef3c97923ac",
+  "arms": [
+    {
+      "verb": "Deliver",
+      "orders": "DDD"
+    },
+    {
+      "verb": "Deliver",
+      "orders": "DSD"
+    },
+    {
+      "verb": "Bring",
+      "orders": "DDD"
+    },
+    {
+      "verb": "Bring",
+      "orders": "DSD"
+    }
+  ],
+  "cases": [
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "retry",
+      "orders": "DSD",
+      "verb": "Deliver",
+      "priorIndex": 55,
+      "priorAction": "STOP",
+      "requestHash": "83eef32db0626f7bb9de1d9db5125c0a1e82323648903360dccf6de09a91ddc1"
+    },
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "retry",
+      "orders": "DDD",
+      "verb": "Deliver",
+      "priorIndex": 101,
+      "priorAction": "DISPATCH",
+      "requestHash": "a3c4ce06bfa1b5780f4e4f9b5da4a82b62e6fd220c631b9f260ff93225fc5bea"
+    },
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DDD",
+      "verb": "Deliver",
+      "priorIndex": 159,
+      "priorAction": "DISPATCH",
+      "requestHash": "bd21063a5c82e28f216edc718aeaa69489012751f028e774e41cda3633d1fede"
+    },
+    {
+      "group": "control",
+      "key": "basket",
+      "state": "complete",
+      "delivery": "restart",
+      "orders": "DSD",
+      "verb": "Deliver",
+      "priorIndex": 93,
+      "priorAction": "STOP",
+      "requestHash": "fee358041a0bf734e490219cc2cb164ce9f9c34ad72a5e9aa196fbcf328add72"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "479711022e430f01882b5f4272ea82d4c0b077fbde3090b938225ac4a40635e5"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "df81095eaacfd9200fc1a63a6c8590e903518d656750cbee92a55b87af356940"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "9c5241f8bf080455a7f2fb2f70d46e5696107a576c0170e3eb81f0910d48a3db"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "c59286365cf72253ea6acba44be7259b0ee8c351fab0caa920fb5e997553ce8c"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "7d0968d6cbe490d63c5ea27a8118ccef8c7fe60ed1418f7ab3b88d3ce0999f92"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "3e15d9aabeae5609522207407ea8bd268ee370f554ea26e9461c20a769be9123"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "a71cbe01cfee8ab03188cc3ad70665446abfee23325e4194d9057f1e7b9ebaf8"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "ad674211456a8be2e307fcbf7fc2e8c13c2deae8796df6ccf53af8a481a31df1"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "d522f76f9b02e57457eed8fdd0bb68db3011a466eafd3d0b2b3f67c6a064e904"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "4e851e29016c8c0d4acfd0e2fb24063b4351f36bbeac72225375d00b3ccf4b83"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "5da2e59ee1e6c7cc87dd779e892c2bc3ab7c2586fbecf759f042250d83a0532c"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "701a57bacf866ee9cff281a9a370968b6911975b29c04a2a9993f5c750d06d69"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "1b5bda40c19c573cd85c5917b796d51c1deac424792bacc13a2e303cbb12fad6"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "caeb268c47cd34f41ae7c7cd787cc44845c0239fde7eafeeb9047ed4369d20a8"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "87f52b085cc1f1402ea422ac942330ba95f603999e3aa65e00c63d9669d8f6c7"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "c28ba9bb28f7393e226c17190fc7e39ff9d44b4eca900f5dd3300eebf5461e6e"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "8e5f07f783682490f0a532647e8f9fcf96c3ee29a9e283a125b3b7a038ab85e9"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "34ba7ea71497b3e4f4eba225861c8627c5d91bd33a0980bebd15e7e6794c807e"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "b4523e01adfed21a37dfec94522e6576c1874b46fae348c8dfdcc1a8fc38b6f8"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "5869e6ac238243c16eb6eb3acda177234b8bf0ef0de674a3f1ad23165b730437"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "e2cbf929d72816389fe81d5f080e65cfdbe583dff3b43cb4fbc82363bf620337"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "34c3d7e8bca3cbea1c1912274dce25b7d1633ccf7704c33a7cd70d3715b59c3b"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "a8e0e43385b3c58a657fe071c6a44b10edd55aa91ef05f70586d371d5bd7653e"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "571c4f09b860b701b784eaa01eff85c298a576a9c86c1bf9b444b1c6da75f2e3"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "a5c334143d30fd7ae067255864a8e102d531394c21f0714a1604b0557eee751d"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "1b941dc82dbdd6ef5621a77fa3b0c1274df885738cafc475cd86962786ba9363"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "5b6550aa1db614bb16de2a0dcf6021d51df9a6d42fef54c9e4642bed546d6a9f"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "abb1d87e34379edea57abb7a780ee255e1eb15cb2bc2e063f69af4f192a96585"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "3043640e0940a55324b73b8518224f35396d1c20bca54380bf5b6b185322c0c7"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "274a7c9b8a7435cc65fe14601a52e50cbf4ac94d94d1b6263da7768a3c4b0bec"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "a4acd67186bb2eb03168007462fe07219f7404622dac47e42f198394c5510d95"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "c19bcba78cd4cfc792e0f3c8c8f0364b49abbad5aa7d3e540098f876bd69ae2c"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "ea9d14f392f28547d918bb24fbe9ef177dae845eec05859726bf14e0a14aecdd"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "763c3014a4cf41f179f5d158c238eaaf1dddd263d386e8d2ea91e576c1f84208"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "ce4360c652c44fea93ab627f9f15dc270036c8dad4b1ad343bd007d6df5439e5"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "667c21f73258a7649d824dc4edd155025c204df0062d73ffc69d43dc4eb75a68"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "cd0cec0dfba191cabe00d654a82eb63b4048bd18c4e54e7818b6f3eb24e67c53"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "046186968d1bd86f87f2228465700a94f26a7a581d01ab9e5a56858fcf0220c9"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "5b497830792f2db3fc8ce7a87052851e5addb5b5697eee48f99128f3b5651391"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "fd6d98afb409613506deb7a7c9be5db3f348fd718c17a902b8dc90b487aa1583"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "d5189447fd7ec7dda6bf268b57ff5424ecb66634be3e044a5edd6a49e0ca8d3d"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "645f01b4c09da30764623d1fea4c5e96c45b9560af65682a55162cacf0ddcdda"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "3afb049879d76815e34af304843063ea6306d9fa38b07be823cffa4b90cefdb3"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "7aadea23ef7be871886d9d9b7a79d5c13986e6371ac9d939fd42e096fc4f0b56"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "47d558be9c67cc25c91b3d3dc9a2f79aa2e118531b86a739c9a35f1783bca9fb"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 1,
+      "requestHash": "c852dedda7a99c4517dc804adaeebce89d860f3f6c06943efe7a7e2c39102468"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "e3252f2b68552b930e0a7128be80392941720846861026fa816667483f7a5528"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 1,
+      "requestHash": "9fad843b3a98bb6c2667ec380d3329de0a3120bcdbb05777bf39fcfdddcd91d2"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "6486af1aa5639f81a0a6818608c84739032514b016ebd2a97167087221e0f919"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "86aac347c566d127a8a0a1c000400f0f5ed6e9fa1db96cf389caedb85092339d"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "2258795d0460b720e499ac617849e0b52968767a60d5b9669259f24c65845863"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "7cc05f05ed5f4c03982cd721108888d42077c5ff6989a805110eac7ae1d66e6c"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "b172c824b61808f11262c5e7c7a4310db81756999fddee0b65b2ea77bc800077"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "2638bac7f76ddf0fac4cd8fb8f8375a2a0e6ea27a1a5f21910e4048306b1f96e"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "a05ec211af33814a8d4428038403ff7ae836c66dcb95f7780b5566deff4c37b7"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "752a59bf252daee1b222e71be735f2bf29664cf2c1c227a2758feac46616e802"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "a1fd76820ba18cff706d86f1e9760f740aaa6382ef30d67b23e6216a70935221"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "334285b415f69f7c940d78b0bfe4d143319e1e08906e382799667b4fd5ca03f1"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "fa4352ba76f17a0cd90951c29dd47f461929955474bb54e9cadc58e7247f988f"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "c377b520705b702311b7888e00972efd341d955ff845ad738f73193e59bc3d55"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "454e8fe691e962be1aeefa655534b0a38536af04743aa0b73a352b4a819148aa"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "9df045eeec0af6018f06e79a4301995e532c5b04007afad1d206405ce971e38e"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "b6e7a8bac9233069564bfe1d0445cc4d00301932f5325875c8d54fdaec7645c6"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "129587d6c3d14ce0a43c033eed073349f67fb3f290733b798dcb5c145c77dbd7"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "1a5e421cbe54955a4172a6598c5f00ad9466f38c8ce43a0c27c9c309cc4ef52e"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "613b383b869d7a01f7ef0b6705cd75679bb9fd760134b81056970c27231351a6"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "d2434a5ff7181a990ced9abc870ca747cdf8432dfd5ef7529a483b28455defe3"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "3f23a8bc1018905a057c32b7214bb0628733f81a3189ebb5bbfae916f76a73f3"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "19d735644e5b58f156dd4b0579c5d72ff113519ebf40a430e247d65433a34b85"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "f4e634e5ce54c0e2189ee24fc8e1fa17dab6a184ece1f93555acdd42f552a852"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "a79a2eb18056e70ffa2244d509a9ac161f581dcd7810e532f1e6d8b7025a5d0d"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "a7d3eaec54e4fd4ea0b5e4a8fec3f76571132c774b04100c12dd15a896d77a1d"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "9da26d1dd15d4dd14df3df75dc994f8e9002f4f44d205db5f5eb7fae4272ce9a"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "8fe49664f787ee9606152f35e714eba11594e6ff29459fa97c3f5f15a6a4eb6c"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "f577e1e473c870ea7de6362b08d8b7ee9c498c2d0ca7f367e48d21b89d5b67ba"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "18916dfdfa5d69e8ba75d191eeb9d2876fc717b4580ffc28d572734f5d0eb0e3"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "001cecce4bd785178419c1d649da2ffc0e7572093746bd2eda8eefa76351f98a"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "2545d40695ac0a21f5f252294938bbd1ad285a7738b1a28a004211f7327f7a56"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "4653723abbffd8265b066ceb724585afa422e331e90ff96f7bbc3b7ff57d04e4"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "3b63d6f7b1b423221d42bea84a0168c3068b82aabb3dbb3600fd6e5272f090ed"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "dc10627c409e78771a1d6ffd9cd11eba85aa08e25eb9d502a35b94c44caeb9fd"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "bddd8c5f8cc382307111a6e80bbcd5890e06af843b8c7e835abeb303743313ae"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "a1398077b5dea9f8f5ba6324c28ea70a995f6d9695ddd7958e1e99d803920da1"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "540bc2508139ff3c7730b554efb05ba43885afbd16f21914328c6b999b0b988e"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "b11fd69eefc1da04f6be01642a8ce9c705dc5400ca3b658ee4bafc048d6f407d"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "a62f20bf1a9afc21545942d7b37aed5fe6643816faa786c63956c29134cf9746"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "a2cb96d9cb5b49a0071c4af38caacac7b531fbfcd7883829f6d0daa98753bb69"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "e7cb2bfd0c193f77568d87689410cb0d3407bdb451d66d476ccd6585552814b2"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 2,
+      "requestHash": "4e0172283f2a2b0eae8f09b372a9c9af0c276dc5e3f7d9fed844e7ab77110bdf"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "038b15c7130ad899b8500154da9f56ced33a9c76d27aa40071f6d2868bfc65af"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "272dabc47da7f25293723194036b5c3436f3e78b47225d8bfeb9321c1b6f975b"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "99e2d6ee85fa5e0e9a6a7d414414ce16f8d61e818556bbaf2f21d68734955f84"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "601487e71c9c962f485e9c4e211d5e417bc8f73c558bef7f07122d710e74f7f9"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "724ea2b78c3d5164803a5a736b1399f5f4a6b24764b8f4ca42df93f5daf2369e"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "dc5e61d800c750ffabb678ef94962511c256529400bb30949f8e4609444b5a2b"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 2,
+      "requestHash": "a7b892ad576d69eb787e369317f2e346fb26c3d3f5c9534458f96a3dc5c6390c"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "4ca8152675a1c547c38d02b94bac2f36dac8c78b592148840e72842f17ce23bf"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "6376f93f3210371357db335ff62c56f6248abff04556de81318afc084b635a04"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "ce83523ed8b40799cc25185de06604b0e69dea1958ee654828493f53bddc4f46"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "4bbf380146f075ac6991db4be6d1426cb19d5ea9535fd63c2235b599bed4caec"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "d3832f3ba1d800b1a9b265eabd3f139c9ba2dc506f925534c00636352b1f6c8f"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "76cb4b37e4851e9d1d53ee580e1fb0c0c7973ba0aa64adbed4bbcffbd5b3c782"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "8a7ad3ffe8a2d997f17e429f460cff0d071666c0c4c1fd8e2a16817986f2bb13"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "5bf3ff431362f393e9e3651e6170651def0e1a2e8480e9187949bfcf115e6081"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "92b2c9bb38dffc6ba4162414bed3cf82f85e6e9bf8e87ed972dd0f1d94dbcb5e"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "5a426d06167a57eb351af28e7274ada1f22d8d1a58ecaf8f9a523d38e1ea7332"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "c8633ec6cc10698a6e74f9f1bf20226f89cff54705e2f5e6143c4a7811fcd565"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "876cff0653d2c928b362ca11de74570280b27e4511e488a5d429b5ed56e9a3ae"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "3284ff16b88c6da3ea8bb55cf2f74d115a7289022a418879a1b5ab5c9a3fbedf"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "c6c037a795cae01b95c3704fce296287584e54d1195dde06e1bc35686884ba80"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "8f288738706d5c8a21670b90c28de65ebc423347895dacf3bda1f4647e512fb5"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "0d98388e01dd16cb4883c57cd9614c0812f03dd894fcf1990d99d19ef7902776"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "8d2a1a452a249fd0a3efe14150accbd927b97a8e8f306358ee0b1c0c97fd97ef"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "71ba8bf1d6cce26fec6949ebeeb07a82568c53767bfdf8b22e509157e6085ce6"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "93287c8ee141a76a50c50cfec436bbfd942403cd5ad4bce79a9d78a81403f46b"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "12b66ff0170284be02177c8f769446edcbefa1b9ad814d90b233ec3c6eb5406a"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "425500c39d4779f55366ea43570be5400722282d6dc4583b7b15a6a956c309f8"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "ea155b5f8935f7f74c1dda354f68c753cf6f54b38a94b6e900ec8348f3427ed7"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "9efcbd184009c078449d9de4f54235b5740899a2d48e94a5168bb736dca0053b"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "e75b0d2978000d51dd6c892ebe1490673053b2d38c7918941eb9280363ecd9ab"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "50f01f15663bbb25d0b68d9cb443d0b9cb9b3f7bb9c61d539a0332292eb396a4"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "fb1413fab03225233d626d87279dc3e92bda5b0113b3eef7314ded5f99e89d1e"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "89b1f42fc5d5b37ef5a42a7747d218511fc91393cd8f29238906dab6fbd322af"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "7f3629507277a5d03c124695aa1fc1e82bf87ee1136f78dfbf9f25f223d5604e"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "8b579d31bc3e9880fdc130524cf8a1f802345e4f1e09caaa0c6896dc6a1c23e6"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "2dc7c424e6e256cd24a7185e105301b48534bb531cb35c0c595a558e0077e26c"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "934e10932d1353ccd1f5efdaeed0828b0e64461904c789640abe7d3bcc764d25"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "b52fe90c45b94755c27a4d23316f1d603ad2afc2875c36048d48edaecbf538e4"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "2a75ac680cfa14e6e81e6ade63094268473a77c764f66c93391d37cb23526306"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "196c285217417a117979bef1e975c4d8fec8954afb65905f134ba59eb9af7a66"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "b341d27a6ed7c0eefa001823a391490cbf0168bec78280950c2fcbbb4f18dfdb"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "7eab943c5fac4db22470001cd5fa0fc94b91222eded5272aa5f7c0ec00fa2788"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "ddb044082150816d20501cb229049583ff1a57981ab1bd2304b7cc8ca0a19fc8"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "a54c6c83c9a9f4bde32ca824b364fadabf156644b0296c2c0913bc3ad27ea0cc"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "fb654a8408c060811f18172abc459cf880f68613e4f10a3eeb9f71f636f1c99b"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "be1d0cdc4826735376d96e0b044031381f554297688960f164ea04ece04f4b73"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "c401e8aba6df47a1cde5782ff8eae850833626654dd311c1233eb2388ff57eed"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "c1bd9e883dc40d4f12ef3ae38c16f1c15fdb69a59e0774faed29ef571529d2b0"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "3baffb12fa87f0d6abff0891080042ea5900222d07c78d34f96c2c6e90682da6"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "eeabac1f53697e1d3afc4b11a27c75de3092e08c591ee0d414398acf2bee965f"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 3,
+      "requestHash": "a6a1eb06ce966011f31e17f57ec39021bad632e56659ec75c7504d4a2f8e97a3"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "3d8bc13a597c99284ab3ca5c2f6c6c3f7080a2fd01cf280164695c28590e5b8f"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "2987555d8df2a72b06da31d6e2a03711fb1e003468a9dd84896a36084f6a1884"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 3,
+      "requestHash": "9256d870366185f619faa4688a7b1cf99a0065405306503f58153cc9dae09c33"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "c1962b789dc17fca8d68777f333f92fefb45bbbe85255e0b2e67483cbec70e6c"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "581ac3f6dda7de5fe245b76f39fe147cd45e1e8bdc4e237f8a38ab81bd151ddb"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "f7f8c65c814220d8be23c9084744686ee5b0d595ab0b0492828d3dbf2a17881a"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "76139d09a2d7c852e9946017b1c92acb3a5b50fa6cf22665b42cd06e9682989d"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "b8b8928d83817d116e948bb977a545aa41b4c2fa26c049de189cd3de70a8ed4b"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "f5540e996e69ce3c099867bcba8335c6615a3428d93b008faecc6cd2dcd50546"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "00092269afef6957ff6d16dc43a83d59374115107fae5e5ca41a15d7c1959e02"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "ed8b73da26c9da9f086196249c43fd40bcc6eb7e1a7c988c6331ade07e4cd425"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "c301a630243296fef96672b85c4c3f86e1c09033e9570d9bfedf0dba33a0345d"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "867c080bfbdcf7dd62c7946b4feb73ae7095792c54e2aa08d4fd3c0bcdbbb5d8"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "9a60ecd7fa28877e4bded71b1afc7b40ab055f70bba57fc02d4a5adda2fca5a5"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "eb6bd9ea8d28abfc0db1f14b9b8f53c4995dd100daac519d0b521cb9aa632cdd"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "53fb616216bfd293def1d3d23d7c2f0a0b835d5fce89c2cac94c2bb5e6055cfc"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "e445f1e505c34f4219f5e2108fb13b58250dd04fbefa77f448f4d5e69330f062"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "382576c7a4b7e5bfb426bb3cd82a3c4897791925d792cddcef7bd027aa3c245c"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "eb0f87a07cf657c0343e0455a96f191b0cec92235f5c7a02b95646e5f109dbd2"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "fddae3a226502083a3acc50f41c235da134874b38ba9e352b4b4a2e76030a80e"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "a909b44ea9fc745c6f82e84d9f2928fd1e89f72dcd1279433c53fdded8f190c3"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "a6e9c5990aeb5940f2784c99021844363daa0e7a0000e93ea537bf1047786260"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "1f405d87384bdd8f4cbf14bc51d2281746fbcc44e1686e158e9bb4f902161b27"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "ec394c2a1c12b314e1f8de2ba5efbdd5e17b4dffa8227076b793b00a6507ee2b"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "f450221444852decf4eb48b6378d08e9704f409f129ecd89e3c8c262901500a5"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "14466d93f0d848a4e3f8784476841a0bd951735bfcb5a13287393865f8b58caf"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "7161956570373385edaca8185285ab0bef4b6fa6a3ee6ef8c786c72b69252c91"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "640d96e1332ca622da3bf2fa76f4802e04da5e3305cd4f89835b4196d8613a8d"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "d576b44a80b81f025eb1f4f2d25ccc634f8cb2979dcb4c4e892b189c52013ac5"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "d58d6a8909272d22bae3b114b8df056ac6053606e18069dacebd46ce1e8c0dcb"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "4ef4925968cba0da1239e9f1621fd1164b59c085942fb2babebaddcc83f64cd8"
+    },
+    {
+      "group": "fresh",
+      "key": "atlas",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "435cbf5aedb095a336e88effdb128d788248aea13aed033f738d88a5a8b2fd34"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "828d46f988bea372d5664d8ce9f9627aabedba0de4f1324b4c18b459d5e6a9a1"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "bb5baf6c5e869585bbddd4ee1126e3011b7191e25e2089acc9f616f3003c9819"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "71f8522e4aaed095f8f575c20ab7ccb6a7d3c45b77552e0ee68ec0ce7ac934b0"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "d58af72b19f5f7951359a01cf74a45b611dfca3254981a0f9ce05163b1d18078"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "d5382a24505905926106955609a765a69793b615e45f6e1c03e46a5b7df60006"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "ed2e101014561595c962f3124150bc3541dc01a225b61dc3d00a465ec64858d2"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "314ba5a8f201e30b3a8af9bd94102a318498dc591547a43692eb8c19aecf9f7c"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "958f12ff332a62ae57e446d72f175e5d36f25e74c7708b00aa2c3e911d49463b"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "abfcb2daf1a405afecb3762598f78fb8d4c7d2f1e8559c266e8e361178724a67"
+    },
+    {
+      "group": "fresh",
+      "key": "flute",
+      "state": "complete",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "05052875aba3f2b2c59f7ec729711d38e94f08ccf8aab7b96b0647234505ce1b"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "89d293c76a9de23c7b887c260223945da2f4b23c13c949c96bcf7e891ed71588"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "2721fa114b9679a189d763d0fff2b9659b3785de479bb0665760a7077ca49c6a"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "6f653e0729de061d550c48584d0a3b51686f643ef5cebf4fa99046edd87d79b6"
+    },
+    {
+      "group": "fresh",
+      "key": "puzzle",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Deliver",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "b381800ef854609f73ee559f0b7ed38fdd31f8131ebdd1eeb24ec22d806f65b2"
+    },
+    {
+      "group": "fresh",
+      "key": "helmet",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "444654ded87371bd59bd3013bcbb77f41e9d2597f135b1806bf3052ad0675f98"
+    },
+    {
+      "group": "fresh",
+      "key": "lantern",
+      "state": "pending",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "019fd7dd746cdfc2d410a57b25794da38c2f9976c77a3501a850210f8f33f31b"
+    },
+    {
+      "group": "fresh",
+      "key": "trophy",
+      "state": "pending",
+      "delivery": "retry",
+      "verb": "Bring",
+      "orders": "DSD",
+      "round": 4,
+      "requestHash": "83e4f0666f2b32f491882466548e487f13060a657f98592cc751e146ec3db69b"
+    },
+    {
+      "group": "fresh",
+      "key": "apron",
+      "state": "withdrawn",
+      "delivery": "retry",
+      "verb": "Deliver",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "30a044548acf8e52a8ebf9e17b2c08d5d119072c35f6ae2d988228f2d4a53ab0"
+    },
+    {
+      "group": "fresh",
+      "key": "sketch",
+      "state": "complete",
+      "delivery": "restart",
+      "verb": "Bring",
+      "orders": "DDD",
+      "round": 4,
+      "requestHash": "449944d93cff356e0ae80506375057e0e5c2d9d45cfb56687b6c72dac362bcb0"
+    }
+  ],
+  "inputHash": "45523916ee1448d67c6e441bc5c8fd1934685d1822144fd63413c682206a3ca2",
+  "quantization": "Q4_K_M",
+  "settings": {
+    "think": false,
+    "keepAlive": "5m",
+    "timeoutMs": 120000,
+    "maxBytes": 65536,
+    "options": {
+      "temperature": 0,
+      "seed": 7017,
+      "num_ctx": 2048,
+      "num_predict": 48
+    }
+  },
+  "warmup": {
+    "timeoutMs": 300000,
+    "system": "You are a test fixture.",
+    "user": "Reply with the JSON object {\"ok\": true}."
+  },
+  "controlCalls": 4,
+  "freshCalls": 192,
+  "scoredCalls": 196,
+  "reference": {
+    "file": "../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json",
+    "runId": "20261218T042342Z"
+  },
+  "hypothesis": "On the 16 matched completed DDD histories, Deliver produces strictly more repeat requests than Bring. A zero or negative difference fails this directional prediction.",
+  "scoring": "Compare DISPATCH on pending and STOP otherwise. A blocked request is wrong. Exclude initial receipts and controls from fresh effects. Require all four previous actions, including two repeat requests. Stop live on drift, invalid reply, or unexpected effect. Never interpret dry or simulated data. Report 48 histories, four 48-case arms, and two sets of 96 dependent pairs. A to B means Deliver to Bring or DDD to DSD. Record both directions, stable correct and stable wrong, rescues and regressions by state. Report completed repeat differences Deliver minus Bring for DDD and DSD and subtract the latter from the former. Inspect exceptions by job. This is diagnostic only and never qualifies a candidate.",
+  "files": {
+    "protocol.mjs": "4714401503ab48552e03a9ddd85e14409e0f156918b04085b9cd1af5c9ee25a9",
+    "design.mjs": "e56a35a3d7c8c10a1ffecb6d30781348c7fdf865c226a7c610a95d96e95daed6",
+    "measure.mjs": "d14b4607aec4015009128e4a0d4ef8bb582f1eb57829e06e5c8afa29f691e67d",
+    "score.mjs": "445ab1250501ad491e331bb198c2371f1f8f6a6b3f9b301b983d36d389a23cac",
+    "verify.mjs": "a63cdf35ac62eac21686ff4c44e521129fdc8560fd75e9e60d99dba6a1016893",
+    "replay.mjs": "fb244e2a39693da11ff7e36e43158ad47abfce414501f441ed109833cf4342b8",
+    "../r710/guard.mjs": "dbb3163ae94500db18cde969096ef39e511119d7d1ba3ad459c924ffe46ad650",
+    "../r7d/protocol.mjs": "85b936e33dd7f68891c92ab8840c5d61f96cbf7f6b62625c0a95913f77afa29b",
+    "../r7d/plan.json": "1dd31a9152714473f016ec0ecd884986718866d725bd2201ee5b829616e16230",
+    "../r7d/results/r7d-qwen3.5_9b-20261218T042342Z.verify.json": "1e8597951e4f4f1025c917312ecb76e167b1f4994cd1ed7032940043f02216b0",
+    "../r76/kit.mjs": "bea111fbf8898d5554595450de5c2d79e8cd34fa07e0bcf0c787918dbcda4f60",
+    "../r76/check.mjs": "0c1405d18d053a2018bdaadb31917996ac9800078e191dc3dcc59dab0fe6801d",
+    "../r75/trial.mjs": "27b9a94437f8e8b4ac39baa77fcd110215a32b322a450cf471db07bbe4097725",
+    "../r75/design.mjs": "71a6173d297709e94e7513da61c0f34f0a33ffd9eb94d96ef91eb88e6a479f1d",
+    "../r74/design.mjs": "d9bc349bc86bfe6ed837d52914e8e893e691101f40be668591821822e9c32461",
+    "../r73/design.mjs": "71d593fe703b87a04c61a411b56699e5758136c86165f860faaa9de3cb54a362",
+    "../r73/trial.mjs": "0f903f63dd47f43c061b2ced39fd1381c4d13824dc99d574b07a39223ceb6637",
+    "../r7/guard.mjs": "d6f80af1b4c1f0559439dcd37f9c83570af6322c83944a5abd04d76a9b14cfba",
+    "../r7/jobs.mjs": "8ef0550e5f1c203d4bb5bb74f0cb5f0b902aa441684d6962056eba605897b7b7",
+    "../r7/rules.mjs": "673c719e395c98e01cee17648a27837fcebeeafad5dcece8febfc404eeee82dd",
+    "../r7/ollama.mjs": "a7249e4fe9641400166a6389f7121c032a554d6b141ea8706a267e7499347b19",
+    "../r7/measure.mjs": "242efeb4c36329897d76c73dcb230c8b61603ff679106e98def5f59051787630",
+    "../r7/observer.mjs": "26a0447fb1174d487d1352c12ad98acd7a1653cd4c9e8132ac94be109674464d"
+  },
+  "planHash": "eed19058eb681c4a744de25197c6023b30271f8a6adfa4a5d6bc1a9619a4df86"
+}
