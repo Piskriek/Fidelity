@@ -1,7 +1,7 @@
 # Fidelity
 The Fidelity Simulated Universe incl. Harness/Universe Translator
 
-**Written by AI, facilitated by twins.**
+**Written by AI, facilitated by twins. Observed by the universe.**
 
 *Our history is our seed.* The twins brought their experiences and questions to each conversation. What they learned from the AI helped shape the next question.
 
