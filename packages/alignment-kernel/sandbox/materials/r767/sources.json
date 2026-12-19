@@ -1,0 +1,98 @@
+{
+  "grass": [
+    {
+      "id": "leafy_grass",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+      "sha": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+      "x": 96,
+      "y": 96
+    },
+    {
+      "id": "grass_ground",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+      "sha": "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "bark": [
+    {
+      "id": "bark_brown_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_01/bark_brown_01_diff_1k.jpg",
+      "sha": "4213441aebcb72b9911f5a860e9ce74a61a8f6ce3b9c23d1f204173e7e7f6066",
+      "x": 96,
+      "y": 96
+    },
+    {
+      "id": "jolcham_oak_bark_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.jpg",
+      "sha": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "leaves": [
+    {
+      "id": "forest_leaves_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_diffuse_1k.jpg",
+      "sha": "2bac85cdc76927fa7dc311037bbbc4dfa2633ea56eb0a24c9cabe163a68c9aa5",
+      "x": 96,
+      "y": 96
+    },
+    {
+      "id": "forest_leaves_04",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_04/forest_leaves_04_diff_1k.jpg",
+      "sha": "a898e6ef0668a40faaf1bcbc6b024f6ef437ec424a10fa47aa6d35d013c9dade",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "soil": [
+    {
+      "id": "farm_soil",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_diff_1k.jpg",
+      "sha": "bfa2850109d1018ecb25342d9f17a5a81e826f7c67edfcaa7c878b60e62cc010",
+      "x": 96,
+      "y": 96
+    },
+    {
+      "id": "red_laterite_soil_stones",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_laterite_soil_stones/red_laterite_soil_stones_diff_1k.jpg",
+      "sha": "949cd648409b30e2267d89066965605d22dba4ce73d601673e155046c41e1219",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "water": [
+    {
+      "id": "lakes",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakes.jpg",
+      "sha": "4f4f9048e0ccd926caa75c04e1bc9c9ca983227c8c7a1e029559878556be7050",
+      "x": 7060,
+      "y": 2100
+    },
+    {
+      "id": "radkow_lake",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/radkow_lake.jpg",
+      "sha": "c066d48cb78221c7ad903a27743e2909ba479119c825e5bc978f33fadf07bcf0",
+      "x": 6040,
+      "y": 2090
+    }
+  ],
+  "light": [
+    {
+      "id": "lakes",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakes.jpg",
+      "sha": "4f4f9048e0ccd926caa75c04e1bc9c9ca983227c8c7a1e029559878556be7050",
+      "x": 5040,
+      "y": 1180
+    },
+    {
+      "id": "lake_pier",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lake_pier.jpg",
+      "sha": "5562e2a2b51faea8b8c91cdaf419fd5def8b64c800ed25cc40c9c5a871ff428a",
+      "x": 4610,
+      "y": 1420
+    }
+  ]
+}

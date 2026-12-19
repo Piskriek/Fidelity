@@ -1,0 +1,15 @@
+# R7.67 · Frozen transfer test
+
+The target is one verified defect in the R7.66 material score and a contextual transfer test. Keep both V1 and its lag-three diagnostic intact. V2 extends the six axis measurements with horizontal, vertical and both diagonal directions at 2, 4 and 16 pixels. Use equal per-feature squared error over all 18 and take its square root. The old diagnostic stays separate. Compare ties over all 32,640 pairs of repeated eight-bit rows at eight decimal places including the palette. Report residual ties.
+
+## Before exposing B
+
+Fix source digests and windows in sources.json. A is a disjoint window from the R7.66 practice source. B is a new source per subject. A human operator has seen panorama previews for window placement. No held pixel scores, labels or source files go to Sol. Fit palette on current A, never B. Render 64 candidate codes per condition with new fixed field seeds 76703 to 76708. The four views are unchanged sampling, a clockwise quarter-turn, byte values scaled to 65% and rounded, and a centred 128-square sampled at 2x by nearest neighbour. Transform both references the same way. Keep the generator in its native orientation. These are sampling changes, not physical illuminance or distance calibrations.
+
+Use two matched seeds per view. One first proposal is shared across revisions. Every revision receives the same current feedback. Plain has no example. Lesson adds the subject's frozen R7.66 feedback-arm selection with its old A target and actual first six features. Decoy uses the subject three positions away in grass, bark, leaves, soil, water, light order. No previous B features or scores. The example is a recorded choice retrieved in context, not a trained model. Alternate the three revisions cyclically by trial index. All arms restart context. Use 192 calls, 16 generated tokens per call, temperature 0.35. Invalid codes are counted. Retain the first on equal A error. Require all initial proposals and a retained choice per arm for full comparisons. Report failures explicitly and never relaunch.
+
+## Decision
+
+Store selections before the independent recount and read-only SQLite replay. Only after agreement open B for scoring. Primary outcome is mean V2 RMSE on B, first averaged over paired trials within subject, then equally across six subjects. Also compare V1 over the same selected recipes, practice, fixed 222, direct copying of A statistics, numerical A minimisation, direct reuse of the historical code and the shared first. Report each condition and subject, including ties. These are six subject comparisons, not 48 independent examples.
+
+A positive pilot requires valid codes throughout, lower mean B error than both plain and decoy, a lower B error than plain on at least four subjects, and no condition mean worse than plain. Otherwise hold. Even a positive pilot only motivates replication. Never auto-promote or apply this to robot actuation. Keep all raw operator data private and never update game or resident state.
