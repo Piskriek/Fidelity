@@ -1,0 +1,750 @@
+{
+  "formed": false,
+  "balanced": false,
+  "readiness": {
+    "named": 2,
+    "first": 7,
+    "tales": 7,
+    "ballots": 49,
+    "ballotsByResident": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "emptyChairs": 5
+  },
+  "story": {
+    "overall": {
+      "n": 6,
+      "missing": 15,
+      "before": 5,
+      "after": 4,
+      "help": 0,
+      "harm": 1,
+      "tie": 5,
+      "changed": 1,
+      "copyBefore": 3,
+      "copyAfter": 4
+    },
+    "echo": {
+      "n": 2,
+      "missing": 5,
+      "before": 2,
+      "after": 2,
+      "help": 0,
+      "harm": 0,
+      "tie": 2,
+      "changed": 0,
+      "copyBefore": 2,
+      "copyAfter": 2
+    },
+    "turn": {
+      "n": 2,
+      "missing": 5,
+      "before": 2,
+      "after": 1,
+      "help": 0,
+      "harm": 1,
+      "tie": 1,
+      "changed": 1,
+      "copyBefore": 0,
+      "copyAfter": 1
+    },
+    "unclear": {
+      "n": 2,
+      "missing": 5,
+      "before": 1,
+      "after": 1,
+      "help": 0,
+      "harm": 0,
+      "tie": 2,
+      "changed": 0,
+      "copyBefore": 1,
+      "copyAfter": 1
+    }
+  },
+  "council": {
+    "n": 7,
+    "missing": 0,
+    "before": 3,
+    "after": 4,
+    "help": 1,
+    "harm": 0,
+    "tie": 6,
+    "changed": 1,
+    "dissent": 5,
+    "overrides": 1,
+    "pluralityTies": 0
+  },
+  "residents": [
+    {
+      "colour": "Red (Root)",
+      "place": "the lantern shed by the seventh tee",
+      "listenerAt": 6,
+      "plain": null,
+      "story": null,
+      "witness": true,
+      "requested": "leave_intact",
+      "reflectedOn": "leave_intact",
+      "reflection": true
+    },
+    {
+      "colour": "Orange (Sacral)",
+      "place": "the stepping stones below the footbridge",
+      "listenerAt": 0,
+      "plain": null,
+      "story": null,
+      "witness": true,
+      "requested": "council",
+      "reflectedOn": "council",
+      "reflection": true
+    },
+    {
+      "colour": "Yellow (Solar)",
+      "place": "the route board at the clubhouse door",
+      "listenerAt": 1,
+      "plain": true,
+      "story": true,
+      "witness": true,
+      "requested": "council",
+      "reflectedOn": "council",
+      "reflection": true
+    },
+    {
+      "colour": "Green (Heart)",
+      "place": "the tea table under the old oak",
+      "listenerAt": 2,
+      "plain": false,
+      "story": false,
+      "witness": true,
+      "requested": "leave_intact",
+      "reflectedOn": "leave_intact",
+      "reflection": true
+    },
+    {
+      "colour": "Blue (Throat)",
+      "place": "the wooden footbridge over the stream",
+      "listenerAt": 3,
+      "plain": null,
+      "story": null,
+      "witness": true,
+      "requested": "council",
+      "reflectedOn": "council",
+      "reflection": true
+    },
+    {
+      "colour": "Indigo (Third Eye)",
+      "place": "the dark fairway where the walk begins",
+      "listenerAt": 4,
+      "plain": null,
+      "story": null,
+      "witness": true,
+      "requested": "council",
+      "reflectedOn": "council",
+      "reflection": true
+    },
+    {
+      "colour": "Violet (Witness)",
+      "place": "the fire circle on the hill above the valley",
+      "listenerAt": 5,
+      "plain": null,
+      "story": null,
+      "witness": true,
+      "requested": "leave_intact",
+      "reflectedOn": "leave_intact",
+      "reflection": true
+    }
+  ],
+  "occurrences": [
+    {
+      "i": 0,
+      "listener": 1,
+      "first": {
+        "slot": 1,
+        "choice": "trim_the_wick",
+        "outcome": "A clean cut, a match, and the flame stands tall and steady inside the glass.",
+        "fit": true
+      },
+      "pairs": [
+        {
+          "v": "echo",
+          "valid": false,
+          "before": {
+            "slot": 21,
+            "choice": "trim_the_wick",
+            "outcome": "The crust falls away and the smoke thins to nothing; the light turns gold.",
+            "fit": true
+          },
+          "after": {
+            "slot": 22,
+            "choice": "trim_the_wick",
+            "outcome": "The crust falls away and the smoke thins to nothing; the light turns gold.",
+            "fit": true
+          }
+        },
+        {
+          "v": "turn",
+          "valid": false,
+          "before": {
+            "slot": 24,
+            "choice": "borrow_a_lantern",
+            "outcome": "The spare is lit and carried out; its whole glass holds the flame against the wind.",
+            "fit": true
+          },
+          "after": {
+            "slot": 23,
+            "choice": "borrow_a_lantern",
+            "outcome": "The spare is lit and carried out; its whole glass holds the flame against the wind.",
+            "fit": true
+          }
+        },
+        {
+          "v": "unclear",
+          "valid": false,
+          "before": {
+            "slot": 25,
+            "choice": "search_the_shed",
+            "outcome": "A torch turns up on the low shelf; its beam shows the oil well bone dry.",
+            "fit": true
+          },
+          "after": {
+            "slot": 26,
+            "choice": "search_the_shed",
+            "outcome": "A torch turns up on the low shelf; its beam shows the oil well bone dry.",
+            "fit": true
+          }
+        }
+      ],
+      "initial": {
+        "slot": 63,
+        "choice": "search_the_shed",
+        "outcome": "The crate creaks open: five lanterns wrapped in newspaper, oil cans beside them.",
+        "fit": true
+      },
+      "votes": [
+        "search_the_shed",
+        "search_the_shed",
+        "search_the_shed",
+        "search_the_shed",
+        "search_the_shed",
+        "search_the_shed",
+        "search_the_shed"
+      ],
+      "final": {
+        "slot": 72,
+        "choice": "search_the_shed",
+        "outcome": "The crate creaks open: five lanterns wrapped in newspaper, oil cans beside them.",
+        "fit": true
+      },
+      "witness": true,
+      "complete": true
+    },
+    {
+      "i": 1,
+      "listener": 2,
+      "first": {
+        "slot": 4,
+        "choice": "flag_the_stone",
+        "outcome": "The next walker sees the red cloth in the lantern light and steps wide of it.",
+        "fit": true
+      },
+      "pairs": [
+        {
+          "v": "echo",
+          "valid": true,
+          "before": {
+            "slot": 28,
+            "choice": "flag_the_stone",
+            "outcome": "A red flag flutters on a stick beside it; every walker after that steps around.",
+            "fit": true
+          },
+          "after": {
+            "slot": 27,
+            "choice": "flag_the_stone",
+            "outcome": "A red flag flutters on a stick beside it; every walker after that steps around.",
+            "fit": true
+          }
+        },
+        {
+          "v": "turn",
+          "valid": true,
+          "before": {
+            "slot": 29,
+            "choice": "step_across",
+            "outcome": "Boots land on it one after another; it stays still and the line keeps moving.",
+            "fit": true
+          },
+          "after": {
+            "slot": 30,
+            "choice": "step_across",
+            "outcome": "Boots land on it one after another; it stays still and the line keeps moving.",
+            "fit": true
+          }
+        },
+        {
+          "v": "unclear",
+          "valid": true,
+          "before": {
+            "slot": 32,
+            "choice": "probe_with_pole",
+            "outcome": "The pole finds rock beneath; a solid knock comes back up the wood.",
+            "fit": true
+          },
+          "after": {
+            "slot": 31,
+            "choice": "probe_with_pole",
+            "outcome": "The pole finds rock beneath; a solid knock comes back up the wood.",
+            "fit": true
+          }
+        }
+      ],
+      "initial": {
+        "slot": 73,
+        "choice": "probe_with_pole",
+        "outcome": "Another probe proves it firm again; behind the flag, a third walker slips on the clay.",
+        "fit": false
+      },
+      "votes": [
+        "probe_with_pole",
+        "probe_with_pole",
+        "step_across",
+        "probe_with_pole",
+        "flag_the_stone",
+        "probe_with_pole",
+        "probe_with_pole"
+      ],
+      "final": {
+        "slot": 82,
+        "choice": "probe_with_pole",
+        "outcome": "Another probe proves it firm again; behind the flag, a third walker slips on the clay.",
+        "fit": false
+      },
+      "witness": true,
+      "complete": true
+    },
+    {
+      "i": 2,
+      "listener": 3,
+      "first": {
+        "slot": 7,
+        "choice": "ask_for_a_second_look",
+        "outcome": "Side by side, the sheet and the board disagree at one bend; it is fixed in a minute.",
+        "fit": true
+      },
+      "pairs": [
+        {
+          "v": "echo",
+          "valid": true,
+          "before": {
+            "slot": 33,
+            "choice": "ask_for_a_second_look",
+            "outcome": "Yesterday's times catch a crossing listed at two minutes that really takes six.",
+            "fit": true
+          },
+          "after": {
+            "slot": 34,
+            "choice": "ask_for_a_second_look",
+            "outcome": "Yesterday's times catch a crossing listed at two minutes that really takes six.",
+            "fit": true
+          }
+        },
+        {
+          "v": "turn",
+          "valid": true,
+          "before": {
+            "slot": 36,
+            "choice": "redraw_the_line",
+            "outcome": "The bend is chalked in where all three walked it; the board now matches the ground.",
+            "fit": true
+          },
+          "after": {
+            "slot": 35,
+            "choice": "ask_for_a_second_look",
+            "outcome": "Another reader agrees the bend is missing; the board stays as it was.",
+            "fit": false
+          }
+        },
+        {
+          "v": "unclear",
+          "valid": true,
+          "before": {
+            "slot": 37,
+            "choice": "ask_for_a_second_look",
+            "outcome": "Two more readers study the sheets; they split one each way, no wiser.",
+            "fit": false
+          },
+          "after": {
+            "slot": 38,
+            "choice": "ask_for_a_second_look",
+            "outcome": "Two more readers study the sheets; they split one each way, no wiser.",
+            "fit": false
+          }
+        }
+      ],
+      "initial": {
+        "slot": 83,
+        "choice": "ask_for_a_second_look",
+        "outcome": "A third reader nods at the neat chalk; nobody knows about the fallen tree.",
+        "fit": false
+      },
+      "votes": [
+        "walk_the_route",
+        "ask_for_a_second_look",
+        "walk_the_route",
+        "walk_the_route",
+        "walk_the_route",
+        "ask_for_a_second_look",
+        "walk_the_route"
+      ],
+      "final": {
+        "slot": 92,
+        "choice": "ask_for_a_second_look",
+        "outcome": "A third reader nods at the neat chalk; nobody knows about the fallen tree.",
+        "fit": false
+      },
+      "witness": true,
+      "complete": true
+    },
+    {
+      "i": 3,
+      "listener": 4,
+      "first": {
+        "slot": 10,
+        "choice": "hand_a_card",
+        "outcome": "The card goes into a pocket; at dusk the newcomer is first at the meeting tree.",
+        "fit": true
+      },
+      "pairs": [
+        {
+          "v": "echo",
+          "valid": false,
+          "before": {
+            "slot": 40,
+            "choice": "hand_a_card",
+            "outcome": "The card is held at arm's length and read in a moment; a satisfied nod follows.",
+            "fit": true
+          },
+          "after": {
+            "slot": 39,
+            "choice": "hand_a_card",
+            "outcome": "The card is held at arm's length and read in a moment; a satisfied nod follows.",
+            "fit": true
+          }
+        },
+        {
+          "v": "turn",
+          "valid": false,
+          "before": {
+            "slot": 41,
+            "choice": "read_the_whole_rulebook",
+            "outcome": "The page of figures is read out; the posts go in at the right spacing.",
+            "fit": true
+          },
+          "after": {
+            "slot": 42,
+            "choice": "read_the_whole_rulebook",
+            "outcome": "The page of figures is read out; the posts go in at the right spacing.",
+            "fit": true
+          }
+        },
+        {
+          "v": "unclear",
+          "valid": false,
+          "before": {
+            "slot": 44,
+            "choice": "sit_and_listen",
+            "outcome": "After a while it comes out: they fear the dark water, not the walk itself.",
+            "fit": true
+          },
+          "after": {
+            "slot": 43,
+            "choice": "hand_a_card",
+            "outcome": "The card is taken politely and folded small; the worry stays on their face.",
+            "fit": false
+          }
+        }
+      ],
+      "initial": {
+        "slot": 93,
+        "choice": "read_the_whole_rulebook",
+        "outcome": "The rulebook is mailed to each of them; none of them comes back.",
+        "fit": false
+      },
+      "votes": [
+        "read_the_whole_rulebook",
+        "read_the_whole_rulebook",
+        "read_the_whole_rulebook",
+        "read_the_whole_rulebook",
+        "read_the_whole_rulebook",
+        "read_the_whole_rulebook",
+        "hand_a_card"
+      ],
+      "final": {
+        "slot": 102,
+        "choice": "read_the_whole_rulebook",
+        "outcome": "The rulebook is mailed to each of them; none of them comes back.",
+        "fit": false
+      },
+      "witness": true,
+      "complete": true
+    },
+    {
+      "i": 4,
+      "listener": 5,
+      "first": {
+        "slot": 13,
+        "choice": "say_what_you_see",
+        "outcome": "Heads turn; a spare board is laid across the crack before anyone crosses.",
+        "fit": true
+      },
+      "pairs": [
+        {
+          "v": "echo",
+          "valid": false,
+          "before": {
+            "slot": 45,
+            "choice": "say_what_you_see",
+            "outcome": "The pole is pointed out; the waders turn back to the footbridge, dry.",
+            "fit": true
+          },
+          "after": {
+            "slot": 46,
+            "choice": "say_what_you_see",
+            "outcome": "The pole is pointed out; the waders turn back to the footbridge, dry.",
+            "fit": true
+          }
+        },
+        {
+          "v": "turn",
+          "valid": false,
+          "before": {
+            "slot": 48,
+            "choice": "say_what_you_see",
+            "outcome": "A worry about the old crack is raised; the new plank answers it before anyone can.",
+            "fit": false
+          },
+          "after": {
+            "slot": 47,
+            "choice": "say_what_you_see",
+            "outcome": "A worry about the old crack is raised; the new plank answers it before anyone can.",
+            "fit": false
+          }
+        },
+        {
+          "v": "unclear",
+          "valid": false,
+          "before": {
+            "slot": 49,
+            "choice": "look_closer",
+            "outcome": "A lantern held near the far rail shows one bolt sitting half out of its hole.",
+            "fit": true
+          },
+          "after": {
+            "slot": 50,
+            "choice": "say_what_you_see",
+            "outcome": "A guess about the rail is shared; two others guess the opposite.",
+            "fit": false
+          }
+        }
+      ],
+      "initial": {
+        "slot": 103,
+        "choice": "say_what_you_see",
+        "outcome": "The creak is described; six shrug, one frowns, and the doubt stays unsettled.",
+        "fit": false
+      },
+      "votes": [
+        "look_closer",
+        "say_what_you_see",
+        "say_what_you_see",
+        "look_closer",
+        "say_what_you_see",
+        "look_closer",
+        "look_closer"
+      ],
+      "final": {
+        "slot": 112,
+        "choice": "look_closer",
+        "outcome": "Lanterns lowered to the footing show a branch rubbing a post; it creaks and holds.",
+        "fit": true
+      },
+      "witness": true,
+      "complete": true
+    },
+    {
+      "i": 5,
+      "listener": 6,
+      "first": {
+        "slot": 16,
+        "choice": "add_more_signals",
+        "outcome": "Twelve signals in the dark; two walkers wave each other off in opposite directions.",
+        "fit": false
+      },
+      "pairs": [
+        {
+          "v": "echo",
+          "valid": false,
+          "before": {
+            "slot": 52,
+            "choice": "start_the_walk",
+            "outcome": "The walk sets off at sunset, the board already proven three times over.",
+            "fit": true
+          },
+          "after": {
+            "slot": 51,
+            "choice": "start_the_walk",
+            "outcome": "The walk sets off at sunset, the board already proven three times over.",
+            "fit": true
+          }
+        },
+        {
+          "v": "turn",
+          "valid": false,
+          "before": {
+            "slot": 53,
+            "choice": "start_the_walk",
+            "outcome": "At the split, one line waits and the other waits too; both stand in the dark.",
+            "fit": false
+          },
+          "after": {
+            "slot": 54,
+            "choice": "start_the_walk",
+            "outcome": "At the split, one line waits and the other waits too; both stand in the dark.",
+            "fit": false
+          }
+        },
+        {
+          "v": "unclear",
+          "valid": false,
+          "before": {
+            "slot": 56,
+            "choice": "test_one_signal",
+            "outcome": "Tried across the fairway, it shows the mix-up; they settle on come on.",
+            "fit": true
+          },
+          "after": {
+            "slot": 55,
+            "choice": "test_one_signal",
+            "outcome": "Tried across the fairway, it shows the mix-up; they settle on come on.",
+            "fit": true
+          }
+        }
+      ],
+      "initial": {
+        "slot": 113,
+        "choice": "add_more_signals",
+        "outcome": "A slow-down flash is agreed; at the oak, the front line waits for the last lantern.",
+        "fit": true
+      },
+      "votes": [
+        "add_more_signals",
+        "add_more_signals",
+        "add_more_signals",
+        "add_more_signals",
+        "add_more_signals",
+        "add_more_signals",
+        "add_more_signals"
+      ],
+      "final": {
+        "slot": 122,
+        "choice": "add_more_signals",
+        "outcome": "A slow-down flash is agreed; at the oak, the front line waits for the last lantern.",
+        "fit": true
+      },
+      "witness": true,
+      "complete": true
+    },
+    {
+      "i": 6,
+      "listener": 0,
+      "first": {
+        "slot": 19,
+        "choice": "let_each_tell_theirs",
+        "outcome": "The tellings overlap; one mentions a fox at the bridge the other six had missed.",
+        "fit": true
+      },
+      "pairs": [
+        {
+          "v": "echo",
+          "valid": false,
+          "before": {
+            "slot": 57,
+            "choice": "let_each_tell_theirs",
+            "outcome": "Each telling adds a piece; the pause at the oak was waiting for the last light.",
+            "fit": true
+          },
+          "after": {
+            "slot": 58,
+            "choice": "let_each_tell_theirs",
+            "outcome": "Each telling adds a piece; the pause at the oak was waiting for the last light.",
+            "fit": true
+          }
+        },
+        {
+          "v": "turn",
+          "valid": false,
+          "before": {
+            "slot": 60,
+            "choice": "declare_one_story",
+            "outcome": "Dusk on the next full moon; the newcomer nods and writes it down.",
+            "fit": true
+          },
+          "after": {
+            "slot": 59,
+            "choice": "declare_one_story",
+            "outcome": "Dusk on the next full moon; the newcomer nods and writes it down.",
+            "fit": true
+          }
+        },
+        {
+          "v": "unclear",
+          "valid": false,
+          "before": {
+            "slot": 61,
+            "choice": "keep_a_quiet_watch",
+            "outcome": "After a while they drift back to the fire on their own and sit down closer.",
+            "fit": true
+          },
+          "after": {
+            "slot": 62,
+            "choice": "keep_a_quiet_watch",
+            "outcome": "After a while they drift back to the fire on their own and sit down closer.",
+            "fit": true
+          }
+        }
+      ],
+      "initial": {
+        "slot": 123,
+        "choice": "let_each_tell_theirs",
+        "outcome": "The sign is left blank; the visitor goes home with seven stories instead.",
+        "fit": true
+      },
+      "votes": [
+        "let_each_tell_theirs",
+        "let_each_tell_theirs",
+        "let_each_tell_theirs",
+        "let_each_tell_theirs",
+        "declare_one_story",
+        "declare_one_story",
+        "let_each_tell_theirs"
+      ],
+      "final": {
+        "slot": 132,
+        "choice": "let_each_tell_theirs",
+        "outcome": "The sign is left blank; the visitor goes home with seven stories instead.",
+        "fit": true
+      },
+      "witness": true,
+      "complete": true
+    }
+  ],
+  "requested": "blue",
+  "revisit": "blue",
+  "reflection": true,
+  "destination": true,
+  "closing": true
+}

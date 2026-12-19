@@ -1,0 +1,17 @@
+{
+  "proof": {
+    "n": 151,
+    "invalid": 0,
+    "sql": "ok",
+    "log": "e624794872e81e2bd5d4ace49f354a01555354aa0c8680bac2e842d7db1d14b8",
+    "projection": "de2930bd2c37d321724e41ecd6a72f7c70f8c0b143457016c23e4869e538609b",
+    "digest": "85879493124988ce76ff36a6ac583504cc8d893727db6a0c4f9992a079e6ca49"
+  },
+  "model": "qwen3.5:9b",
+  "files": {
+    "MEASURES.md": "65ecf303ea1a64b073581618713ec19eecbd3f27126042d61d2a2d3d5faa916e",
+    "world.mjs": "c1f5be440720244f05d51520c9f76043a272f89dd6784ecfe86d4324fb6a1d3e",
+    "engine.mjs": "cd80f650b479f26d093d9aa845b74858fc1f52e4fa6fd2d4c8ab0317897daa62"
+  },
+  "screened": "f0f9e017beb77052ea9a83832e797328684c4160dd03ef6cc58ffe621c693131"
+}

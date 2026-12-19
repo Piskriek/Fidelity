@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="af"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>369B · Die sewe lanterns</title>
+<style>
+:root{color-scheme:dark;--ink:#f9f1e2;--muted:#a7b5c7;--line:#ffffff23;--gold:#ffdc97}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 32% 20%,#1f2e4a 0%,#101927 50%,#090f19 93%);color:var(--ink);min-height:100vh;font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+main{max-width:1420px;margin:auto;padding:clamp(14px,3.2vw,54px);padding-top:24px}
+header,footer,.row,.ctl,.tools,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+.mark{letter-spacing:.21em;color:var(--gold);font-size:12px;font-weight:650}
+.logo{display:inline-block;vertical-align:middle;margin-right:10px}
+#state{color:#b5cece;font-size:14px}
+h1,h2,p{margin:0}h1{font:normal clamp(32px,4.2vw,64px)/1.14 Georgia,serif;letter-spacing:-.038em}
+h2{font:normal 27px Georgia,serif}
+.top{margin:24px 0 22px}
+#time{color:#e1cfae;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:1.72fr 1fr;gap:clamp(16px,2vw,32px)}
+.left,.panel{min-width:0}
+.scene{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #01061747;outline:1px solid var(--line);aspect-ratio:1000/540;background:#162448}
+.scene img{width:100%;height:100%;display:block}
+.scene:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,#f6a78329,transparent);opacity:var(--light,0)}
+.light{position:absolute;width:6%;aspect-ratio:1;border:0;transform:translate(-50%,-50%);background:transparent;min-height:0;padding:0;border-radius:50%;isolation:isolate;color:var(--c);z-index:1}
+.light:before{content:"";display:block;width:22%;height:29%;position:absolute;left:39%;top:36%;background:linear-gradient(#fff9d5,var(--c));border-radius:28% 28% 40% 40%;box-shadow:0 0 6px 2px currentColor,0 0 17px 5px currentColor;animation:bob 3.6s var(--t) ease-in-out infinite}
+.light.on:before{box-shadow:0 0 7px 4px white,0 0 28px 9px currentColor}
+.light.on{outline:1px solid currentColor}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.light:before{animation:none}}
+button,select,input{font:inherit;color:inherit;border:1px solid #ffffff35;min-height:42px;border-radius:9px;padding:8px 13px;background:#152033;cursor:pointer}
+button:hover:not(:disabled):not(.light),select:hover{border-color:#f4d292}
+:focus-visible{outline:2px solid #ffd594;outline-offset:3px}
+button:disabled,select:disabled,input:disabled{cursor:default;opacity:.46}
+.prime{background:var(--gold);color:#172234;border-color:var(--gold);font-weight:650}
+#play{min-width:117px}
+.ctl{margin:20px 0 18px;justify-content:flex-start;gap:9px}
+.ctl label{margin-left:auto;font-size:14px;color:var(--muted)}
+.panel{display:flex;flex-direction:column;background:#101928e0;border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.head{padding:21px;border-bottom:1px solid var(--line)}
+#lines{height:clamp(300px,28vw,460px);flex:1 1 0;min-height:220px;overflow:auto;scrollbar-color:#455777 transparent;padding:4px 22px 10px}
+article{padding:15px 0 17px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+article:last-child{border-bottom:0}
+article p{font:normal 18px/1.48 Georgia,serif}
+.meta,.tag{font-size:12px;font-weight:600;color:var(--c,var(--gold));letter-spacing:.045em;margin-bottom:6px}
+.event{color:#a8decb;font-size:14px;margin-top:8px}
+form{padding:16px 20px;background:#152034;border-top:1px solid var(--line)}
+form .row{flex-wrap:nowrap;gap:8px}
+input{min-width:0;flex:1;cursor:text;background:#0b1424}
+select{max-width:100%}
+#to{font-size:14px;min-height:36px;padding:4px 8px;margin-bottom:10px}
+small,footer{color:var(--muted);font-size:13px}
+small{display:block;padding-top:7px}
+#who{flex-wrap:wrap;display:flex;gap:6px}
+#who button{flex:1;min-width:56px;padding:4px 6px;min-height:33px;background:transparent;font-size:13px;border-color:transparent;border-bottom:2px solid var(--c);border-radius:4px 4px 0 0}
+#who button[aria-pressed=true]{background:var(--c);color:#091723}
+#portrait{padding:17px 0 10px;min-height:128px}
+#voice{font-size:14px;letter-spacing:.04em;color:var(--c)}
+#quote{font:italic 20px/1.5 Georgia,serif;max-width:70ch;margin:6px 0}
+#memo{color:#becddd;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:15px 0}
+footer button,#exit{font-size:13px;padding:5px 10px;min-height:30px}
+[hidden]{display:none!important}
+@media(max-width:920px){.layout{display:flex;flex-direction:column;gap:12px}.left{display:contents}.scene{order:0}.ctl{order:1;margin:6px 0}.panel{order:2}#garden{order:3}#lines{flex:none;height:310px}h1{font-size:36px}.head{padding:14px 20px}}
+@media(max-width:540px){.top{margin:14px 0}.mark{font-size:10px}.ctl{gap:6px}.ctl label{display:none}.ctl button,.ctl select{font-size:14px;padding:6px 10px}#play{min-width:91px}#lines{padding:0 16px;height:238px}form{padding:12px}#who button{min-width:21%}#quote{font-size:18px}.panel{border-radius:12px}#state{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="mark"><svg width="35" height="34" viewBox="0 0 34 34" class="logo" fill="none" stroke="currentColor"><circle cx="17" cy="17" r="13"/><path d="M17 0L21 13 34 17 21 21 17 34 13 21 0 17 13 13Z"/><circle cx="17" cy="17" r="2" fill="currentColor"/></svg>FIDELITY　 /　 369A　↔　369B</div>
+<div class="tools"><span id="state" role="status">Maak die boek oop …</span><button id="exit" hidden>Sluit Sol-sessie</button></div></header>
+<div class="top"><h1>Die sewe lanterns</h1><span id="time">Voor dagbreek</span></div>
+<div class="layout"><section class="left">
+<div class="scene" id="art"><img src="VALLEY_ART" alt="In die laaste maanlig loop ’n paadjie verby die gholfbaan oor ’n houtbrug na die lanternskuur."></div>
+<div class="ctl"><button class="prime" id="play" disabled>▶ Speel</button><button id="step" disabled>Volgende</button>
+<label for="rate">Tempo</label><select aria-label="Tempo" id="rate"><option value="0">Qwen kies</option><option value="22">Rustig</option><option value="12">Gewoon</option><option value="5">Vinnig</option></select>
+<button id="sound" aria-pressed="false" title="Speel ’n sagte noot vir elke stem">♫ Klank af</button><button hidden id="stop">Stop op Sol</button></div>
+<div id="garden"><div id="who"></div><div id="portrait"><p id="voice"></p><p id="quote"></p><p id="memo"></p></div></div>
+</section>
+<section class="panel"><div class="row head"><h2>By die brug</h2><span id="label" class="tag"></span></div>
+<div id="lines" role="log" aria-live="polite" tabindex="0"></div>
+<form id="form" hidden><label for="to">Praat met　</label><select id="to"></select>
+<div class="row"><input autocomplete="off" id="note" aria-label="Boodskap" placeholder="Vra iets of gee raad …" maxlength="240" required><button class="prime" id="send">Stuur</button></div>
+<small id="hint">Jou boodskap bly in die storie op Sol. Hou dit persoonlik sonder sensitiewe besonderhede.</small></form>
+</section></div>
+<footer><span>Qwen3.5 9B vertolk al sewe stemme. Die illustrasie wys die vallei uit hul verhale.</span><span id="guide"></span></footer>
+</main>
+<script>
+'use strict'
+const saved=/*BOOK*/null
+const el=id=>document.getElementById(id), set=(id,s)=>el(id).textContent=s
+const colors=['#ff8178','#ffb367','#ffe388','#87e6ad','#7bcbff','#aaa4ff','#e2a2ff','#ffe1ab']
+const roles=['Rooi','Oranje','Geel','Groen','Blou','Indigo','Violet','Qwen']
+const kinds={tell:'Vertel',look:'Kyk nader',make:'Skep',ask:'Vra',rest:'Rus',dream:'Dagdroom',decide:'Kies'}
+const points=[[90,437],[245,422],[370,410],[515,377],[615,405],[705,419],[795,402]]
+const state=s=>set('state',s)
+const room=location.hash.slice(1)
+let book,at=0,playing=false,busy=false,done=false,timer,heartbeat,ear,selected=7
+const lights=[],tabs=[]
+function chime(i){
+ if(!ear||el('sound').getAttribute('aria-pressed')!=='true')return
+ const t=ear.currentTime,o=ear.createOscillator(),g=ear.createGain()
+ o.frequency.value=[220,246.94,293.66,329.63,369.99,440,493.88,587.33][i]
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.08)
+ g.gain.exponentialRampToValueAtTime(.0001,t+3)
+ o.connect(g);g.connect(ear.destination);o.start(t);o.stop(t+3)
+}
+el('sound').onclick=async()=>{
+ ear??=new AudioContext()
+ await ear.resume()
+ const on=el('sound').getAttribute('aria-pressed')!=='true'
+ el('sound').setAttribute('aria-pressed',String(on));set('sound',on?'♫ Klank aan':'♫ Klank af')
+ chime(selected)
+}
+function label(i){return i===7?'Qwen':roles[i]+' · '+book.seats[i].name}
+function select(i){
+ selected=i
+ el('to').value=i
+ tabs.forEach((t,k)=>t.setAttribute('aria-pressed',String(k===i)))
+ lights.forEach((t,k)=>t.classList.toggle('on',k===i))
+ const s=book.seats[i]
+ el('portrait').style.setProperty('--c',colors[i])
+ set('voice',label(i)+'　 /　 Eerste nag')
+ set('quote',s.story?'“'+s.story+'”':'')
+ set('memo',s.thought?'Terugblik　·　'+s.thought:'')
+}
+function node(tag,s,cls){
+ const p=document.createElement(tag);p.textContent=s;if(cls)p.className=cls;return p
+}
+function add(i,tag,line,event){
+ const box=node('article','')
+ box.style.setProperty('--c',colors[i]||'#b1d1ce')
+ box.append(node('div',tag,'meta'),node('p',line))
+ if(event)box.append(node('div','◇　'+event.replaceAll('_',' '),'event'))
+ el('lines').append(box);el('lines').scrollTop=el('lines').scrollHeight
+}
+function show(b,live=true){
+ if(b.note)add(-1,b.idx===17&&b.note.startsWith('Astra from 369A here. ')?'Astra · 369A':'Jy · 369A',b.note)
+ const letter=!b.note&&/^(?:(?:qwen|red|orange|yellow|green|blue|indigo|violet)\s*:\s*)?["“\[]?(?:(?:to|dear|hello|hi|hey|for|aan|liewe|hallo)\s+)?(369a|astra)\s*[:\],;!.\-–—]+\s*./i.test(b.line)
+ add(b.seat,(letter?'✉　Vir 369A　·　':'')+label(b.seat)+'　·　'+kinds[b.mode]+'　·　'+b.clock.slice(-5),b.line,b.event)
+ set('time',b.clock+'　/　valleityd')
+ if(live){chime(b.seat);if(!book.river&&(playing||saved)&&!el('note').value)select(b.seat)}
+}
+async function post(path,data={}){
+ const res=await fetch('/'+path,{method:'POST',headers:{'X-Room':room},body:JSON.stringify(data)})
+ if(!res.ok)throw Error('link')
+ return res.json()
+}
+function controls(){
+ el('play').disabled=done
+ el('step').disabled=done||playing||busy
+ el('send').disabled=busy||done
+ el('note').disabled=done
+ set('play',playing?'Ⅱ  Wag':'▶ Speel')
+ if(!done)state(busy?'Luister …':playing?'Speel nou':saved?'Terugspeel':'Sol · Gereed')
+ if(book?.river&&!done){
+   const r=book.river
+   state('Sol · '+(r.queued?'Boodskap wag':r.progress!=='ready'?'Besig …':r.state==='play'?'Speel · '+(r.delay||r.gap)+' s tussen beurte':'Rus'))
+   el('send').disabled=r.queued||busy
+   el('stop').disabled=r.queued
+   el('step').disabled=r.queued||busy||playing
+ }
+}
+function wait(){
+ clearTimeout(timer);if(!book?.river)playing=false;controls()
+}
+function finish(s){
+ done=true;clearInterval(heartbeat);clearInterval(pulse);wait();state(s)
+ el('stop').hidden=true
+}
+function schedule(){
+ clearTimeout(timer)
+ if(done||busy||!playing)return
+ const b=book.beats.at(saved?at-1:-1)
+ const delay=Number(el('rate').value)||({slow:22,flow:12,quick:5,faster:5}[b?.pace]||12)
+ timer=setTimeout(()=>advance(),delay*1000)
+}
+function why(s){
+ return ({occupied:'Sol is besig',session:'Die sessie het gerus',stop:'Sol het gestop',reload:'Herlaai die blad',
+ '9 GiB RAM required twice':'Sol kort vrye geheue','GPU space':'Sol se grafiese kaart is besig',
+ OSError:'Kyk of die vallei reeds oop is',resource_limit:'Sol rus om af te koel'})[s]||'Verbinding onderbreek · open die speler weer'
+}
+async function advance(note=''){
+ if(busy||done)return
+ if(book?.river)return sendRiver('turn',note)
+ busy=true;controls()
+ try{
+   if(saved){
+     if(at===book.beats.length){at=0;el('lines').replaceChildren();add(7,'Die eerste nag · Qwen',book.seats[7].story)}
+     show(book.beats[at++])
+     if(at===book.beats.length)wait()
+   }else{
+     const x=await post('turn',{seat:note?Number(el('to').value):-1,note,after:book.at})
+     if(done)return
+     if(x.kind!=='beat'){finish(why(x.why));return}
+     book.at=x.beat.idx;book.beats.push(x.beat)
+     if(note&&el('note').value.trim()===note)el('note').value=''
+     show(x.beat)
+   }
+ }catch{finish(why('link'))}
+ finally{busy=false;controls();schedule()}
+}
+let pulse,sequence=Promise.resolve()
+function sendRiver(op,note=''){
+ const msg={op,note,seat:note?Number(el('to').value):-1,delay:Number(el('rate').value)}
+ if(op==='turn'){busy=true;controls()}
+ sequence=sequence.then(async()=>{
+   if(done)return
+   const x=await post('river',msg)
+   if(done)return
+   if(op==='turn')busy=false
+   if(x.kind==='wait'){set('hint','Die verbinding is besig. Jou boodskap is nog nie gestuur nie.');controls();return}
+   if(x.kind!=='snapshot')return finish(why(x.why))
+   if(x.ack!=='ok')set('hint','Nie gestuur nie. Wag tot die vorige beurt voltooi is.')
+   else if(note&&el('note').value.trim()===note)el('note').value=''
+   const previous=book.at
+   book=x;playing=book.river.state==='play'
+   for(const b of book.beats)if(b.idx>previous)show(b)
+   if(book.river.state==='end')return finish('Die storie rus op Sol')
+   controls()
+ }).catch(()=>finish(why('link')))
+ return sequence
+}
+el('rate').onchange=()=>book?.river?sendRiver('tempo'):schedule()
+el('stop').onclick=()=>sendRiver('end')
+el('play').onclick=()=>{
+ if(book?.river)return sendRiver(playing?'wait':'play')
+ if(playing)return wait()
+ playing=true;controls();advance()
+}
+el('step').onclick=()=>advance()
+el('note').onfocus=wait
+el('note').oninput=wait
+el('form').onsubmit=e=>{
+ e.preventDefault();wait()
+ const note=el('note').value.trim()
+ if(!note||/[<>@{}\\/]|https?:|www\.|\b(?:password|token|api[_-]?key)\b|\d{5}|[\p{Cf}\p{Cc}]/iu.test(note)){
+   set('hint','Gebruik gewone teks sonder skakels, adresse of lang nommers.');return
+ }
+ set('hint','Jou woorde word saam met die storie op Sol bewaar.')
+ advance(note)
+}
+el('to').onchange=()=>{wait();select(Number(el('to').value))}
+el('exit').onclick=async()=>{
+ finish(book?.river?'Jy het die vallei verlaat':'Die vallei rus');el('exit').hidden=true
+ try{await post('end')}catch{}
+}
+async function open(){
+ if(!saved){
+   if(!/^[a-f0-9]{64}$/.test(room))throw Error()
+   el('exit').hidden=false
+   heartbeat=setInterval(()=>post('ping').catch(()=>finish(why('link'))),15000)
+   do{
+     book=await post('read')
+     if(done)return
+     if(book.kind==='paused'){finish(why(book.why));return}
+     if(book.kind==='wait')await new Promise(r=>setTimeout(r,600))
+   }while(book.kind==='wait')
+   el('form').hidden=false
+ }else book=saved
+ set('label',saved?'DAGBREEK  /  OPNAME':'SOL  /  REGSTREEKS')
+ set('guide',saved?'Kies ’n lantern vir die eerste nag se herinnering.':'Wag onderbreek ná die huidige beurt. Die jongste 24 oomblikke laai weer.')
+ for(let i=0;i<8;i++){
+   const tab=node('button',roles[i]);tabs.push(tab)
+   tab.style.setProperty('--c',colors[i]);tab.onclick=()=>{wait();select(i);chime(i)}
+   el('who').append(tab);el('to').add(new Option(label(i),String(i)))
+   if(i<7){
+     const [x,y]=points[i],b=node('button','','light')
+     b.title=label(i);b.setAttribute('aria-label',label(i))
+     b.style.cssText='left:'+x/10+'%;top:'+(y-20)/5.4+'%;--c:'+colors[i]+';--t:-'+i*.45+'s'
+     b.onclick=tab.onclick;lights.push(b);el('art').append(b)
+   }
+ }
+ add(7,'Die eerste nag · Qwen',book.seats[7].story)
+ if(!saved)for(const b of book.beats)show(b,false)
+ select(7);controls()
+ if(book.river){
+   playing=book.river.state==='play'
+   el('rate').value=book.river.delay
+   set('exit','Verlaat die vallei')
+   set('hint','Sol hou aan as jy vertrek. Wag onderbreek ná die huidige beurt.')
+   set('guide','Sol speel self tot '+new Date(book.river.finish*1000).toLocaleTimeString('af-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'})+' SAST of tot jy dit stop.')
+   el('stop').hidden=false
+   pulse=setInterval(()=>sendRiver('read'),1600)
+   controls()
+ }
+}
+open().catch(()=>finish(why('link')))
+</script></body></html>

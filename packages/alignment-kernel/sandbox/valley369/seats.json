@@ -1,0 +1,72 @@
+[
+  {
+    "colour": "Red",
+    "lens": "Footing: what is really here and what holds weight",
+    "place": "the lantern shed by the seventh tee",
+    "first": "A clean cut, a match, and the flame stands tall and steady inside the glass.",
+    "vote": "search_the_shed",
+    "chair": "search_the_shed",
+    "effect": "The crate creaks open: five lanterns wrapped in newspaper, oil cans beside them.",
+    "revisit": "leave_intact"
+  },
+  {
+    "colour": "Orange",
+    "lens": "Flow: what the water and the stones keep showing",
+    "place": "the stepping stones below the footbridge",
+    "first": "The next walker sees the red cloth in the lantern light and steps wide of it.",
+    "vote": "probe_with_pole",
+    "chair": "probe_with_pole",
+    "effect": "Another probe proves it firm again; behind the flag, a third walker slips on the clay.",
+    "revisit": "council"
+  },
+  {
+    "colour": "Yellow",
+    "lens": "Order: one step at a time, seen by more than one pair of eyes",
+    "place": "the route board at the clubhouse door",
+    "first": "Side by side, the sheet and the board disagree at one bend; it is fixed in a minute.",
+    "vote": "walk_the_route",
+    "chair": "ask_for_a_second_look",
+    "effect": "A third reader nods at the neat chalk; nobody knows about the fallen tree.",
+    "revisit": "council"
+  },
+  {
+    "colour": "Green",
+    "lens": "Care: what each person can carry tonight",
+    "place": "the tea table under the old oak",
+    "first": "The card goes into a pocket; at dusk the newcomer is first at the meeting tree.",
+    "vote": "read_the_whole_rulebook",
+    "chair": "read_the_whole_rulebook",
+    "effect": "The rulebook is mailed to each of them; none of them comes back.",
+    "revisit": "leave_intact"
+  },
+  {
+    "colour": "Blue",
+    "lens": "Voice: saying plainly what one sees, kindly",
+    "place": "the wooden footbridge over the stream",
+    "first": "Heads turn; a spare board is laid across the crack before anyone crosses.",
+    "vote": "say_what_you_see",
+    "chair": "look_closer",
+    "effect": "Lanterns lowered to the footing show a branch rubbing a post; it creaks and holds.",
+    "revisit": "council"
+  },
+  {
+    "colour": "Indigo",
+    "lens": "Balance: enough preparation, never endless",
+    "place": "the dark fairway where the walk begins",
+    "first": "Twelve signals in the dark; two walkers wave each other off in opposite directions.",
+    "vote": "add_more_signals",
+    "chair": "add_more_signals",
+    "effect": "A slow-down flash is agreed; at the oak, the front line waits for the last lantern.",
+    "revisit": "council"
+  },
+  {
+    "colour": "Violet",
+    "lens": "Witness: holding every telling at once",
+    "place": "the fire circle on the hill above the valley",
+    "first": "The tellings overlap; one mentions a fox at the bridge the other six had missed.",
+    "vote": "let_each_tell_theirs",
+    "chair": "let_each_tell_theirs",
+    "effect": "The sign is left blank; the visitor goes home with seven stories instead.",
+    "revisit": "leave_intact"
+  }
+]
