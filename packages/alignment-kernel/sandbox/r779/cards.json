@@ -1,0 +1,57 @@
+{
+ "source": {
+  "seedLog": "af0ed1fc8502bd2904ef76b6a46d07394a372cdd4a46a1ef0e919643df572264",
+  "pool": "r776/pool.json"
+ },
+ "lost": [
+  "the ball path and timing of each putt",
+  "all other putts of the run and of practice",
+  "other residents' records",
+  "Mirror strokes, source questions and human demos (never used)",
+  "the prompts and replies of the measured run"
+ ],
+ "cards": [
+  {
+   "r": 0,
+   "name": "Lerato",
+   "grain": 1,
+   "card": "C1|Lerato|win;practice;R7.75-field;24;round5;other;left_med;LR;1;0;0;H/miss;model;R7.75;0;day0;measured;mid_med;LR;0;58;1;P/miss;practice;R7.75-field;18;round4;explore;left_soft;LR;0;89;1;S|a58456bb",
+   "bytes": 198
+  },
+  {
+   "r": 1,
+   "name": "Thabo",
+   "grain": -1,
+   "card": "C1|Thabo|win;practice;R7.75-field;25;round5;other;right_med;RL;1;0;0;H/miss;model;R7.75;1;day0;measured;mid_med;RL;0;58;-1;P/miss;practice;R7.75-field;37;round7;own;mid_firm;RL;0;218;-1;P|8382a4fa",
+   "bytes": 196
+  },
+  {
+   "r": 2,
+   "name": "Anna",
+   "grain": 1,
+   "card": "C1|Anna|win;practice;R7.75-field;26;round5;other;left_med;LR;1;0;0;H/miss;model;R7.75;2;day0;measured;mid_med;LR;0;58;1;P/miss;practice;R7.75-field;38;round7;own;mid_firm;LR;0;218;1;P|ee3de876",
+   "bytes": 192
+  },
+  {
+   "r": 3,
+   "name": "Gert",
+   "grain": -1,
+   "card": "C1|Gert|win;practice;R7.75-field;21;round4;explore;right_med;RL;1;0;0;H/miss;model;R7.75;3;day0;measured;mid_med;RL;0;58;-1;P/miss;practice;R7.75-field;15;round3;explore;right_soft;RL;0;89;-1;S|7718c466",
+   "bytes": 202
+  },
+  {
+   "r": 4,
+   "name": "Mia",
+   "grain": 1,
+   "card": "C1|Mia|win;practice;R7.75-field;22;round4;explore;left_med;LR;1;0;0;H/miss;model;R7.75;4;day0;measured;mid_med;LR;0;58;1;P/miss;practice;R7.75-field;16;round3;explore;left_soft;LR;0;89;1;S|31c81cf0",
+   "bytes": 197
+  },
+  {
+   "r": 5,
+   "name": "Sipho",
+   "grain": -1,
+   "card": "C1|Sipho|win;practice;R7.75-field;47;round8;explore;right_med;RL;1;0;0;H/miss;model;R7.75;5;day0;measured;mid_firm;RL;0;218;-1;P/miss;practice;R7.75-field;29;round5;other;mid_med;RL;0;58;-1;P|703628e4",
+   "bytes": 200
+  }
+ ]
+}

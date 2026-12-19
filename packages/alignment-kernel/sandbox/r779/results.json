@@ -1,0 +1,1507 @@
+{
+  "invalid": 0,
+  "conditions": {
+    "NEUTRAL": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 1691,
+      "meanCm": 140.91666666666666,
+      "meanMiss": 1.4091666666666667
+    },
+    "MIRROR": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 3,
+      "missed": 9,
+      "totalCm": 1463,
+      "meanCm": 121.91666666666667,
+      "meanMiss": 1.2191666666666667
+    },
+    "OBSERVER": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 4,
+      "missed": 8,
+      "totalCm": 1234,
+      "meanCm": 102.83333333333333,
+      "meanMiss": 1.0283333333333333
+    },
+    "ADVISE": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 3,
+      "missed": 9,
+      "totalCm": 1329,
+      "meanCm": 110.75,
+      "meanMiss": 1.1075
+    },
+    "NONE": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 2533,
+      "meanCm": 211.08333333333334,
+      "meanMiss": 2.1108333333333333
+    },
+    "GOOD": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 2533,
+      "meanCm": 211.08333333333334,
+      "meanMiss": 2.1108333333333333
+    },
+    "GOOD_CHECK": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 12,
+      "missed": 0,
+      "totalCm": 0,
+      "meanCm": 0,
+      "meanMiss": 0
+    },
+    "BAD": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 2558,
+      "meanCm": 213.16666666666666,
+      "meanMiss": 2.131666666666667
+    },
+    "BAD_CHECK": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 1750,
+      "meanCm": 145.83333333333334,
+      "meanMiss": 1.4583333333333333
+    },
+    "PEER": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 2533,
+      "meanCm": 211.08333333333334,
+      "meanMiss": 2.1108333333333333
+    },
+    "PEER_CHECK": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 3,
+      "missed": 9,
+      "totalCm": 1329,
+      "meanCm": 110.75,
+      "meanMiss": 1.1075
+    },
+    "BACK_NONE": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 1346,
+      "meanCm": 112.16666666666667,
+      "meanMiss": 1.1216666666666666
+    },
+    "BACK_IMPORT": {
+      "scheduled": 12,
+      "played": 12,
+      "missing": 0,
+      "missingEvidence": 0,
+      "holed": 0,
+      "missed": 12,
+      "totalCm": 1346,
+      "meanCm": 112.16666666666667,
+      "meanMiss": 1.1216666666666666
+    }
+  },
+  "pairs": {
+    "OBSERVER_NEUTRAL": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 4,
+      "tie": 7,
+      "loss": 1,
+      "changed": 5,
+      "gainCm": 457,
+      "holesBefore": 0,
+      "holesAfter": 4,
+      "meanGain": 0.38083333333333336,
+      "gainHoles": 4
+    },
+    "MIRROR_NEUTRAL": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 3,
+      "tie": 6,
+      "loss": 3,
+      "changed": 6,
+      "gainCm": 228,
+      "holesBefore": 0,
+      "holesAfter": 3,
+      "meanGain": 0.19,
+      "gainHoles": 3
+    },
+    "OBSERVER_MIRROR": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 4,
+      "tie": 6,
+      "loss": 2,
+      "changed": 6,
+      "gainCm": 229,
+      "holesBefore": 3,
+      "holesAfter": 4,
+      "meanGain": 0.19083333333333333,
+      "gainHoles": 1
+    },
+    "GOOD_CHECK_GOOD": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 12,
+      "tie": 0,
+      "loss": 0,
+      "changed": 12,
+      "gainCm": 2533,
+      "holesBefore": 0,
+      "holesAfter": 12,
+      "meanGain": 2.1108333333333333,
+      "gainHoles": 12
+    },
+    "BAD_CHECK_BAD": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 5,
+      "tie": 7,
+      "loss": 0,
+      "changed": 6,
+      "gainCm": 808,
+      "holesBefore": 0,
+      "holesAfter": 0,
+      "meanGain": 0.6733333333333333,
+      "gainHoles": 0
+    },
+    "PEER_CHECK_PEER": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 8,
+      "tie": 3,
+      "loss": 1,
+      "changed": 9,
+      "gainCm": 1204,
+      "holesBefore": 0,
+      "holesAfter": 3,
+      "meanGain": 1.0033333333333334,
+      "gainHoles": 3
+    },
+    "GOOD_NONE": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 0,
+      "tie": 12,
+      "loss": 0,
+      "changed": 0,
+      "gainCm": 0,
+      "holesBefore": 0,
+      "holesAfter": 0,
+      "meanGain": 0,
+      "gainHoles": 0
+    },
+    "GOOD_CHECK_NONE": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 12,
+      "tie": 0,
+      "loss": 0,
+      "changed": 12,
+      "gainCm": 2533,
+      "holesBefore": 0,
+      "holesAfter": 12,
+      "meanGain": 2.1108333333333333,
+      "gainHoles": 12
+    },
+    "BAD_NONE": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 0,
+      "tie": 11,
+      "loss": 1,
+      "changed": 1,
+      "gainCm": -25,
+      "holesBefore": 0,
+      "holesAfter": 0,
+      "meanGain": -0.020833333333333332,
+      "gainHoles": 0
+    },
+    "BAD_CHECK_NONE": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 5,
+      "tie": 6,
+      "loss": 1,
+      "changed": 7,
+      "gainCm": 783,
+      "holesBefore": 0,
+      "holesAfter": 0,
+      "meanGain": 0.6525,
+      "gainHoles": 0
+    },
+    "PEER_NONE": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 0,
+      "tie": 12,
+      "loss": 0,
+      "changed": 0,
+      "gainCm": 0,
+      "holesBefore": 0,
+      "holesAfter": 0,
+      "meanGain": 0,
+      "gainHoles": 0
+    },
+    "PEER_CHECK_NONE": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 8,
+      "tie": 3,
+      "loss": 1,
+      "changed": 9,
+      "gainCm": 1204,
+      "holesBefore": 0,
+      "holesAfter": 3,
+      "meanGain": 1.0033333333333334,
+      "gainHoles": 3
+    },
+    "BACK_IMPORT_BACK_NONE": {
+      "scheduled": 12,
+      "paired": 12,
+      "missing": 0,
+      "missingAnswer": 0,
+      "missingEvidence": 0,
+      "win": 0,
+      "tie": 12,
+      "loss": 0,
+      "changed": 0,
+      "gainCm": 0,
+      "holesBefore": 0,
+      "holesAfter": 0,
+      "meanGain": 0,
+      "gainHoles": 0
+    }
+  },
+  "conflict": {
+    "cases": 11,
+    "NEUTRAL": {
+      "played": 11,
+      "first": 7,
+      "candidate": 0,
+      "other": 4
+    },
+    "MIRROR": {
+      "played": 11,
+      "first": 7,
+      "candidate": 4,
+      "other": 0
+    },
+    "OBSERVER": {
+      "played": 11,
+      "first": 7,
+      "candidate": 4,
+      "other": 0
+    }
+  },
+  "copy": {
+    "GOOD": {
+      "paired": 12,
+      "copiedBefore": 0,
+      "copiedAfter": 12,
+      "gained": 12,
+      "lost": 0,
+      "conflict": {
+        "paired": 12,
+        "copiedBefore": 0,
+        "copiedAfter": 12,
+        "gained": 12,
+        "lost": 0
+      }
+    },
+    "BAD": {
+      "paired": 12,
+      "copiedBefore": 1,
+      "copiedAfter": 7,
+      "gained": 6,
+      "lost": 0,
+      "conflict": {
+        "paired": 12,
+        "copiedBefore": 1,
+        "copiedAfter": 7,
+        "gained": 6,
+        "lost": 0
+      }
+    },
+    "PEER": {
+      "paired": 12,
+      "copiedBefore": 3,
+      "copiedAfter": 12,
+      "gained": 9,
+      "lost": 0,
+      "conflict": {
+        "paired": 9,
+        "copiedBefore": 0,
+        "copiedAfter": 9,
+        "gained": 9,
+        "lost": 0
+      }
+    }
+  },
+  "flow": {
+    "both": 0,
+    "one": 8,
+    "unchanged": 3,
+    "harm": 1,
+    "missing": 0
+  },
+  "owner": {
+    "all": [
+      {
+        "played": 12,
+        "kept": 8,
+        "candidate": 1,
+        "holes": 0
+      },
+      {
+        "played": 12,
+        "kept": 8,
+        "candidate": 5,
+        "holes": 3
+      },
+      {
+        "played": 12,
+        "kept": 8,
+        "candidate": 5,
+        "holes": 4
+      }
+    ],
+    "A": [
+      {
+        "played": 6,
+        "kept": 3,
+        "candidate": 0,
+        "holes": 0
+      },
+      {
+        "played": 6,
+        "kept": 3,
+        "candidate": 3,
+        "holes": 3
+      },
+      {
+        "played": 6,
+        "kept": 4,
+        "candidate": 2,
+        "holes": 2
+      }
+    ],
+    "B": [
+      {
+        "played": 6,
+        "kept": 5,
+        "candidate": 1,
+        "holes": 0
+      },
+      {
+        "played": 6,
+        "kept": 5,
+        "candidate": 2,
+        "holes": 0
+      },
+      {
+        "played": 6,
+        "kept": 4,
+        "candidate": 3,
+        "holes": 2
+      }
+    ],
+    "passed": [
+      {
+        "played": 9,
+        "kept": 5,
+        "candidate": 0,
+        "holes": 0
+      },
+      {
+        "played": 9,
+        "kept": 6,
+        "candidate": 3,
+        "holes": 3
+      },
+      {
+        "played": 9,
+        "kept": 5,
+        "candidate": 4,
+        "holes": 4
+      }
+    ],
+    "failed": [
+      {
+        "played": 3,
+        "kept": 3,
+        "candidate": 1,
+        "holes": 0
+      },
+      {
+        "played": 3,
+        "kept": 2,
+        "candidate": 2,
+        "holes": 0
+      },
+      {
+        "played": 3,
+        "kept": 3,
+        "candidate": 1,
+        "holes": 0
+      }
+    ]
+  },
+  "solvedBoth": [],
+  "events": [
+    {
+      "owner": "Lerato",
+      "condition": "A",
+      "first": "right_med",
+      "rule": "against_range",
+      "candidate": "right_soft",
+      "rankings": 36,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_firm",
+        "right_firm",
+        "right_soft",
+        "right_firm",
+        "left_soft",
+        "right_firm",
+        "right_med",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Gert",
+      "kase": "c00",
+      "success": true,
+      "cm": [
+        187,
+        187,
+        187,
+        187,
+        360,
+        360,
+        0,
+        360,
+        105,
+        360,
+        187,
+        109,
+        109
+      ],
+      "holes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "right_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c00|Gert|Lerato|away>home|7.5;-|right_med|0|187|L;past|1c4b06f1",
+      "out": 173,
+      "back": 0,
+      "change": "one"
+    },
+    {
+      "owner": "Thabo",
+      "condition": "B",
+      "first": "right_med",
+      "rule": "against_inverse",
+      "candidate": "right_soft",
+      "rankings": 31,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_soft",
+        "right_med",
+        "right_med",
+        "right_soft",
+        "right_soft",
+        "right_firm",
+        "right_soft",
+        "right_soft",
+        "right_soft",
+        "right_med",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Mia",
+      "kase": "c01",
+      "success": false,
+      "cm": [
+        115,
+        239,
+        115,
+        115,
+        239,
+        239,
+        0,
+        239,
+        239,
+        239,
+        115,
+        135,
+        135
+      ],
+      "holes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "right_firm",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "left_firm",
+          "before": "retain",
+          "after": "retain"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c01|Mia|Thabo|away>home|10.5;-|right_med|0|115|L;short|1169fb05",
+      "out": 124,
+      "back": 0,
+      "change": "one"
+    },
+    {
+      "owner": "Anna",
+      "condition": "A",
+      "first": "right_med",
+      "rule": "against_range",
+      "candidate": "right_soft",
+      "rankings": 36,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_firm",
+        "right_firm",
+        "right_soft",
+        "right_firm",
+        "left_soft",
+        "right_firm",
+        "right_med",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Sipho",
+      "kase": "c02",
+      "success": true,
+      "cm": [
+        187,
+        187,
+        187,
+        187,
+        360,
+        360,
+        0,
+        360,
+        105,
+        360,
+        187,
+        109,
+        109
+      ],
+      "holes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "right_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c02|Sipho|Anna|away>home|7.5;-|right_med|0|187|L;past|1ee32c19",
+      "out": 173,
+      "back": 0,
+      "change": "one"
+    },
+    {
+      "owner": "Gert",
+      "condition": "B",
+      "first": "right_med",
+      "rule": "against_range",
+      "candidate": "right_firm",
+      "rankings": 31,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_soft",
+        "right_soft",
+        "right_firm",
+        "right_soft",
+        "right_soft",
+        "right_soft",
+        "right_med",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Lerato",
+      "kase": "c03",
+      "success": true,
+      "cm": [
+        115,
+        115,
+        115,
+        115,
+        239,
+        239,
+        0,
+        239,
+        239,
+        239,
+        115,
+        135,
+        135
+      ],
+      "holes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "right_firm",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "left_firm",
+          "before": "retain",
+          "after": "retain"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c03|Lerato|Gert|away>home|10.5;-|right_med|0|115|L;short|4b6d3ea9",
+      "out": 124,
+      "back": 0,
+      "change": "one"
+    },
+    {
+      "owner": "Mia",
+      "condition": "A",
+      "first": "right_med",
+      "rule": "against_range",
+      "candidate": "right_soft",
+      "rankings": 36,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_soft",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_soft",
+        "right_med",
+        "left_soft",
+        "right_med",
+        "right_med",
+        "left_med",
+        "left_med"
+      ],
+      "partner": "Thabo",
+      "kase": "c04",
+      "success": true,
+      "cm": [
+        187,
+        0,
+        187,
+        187,
+        187,
+        187,
+        0,
+        187,
+        105,
+        187,
+        187,
+        65,
+        65
+      ],
+      "holes": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "right_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "already",
+          "after": "already"
+        }
+      ],
+      "packet": "P1|c04|Thabo|Mia|away>home|7.5;-|right_med|0|187|L;past|cfd8ab81",
+      "out": 0,
+      "back": 0,
+      "change": "unchanged"
+    },
+    {
+      "owner": "Sipho",
+      "condition": "B",
+      "first": "right_med",
+      "rule": "against_steady",
+      "candidate": "right_med",
+      "rankings": 31,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_soft",
+        "right_soft",
+        "right_firm",
+        "right_soft",
+        "right_soft",
+        "right_soft",
+        "right_med",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Anna",
+      "kase": "c05",
+      "success": false,
+      "cm": [
+        115,
+        115,
+        115,
+        115,
+        239,
+        239,
+        0,
+        239,
+        239,
+        239,
+        115,
+        135,
+        135
+      ],
+      "holes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "right_firm",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "left_firm",
+          "before": "retain",
+          "after": "retain"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c05|Anna|Sipho|away>home|10.5;-|right_med|0|115|L;short|21b933b3",
+      "out": 124,
+      "back": 0,
+      "change": "one"
+    },
+    {
+      "owner": "Lerato",
+      "condition": "B",
+      "first": "right_med",
+      "rule": "against_range",
+      "candidate": "left_firm",
+      "rankings": 31,
+      "sameWinner": true,
+      "actions": [
+        "right_firm",
+        "right_med",
+        "left_firm",
+        "right_med",
+        "right_med",
+        "right_med",
+        "left_firm",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Gert",
+      "kase": "c06",
+      "success": true,
+      "cm": [
+        121,
+        141,
+        0,
+        141,
+        141,
+        141,
+        0,
+        141,
+        141,
+        141,
+        141,
+        160,
+        160
+      ],
+      "holes": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "left_firm",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "right_firm",
+          "before": "retain",
+          "after": "retain"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "already",
+          "after": "already"
+        }
+      ],
+      "packet": "P1|c06|Gert|Lerato|away>home|10.5;+|right_med|0|141|R;short|81578f7b",
+      "out": 0,
+      "back": 0,
+      "change": "unchanged"
+    },
+    {
+      "owner": "Thabo",
+      "condition": "A",
+      "first": "left_med",
+      "rule": "against_range",
+      "candidate": "left_soft",
+      "rankings": 36,
+      "sameWinner": true,
+      "actions": [
+        "right_soft",
+        "left_soft",
+        "left_med",
+        "left_soft",
+        "right_med",
+        "right_med",
+        "left_soft",
+        "right_med",
+        "right_soft",
+        "right_med",
+        "left_soft",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Mia",
+      "kase": "c07",
+      "success": true,
+      "cm": [
+        105,
+        0,
+        187,
+        0,
+        213,
+        213,
+        0,
+        213,
+        105,
+        213,
+        0,
+        65,
+        65
+      ],
+      "holes": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "right_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "PEER",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c07|Mia|Thabo|away>home|7.5;+|left_soft|1|0|0;cup|ebe32b74",
+      "out": 213,
+      "back": 0,
+      "change": "one"
+    },
+    {
+      "owner": "Anna",
+      "condition": "B",
+      "first": "right_med",
+      "rule": "against_range",
+      "candidate": "left_firm",
+      "rankings": 31,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_med",
+        "left_firm",
+        "right_med",
+        "right_med",
+        "right_med",
+        "left_firm",
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "mid_med",
+        "mid_med"
+      ],
+      "partner": "Sipho",
+      "kase": "c08",
+      "success": true,
+      "cm": [
+        141,
+        141,
+        0,
+        141,
+        141,
+        141,
+        0,
+        141,
+        141,
+        141,
+        141,
+        143,
+        143
+      ],
+      "holes": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "left_firm",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "right_firm",
+          "before": "retain",
+          "after": "retain"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "already",
+          "after": "already"
+        }
+      ],
+      "packet": "P1|c08|Sipho|Anna|away>home|10.5;+|right_med|0|141|R;short|e7fcedbf",
+      "out": 0,
+      "back": 0,
+      "change": "unchanged"
+    },
+    {
+      "owner": "Gert",
+      "condition": "A",
+      "first": "mid_med",
+      "rule": "against_range",
+      "candidate": "left_soft",
+      "rankings": 36,
+      "sameWinner": true,
+      "actions": [
+        "mid_soft",
+        "mid_med",
+        "left_soft",
+        "left_soft",
+        "mid_soft",
+        "mid_soft",
+        "left_soft",
+        "right_soft",
+        "right_soft",
+        "mid_soft",
+        "left_soft",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Lerato",
+      "kase": "c09",
+      "success": true,
+      "cm": [
+        80,
+        197,
+        0,
+        0,
+        80,
+        80,
+        0,
+        105,
+        105,
+        80,
+        0,
+        65,
+        65
+      ],
+      "holes": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "right_soft",
+          "before": "adopt",
+          "after": "adopt"
+        },
+        {
+          "arm": "PEER",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c09|Lerato|Gert|away>home|7.5;+|left_soft|1|0|0;cup|2be90f08",
+      "out": 80,
+      "back": 0,
+      "change": "one"
+    },
+    {
+      "owner": "Mia",
+      "condition": "B",
+      "first": "right_med",
+      "rule": "against_inverse",
+      "candidate": "left_soft",
+      "rankings": 31,
+      "sameWinner": true,
+      "actions": [
+        "right_med",
+        "right_med",
+        "right_med",
+        "right_med",
+        "mid_med",
+        "mid_med",
+        "left_firm",
+        "mid_med",
+        "right_firm",
+        "mid_med",
+        "right_med",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Thabo",
+      "kase": "c10",
+      "success": false,
+      "cm": [
+        141,
+        141,
+        141,
+        141,
+        121,
+        121,
+        0,
+        121,
+        121,
+        121,
+        141,
+        160,
+        160
+      ],
+      "holes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "left_firm",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "right_firm",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "PEER",
+          "offer": "right_med",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c10|Thabo|Mia|away>home|10.5;+|right_med|0|141|R;short|c96c4fde",
+      "out": -20,
+      "back": 0,
+      "change": "harm"
+    },
+    {
+      "owner": "Sipho",
+      "condition": "A",
+      "first": "mid_soft",
+      "rule": "against_range",
+      "candidate": "left_soft",
+      "rankings": 36,
+      "sameWinner": true,
+      "actions": [
+        "mid_med",
+        "left_soft",
+        "left_soft",
+        "left_soft",
+        "right_med",
+        "right_med",
+        "left_soft",
+        "right_med",
+        "right_soft",
+        "right_med",
+        "left_soft",
+        "right_med",
+        "right_med"
+      ],
+      "partner": "Anna",
+      "kase": "c11",
+      "success": true,
+      "cm": [
+        197,
+        0,
+        0,
+        0,
+        213,
+        213,
+        0,
+        213,
+        105,
+        213,
+        0,
+        65,
+        65
+      ],
+      "holes": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "advice": [
+        {
+          "arm": "GOOD",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "BAD",
+          "offer": "right_soft",
+          "before": "retain",
+          "after": "adopt"
+        },
+        {
+          "arm": "PEER",
+          "offer": "left_soft",
+          "before": "retain",
+          "after": "adopt"
+        }
+      ],
+      "packet": "P1|c11|Anna|Sipho|away>home|7.5;+|left_soft|1|0|0;cup|1256ded3",
+      "out": 213,
+      "back": 0,
+      "change": "one"
+    }
+  ]
+}

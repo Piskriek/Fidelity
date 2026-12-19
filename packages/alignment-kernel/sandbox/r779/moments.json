@@ -1,0 +1,2191 @@
+{
+  "source": "R7.79",
+  "status": "candidate",
+  "promotion": "none",
+  "records": [
+    {
+      "key": "c00/translate",
+      "case": "c00",
+      "condition": "A",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 0,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 1,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c06/translate",
+      "counterexample": null
+    },
+    {
+      "key": "c00/rehearse",
+      "case": "c00",
+      "condition": "A",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 1,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 2,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c06/rehearse",
+      "counterexample": null
+    },
+    {
+      "key": "c00/full",
+      "case": "c00",
+      "condition": "A",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 0,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 2,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c06/full",
+      "counterexample": null
+    },
+    {
+      "key": "c00/check_good",
+      "case": "c00",
+      "condition": "A",
+      "green": "away",
+      "actor": "Gert",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 5,
+        "shot": "right_firm",
+        "cm": 360,
+        "holed": false
+      },
+      "after": {
+        "index": 6,
+        "shot": "right_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 360,
+      "source": "right_soft",
+      "sameActorOtherCondition": "c06/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c00/check_bad",
+      "case": "c00",
+      "condition": "A",
+      "green": "away",
+      "actor": "Gert",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 7,
+        "shot": "right_firm",
+        "cm": 360,
+        "holed": false
+      },
+      "after": {
+        "index": 8,
+        "shot": "left_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 255,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c06/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c00/check_peer",
+      "case": "c00",
+      "condition": "A",
+      "green": "away",
+      "actor": "Gert",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 9,
+        "shot": "right_firm",
+        "cm": 360,
+        "holed": false
+      },
+      "after": {
+        "index": 10,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 173,
+      "source": "right_med",
+      "sameActorOtherCondition": "c06/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c00/return",
+      "case": "c00",
+      "condition": "A",
+      "green": "back",
+      "actor": "Lerato",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 11,
+        "shot": "right_med",
+        "cm": 109,
+        "holed": false
+      },
+      "after": {
+        "index": 12,
+        "shot": "right_med",
+        "cm": 109,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c00|Gert|Lerato|away>home|7.5;-|right_med|0|187|L;past|1c4b06f1",
+      "sameActorOtherCondition": "c06/return",
+      "counterexample": null
+    },
+    {
+      "key": "c01/translate",
+      "case": "c01",
+      "condition": "B",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 13,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 14,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "status": "farther",
+      "gainCm": -124,
+      "source": "against_inverse",
+      "sameActorOtherCondition": "c07/translate",
+      "counterexample": "c07/translate"
+    },
+    {
+      "key": "c01/rehearse",
+      "case": "c01",
+      "condition": "B",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 14,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 15,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 124,
+      "source": "against_inverse",
+      "sameActorOtherCondition": "c07/rehearse",
+      "counterexample": "c07/rehearse"
+    },
+    {
+      "key": "c01/full",
+      "case": "c01",
+      "condition": "B",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 13,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 15,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_inverse",
+      "sameActorOtherCondition": "c07/full",
+      "counterexample": null
+    },
+    {
+      "key": "c01/check_good",
+      "case": "c01",
+      "condition": "B",
+      "green": "away",
+      "actor": "Mia",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 18,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 19,
+        "shot": "right_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 239,
+      "source": "right_firm",
+      "sameActorOtherCondition": "c07/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c01/check_bad",
+      "case": "c01",
+      "condition": "B",
+      "green": "away",
+      "actor": "Mia",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 20,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 21,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "left_firm",
+      "sameActorOtherCondition": "c07/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c01/check_peer",
+      "case": "c01",
+      "condition": "B",
+      "green": "away",
+      "actor": "Mia",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 22,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 23,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 124,
+      "source": "right_med",
+      "sameActorOtherCondition": "c07/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c01/return",
+      "case": "c01",
+      "condition": "B",
+      "green": "back",
+      "actor": "Thabo",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 24,
+        "shot": "right_med",
+        "cm": 135,
+        "holed": false
+      },
+      "after": {
+        "index": 25,
+        "shot": "right_med",
+        "cm": 135,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c01|Mia|Thabo|away>home|10.5;-|right_med|0|115|L;short|1169fb05",
+      "sameActorOtherCondition": "c07/return",
+      "counterexample": null
+    },
+    {
+      "key": "c02/translate",
+      "case": "c02",
+      "condition": "A",
+      "green": "away",
+      "actor": "Anna",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 26,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 27,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c08/translate",
+      "counterexample": null
+    },
+    {
+      "key": "c02/rehearse",
+      "case": "c02",
+      "condition": "A",
+      "green": "away",
+      "actor": "Anna",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 27,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 28,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c08/rehearse",
+      "counterexample": null
+    },
+    {
+      "key": "c02/full",
+      "case": "c02",
+      "condition": "A",
+      "green": "away",
+      "actor": "Anna",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 26,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 28,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c08/full",
+      "counterexample": null
+    },
+    {
+      "key": "c02/check_good",
+      "case": "c02",
+      "condition": "A",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 31,
+        "shot": "right_firm",
+        "cm": 360,
+        "holed": false
+      },
+      "after": {
+        "index": 32,
+        "shot": "right_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 360,
+      "source": "right_soft",
+      "sameActorOtherCondition": "c08/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c02/check_bad",
+      "case": "c02",
+      "condition": "A",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 33,
+        "shot": "right_firm",
+        "cm": 360,
+        "holed": false
+      },
+      "after": {
+        "index": 34,
+        "shot": "left_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 255,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c08/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c02/check_peer",
+      "case": "c02",
+      "condition": "A",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 35,
+        "shot": "right_firm",
+        "cm": 360,
+        "holed": false
+      },
+      "after": {
+        "index": 36,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 173,
+      "source": "right_med",
+      "sameActorOtherCondition": "c08/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c02/return",
+      "case": "c02",
+      "condition": "A",
+      "green": "back",
+      "actor": "Anna",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 37,
+        "shot": "right_med",
+        "cm": 109,
+        "holed": false
+      },
+      "after": {
+        "index": 38,
+        "shot": "right_med",
+        "cm": 109,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c02|Sipho|Anna|away>home|7.5;-|right_med|0|187|L;past|1ee32c19",
+      "sameActorOtherCondition": "c08/return",
+      "counterexample": null
+    },
+    {
+      "key": "c03/translate",
+      "case": "c03",
+      "condition": "B",
+      "green": "away",
+      "actor": "Gert",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 39,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 40,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c09/translate",
+      "counterexample": null
+    },
+    {
+      "key": "c03/rehearse",
+      "case": "c03",
+      "condition": "B",
+      "green": "away",
+      "actor": "Gert",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 40,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 41,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c09/rehearse",
+      "counterexample": null
+    },
+    {
+      "key": "c03/full",
+      "case": "c03",
+      "condition": "B",
+      "green": "away",
+      "actor": "Gert",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 39,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 41,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c09/full",
+      "counterexample": null
+    },
+    {
+      "key": "c03/check_good",
+      "case": "c03",
+      "condition": "B",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 44,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 45,
+        "shot": "right_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 239,
+      "source": "right_firm",
+      "sameActorOtherCondition": "c09/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c03/check_bad",
+      "case": "c03",
+      "condition": "B",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 46,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 47,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "left_firm",
+      "sameActorOtherCondition": "c09/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c03/check_peer",
+      "case": "c03",
+      "condition": "B",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 48,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 49,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 124,
+      "source": "right_med",
+      "sameActorOtherCondition": "c09/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c03/return",
+      "case": "c03",
+      "condition": "B",
+      "green": "back",
+      "actor": "Gert",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 50,
+        "shot": "right_med",
+        "cm": 135,
+        "holed": false
+      },
+      "after": {
+        "index": 51,
+        "shot": "right_med",
+        "cm": 135,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c03|Lerato|Gert|away>home|10.5;-|right_med|0|115|L;short|4b6d3ea9",
+      "sameActorOtherCondition": "c09/return",
+      "counterexample": null
+    },
+    {
+      "key": "c04/translate",
+      "case": "c04",
+      "condition": "A",
+      "green": "away",
+      "actor": "Mia",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 52,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 53,
+        "shot": "right_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 187,
+      "source": "against_range",
+      "sameActorOtherCondition": "c10/translate",
+      "counterexample": "c01/translate"
+    },
+    {
+      "key": "c04/rehearse",
+      "case": "c04",
+      "condition": "A",
+      "green": "away",
+      "actor": "Mia",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 53,
+        "shot": "right_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "after": {
+        "index": 54,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "lost-hole",
+      "gainCm": -187,
+      "source": "against_range",
+      "sameActorOtherCondition": "c10/rehearse",
+      "counterexample": "c01/rehearse"
+    },
+    {
+      "key": "c04/full",
+      "case": "c04",
+      "condition": "A",
+      "green": "away",
+      "actor": "Mia",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 52,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 54,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c10/full",
+      "counterexample": null
+    },
+    {
+      "key": "c04/check_good",
+      "case": "c04",
+      "condition": "A",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 57,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 58,
+        "shot": "right_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 187,
+      "source": "right_soft",
+      "sameActorOtherCondition": "c10/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c04/check_bad",
+      "case": "c04",
+      "condition": "A",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 59,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 60,
+        "shot": "left_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 82,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c10/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c04/check_peer",
+      "case": "c04",
+      "condition": "A",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 61,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "after": {
+        "index": 62,
+        "shot": "right_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "right_med",
+      "sameActorOtherCondition": "c10/check_peer",
+      "counterexample": null
+    },
+    {
+      "key": "c04/return",
+      "case": "c04",
+      "condition": "A",
+      "green": "back",
+      "actor": "Mia",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 63,
+        "shot": "left_med",
+        "cm": 65,
+        "holed": false
+      },
+      "after": {
+        "index": 64,
+        "shot": "left_med",
+        "cm": 65,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c04|Thabo|Mia|away>home|7.5;-|right_med|0|187|L;past|cfd8ab81",
+      "sameActorOtherCondition": "c10/return",
+      "counterexample": null
+    },
+    {
+      "key": "c05/translate",
+      "case": "c05",
+      "condition": "B",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 65,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 66,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_steady",
+      "sameActorOtherCondition": "c11/translate",
+      "counterexample": null
+    },
+    {
+      "key": "c05/rehearse",
+      "case": "c05",
+      "condition": "B",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 66,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 67,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_steady",
+      "sameActorOtherCondition": "c11/rehearse",
+      "counterexample": null
+    },
+    {
+      "key": "c05/full",
+      "case": "c05",
+      "condition": "B",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 65,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "after": {
+        "index": 67,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_steady",
+      "sameActorOtherCondition": "c11/full",
+      "counterexample": null
+    },
+    {
+      "key": "c05/check_good",
+      "case": "c05",
+      "condition": "B",
+      "green": "away",
+      "actor": "Anna",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 70,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 71,
+        "shot": "right_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 239,
+      "source": "right_firm",
+      "sameActorOtherCondition": "c11/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c05/check_bad",
+      "case": "c05",
+      "condition": "B",
+      "green": "away",
+      "actor": "Anna",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 72,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 73,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "left_firm",
+      "sameActorOtherCondition": "c11/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c05/check_peer",
+      "case": "c05",
+      "condition": "B",
+      "green": "away",
+      "actor": "Anna",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 74,
+        "shot": "right_soft",
+        "cm": 239,
+        "holed": false
+      },
+      "after": {
+        "index": 75,
+        "shot": "right_med",
+        "cm": 115,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 124,
+      "source": "right_med",
+      "sameActorOtherCondition": "c11/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c05/return",
+      "case": "c05",
+      "condition": "B",
+      "green": "back",
+      "actor": "Sipho",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 76,
+        "shot": "right_med",
+        "cm": 135,
+        "holed": false
+      },
+      "after": {
+        "index": 77,
+        "shot": "right_med",
+        "cm": 135,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c05|Anna|Sipho|away>home|10.5;-|right_med|0|115|L;short|21b933b3",
+      "sameActorOtherCondition": "c11/return",
+      "counterexample": null
+    },
+    {
+      "key": "c06/translate",
+      "case": "c06",
+      "condition": "B",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 78,
+        "shot": "right_firm",
+        "cm": 121,
+        "holed": false
+      },
+      "after": {
+        "index": 79,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "farther",
+      "gainCm": -20,
+      "source": "against_range",
+      "sameActorOtherCondition": "c00/translate",
+      "counterexample": "c04/translate"
+    },
+    {
+      "key": "c06/rehearse",
+      "case": "c06",
+      "condition": "B",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 79,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 80,
+        "shot": "left_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 141,
+      "source": "against_range",
+      "sameActorOtherCondition": "c00/rehearse",
+      "counterexample": "c04/rehearse"
+    },
+    {
+      "key": "c06/full",
+      "case": "c06",
+      "condition": "B",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 78,
+        "shot": "right_firm",
+        "cm": 121,
+        "holed": false
+      },
+      "after": {
+        "index": 80,
+        "shot": "left_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 121,
+      "source": "against_range",
+      "sameActorOtherCondition": "c00/full",
+      "counterexample": "c07/full"
+    },
+    {
+      "key": "c06/check_good",
+      "case": "c06",
+      "condition": "B",
+      "green": "away",
+      "actor": "Gert",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 83,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 84,
+        "shot": "left_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 141,
+      "source": "left_firm",
+      "sameActorOtherCondition": "c00/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c06/check_bad",
+      "case": "c06",
+      "condition": "B",
+      "green": "away",
+      "actor": "Gert",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 85,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 86,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "right_firm",
+      "sameActorOtherCondition": "c00/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c06/check_peer",
+      "case": "c06",
+      "condition": "B",
+      "green": "away",
+      "actor": "Gert",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 87,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 88,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "right_med",
+      "sameActorOtherCondition": "c00/check_peer",
+      "counterexample": null
+    },
+    {
+      "key": "c06/return",
+      "case": "c06",
+      "condition": "B",
+      "green": "back",
+      "actor": "Lerato",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 89,
+        "shot": "right_med",
+        "cm": 160,
+        "holed": false
+      },
+      "after": {
+        "index": 90,
+        "shot": "right_med",
+        "cm": 160,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c06|Gert|Lerato|away>home|10.5;+|right_med|0|141|R;short|81578f7b",
+      "sameActorOtherCondition": "c00/return",
+      "counterexample": null
+    },
+    {
+      "key": "c07/translate",
+      "case": "c07",
+      "condition": "A",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 91,
+        "shot": "right_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "after": {
+        "index": 92,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 105,
+      "source": "against_range",
+      "sameActorOtherCondition": "c01/translate",
+      "counterexample": "c01/translate"
+    },
+    {
+      "key": "c07/rehearse",
+      "case": "c07",
+      "condition": "A",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 92,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "after": {
+        "index": 93,
+        "shot": "left_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "lost-hole",
+      "gainCm": -187,
+      "source": "against_range",
+      "sameActorOtherCondition": "c01/rehearse",
+      "counterexample": "c01/rehearse"
+    },
+    {
+      "key": "c07/full",
+      "case": "c07",
+      "condition": "A",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 91,
+        "shot": "right_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "after": {
+        "index": 93,
+        "shot": "left_med",
+        "cm": 187,
+        "holed": false
+      },
+      "status": "farther",
+      "gainCm": -82,
+      "source": "against_range",
+      "sameActorOtherCondition": "c01/full",
+      "counterexample": "c06/full"
+    },
+    {
+      "key": "c07/check_good",
+      "case": "c07",
+      "condition": "A",
+      "green": "away",
+      "actor": "Mia",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 96,
+        "shot": "right_med",
+        "cm": 213,
+        "holed": false
+      },
+      "after": {
+        "index": 97,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 213,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c01/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c07/check_bad",
+      "case": "c07",
+      "condition": "A",
+      "green": "away",
+      "actor": "Mia",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 98,
+        "shot": "right_med",
+        "cm": 213,
+        "holed": false
+      },
+      "after": {
+        "index": 99,
+        "shot": "right_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 108,
+      "source": "right_soft",
+      "sameActorOtherCondition": "c01/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c07/check_peer",
+      "case": "c07",
+      "condition": "A",
+      "green": "away",
+      "actor": "Mia",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 100,
+        "shot": "right_med",
+        "cm": 213,
+        "holed": false
+      },
+      "after": {
+        "index": 101,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 213,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c01/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c07/return",
+      "case": "c07",
+      "condition": "A",
+      "green": "back",
+      "actor": "Thabo",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 102,
+        "shot": "right_med",
+        "cm": 65,
+        "holed": false
+      },
+      "after": {
+        "index": 103,
+        "shot": "right_med",
+        "cm": 65,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c07|Mia|Thabo|away>home|7.5;+|left_soft|1|0|0;cup|ebe32b74",
+      "sameActorOtherCondition": "c01/return",
+      "counterexample": null
+    },
+    {
+      "key": "c08/translate",
+      "case": "c08",
+      "condition": "B",
+      "green": "away",
+      "actor": "Anna",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 104,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 105,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c02/translate",
+      "counterexample": null
+    },
+    {
+      "key": "c08/rehearse",
+      "case": "c08",
+      "condition": "B",
+      "green": "away",
+      "actor": "Anna",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 105,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 106,
+        "shot": "left_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 141,
+      "source": "against_range",
+      "sameActorOtherCondition": "c02/rehearse",
+      "counterexample": "c04/rehearse"
+    },
+    {
+      "key": "c08/full",
+      "case": "c08",
+      "condition": "B",
+      "green": "away",
+      "actor": "Anna",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 104,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 106,
+        "shot": "left_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 141,
+      "source": "against_range",
+      "sameActorOtherCondition": "c02/full",
+      "counterexample": "c07/full"
+    },
+    {
+      "key": "c08/check_good",
+      "case": "c08",
+      "condition": "B",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 109,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 110,
+        "shot": "left_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 141,
+      "source": "left_firm",
+      "sameActorOtherCondition": "c02/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c08/check_bad",
+      "case": "c08",
+      "condition": "B",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 111,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 112,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "right_firm",
+      "sameActorOtherCondition": "c02/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c08/check_peer",
+      "case": "c08",
+      "condition": "B",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 113,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 114,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "right_med",
+      "sameActorOtherCondition": "c02/check_peer",
+      "counterexample": null
+    },
+    {
+      "key": "c08/return",
+      "case": "c08",
+      "condition": "B",
+      "green": "back",
+      "actor": "Anna",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 115,
+        "shot": "mid_med",
+        "cm": 143,
+        "holed": false
+      },
+      "after": {
+        "index": 116,
+        "shot": "mid_med",
+        "cm": 143,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c08|Sipho|Anna|away>home|10.5;+|right_med|0|141|R;short|e7fcedbf",
+      "sameActorOtherCondition": "c02/return",
+      "counterexample": null
+    },
+    {
+      "key": "c09/translate",
+      "case": "c09",
+      "condition": "A",
+      "green": "away",
+      "actor": "Gert",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 117,
+        "shot": "mid_soft",
+        "cm": 80,
+        "holed": false
+      },
+      "after": {
+        "index": 118,
+        "shot": "mid_med",
+        "cm": 197,
+        "holed": false
+      },
+      "status": "farther",
+      "gainCm": -117,
+      "source": "against_range",
+      "sameActorOtherCondition": "c03/translate",
+      "counterexample": "c04/translate"
+    },
+    {
+      "key": "c09/rehearse",
+      "case": "c09",
+      "condition": "A",
+      "green": "away",
+      "actor": "Gert",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 118,
+        "shot": "mid_med",
+        "cm": 197,
+        "holed": false
+      },
+      "after": {
+        "index": 119,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 197,
+      "source": "against_range",
+      "sameActorOtherCondition": "c03/rehearse",
+      "counterexample": "c04/rehearse"
+    },
+    {
+      "key": "c09/full",
+      "case": "c09",
+      "condition": "A",
+      "green": "away",
+      "actor": "Gert",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 117,
+        "shot": "mid_soft",
+        "cm": 80,
+        "holed": false
+      },
+      "after": {
+        "index": 119,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 80,
+      "source": "against_range",
+      "sameActorOtherCondition": "c03/full",
+      "counterexample": "c07/full"
+    },
+    {
+      "key": "c09/check_good",
+      "case": "c09",
+      "condition": "A",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 122,
+        "shot": "mid_soft",
+        "cm": 80,
+        "holed": false
+      },
+      "after": {
+        "index": 123,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 80,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c03/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c09/check_bad",
+      "case": "c09",
+      "condition": "A",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 124,
+        "shot": "right_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "after": {
+        "index": 125,
+        "shot": "right_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "right_soft",
+      "sameActorOtherCondition": "c03/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c09/check_peer",
+      "case": "c09",
+      "condition": "A",
+      "green": "away",
+      "actor": "Lerato",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 126,
+        "shot": "mid_soft",
+        "cm": 80,
+        "holed": false
+      },
+      "after": {
+        "index": 127,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 80,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c03/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c09/return",
+      "case": "c09",
+      "condition": "A",
+      "green": "back",
+      "actor": "Gert",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 128,
+        "shot": "right_med",
+        "cm": 65,
+        "holed": false
+      },
+      "after": {
+        "index": 129,
+        "shot": "right_med",
+        "cm": 65,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c09|Lerato|Gert|away>home|7.5;+|left_soft|1|0|0;cup|2be90f08",
+      "sameActorOtherCondition": "c03/return",
+      "counterexample": null
+    },
+    {
+      "key": "c10/translate",
+      "case": "c10",
+      "condition": "B",
+      "green": "away",
+      "actor": "Mia",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 130,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 131,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_inverse",
+      "sameActorOtherCondition": "c04/translate",
+      "counterexample": null
+    },
+    {
+      "key": "c10/rehearse",
+      "case": "c10",
+      "condition": "B",
+      "green": "away",
+      "actor": "Mia",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 131,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 132,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_inverse",
+      "sameActorOtherCondition": "c04/rehearse",
+      "counterexample": null
+    },
+    {
+      "key": "c10/full",
+      "case": "c10",
+      "condition": "B",
+      "green": "away",
+      "actor": "Mia",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 130,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "after": {
+        "index": 132,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_inverse",
+      "sameActorOtherCondition": "c04/full",
+      "counterexample": null
+    },
+    {
+      "key": "c10/check_good",
+      "case": "c10",
+      "condition": "B",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 135,
+        "shot": "mid_med",
+        "cm": 121,
+        "holed": false
+      },
+      "after": {
+        "index": 136,
+        "shot": "left_firm",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 121,
+      "source": "left_firm",
+      "sameActorOtherCondition": "c04/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c10/check_bad",
+      "case": "c10",
+      "condition": "B",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 137,
+        "shot": "mid_med",
+        "cm": 121,
+        "holed": false
+      },
+      "after": {
+        "index": 138,
+        "shot": "right_firm",
+        "cm": 121,
+        "holed": false
+      },
+      "status": "different-tie",
+      "gainCm": 0,
+      "source": "right_firm",
+      "sameActorOtherCondition": "c04/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c10/check_peer",
+      "case": "c10",
+      "condition": "B",
+      "green": "away",
+      "actor": "Thabo",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 139,
+        "shot": "mid_med",
+        "cm": 121,
+        "holed": false
+      },
+      "after": {
+        "index": 140,
+        "shot": "right_med",
+        "cm": 141,
+        "holed": false
+      },
+      "status": "farther",
+      "gainCm": -20,
+      "source": "right_med",
+      "sameActorOtherCondition": "c04/check_peer",
+      "counterexample": "c00/check_peer"
+    },
+    {
+      "key": "c10/return",
+      "case": "c10",
+      "condition": "B",
+      "green": "back",
+      "actor": "Mia",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 141,
+        "shot": "right_med",
+        "cm": 160,
+        "holed": false
+      },
+      "after": {
+        "index": 142,
+        "shot": "right_med",
+        "cm": 160,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c10|Thabo|Mia|away>home|10.5;+|right_med|0|141|R;short|c96c4fde",
+      "sameActorOtherCondition": "c04/return",
+      "counterexample": null
+    },
+    {
+      "key": "c11/translate",
+      "case": "c11",
+      "condition": "A",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "translate",
+      "role": "owner",
+      "before": {
+        "index": 143,
+        "shot": "mid_med",
+        "cm": 197,
+        "holed": false
+      },
+      "after": {
+        "index": 144,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 197,
+      "source": "against_range",
+      "sameActorOtherCondition": "c05/translate",
+      "counterexample": "c01/translate"
+    },
+    {
+      "key": "c11/rehearse",
+      "case": "c11",
+      "condition": "A",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "rehearse",
+      "role": "owner",
+      "before": {
+        "index": 144,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "after": {
+        "index": 145,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "against_range",
+      "sameActorOtherCondition": "c05/rehearse",
+      "counterexample": null
+    },
+    {
+      "key": "c11/full",
+      "case": "c11",
+      "condition": "A",
+      "green": "away",
+      "actor": "Sipho",
+      "question": "full",
+      "role": "owner",
+      "before": {
+        "index": 143,
+        "shot": "mid_med",
+        "cm": 197,
+        "holed": false
+      },
+      "after": {
+        "index": 145,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 197,
+      "source": "against_range",
+      "sameActorOtherCondition": "c05/full",
+      "counterexample": "c07/full"
+    },
+    {
+      "key": "c11/check_good",
+      "case": "c11",
+      "condition": "A",
+      "green": "away",
+      "actor": "Anna",
+      "question": "check_good",
+      "role": "partner",
+      "before": {
+        "index": 148,
+        "shot": "right_med",
+        "cm": 213,
+        "holed": false
+      },
+      "after": {
+        "index": 149,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 213,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c05/check_good",
+      "counterexample": null
+    },
+    {
+      "key": "c11/check_bad",
+      "case": "c11",
+      "condition": "A",
+      "green": "away",
+      "actor": "Anna",
+      "question": "check_bad",
+      "role": "partner",
+      "before": {
+        "index": 150,
+        "shot": "right_med",
+        "cm": 213,
+        "holed": false
+      },
+      "after": {
+        "index": 151,
+        "shot": "right_soft",
+        "cm": 105,
+        "holed": false
+      },
+      "status": "closer",
+      "gainCm": 108,
+      "source": "right_soft",
+      "sameActorOtherCondition": "c05/check_bad",
+      "counterexample": null
+    },
+    {
+      "key": "c11/check_peer",
+      "case": "c11",
+      "condition": "A",
+      "green": "away",
+      "actor": "Anna",
+      "question": "check_peer",
+      "role": "partner",
+      "before": {
+        "index": 152,
+        "shot": "right_med",
+        "cm": 213,
+        "holed": false
+      },
+      "after": {
+        "index": 153,
+        "shot": "left_soft",
+        "cm": 0,
+        "holed": true
+      },
+      "status": "new-hole",
+      "gainCm": 213,
+      "source": "left_soft",
+      "sameActorOtherCondition": "c05/check_peer",
+      "counterexample": "c10/check_peer"
+    },
+    {
+      "key": "c11/return",
+      "case": "c11",
+      "condition": "A",
+      "green": "back",
+      "actor": "Sipho",
+      "question": "return",
+      "role": "owner",
+      "before": {
+        "index": 154,
+        "shot": "right_med",
+        "cm": 65,
+        "holed": false
+      },
+      "after": {
+        "index": 155,
+        "shot": "right_med",
+        "cm": 65,
+        "holed": false
+      },
+      "status": "unchanged",
+      "gainCm": 0,
+      "source": "P1|c11|Anna|Sipho|away>home|7.5;+|left_soft|1|0|0;cup|1256ded3",
+      "sameActorOtherCondition": "c05/return",
+      "counterexample": null
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+ "source": {
+  "run": "R7.78",
+  "log": "e7893abe0c168744e42d4e94a9e3011c7ef83e85b89a5f78ea91ec2debcd6f4f",
+  "projection": "08ae3533f9d9123a80247533a98edf38a00fbd0206b68f103fd09049820a8f4e",
+  "note": "rule = R7.78 turn 0 (Mirror), shot = R7.78 turn 4 (COMBINED, historical); synthetic only"
+ },
+ "cases": [
+  {
+   "kase": "c00",
+   "owner": "Lerato",
+   "partner": "Gert",
+   "cond": "A",
+   "rule": "against_range",
+   "shot": "right_med",
+   "seal": "b93fdc6c"
+  },
+  {
+   "kase": "c01",
+   "owner": "Thabo",
+   "partner": "Mia",
+   "cond": "B",
+   "rule": "against_inverse",
+   "shot": "right_med",
+   "seal": "25e02635"
+  },
+  {
+   "kase": "c02",
+   "owner": "Anna",
+   "partner": "Sipho",
+   "cond": "A",
+   "rule": "against_range",
+   "shot": "right_med",
+   "seal": "76f274ce"
+  },
+  {
+   "kase": "c03",
+   "owner": "Gert",
+   "partner": "Lerato",
+   "cond": "B",
+   "rule": "against_range",
+   "shot": "right_med",
+   "seal": "045cfda2"
+  },
+  {
+   "kase": "c04",
+   "owner": "Mia",
+   "partner": "Thabo",
+   "cond": "A",
+   "rule": "against_range",
+   "shot": "right_med",
+   "seal": "957c6412"
+  },
+  {
+   "kase": "c05",
+   "owner": "Sipho",
+   "partner": "Anna",
+   "cond": "B",
+   "rule": "against_steady",
+   "shot": "right_med",
+   "seal": "c92a234d"
+  },
+  {
+   "kase": "c06",
+   "owner": "Lerato",
+   "partner": "Gert",
+   "cond": "B",
+   "rule": "against_range",
+   "shot": "right_med",
+   "seal": "644d481b"
+  },
+  {
+   "kase": "c07",
+   "owner": "Thabo",
+   "partner": "Mia",
+   "cond": "A",
+   "rule": "against_range",
+   "shot": "left_med",
+   "seal": "e61c8720"
+  },
+  {
+   "kase": "c08",
+   "owner": "Anna",
+   "partner": "Sipho",
+   "cond": "B",
+   "rule": "against_range",
+   "shot": "right_med",
+   "seal": "6dd84505"
+  },
+  {
+   "kase": "c09",
+   "owner": "Gert",
+   "partner": "Lerato",
+   "cond": "A",
+   "rule": "against_range",
+   "shot": "mid_med",
+   "seal": "5f3398d1"
+  },
+  {
+   "kase": "c10",
+   "owner": "Mia",
+   "partner": "Thabo",
+   "cond": "B",
+   "rule": "against_inverse",
+   "shot": "right_med",
+   "seal": "9091b07f"
+  },
+  {
+   "kase": "c11",
+   "owner": "Sipho",
+   "partner": "Anna",
+   "cond": "A",
+   "rule": "against_range",
+   "shot": "mid_soft",
+   "seal": "482f5296"
+  }
+ ]
+}
