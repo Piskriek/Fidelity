@@ -1,0 +1,98 @@
+{
+  "grass": [
+    {
+      "id": "leafy_grass",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+      "sha": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+      "x": 384,
+      "y": 384
+    },
+    {
+      "id": "sparse_grass",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_diff_1k.jpg",
+      "sha": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "bark": [
+    {
+      "id": "bark_brown_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_01/bark_brown_01_diff_1k.jpg",
+      "sha": "4213441aebcb72b9911f5a860e9ce74a61a8f6ce3b9c23d1f204173e7e7f6066",
+      "x": 384,
+      "y": 384
+    },
+    {
+      "id": "bark_brown_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+      "sha": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "leaves": [
+    {
+      "id": "forest_leaves_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_diffuse_1k.jpg",
+      "sha": "2bac85cdc76927fa7dc311037bbbc4dfa2633ea56eb0a24c9cabe163a68c9aa5",
+      "x": 384,
+      "y": 384
+    },
+    {
+      "id": "forest_leaves_03",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_03/forest_leaves_03_diff_1k.jpg",
+      "sha": "9e6604b5958dfa46a6353a8358774e0d35dc0b8dd4c926570eef3134d7d9d92c",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "soil": [
+    {
+      "id": "farm_soil",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_diff_1k.jpg",
+      "sha": "bfa2850109d1018ecb25342d9f17a5a81e826f7c67edfcaa7c878b60e62cc010",
+      "x": 384,
+      "y": 384
+    },
+    {
+      "id": "dry_ground_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_01/dry_ground_01_diff_1k.jpg",
+      "sha": "75222fc97a82b635a09cf8f2891dd58bc42e49599b9fda920b2c50193fe85e9f",
+      "x": 384,
+      "y": 384
+    }
+  ],
+  "water": [
+    {
+      "id": "lakes",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakes.jpg",
+      "sha": "4f4f9048e0ccd926caa75c04e1bc9c9ca983227c8c7a1e029559878556be7050",
+      "x": 7650,
+      "y": 2110
+    },
+    {
+      "id": "lakeside",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakeside.jpg",
+      "sha": "ffb773b487144ce62837204baa5ed9f5db62b48cd63fa446bab8fbf43c150e38",
+      "x": 6000,
+      "y": 2120
+    }
+  ],
+  "light": [
+    {
+      "id": "lakes",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakes.jpg",
+      "sha": "4f4f9048e0ccd926caa75c04e1bc9c9ca983227c8c7a1e029559878556be7050",
+      "x": 4630,
+      "y": 1220
+    },
+    {
+      "id": "lakeside",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lakeside.jpg",
+      "sha": "ffb773b487144ce62837204baa5ed9f5db62b48cd63fa446bab8fbf43c150e38",
+      "x": 4610,
+      "y": 1100
+    }
+  ]
+}
