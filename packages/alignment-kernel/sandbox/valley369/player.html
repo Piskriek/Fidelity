@@ -151,6 +151,9 @@ function controls(){
  if(!done)state(busy?'Luister …':playing?'Speel nou':saved?'Terugspeel':'Sol · Gereed')
  if(book?.river&&!done){
    const r=book.river
+   set('guide',r.finish==null||r.finish===253402300799
+     ?'Sol speel sonder ’n eindtyd. Verlaat die vallei om net dié venster te ontkoppel.'
+     :'Sol speel tot '+new Date(r.finish*1000).toLocaleTimeString('af-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'})+' SAST of tot jy dit stop.')
    state('Sol · '+(r.queued?'Boodskap wag':r.progress!=='ready'?'Besig …':r.state==='play'?'Speel · '+(r.delay||r.gap)+' s tussen beurte':'Rus'))
    el('send').disabled=r.queued||busy
    el('stop').disabled=r.queued
@@ -275,7 +278,6 @@ async function open(){
    el('rate').value=book.river.delay
    set('exit','Verlaat die vallei')
    set('hint','Sol hou aan as jy vertrek. Wag onderbreek ná die huidige beurt.')
-   set('guide','Sol speel self tot '+new Date(book.river.finish*1000).toLocaleTimeString('af-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'})+' SAST of tot jy dit stop.')
    el('stop').hidden=false
    pulse=setInterval(()=>sendRiver('read'),1600)
    controls()

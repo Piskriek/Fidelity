@@ -42,10 +42,8 @@ def lines():
                 inbox.put(row+b'\n')
             if len(buf)>4096: return inbox.put(b'')
     threading.Thread(target=read,daemon=True).start()
-    deadline=time.monotonic()+7200
     while True:
         while True:
-            need(time.monotonic()<deadline,'session')
             need(not (ROOM/'STOP').exists(),'stop')
             try: raw=inbox.get(timeout=1)
             except queue.Empty: continue

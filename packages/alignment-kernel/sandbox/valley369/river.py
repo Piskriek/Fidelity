@@ -5,6 +5,10 @@ import time
 import sqlite3
 import valley as v
 
+# A pre-upgrade writer compares finish numerically at every beat. This value
+# keeps that writer alive without restarting it. New sessions use SQL NULL.
+LEGACY_OPEN=253402300799
+
 def init(db):
     db.execute("""CREATE TABLE IF NOT EXISTS river(
         id INTEGER PRIMARY KEY CHECK(id=1), pid INTEGER, finish INTEGER, updated INTEGER,
@@ -15,13 +19,16 @@ def get(db):
     return db.execute('SELECT * FROM river WHERE id=1').fetchone()
 
 def active(row):
-    return (row and row['state'] in ('play','wait') and time.time()<row['finish']
-            and time.time()-row['updated']<180)
+    now=time.time()
+    return (row and row['state'] in ('play','wait')
+            and (row['finish'] in (None,LEGACY_OPEN) or now<row['finish'])
+            and now-row['updated']<180)
 
 def pulse(db):
     r=get(db)
     return dict(state=r['state'] if active(r) else 'end',delay=r['delay'],
-                queued=bool(r['pending']),progress=r['progress'],finish=r['finish'],gap=r['gap'])
+                queued=bool(r['pending']),progress=r['progress'],
+                finish=None if r['finish']==LEGACY_OPEN else r['finish'],gap=r['gap'])
 
 def visit(db,cmd):
     op=cmd.get('op')
@@ -65,7 +72,7 @@ def stream(db,room):
         db.execute('BEGIN IMMEDIATE')
         old=get(db)
         db.execute('INSERT OR REPLACE INTO river VALUES(1,?,?,?,?,?,?,?,?)',
-                   (os.getpid(),start+7200,start,'play',0,old['pending'] if old else None,'ready',12))
+                   (os.getpid(),None,start,'play',0,old['pending'] if old else None,'ready',12))
     last=None
     wait=12
     while not (room/'STOP').exists():
@@ -97,7 +104,6 @@ def stream(db,room):
         wait=round(max(goal,min(22,last-began)),1)
         with db:
             db.execute("UPDATE river SET updated=?,progress='ready',gap=?",(int(time.time()),wait))
-        print(json.dumps(dict(index=beat['idx'],seat=beat['seat'],mode=beat['mode'],pace=beat['pace'])),flush=True)
 
 def close(db,reason):
     with db:
