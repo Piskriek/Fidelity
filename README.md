@@ -1,6 +1,10 @@
 # Fidelity
 The Fidelity Simulated Universe incl. Harness/Universe Translator
 
+**Written by AI, facilitated by twins.**
+
+*Our history is our seed.* The twins brought their experiences and questions to each conversation. What they learned from the AI helped shape the next question.
+
 ## Fidelity AI mode: reduce and regrow
 
 Fidelity is more than a static skill: its vision is to reduce a system toward its core purpose and invariants, then regrow useful detail in reverse while checking that those constraints still hold. The bounded Python-in-Python reference runs nested workers and produces review candidates; it does not independently prove semantic truth or provide a language model.
@@ -212,5 +216,3 @@ If this skill is loaded in an environment where **bash/code execution or externa
 
 ### 4.2 Two-Zero Convergence Stopping Law
 Stop Reiteration immediately when **$\Delta\text{Bugs} = 0$** across all 15 checks (`C1–C15`) AND **$\Delta L_{\text{meta}} \le 0$** on the Meta-Probe.
-
-Authored by Piskriek (Pierro Smit) and the help of all the LLMs.
