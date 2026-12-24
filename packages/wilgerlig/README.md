@@ -1,5 +1,7 @@
 # Wilgerlig · Soek en plaas
 
+For WebGL 2, palette cycling and the corresponding JavaScript reference, see [Wilgerlig portable](portable/README.md). It has its own API and hole-counting rules.
+
 A standalone CPU precomputation step for short, **parallel horizontal camera moves** through a static scene. Drop `stereo.mjs` into a browser module or Node project. No packages, network or GPU required. Run `node --test stereo.test.mjs` from this directory.
 
 ```js

@@ -1,0 +1,16 @@
+{
+  "name": "wilgerlig-portable",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./find": "./src/find.js",
+    "./far-layer": "./src/far-layer.js",
+    "./colour-cycle": "./src/colour-cycle.js"
+  },
+  "scripts": {
+    "test": "node --test tests/find.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
