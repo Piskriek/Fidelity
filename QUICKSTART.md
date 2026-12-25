@@ -6,7 +6,9 @@ Give Claude Code this file in a local folder on the second laptop. Ask it to run
 
 ## 1. Prepare the laptop
 
-Use Windows PowerShell 5.1 or PowerShell 7 in a normal user session. Check for Git, OpenSSH Client and Ollama. Reuse existing installations. For missing tools, use the official [Git installer](https://git-scm.com/download/win), [Windows OpenSSH Client](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse) or [Ollama for Windows](https://ollama.com/download/windows) under the owner's installation permissions. Only the client is needed for SSH. Leave the firewall and server settings alone.
+Use Windows PowerShell 5.1 or PowerShell 7 in a normal user session. **For twins, choose 2A**, then 3 and 4. Use 2B only if the owner prefers the alternative Ollama model. Run one local option. Neither needs a microphone, camera or personal data. Keep model files and settings outside Git. If a local step fails, report it and continue with the separate Sol check.
+
+Reuse existing tools. Git is optional. Only step 3 needs the SSH client. For missing tools, use the official [Git installer](https://git-scm.com/download/win) or [Windows OpenSSH Client](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse) under the owner's installation permissions. Leave the firewall and server settings alone.
 
 If Git is available, obtain the public Fidelity branch in a **new** folder. The rest of this guide also works without a checkout. Never reset an existing checkout. If the branch is unavailable, report that separately and continue with the checks.
 
@@ -16,7 +18,38 @@ git clone --single-branch --branch feature/qwen-node-quickstart https://github.c
 
 On a repeat run reuse the verified checkout. Confirm its origin, branch and commit. Do not run any startup scripts from the repository. No npm install, Python installation on this laptop, repository write access or GitHub token is required for the checks.
 
-## 2. Small Qwen on this laptop
+## 2A. Matching twin on Windows x64
+
+This matches the first laptop's Qwen2.5 0.5B Instruct Q4_K_M and llama.cpp CPU build b13418. Each laptop runs its own copy. They share no history. If permitted, download these two files (about 519 MB total) into a new, user-owned folder outside the repository. Keep the exact filenames. Reuse matching local files if available.
+
+- [Windows x64 CPU archive](https://github.com/ggml-org/llama.cpp/releases/download/b13418/llama-b13418-bin-win-cpu-x64.zip) from the [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b13418)
+- [Model file](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf) from [Qwen](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)
+
+Open PowerShell in the folder containing the two files. Run this block as a unit. It checks both files before extraction, uses an empty destination and exits after each answer. Use a new destination on a repeat run. Keep the original files for verification.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$archive = (Get-Item -LiteralPath './llama-b13418-bin-win-cpu-x64.zip').FullName
+$model = (Get-Item -LiteralPath './qwen2.5-0.5b-instruct-q4_k_m.gguf').FullName
+if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne '04e64b1c07fb7ef70a332fcb6ed44accbc444ef56600b3b4046cfdbf870d36b9') { throw 'Archive mismatch' }
+if ((Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash -ne '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db') { throw 'Model mismatch' }
+$dest = Join-Path (Get-Location).Path ('cpu-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive -LiteralPath $archive -DestinationPath $dest
+$runner = Join-Path $dest 'llama-cli.exe'
+foreach ($ending in @('Reply with just left or right.', 'Reply with one word.')) {
+    foreach ($turn in @('left','right')) {
+        $story = "At the dam the finch turned $turn. Rain erased the tracks. Which way did it turn? $ending"
+        & $runner -m $model --offline -t 2 -c 1024 -n 24 --temp 0 --no-display-prompt --no-warmup --color off --single-turn --simple-io --no-perf -p $story
+        if ($LASTEXITCODE -ne 0) { throw 'Local inference failed' }
+    }
+}
+```
+
+Read each generated answer after the echoed prompt. Score each wording separately out of two, ignoring case and a final period. Keep both scores. These short examples test sensitivity to wording. They cannot establish general listening ability. Skip to 3.
+
+## 2B. Alternative with Ollama
+
+This runs a different model. Use [Ollama for Windows](https://ollama.com/download/windows) only for this option, under the owner's installation permissions.
 
 Before starting Ollama, inspect port 11434 with `Get-NetTCPConnection -State Listen` and check each owning process with `Get-Process -Id`. Start the laptop's Ollama app only if that port is free. Check again. Proceed only if 127.0.0.1 is served by the trusted local Ollama app and every listener on that port is loopback-only. Leave unknown processes, tunnels and non-local bindings alone and report the local check as blocked.
 
@@ -45,6 +78,7 @@ function Invoke-FidelityLocalApi([string]$Route, [hashtable]$Body) {
     try {
         if (-not $response.IsSuccessStatusCode) { throw "Ollama failed on $Route" }
         $raw = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+        if (!$raw.TrimStart().StartsWith('{')) { throw 'Expected a JSON object' }
         $value = ConvertFrom-Json -InputObject $raw -ErrorAction Stop
         if ($value -isnot [pscustomobject] -or $value.error) { throw "Invalid Ollama response on $Route" }
         return $value
@@ -141,4 +175,4 @@ if ($LASTEXITCODE -ne 0 -or @($result).Count -ne 1 -or $result -cne 'SOL_TAG_PRE
 
 ## 4. Report and stop
 
-Report the checkout commit, local model availability, direction score and Sol result separately. Label anything not run as untested and say what is missing. Omit private identifiers and terminal logs. Stop here. No automatic turns, audio capture, private library transfer or publication. A listed model proves availability in the catalogue only. A live conversation or a shared node requires its own test.
+Report the checkout commit if cloned, local model version, direction scores and Sol result separately. Label anything not run as untested and say what is missing. Report offline operation as untested unless external connectivity was actually unavailable. Omit private identifiers and terminal logs. Stop here. No automatic turns, audio capture, private library transfer or publication. A listed model proves availability in the catalogue only. A live conversation or a shared node requires its own test.
