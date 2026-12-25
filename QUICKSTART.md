@@ -1,5 +1,7 @@
 # Fidelity | Quick Start for Claude on a second Windows laptop
 
+After setup, the owner can ask to join [Kring](KRING.md) for group messages over the trusted SSH connection. This is an optional, separate step.
+
 Give Claude Code this file in a local folder on the second laptop. Ask it to run the setup below and report in Afrikaans. This file works on its own. The owner of the laptop decides which installations and connections are allowed.
 
 **Goal** — Run a small Qwen locally and check an existing, authorised SSH connection to Sol. These are two independent checks. A successful check leaves no tunnel or background agent. It does not start Qwen's own turns on Sol.
