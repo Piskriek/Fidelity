@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#160d2b">
+<meta name="referrer" content="no-referrer">
+<title>Fidelity · Poort</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="raam">
+  <header class="kop">
+    <svg class="poort-teken" viewBox="0 0 120 64" aria-hidden="true" focusable="false">
+      <path class="see" d="M2 50c9-3 17 3 27 0s18-4 28-1 19 3 29 0 21-3 32 1"/>
+      <path class="see sag" d="M10 58c8-2 15 2 24 0s16-3 25 0 17 2 26 0 16-2 25 1"/>
+      <path class="eiland" d="M8 49c4-6 9-9 14-8 4 1 6 5 10 8"/>
+      <path class="eiland" d="M86 48c3-4 7-7 11-6 5 1 8 4 13 7"/>
+      <path class="boog" d="M43 49c-1-14 3-27 17-30 14 2 18 15 17 30"/>
+      <path class="boog binne" d="M50 49c0-10 2-19 10-21 8 2 10 11 10 21"/>
+      <circle class="ster" cx="60" cy="12" r="1.8"/>
+      <circle class="ster klein" cx="98" cy="18" r="1.1"/>
+      <circle class="ster klein" cx="21" cy="22" r="1"/>
+    </svg>
+    <div class="naam">
+      <h1>Fidelity · Poort</h1>
+      <p class="stand" id="poort-status" data-state="checking" role="status" aria-live="polite">Kyk of die skootrekenaar antwoord</p>
+    </div>
+    <button type="button" class="sag-knop" id="poort-reset">Begin oor</button>
+  </header>
+
+  <section class="koppel" id="poort-pair" hidden>
+    <h2>Nog nie gekoppel nie</h2>
+    <p>Maak die koppelskakel van die skootrekenaar op hierdie foon oop. Die skakel bring die sleutel saam, en dan begin die gesprek hier.</p>
+  </section>
+
+  <section class="vanlyn" id="poort-offline" hidden>
+    <p id="poort-offline-text">Die skootrekenaar antwoord nie.</p>
+    <button type="button" class="sag-knop" id="poort-recheck">Kyk weer</button>
+  </section>
+
+  <main class="gesprek" id="poort-messages" aria-live="polite" aria-label="Gesprek">
+    <div class="leeg" id="poort-empty">
+      <svg viewBox="0 0 340 157" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="gloed"><stop stop-color="#ffb577" stop-opacity=".43"/><stop offset="1" stop-color="#bc76ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lig" x2="0" y2="1"><stop stop-color="#ffefb3"/><stop offset="1" stop-color="#fb927a"/></linearGradient>
+        </defs>
+        <ellipse cx="170" cy="90" rx="156" ry="88" fill="url(#gloed)"/>
+        <g fill="#f7e7ff">
+          <circle cx="56" cy="36" r="1"/><circle cx="93" cy="42" r="1.5"/><circle cx="143" cy="23" r="1"/>
+          <circle cx="227" cy="23" r="1.5"/><circle cx="247" cy="51" r="1"/><circle cx="274" cy="34" r="1"/>
+          <path d="M194 9l1.2 5L200 15l-4.8 1-1.2 5-1-5-5-1 5-1zM73 49l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+        </g>
+        <circle cx="170" cy="85" r="25" fill="url(#lig)"/>
+        <path d="M20 100l53-18 18 1 16-8 17 10 11-30 18-15 31-5 14 6 18 24 9 26 21-14 14 5 13-2 34 17-89 7-11-20-7-20-17-15-16-2-14 6-11 14-8 35z" fill="#281947"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M81 101l32-14 12-19 9-16 19-13 29-4 14 6 18 23 15 35" stroke="#ae89db"/>
+          <path d="M134 101l8-34 11-14 14-6 16 2 17 15 7 20 11 20" stroke="#ffd39b" stroke-width="1.8"/>
+          <path d="M141 103l7-32 10-12 11-5 14 2 12 12 8 22" stroke="#ffc584" opacity=".46"/>
+        </g>
+        <path fill="#281949" d="M14 100h312l-38 7-71 17-60 17-110-30z"/>
+        <g stroke-linecap="round" fill="none">
+          <path stroke="#b398e4" d="M12 100h316M84 109h53m59 0h67m-202 7h37m16 2h31m45 1h32m10-4h29m-165 12h29m58 3h20m20-6h21m-118 13h24m28 4h12"/>
+          <path stroke="#ffc990" stroke-width="2" d="M145 100h51m-45 5h38m-30 5h23m-35 5h29m-13 6h23m-28 5h15m-21 5h14m-2 7h9m-3 7h4"/>
+        </g>
+      </svg>
+      <h2>Wat sien jy vandag?</h2>
+      <p>Gesels met Klein op die skootrekenaar. Kies Sol as jy ’n tweede blik wil hê.</p>
+    </div>
+  </main>
+
+  <form class="skryf" id="poort-form" novalidate>
+    <fieldset class="roete" id="poort-route">
+      <legend>Wie antwoord hierdie beurt?</legend>
+      <label class="keuse">
+        <input type="radio" name="route" value="small" data-route="small" checked>
+        <span class="keuse-naam">Klein</span>
+        <span class="keuse-hulp">op die skootrekenaar</span>
+      </label>
+      <label class="keuse">
+        <input type="radio" name="route" value="sol" data-route="sol" aria-describedby="poort-sol-notice">
+        <span class="keuse-naam">Sol</span>
+        <span class="keuse-hulp">die groot rekenaar</span>
+      </label>
+    </fieldset>
+    <p class="sol-let" id="poort-sol-notice" role="status" aria-live="polite" hidden></p>
+    <p class="gesnoei" id="poort-trimmed" hidden></p>
+    <p class="gesnoei" id="kaart-stand" role="status" hidden></p>
+    <label class="sr" for="poort-input">Jou boodskap</label>
+    <textarea id="poort-input" rows="2" maxlength="2000" placeholder="Skryf ’n boodskap…" enterkeyhint="send" autocomplete="off"></textarea>
+    <div class="onder">
+      <input type="file" id="kaart-lees" accept=".json,application/json" hidden>
+      <button type="button" id="kaart-kies" class="sag-knop" aria-label="Lees ’n reiskasset as ’n konsep">Poskaart</button>
+      <span class="teller" id="poort-count" aria-live="polite">0 / 800 grepe</span>
+      <button type="button" class="stop-knop" id="poort-stop" hidden>Stop</button>
+      <button type="submit" class="stuur-knop" id="poort-send">Stuur</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

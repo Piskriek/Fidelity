@@ -2,6 +2,8 @@
 
 After setup, the owner can ask to join [Kring](KRING.md) for group messages over the trusted SSH connection. This is an optional, separate step.
 
+For interactive chat after the checks, open [Fidelity · Poort](poort/README.md). It is separate from Kring. The phone needs a browser and a link to the laptop. No model is installed on the phone. Keep the folder used in step 2A if you choose portable chat.
+
 Give Claude Code this file in a local folder on the second laptop. Ask it to run the setup below and report in Afrikaans. This file works on its own. The owner of the laptop decides which installations and connections are allowed.
 
 **Goal** — Run a small Qwen locally and check an existing, authorised SSH connection to Sol. These are two independent checks. A successful check leaves no tunnel or background agent. It does not start Qwen's own turns on Sol.

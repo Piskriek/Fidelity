@@ -1,6 +1,8 @@
 # Fidelity
 The Fidelity Simulated Universe incl. Harness/Universe Translator
 
+[Fidelity · Poort](poort/README.md) gives a phone browser one Afrikaans text conversation with a small model on the laptop and an optional, explicit Sol turn. It can read a travel postcard into a draft. Start with the [Qwen quick start](QUICKSTART.md) if the laptop has no model yet.
+
 ## Fidelity AI mode: reduce and regrow
 
 Fidelity is more than a static skill: its vision is to reduce a system toward its core purpose and invariants, then regrow useful detail in reverse while checking that those constraints still hold. The bounded Python-in-Python reference runs nested workers and produces review candidates; it does not independently prove semantic truth or provide a language model.
