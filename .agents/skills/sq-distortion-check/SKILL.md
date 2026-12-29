@@ -21,6 +21,18 @@ For Fidelity's bidirectional reduction and reverse regrowth workflow, pair this 
 
 ## 1. Mandatory Multi-Lens Council & Role-Separation Law
 
+### Diversity of participation
+
+**Whose perspective is missing?** Ask before choosing a group, handing over shared work or reporting that everyone took part. Different review lenses can still leave the same people out.
+
+1. Start with the task and who it affects. Compare the latest authorised membership and role records with current participants. Look beyond the active channel. If the scope is unclear, report only what you can confirm and state the gap.
+2. Account for each relevant person or role separately, even when two share a channel. Distinguish participation, an unanswered invitation, a decline and unknown status. Respect a decline. Silence grants no consent. Never invent a view for someone who is absent.
+3. Identify which decision a missing perspective could change. Invite only within existing authority. Keep private names and notes out of public reports. If essential input is missing, report the gap immediately, hold only the dependent decision and continue independent work. Carry open gaps into the next handoff. Verify agreement separately from attendance.
+
+For example, four members of a six-person team spoke. The other two share a separate channel. Without further evidence, report four participants and two unconfirmed. A full panel of reviewers cannot establish that all six agreed.
+
+### Independent review
+
 Never collapse multi-perspective verification into a single-agent monologue ("taking shortcuts"):
 
 1. **Coach vs. Referee Separation (`P10`):** The agent session that authors a plan, specification, brief, or multi-file implementation **must not** act as its own sole auditor. Every substantive write-up or multi-file change requires fresh-reader verification in an independent context window.

@@ -38,6 +38,39 @@ test('new scaffolds a round with ROUND.json, one brief per voice and a README', 
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test('both sides see the participation question and the organiser still sees it without briefs', t => {
+  const root = tmp();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  for (const slug of ['briefs', 'summary']) {
+    const dir = path.join(root, slug);
+    const out = execFileSync(process.execPath, [tool, 'new', slug, '--dir', dir, '--date', '2026-11-04',
+      '--target', 'Review a shared handoff', '--builders', 'delivery', '--opposers', 'omissions',
+      ...(slug === 'summary' ? ['--no-briefs'] : [])], { encoding: 'utf8' });
+    const read = name => fs.readFileSync(path.join(dir, name), 'utf8');
+    assert.equal(out.split(/\r?\n/)[0],
+      `council: round 2026-11-04-${slug} scaffolded in ${dir}: 2 voice(s)${slug === 'briefs' ? ', briefs written' : ''}`);
+    for (const text of [out, read('README.md')]) {
+      assert.match(text, /Whose perspective is missing\?/);
+      assert.match(text, /authorised records/);
+      assert.match(text, /current participants/);
+      assert.match(text, /without private names or notes/);
+    }
+    if (slug === 'briefs') {
+      for (const file of ['BRIEF-B1.md', 'BRIEF-O1.md']) {
+        const brief = read(file);
+        assert.match(brief, /Whose perspective is missing\?/);
+        assert.match(brief, /within your lens/);
+        assert.match(brief, /which decision they could affect/);
+        assert.match(brief, /Use only the assigned evidence\. If participation is unknown, say so\./);
+        assert.match(brief, /Omit private names and notes/);
+        assert.match(brief, /Do not contact or speak for absent participants/);
+      }
+    } else {
+      assert.deepEqual(fs.readdirSync(dir).sort(), ['README.md', 'ROUND.json']);
+    }
+  }
+});
+
 test('check walks the four steps: reports, STEER, LANDED; the round is healthy only when all are there', () => {
   const root = tmp();
   const opts = parseArgs(['new', 'r', '--target', 't', '--date', '2026-11-04', '--root', root, '--builders', 'lens', '--opposers', 'thesis', '--no-briefs']);
