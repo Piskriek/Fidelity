@@ -31,6 +31,23 @@ For Fidelity's bidirectional reduction and reverse regrowth workflow, pair this 
 
 For example, four members of a six-person team spoke. The other two share a separate channel. Without further evidence, report four participants and two unconfirmed. A full panel of reviewers cannot establish that all six agreed.
 
+### When to step in
+
+**Can we support growth without controlling the outcome?** When helping someone learn or sharing a decision, first ask whose choice it is and what help they want. Use these questions where they matter. Keep independent, authorised work moving.
+
+- **Intuition** — What feels worth noticing? What evidence could confirm or change that impression?
+- **Logic** — What could happen if we act now or wait? Who bears each consequence?
+- **Love** — Whose chance to learn could our help open up or take away?
+- **Wisdom** — What observable sign would tell us it is time to help or reconsider?
+
+In a council, use the existing steps. **ASK** can offer a hint, a concrete action or room for someone to try. **DECISION** tests the cost of both stepping in and waiting. **CHANGE** names the smallest useful step within our authority. If giving space, say who has the next turn and what would prompt another look. **NEWS BACK** reports what actually happened when evidence arrives. An open question stays pending. Silence proves neither consent nor success.
+
+If waiting could close an opportunity, agree who will check back and when, while there is still time to act. If nobody has agreed, flag the risk now. Do not promise monitoring or assume permission to set a reminder.
+
+For example, if a learner wants to try alone, leave the next attempt to them. Offer a hint if they ask. Warn promptly about known hazards, including irreversible loss through delay. Honour requests for help and agreed deadlines.
+
+For personal reflection only, **when nobody needs me to do anything for them, what would I like to try just out of curiosity?** Leave that choice with the person. It creates no assignment for the council.
+
 ### Independent review
 
 Never collapse multi-perspective verification into a single-agent monologue ("taking shortcuts"):

@@ -5,7 +5,7 @@
 //
 //   node tools/council.mjs new <slug> --target "<one sentence>" [--date YYYY-MM-DD] [--dir <dir>]
 //        [--builders "<lens>;<lens>"] [--opposers "<thesis>;<thesis>"] [--no-briefs]
-//        Prints the round summary followed by a participation reminder for the organiser.
+//        Prints the round summary and reminders about participation and when to help.
 //   node tools/council.mjs check <dir>          one round: what exists, what is missing, exit 1 when unhealthy
 //   node tools/council.mjs check --all [--root docs/council]   every round, newest first, and the loop's health
 import fs from 'node:fs';
@@ -57,7 +57,8 @@ export function parseArgs(argv) {
 }
 
 const participationQuestion = 'Whose perspective is missing?';
-const organiserPrompt = `${participationQuestion} Before assigning work, use authorised records to compare those affected with current participants, including people outside this channel. Carry gaps into the handoff without private names or notes.`;
+const organiserPrompt = `${participationQuestion} Before assigning work, use authorised records to compare those affected with current participants, including people outside this channel. Carry gaps into the handoff without private names or notes.
+For learning or shared decisions, whose turn is it? If giving space, identify the sign to revisit. If delay could close an opportunity, agree who will check back and when, or flag the risk now.`;
 
 const RULES = `Rules (the SQ Distortion Check skill applies, .agents/skills/sq-distortion-check/SKILL.md): read-only on the code;
 write exactly one file, your report; cite file:line for every claim about the code; mark every claim about the game
@@ -74,6 +75,10 @@ Target of this round: ${round.target}
 ${participationQuestion} Flag gaps within your lens and say which decision they could affect.
 Use only the assigned evidence. If participation is unknown, say so.
 Omit private names and notes. Do not contact or speak for absent participants.
+
+${ask
+    ? 'For learning or shared decisions, what help would leave the next choice with the person? Consider a hint, action or space to try.'
+    : 'For learning or shared decisions, compare acting now with waiting. Who bears the consequences? What sign or deadline would change the recommendation?'}
 
 ${ask ? `Your lens: ${voice.lens}.
 
@@ -109,7 +114,7 @@ export function newRound(opts) {
   const lines = [`# Council round ${opts.date}: ${opts.slug}`, '', `Target: ${opts.target}`, '',
     organiserPrompt, '', '| Voice | Side | Lens or thesis | Report |', '| :--- | :--- | :--- | :--- |',
     ...voices.map(v => `| ${v.id} | ${v.side} | ${v.lens} | \`${v.report}\` |`), '',
-    'Then `STEER.md` (the vector, the first step, what is forbidden until verified, the check that settles it) and `LANDED.md` (the news back: used, changed or nofit, with evidence).',
+    'Write the vector, first step, limits and deciding check in `STEER.md`. In `LANDED.md`, use `pending` while waiting for feedback. Close with `used`, `changed` or `nofit` and evidence.',
     '', '`node tools/council.mjs check <this dir>` reports the round\'s health.', ''];
   fs.writeFileSync(path.join(opts.dir, 'README.md'), lines.join('\n'));
   return round;
