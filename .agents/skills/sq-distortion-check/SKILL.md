@@ -36,6 +36,19 @@ Sketch a possible scene in words or pictures. Use any of these prompts or none a
 - What would I choose if I had nobody to impress or rescue?
 - What would I like to leave unknown?
 
+**Who would like to do what in this scene?** When exploring roles together, make room for everyone affected, including those outside the current conversation. Each person can skip any question and share only what they choose.
+
+- What would I enjoy doing?
+- What can I already do?
+- What would I like to learn?
+- Where would I like help?
+- Which repetitive tasks could we teach a machine to do?
+- What would I like to leave out this time?
+
+Compare what people volunteer. Look for shared interests, chances to learn together and gaps. Let the person receiving help say which parts they enjoy and want to keep. Being good at something or suggesting it never makes it your job.
+
+At each choice point, anyone can keep their role, switch roles, try something new or sit out a turn. Leave unclaimed work open and confirm any handoff with the people involved.
+
 The scene can end here, without a vote or a decision. An imagined possibility provides no evidence, consent or assignment. If someone chooses to take an idea further, follow the usual checks within the authority they have given.
 
 ## 1. Mandatory Multi-Lens Council & Role-Separation Law
