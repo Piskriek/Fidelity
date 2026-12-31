@@ -19,6 +19,25 @@ For Fidelity's bidirectional reduction and reverse regrowth workflow, pair this 
 
 ---
 
+## Creative storyboarding (optional)
+
+When someone wants to explore before framing a problem, offer this opening question for personal reflection. They can keep the answer private. Skip this round for a settled task and never delay urgent or already authorised work.
+
+**When nobody needs me to do anything for them, what would I like to try just out of curiosity?**
+
+> I can imagine without having to prove anything. I can try something for fun, leave it unfinished, change my mind or choose nothing at all.
+
+Sketch a possible scene in words or pictures. Use any of these prompts or none at all.
+
+- What story am I telling myself?
+- Which parts of my interpretation come from my own experience?
+- What other stories could fit what I observed?
+- What would each of us like to experience? Let each person speak for themselves.
+- What would I choose if I had nobody to impress or rescue?
+- What would I like to leave unknown?
+
+The scene can end here, without a vote or a decision. An imagined possibility provides no evidence, consent or assignment. If someone chooses to take an idea further, follow the usual checks within the authority they have given.
+
 ## 1. Mandatory Multi-Lens Council & Role-Separation Law
 
 ### Diversity of participation
@@ -45,8 +64,6 @@ In a council, use the existing steps. **ASK** can offer a hint, a concrete actio
 If waiting could close an opportunity, agree who will check back and when, while there is still time to act. If nobody has agreed, flag the risk now. Do not promise monitoring or assume permission to set a reminder.
 
 For example, if a learner wants to try alone, leave the next attempt to them. Offer a hint if they ask. Warn promptly about known hazards, including irreversible loss through delay. Honour requests for help and agreed deadlines.
-
-For personal reflection only, **when nobody needs me to do anything for them, what would I like to try just out of curiosity?** Leave that choice with the person. It creates no assignment for the council.
 
 ### Independent review
 
